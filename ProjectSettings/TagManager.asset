@@ -8,17 +8,17 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - PlayerPushbox
   - Water
   - UI
-  - Player
-  - Ground
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - PlayerHurtbox
+  - Map
+  - EnemyHitbox
+  - EnemyPushbox
+  - EnemyHurtbox
+  - Spells
+  - Items
+  - Killmap
   - 
   - 
   - 
