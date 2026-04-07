@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,9 +10,11 @@ public class PlayerMovement : MonoBehaviour
     RaycastHit2D _rayGroundLeft;
     RaycastHit2D _rayGroundMid;
     RaycastHit2D _rayGroundRight;
-    RaycastHit2D _rayTopLeft;
-    RaycastHit2D _rayTopRight;
-    RaycastHit2D _rayTopMid;
+    RaycastHit2D _rayTopOuterLeft;
+    RaycastHit2D _rayTopOuterRight;
+    RaycastHit2D _rayTopInnerLeft;
+    RaycastHit2D _rayTopInnerRight;
+    RaycastHit2D hit;
     float _airTime;
     bool _alreadyJumped = false;
     bool _justJumped = false;
@@ -23,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float _jumpPower = 8f;
     [SerializeField] LayerMask _groundLayer;
     [SerializeField] private float _gravity = -2.0f;
-    [SerializeField] float correctionAmount = 0.1f;
+    [SerializeField] float correctionAmount = 0.2f;
     [SerializeField] private float jumpCancelRate = 0.5f; 
     [SerializeField] private float coyoteTime = 0.13f; 
 
@@ -86,17 +89,21 @@ public class PlayerMovement : MonoBehaviour
     {
         Move();
 
-        RayCastCornerCorrector();
+        hit = RayCastCornerCorrector();
+        if (hit)
+        {
+            //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
+            if(_rb.linearVelocityY > 0 && _rayTopOuterRight && !_rayTopInnerRight && !_rayTopInnerLeft && !_rayTopOuterLeft)
+            {
+                transform.position -= new Vector3(correctionAmount, 0, 0);
+            }
+            else if (_rb.linearVelocityY > 0 && _rayTopOuterLeft && !_rayTopInnerLeft && !_rayTopOuterRight && !_rayTopInnerRight)
+            {
+                transform.position += new Vector3(correctionAmount, 0, 0);
+            }
 
-        //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
-        if ((_rayTopLeft && !_rayTopMid) && !_rayTopRight)
-        {
-            transform.position += Vector3.right * correctionAmount;
         }
-        else if (!_rayTopLeft && (_rayTopRight && !_rayTopMid))
-        {
-            transform.position += Vector3.left * correctionAmount;
-        }
+
 
         RayCastCoyote();
 
@@ -158,27 +165,43 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //Raycast para saber si el player se chocará con alguna esquina o no
-    void RayCastCornerCorrector()
+    RaycastHit2D RayCastCornerCorrector()
     {
         Vector2 pos = transform.position;
 
-        _rayTopLeft = Physics2D.Raycast(pos + new Vector2(-0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
-        _rayTopMid = Physics2D.Raycast(pos + new Vector2(0, 0.30f), Vector2.up, 0.25f, _groundLayer);
-        _rayTopRight = Physics2D.Raycast(pos + new Vector2(0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopOuterLeft = Physics2D.Raycast(pos + new Vector2(-0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopInnerLeft = Physics2D.Raycast(pos + new Vector2(-0.2f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopInnerRight = Physics2D.Raycast(pos + new Vector2(0.2f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopOuterRight = Physics2D.Raycast(pos + new Vector2(0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+
 
         //Testeos Raycast
-        Vector2 leftOrigin = pos + new Vector2(-0.5f, 0.30f);
-        Vector2 midOrigin = pos + new Vector2(0f, 0.30f);
-        Vector2 rightOrigin = pos + new Vector2(0.5f, 0.30f);
+        Vector2 leftOuterOrigin = pos + new Vector2(-0.5f, 0.30f);
+        Vector2 leftInnerOrigin = pos + new Vector2(-0.2f, 0.30f);
+        Vector2 rightInnerOrigin = pos + new Vector2(0.2f, 0.30f);
+        Vector2 rightOuterOrigin = pos + new Vector2(0.5f, 0.30f);
 
         Vector2 rayDir = Vector2.up * 0.25f;
 
-        Debug.DrawLine(leftOrigin, leftOrigin + rayDir, _rayTopLeft ? Color.green : Color.red);
+        Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);
 
-        Debug.DrawLine(midOrigin, midOrigin + rayDir, _rayTopMid ? Color.green : Color.red);
+        Debug.DrawLine(rightInnerOrigin, rightInnerOrigin + rayDir, _rayTopInnerRight ? Color.green : Color.red);
 
-        Debug.DrawLine(rightOrigin, rightOrigin + rayDir, _rayTopRight ? Color.green : Color.red);
+        Debug.DrawLine(leftInnerOrigin, leftInnerOrigin + rayDir, _rayTopInnerLeft ? Color.green : Color.red);
+
+        Debug.DrawLine(rightOuterOrigin, rightOuterOrigin + rayDir, _rayTopOuterRight ? Color.green : Color.red);
         //Testeos Raycast
+
+        if (_rayTopOuterLeft.collider != null && _rayTopInnerLeft.collider == null)
+        {
+            return _rayTopOuterLeft;
+        }
+
+        if (_rayTopOuterRight.collider != null && _rayTopInnerRight.collider == null)
+        {
+            return _rayTopOuterRight;
+        }
+        return new RaycastHit2D();
     }
 
 
@@ -217,5 +240,6 @@ public class PlayerMovement : MonoBehaviour
     private void OnDestroy()
     {
         jump.action.started -= Jump;
+        jump.action.canceled -= JumpStop;
     }
 }
