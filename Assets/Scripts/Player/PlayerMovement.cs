@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     float _airTime;
     bool _alreadyJumped = false;
     bool _justJumped = false;
+    float _jumpPressed = 0f;
 
     //Queue<InputActionReference> inputBuffer = new();
 
@@ -41,11 +42,15 @@ public class PlayerMovement : MonoBehaviour
         if (_alreadyJumped) return;
         //Comprovar si raycast toca ground
         _justJumped = true;
+        while (jump.action.IsPressed())
+        {
+            _jumpPressed += Time.deltaTime;
+        }
         if (IsGrounded())
         {
             Debug.Log("Salto");
             _alreadyJumped = true;
-            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower*_jumpPressed);
 
             //inputBuffer.Enqueue(jump);
             //Invoke("removeAction", 0.5f);
