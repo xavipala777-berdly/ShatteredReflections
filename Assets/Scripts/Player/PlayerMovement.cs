@@ -15,7 +15,6 @@ public class PlayerMovement : MonoBehaviour
     float _airTime;
     bool _alreadyJumped = false;
     bool _justJumped = false;
-    float _jumpPressed = 0f;
 
     //Queue<InputActionReference> inputBuffer = new();
 
@@ -25,6 +24,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] LayerMask _groundLayer;
     [SerializeField] private float _gravity = -2.0f;
     [SerializeField] float correctionAmount = 0.1f;
+    [SerializeField] private float jumpCancelRate = 0.5f; 
+    [SerializeField] private float coyoteTime = 0.13f; 
 
     [Header("Inputs")]
     [SerializeField] InputActionReference jump;
@@ -34,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
 
         _rb = gameObject.GetComponent<Rigidbody2D>();
         jump.action.started += Jump;
+        jump.action.canceled += JumpStop;
     }
 
     private void Jump(InputAction.CallbackContext context)
@@ -42,22 +44,21 @@ public class PlayerMovement : MonoBehaviour
         if (_alreadyJumped) return;
         //Comprovar si raycast toca ground
         _justJumped = true;
-        while (jump.action.IsPressed())
-        {
-            _jumpPressed += Time.deltaTime;
-        }
+
         if (IsGrounded())
         {
             Debug.Log("Salto");
             _alreadyJumped = true;
-            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower*_jumpPressed);
-
+            Debug.Log(_jumpPower);
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
+            
+            
             //inputBuffer.Enqueue(jump);
             //Invoke("removeAction", 0.5f);
         }
         else
         {
-            if (_airTime < 0.20f)
+            if (_airTime < coyoteTime)
             {
                 Debug.Log("Coyote");
                 _alreadyJumped = true;
@@ -69,6 +70,16 @@ public class PlayerMovement : MonoBehaviour
         }
 
     }
+
+    private void JumpStop(InputAction.CallbackContext context)
+    {
+        if (_rb.linearVelocityY > 0)
+        {
+            Debug.Log("MEDIO SALTo");
+            _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _rb.linearVelocityY * jumpCancelRate);
+        }
+    }
+
 
 
     void FixedUpdate()
@@ -95,6 +106,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
+
             if (IsGrounded())
             {
                 _airTime = 0;//reiniciamos cada vez que toca el suelo
@@ -105,6 +117,7 @@ public class PlayerMovement : MonoBehaviour
                 //+ tiempo al contador
                 _airTime += Time.deltaTime;
             }
+
         }
 
         //inputBuff();
@@ -116,7 +129,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (inputBuffer.Count <= 0) return;
 
-        if (!_alreadyJumped && (IsGrounded() || _airTime < 0.20f))
+        if (!_alreadyJumped && (IsGrounded() || _airTime < coyoteTime))
         {
             _alreadyJumped = true;
             _justJumped = true;
@@ -137,6 +150,7 @@ public class PlayerMovement : MonoBehaviour
     }
      */
 
+
     //Movimiento horizontal
     void Move()
     {
@@ -148,14 +162,14 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 pos = transform.position;
 
-        _rayTopLeft = Physics2D.Raycast(pos + new Vector2(-0.5f, 0.50f), Vector2.up, 0.25f, _groundLayer);
-        _rayTopMid = Physics2D.Raycast(pos + new Vector2(0, 0.50f), Vector2.up, 0.25f, _groundLayer);
-        _rayTopRight = Physics2D.Raycast(pos + new Vector2(0.5f, 0.50f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopLeft = Physics2D.Raycast(pos + new Vector2(-0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopMid = Physics2D.Raycast(pos + new Vector2(0, 0.30f), Vector2.up, 0.25f, _groundLayer);
+        _rayTopRight = Physics2D.Raycast(pos + new Vector2(0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
 
         //Testeos Raycast
-        Vector2 leftOrigin = pos + new Vector2(-0.5f, 0.50f);
-        Vector2 midOrigin = pos + new Vector2(0f, 0.50f);
-        Vector2 rightOrigin = pos + new Vector2(0.5f, 0.50f);
+        Vector2 leftOrigin = pos + new Vector2(-0.5f, 0.30f);
+        Vector2 midOrigin = pos + new Vector2(0f, 0.30f);
+        Vector2 rightOrigin = pos + new Vector2(0.5f, 0.30f);
 
         Vector2 rayDir = Vector2.up * 0.25f;
 

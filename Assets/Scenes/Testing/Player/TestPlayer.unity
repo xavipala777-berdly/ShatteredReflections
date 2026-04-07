@@ -420,12 +420,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _speed: 4
-  _jumpPower: 8
+  _jumpPower: 10
   _groundLayer:
     serializedVersion: 2
     m_Bits: 128
   _gravity: -2
   correctionAmount: 0.1
+  jumpCancelRate: 0.5
+  coyoteTime: 0.13
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!212 &516106403
 SpriteRenderer:
