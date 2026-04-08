@@ -30,6 +30,7 @@ namespace SR_MXM
         {
             mapGenerator = new MapGenerator(mapInfo, seed);
             mapGenerator.GenerateMap();
+            Debug.Log("Seed: " + seed);
         }
 
         private void InstantiateMap()
@@ -45,7 +46,7 @@ namespace SR_MXM
             // Recojer las instancias de habitaciones del mapa generado
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
             {
-                for (int y = 0; y < mapInfo.MatrixMapSizey; y++)
+                for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
                 {
                     if (mapGenerator.MapMatrix[x, y] != null && !roomInstances.Contains(mapGenerator.MapMatrix[x, y]))
                     {
@@ -67,7 +68,7 @@ namespace SR_MXM
 
         private void DebugMap()
         {
-            for (int y = mapInfo.MatrixMapSizey - 1; y >= 0; y--) 
+            for (int y = 0; y < mapInfo.MatrixMapSizeY; y++) 
             {
                 string str = "";
 

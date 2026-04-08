@@ -9,7 +9,7 @@ namespace SR_MXM
     {
         //Tamaño de la matriz del mapa, no tiene que ser necesariamente igual al número de salas, ya que puede haber espacios vacíos en la matriz
         public int MatrixMapSizeX;
-        public int MatrixMapSizey;
+        public int MatrixMapSizeY;
 
         //Número total de salas que se quieren colocar en el mapa, sin incluir la sala de inicio y la sala de fin
         public int Rooms;

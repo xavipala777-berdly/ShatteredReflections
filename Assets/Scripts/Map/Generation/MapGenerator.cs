@@ -26,6 +26,8 @@ namespace SR_MXM
         private System.Random rng;
 
         private int maxRoomPlaceTrys = 10;
+        private int recursionDepth = 0;
+        private int maxRecursionDepth = 200;
 
         public MapGenerator(SO_MapInfo mapInfo, int seed)
         {
@@ -43,14 +45,14 @@ namespace SR_MXM
             rng = new System.Random(Seed);
 
             CurrentRooms = 0;
-            MapMatrix = new RoomInstance[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizey];
+            MapMatrix = new RoomInstance[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
             RoomInstance startRoom = PlaceStartRoom();
             PlaceNormalRooms(startRoom);
         }
 
         private RoomInstance PlaceStartRoom()
         {
-            Vector2Int center = new Vector2Int(mapInfo.MatrixMapSizeX / 2, mapInfo.MatrixMapSizey / 2);
+            Vector2Int center = new Vector2Int(mapInfo.MatrixMapSizeX / 2, mapInfo.MatrixMapSizeY / 2);
             int width = mapInfo.StartRoom.grid.width;
             int height = mapInfo.StartRoom.grid.height;
             Vector2Int origin = center - new Vector2Int(width / 2, height / 2);
@@ -91,6 +93,16 @@ namespace SR_MXM
 
         private bool PlaceRoom(Vector2Int previousPosition, Direction comingDirection)
         {
+            // TODO Implemetar sistema de Dificultad
+            Debug.Log("Depth: " + recursionDepth + " Rooms: " + CurrentRooms);
+            recursionDepth++;
+            if (recursionDepth > maxRecursionDepth)
+            {
+                recursionDepth--;
+                return false;
+            }
+
+
             bool placingEndRoom = CurrentRooms >= mapInfo.Rooms;
 
             // TODO: Implementar lógica para seguir desde una sala existente en caso de llegar a una sala ya colocada, no solo retornar false
@@ -125,8 +137,8 @@ namespace SR_MXM
                 do
                 {
                     conectableDoors = new();
-                    // Elijo una sala aleatoria
-                    nextRoomInfo = RandRoom();
+                    // Elijo una sala aleatoria de las posibles, si estoy intentando colocar la sala de fin elijo la sala de fin directamente
+                    nextRoomInfo = placingEndRoom ? mapInfo.EndRoom : RandRoom();
                     // Compruebo que puertas de esa sala pueden conectarse a la dirección desde la que vengo
                     foreach (DoorInfo door in nextRoomInfo.doors)
                     {
@@ -135,8 +147,12 @@ namespace SR_MXM
                             conectableDoors.Add(door);
                         }
                     }
-                } while (conectableDoors.Count == 0);
-
+                } while (conectableDoors.Count == 0 && !placingEndRoom);
+                if (conectableDoors.Count == 0 && placingEndRoom)
+                {
+                    recursionDepth--;
+                    return false;
+                }
                 // Elijo aleatoriamente una de las puertas conectables
                 // No es necesario un if(!=null) porque el bucle anterior garantiza que la lista de puertas conectables no esta vacia
                 doorToConect = RandDoor(conectableDoors);
@@ -170,12 +186,17 @@ namespace SR_MXM
                             break;
                         }
                     }
+                    if (!canPlace) break;
                 }
                 // Si la sala se ha podido colocar se sale del bucle, si no se ha podido colocar se vuelve a intentar con otra sala hasta llegar al numero maximo de intentos
             } while (!canPlace && trys < maxRoomPlaceTrys);
 
             // Si no se ha podido colocar ninguna sala se retorna false
-            if (!canPlace) return false;
+            if (!canPlace)
+            {
+                recursionDepth--;
+                return false;
+            }
 
             // Creamos la instancia de la sala y le asignamos la puerta conectada
             RoomInstance newRoomInstance = new RoomInstance
@@ -199,6 +220,13 @@ namespace SR_MXM
             }
 
             CurrentRooms++;
+
+            // Si la sala que se ha colocado es la sala de fin se retorna true para indicar que se ha acabado la generación del mapa
+            if (placingEndRoom)
+            {
+                recursionDepth--;
+                return true;
+            }
             // ====================================================================
             // Apartir de aqui la sala de esta iteración esta colocada en la matriz
             // Y se decide por donde se va a intentar colocar la siguiente sala 
@@ -234,9 +262,11 @@ namespace SR_MXM
             // Si una sala retorna true significa que la recursividad se acabará porque ya esta todo colocado
             if (placed) 
             {
+                recursionDepth--;
                 return true;
             } else
             {
+                recursionDepth--;
                 return false;
             }
         }
