@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] InputActionReference jump;
 
-    void Start()
+    void Awake()
     {
 
         _rb = gameObject.GetComponent<Rigidbody2D>();
@@ -153,7 +153,7 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
-                _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
+                _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _jumpPower);
             }
 
             jumpBuffer = false;
