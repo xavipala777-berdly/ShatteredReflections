@@ -19,7 +19,8 @@ public class PlayerMovement : MonoBehaviour
     bool _alreadyJumped = false;
     bool _justJumped = false;
 
-    //Queue<InputActionReference> inputBuffer = new();
+    bool jumpBuffer = false;
+    bool cancelBeforeJump = false;
 
     [Header("Values")]
     [SerializeField] float _speed = 4f;
@@ -44,7 +45,6 @@ public class PlayerMovement : MonoBehaviour
     private void Jump(InputAction.CallbackContext context)
     {
         //Sin esto el coyote time tambien se aplicaria a el salto normal (se podria hacer doble jump o más)
-        if (_alreadyJumped) return;
         //Comprovar si raycast toca ground
         _justJumped = true;
 
@@ -54,10 +54,7 @@ public class PlayerMovement : MonoBehaviour
             _alreadyJumped = true;
             Debug.Log(_jumpPower);
             _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
-            
-            
-            //inputBuffer.Enqueue(jump);
-            //Invoke("removeAction", 0.5f);
+         
         }
         else
         {
@@ -67,9 +64,14 @@ public class PlayerMovement : MonoBehaviour
                 _alreadyJumped = true;
                 _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
 
-                //inputBuffer.Enqueue(jump);//Añadimos el salto
-                //Invoke("removeAction", 0.5f);//Si ha pasado medio segundo, se quita del buffer
             }
+            else
+            {
+                jumpBuffer = true;
+                Invoke("removeAction", 0.30f);//Si han pasado 0.30 segundos, se quita del buffer
+            }
+
+
         }
 
     }
@@ -80,6 +82,9 @@ public class PlayerMovement : MonoBehaviour
         {
             Debug.Log("MEDIO SALTo");
             _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _rb.linearVelocityY * jumpCancelRate);
+        }
+        if (jumpBuffer && !IsGrounded()) {
+            cancelBeforeJump = true;
         }
     }
 
@@ -126,36 +131,41 @@ public class PlayerMovement : MonoBehaviour
             }
 
         }
-
-        //inputBuff();
-
+        if (jumpBuffer)
+        {
+            jumpBuff();
+        }
     }
 
-    //Ejecutar el movimiento guardado en caso de que se pueda
-    /*void inputBuff()
+    //Ejecutar el salto guardado en caso de que se pueda
+    void jumpBuff()
     {
-        if (inputBuffer.Count <= 0) return;
+        if (!jumpBuffer) return;
 
-        if (!_alreadyJumped && (IsGrounded() || _airTime < coyoteTime))
+        if (!_alreadyJumped && IsGrounded())
         {
             _alreadyJumped = true;
             _justJumped = true;
 
-            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
+            if (cancelBeforeJump)
+            {
+                _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _rb.linearVelocityY * jumpCancelRate);
+            }
+            else
+            {
+                _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
+            }
 
-            inputBuffer.Dequeue();
+            jumpBuffer = false;
         }
     }
 
     //Quitar la accion guardada en el inputbuffer
     void removeAction()
     {
-        if (inputBuffer.Count > 0)
-        {
-            inputBuffer.Dequeue();
-        }
+        jumpBuffer = false;
     }
-     */
+     
 
 
     //Movimiento horizontal
