@@ -20,9 +20,10 @@ namespace SR_MXM
         [SerializeField] private bool _shootCooldown = false;
         [SerializeField] private float _waitForCooldown;
 
+        [SerializeField] private Element_SO _element1;
+        [SerializeField] private Element_SO _element2;
+
         //Info de inputs
-        private bool firstReleased = false;
-        private bool secondReleased = false;
         private bool firstWasPressed = false;
         private bool secondWasPressed = false;
 
@@ -56,13 +57,13 @@ namespace SR_MXM
         private void AddFirst(InputAction.CallbackContext context)
         {
             firstWasPressed = true;
-            //SpellElements.Instance.AddFirstElement(Elemento1);
+            SpellElements.Instance.AddFirstElement(_element1);
         }
 
         private void AddSecond(InputAction.CallbackContext context)
         {
             secondWasPressed = true;
-            //SpellElements.Instance.AddSecondElement(Elemento2);
+            SpellElements.Instance.AddSecondElement(_element2);
         }
 
         private void ReleaseFirst(InputAction.CallbackContext context)
@@ -72,9 +73,12 @@ namespace SR_MXM
             //si se han pulsado ambos y los has soltado, disparo combinado
             if (secondWasPressed)
             {
+
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO);
-                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+
+                s.AssignElements(SpellElements.Instance.FuseElements());
+                ClearSpellElements();
                 s.Shoot(transform.position, hand.transform.position);
                 _shootCooldown = true;
             }
@@ -83,7 +87,8 @@ namespace SR_MXM
                 //Si no has pulsado el secundario y solo el primero, disparo normal
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO);
-                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.AssignElements(SpellElements.Instance.elements[0]);
+                ClearSpellElements();
                 s.Shoot(transform.position, hand.transform.position);
                 _shootCooldown = true;
             }
@@ -101,7 +106,8 @@ namespace SR_MXM
             {
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO);
-                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.AssignElements(SpellElements.Instance.FuseElements());
+                ClearSpellElements();
                 s.Shoot(transform.position, hand.transform.position);
                 _shootCooldown = true;
             }
@@ -110,8 +116,10 @@ namespace SR_MXM
                 //Si no has pulsado el principal y solo el segundo, disparo normal
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO);
-                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.AssignElements(SpellElements.Instance.elements[1]);
+                ClearSpellElements();
                 s.Shoot(transform.position, hand.transform.position);
+
                 _shootCooldown = true;
             }
             StartCoroutine(CooldownShoot());
@@ -126,6 +134,11 @@ namespace SR_MXM
         {
             yield return new WaitForSeconds(_waitForCooldown);
             _shootCooldown = false;
+        }
+
+        private void ClearSpellElements()
+        {
+            SpellElements.Instance.ClearList();
         }
     }
 
