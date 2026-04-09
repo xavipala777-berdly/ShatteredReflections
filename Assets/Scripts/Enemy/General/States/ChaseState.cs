@@ -6,26 +6,31 @@ namespace SR_MXM
     {
         private readonly EnemyController _enemy;
 
-        public ChaseState(EnemyController enemy)
+        private normalEnemy_SO _enemy_attributes;
+
+        public ChaseState(EnemyController enemy, normalEnemy_SO enemy_attributes)
         {
             _enemy = enemy;
+            _enemy_attributes = enemy_attributes;
+            
         }
 
         public void OnEnter()
         {
             _enemy.SetAnimBool("IsWalking", true);
+            Debug.Log("MUUUUUUUUU");
         }
 
         public void FixedUpdate()
         {
-            // Siempre mirar hacia el jugador
+         
             _enemy.FacePlayer();
 
-            // Moverse más rápido
-            _enemy.Move(_enemy.chaseSpeed);
+         
+            _enemy.Move(_enemy_attributes.chaseSpeed);
 
-            // LÓGICA DE SALTO
-            // Si hay un agujero frente a nosotros, o un obstáculo bajito, intentamos saltar
+          
+
             bool hayAgujero = (_enemy.IsGroundAhead() == false);
             bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
 
