@@ -1,31 +1,39 @@
 using UnityEngine;
 
-public class PatrolState : IState
+namespace SR_MXM
 {
-    private readonly EnemyController _enemy;
-
-    public PatrolState(EnemyController enemy)
+    public class PatrolState : IState
     {
-        _enemy = enemy;
-    }
+        private readonly EnemyController _enemy;
 
-    public void OnEnter()
-    {
-        // Aquí podrías activar animación de caminar
-    }
-
-    public void FixedUpdate()
-    {
-        // Si hay una pared enfrente o no hay suelo (agujero), damos la vuelta
-        if (_enemy.IsObstacleAhead() == true || _enemy.IsGroundAhead() == false)
+        public PatrolState(EnemyController enemy)
         {
-            _enemy.Flip();
+            _enemy = enemy;
         }
 
-        // Caminar a velocidad de patrulla
-        _enemy.Move(_enemy.patrolSpeed);
-    }
+        public void OnEnter()
+        {
+            _enemy.SetAnimBool("IsWalking", true);
+        }
 
-    public void Update() { }
-    public void OnExit() { }
+        public void FixedUpdate()
+        {
+
+            if (_enemy.IsObstacleAhead() == true || _enemy.IsGroundAhead() == false)
+            {
+                _enemy.Flip();
+            }
+
+
+            _enemy.Move(_enemy.patrolSpeed);
+        }
+
+        public void Update() { }
+        public void OnExit()
+        {
+
+            _enemy.SetAnimBool("IsWalking", false);
+        }
+    }
 }
+    

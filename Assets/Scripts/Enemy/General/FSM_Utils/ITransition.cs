@@ -1,36 +1,39 @@
 using System;
 using UnityEngine;
 
-public interface ITransition
+namespace SR_MXM
 {
-    IState To { get; }
-    IPredicate Condition { get; }
-}
-
-public abstract class FSMTransition
-{
-    public IState To { get; protected set; }
-    public abstract bool Evaluate();
-}
-
-public class FSMTransition<T> : FSMTransition
-{
-    public readonly T Condition;
-
-    public FSMTransition(IState to, T condition)
+    public interface ITransition
     {
-        To = to;
-        Condition = condition;
+        IState To { get; }
+        IPredicate Condition { get; }
     }
 
-    public override bool Evaluate()
+    public abstract class FSMTransition
     {
-        var result = (Condition as Func<bool>)?.Invoke();
-        if (result.HasValue) return result.Value;
+        public IState To { get; protected set; }
+        public abstract bool Evaluate();
+    }
 
-        result = (Condition as IPredicate)?.Evaluate();
-        if (result.HasValue) return result.Value;
+    public class FSMTransition<T> : FSMTransition
+    {
+        public readonly T Condition;
 
-        return false;
+        public FSMTransition(IState to, T condition)
+        {
+            To = to;
+            Condition = condition;
+        }
+
+        public override bool Evaluate()
+        {
+            var result = (Condition as Func<bool>)?.Invoke();
+            if (result.HasValue) return result.Value;
+
+            result = (Condition as IPredicate)?.Evaluate();
+            if (result.HasValue) return result.Value;
+
+            return false;
+        }
     }
 }

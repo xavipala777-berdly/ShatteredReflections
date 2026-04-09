@@ -2,7 +2,8 @@ using UnityEngine;
 
 using System.Collections.Generic;
 
-
+namespace SR_MXM
+{
     public interface IState
     {
         void Update()
@@ -35,3 +36,4 @@ using System.Collections.Generic;
 
         public void AddTransition<T>(IState to, T predicate) => Transitions.Add(new FSMTransition<T>(to, predicate));
     }
+}

@@ -5,7 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-
+namespace SR_MXM
+{
     public class FiniteStateMachine
     {
         private FSMStateNode _currentNode;
@@ -124,3 +125,4 @@ using UnityEngine;
                 Debug.Log($"FSM node: {n.State.GetType().Name}");
         }
     }
+}

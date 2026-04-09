@@ -1,38 +1,45 @@
 using UnityEngine;
 
-public class ChaseState : IState
+namespace SR_MXM
 {
-    private readonly EnemyController _enemy;
-
-    public ChaseState(EnemyController enemy)
+    public class ChaseState : IState
     {
-        _enemy = enemy;
-    }
+        private readonly EnemyController _enemy;
 
-    public void OnEnter()
-    {
-        // Podrías activar animación de correr enfadado
-    }
-
-    public void FixedUpdate()
-    {
-        // Siempre mirar hacia el jugador
-        _enemy.FacePlayer();
-
-        // Moverse más rápido
-        _enemy.Move(_enemy.chaseSpeed);
-
-        // LÓGICA DE SALTO
-        // Si hay un agujero frente a nosotros, o un obstáculo bajito, intentamos saltar
-        bool hayAgujero = (_enemy.IsGroundAhead() == false);
-        bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
-
-        if ((hayAgujero || hayObstaculo) && _enemy.isGrounded == true)
+        public ChaseState(EnemyController enemy)
         {
-            _enemy.Jump();
+            _enemy = enemy;
+        }
+
+        public void OnEnter()
+        {
+            _enemy.SetAnimBool("IsWalking", true);
+        }
+
+        public void FixedUpdate()
+        {
+            // Siempre mirar hacia el jugador
+            _enemy.FacePlayer();
+
+            // Moverse más rápido
+            _enemy.Move(_enemy.chaseSpeed);
+
+            // LÓGICA DE SALTO
+            // Si hay un agujero frente a nosotros, o un obstáculo bajito, intentamos saltar
+            bool hayAgujero = (_enemy.IsGroundAhead() == false);
+            bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
+
+            if ((hayAgujero || hayObstaculo) && _enemy.isGrounded == true)
+            {
+                _enemy.Jump();
+            }
+        }
+
+        public void Update() { }
+        public void OnExit()
+        {
+
+            _enemy.SetAnimBool("IsWalking", false);
         }
     }
-
-    public void Update() { }
-    public void OnExit() { }
 }
