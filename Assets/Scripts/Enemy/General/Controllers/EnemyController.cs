@@ -4,21 +4,30 @@ namespace SR_MXM
 {
     public class EnemyController : MonoBehaviour, IAttackable
     {
-        [Header("Movement Settings")]
-        public float patrolSpeed = 2f;
-        public float chaseSpeed = 4f;
-        public float jumpForce = 8f;
+        [SerializeField]
+        private normalEnemy_SO enemy_attributes;
 
-        [Header("Detection & Raycasts")]
-        public float visionRange = 6f;
-        public float attackRange = 1.2f;
-        public float wallDetectionDistance = 0.6f;
-        public float groundDetectionDistance = 1f;
+    
+        private float patrolSpeed;
+
+        private float chaseSpeed;
+        private float jumpForce;
+
+        private float health;
+
+
+
+        private float visionRange;
+        private float attackRange;
+        private float wallDetectionDistance;
+        private float groundDetectionDistance;
+
+        
 
         public LayerMask mapLayer;
         public LayerMask visionLayer;
 
-        [Header("References")]
+     
         public Transform player;
         public Transform groundCheck;
         public Transform wallCheck;
@@ -39,32 +48,63 @@ namespace SR_MXM
 
             if (player == null)
             {
-                GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+                GameObject playerObj = GameObject.FindGameObjectWithTag("Player"); //esto mejor diferente
                 if (playerObj != null)
                 {
                     player = playerObj.transform;
                 }
             }
 
+
+
+            
+
             SetupFSM();
+        }
+
+        public void Init()
+        {
+           
+
+        }
+
+        private void Start()
+        {
+            patrolSpeed = enemy_attributes.patrolSpeed;
+            chaseSpeed = enemy_attributes.chaseSpeed;
+            jumpForce = enemy_attributes.jumpForce;
+            health = enemy_attributes.health;
+
+            visionRange = enemy_attributes.visionRange;
+            attackRange = enemy_attributes.attackRange;
+            wallDetectionDistance = enemy_attributes.wallDetectionDistance;
+            groundDetectionDistance = enemy_attributes.groundDetectionDistance;
         }
 
         private void SetupFSM()
         {
             _fsm = new FiniteStateMachine();
 
-            PatrolState patrol = new PatrolState(this);
-            ChaseState chase = new ChaseState(this);
-            AttackState attack = new AttackState(this, 1f);
+            PatrolState patrol = new PatrolState(this, enemy_attributes);
+            ChaseState chase = new ChaseState(this, enemy_attributes);
+            AttackState attack = new AttackState(this, 1f, enemy_attributes);
 
 
             _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
-
 
             _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
             // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
 
             _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
+
+            /*if (enemyType == EnemyType.Cabreado)
+            {
+                AttackState attack = new AttackState(this, 1f, enemy_attributes);
+                _fsm.AddTransitionWithCondition(attack, Ataque1, attack.IsFinished);
+                _fsm.AddTransitionWithCondition(Ataque1, attack, attack.IsFinished);
+
+
+            }*/
 
             _fsm.SetState(patrol);
         }
@@ -102,16 +142,15 @@ namespace SR_MXM
             if (_anim != null) _anim.SetTrigger(name);
         }
 
-        // ==========================================
-        // FUNCIONES DE LÓGICA (Devuelven bool para la FSM)
-        // ==========================================
-
+   
         public bool CanSeePlayer()
         {
             if (player == null) return false;
 
 
             float distToPlayer = Vector2.Distance(transform.position, player.position);
+
+            Debug.Log(distToPlayer + " de" + visionRange);
 
             if (distToPlayer <= visionRange)
             {
@@ -200,10 +239,7 @@ namespace SR_MXM
             }
         }
 
-        // ==========================================
-        // FUNCIONES DE ACCIÓN (Descomprimidas, sin =>)
-        // ==========================================
-
+   
         public void Move(float speed)
         {
             rb.linearVelocity = new Vector2(speed * facingDirection, rb.linearVelocity.y);
@@ -237,10 +273,12 @@ namespace SR_MXM
 
             if (player.position.x > transform.position.x && facingDirection == -1)
             {
+             
                 Flip();
             }
             else if (player.position.x < transform.position.x && facingDirection == 1)
             {
+               
                 Flip();
             }
         }
@@ -249,6 +287,7 @@ namespace SR_MXM
         {
             if (wallCheck == null || groundCheck == null)
             {
+                Debug.Log("ME PICAN LOS COCOSSS");
                 return;
             }
 
@@ -264,12 +303,13 @@ namespace SR_MXM
 
         public void TakeDMG(int dmg)
         {
-            throw new System.NotImplementedException();
+            this.health -= dmg;
+            checkIsDead();
         }
 
         public void Die()
         {
-            throw new System.NotImplementedException();
+            Destroy(this.gameObject);
         }
 
         public void TakeContinuousDMG(int times, float timeBetween, int dmg)
@@ -280,6 +320,15 @@ namespace SR_MXM
         public void ApplyEffect(ElementEffect effect)
         {
             throw new System.NotImplementedException();
+        }
+
+        private void checkIsDead()
+        {
+            if (health <= 0)
+            {
+                health = 0;
+                Die();
+            }
         }
     }
 }

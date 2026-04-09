@@ -6,9 +6,12 @@ namespace SR_MXM
     {
         private readonly EnemyController _enemy;
 
-        public PatrolState(EnemyController enemy)
+        private normalEnemy_SO _enemy_attributes;
+
+        public PatrolState(EnemyController enemy, normalEnemy_SO enemy_attributes)
         {
             _enemy = enemy;
+            _enemy_attributes = enemy_attributes;
         }
 
         public void OnEnter()
@@ -21,11 +24,13 @@ namespace SR_MXM
 
             if (_enemy.IsObstacleAhead() == true || _enemy.IsGroundAhead() == false)
             {
+           
                 _enemy.Flip();
             }
 
+           
 
-            _enemy.Move(_enemy.patrolSpeed);
+            _enemy.Move(_enemy_attributes.patrolSpeed);
         }
 
         public void Update() { }

@@ -8,7 +8,7 @@ namespace SR_MXM
         private float _attackDuration;
         private float _timer;
 
-        public AttackState(EnemyController enemy, float duration)
+        public AttackState(EnemyController enemy, float duration, normalEnemy_SO enemy_attributes)
         {
             _enemy = enemy;
             _attackDuration = duration;
@@ -32,11 +32,10 @@ namespace SR_MXM
 
         public void OnExit()
         {
-            // VOLVER AL COLOR NORMAL
-            _enemy.GetComponent<SpriteRenderer>().color = Color.white;
+           
+            
         }
 
-        // Condición que el FSM chequeará para salir de este estado
         public bool IsFinished()
         {
             if (_timer >= _attackDuration)
