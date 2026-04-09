@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    [CreateAssetMenu(fileName = "EffectDefinition", menuName = "Scriptable Objects/EffectDefinition")]
+    [CreateAssetMenu(fileName = "EffectDefinition", menuName = "Scriptable Objects/Effects/EffectDefinition")]
     public class EffectDefinition : ScriptableObject
     {
         //SerializeRefernce porque me permite hacer referencias a clases derivadas

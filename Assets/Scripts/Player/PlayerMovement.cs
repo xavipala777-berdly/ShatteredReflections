@@ -28,7 +28,7 @@ namespace SR_MXM
         [SerializeField] float _speed = 4f;
         [SerializeField] float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
-        [SerializeField] private float _gravity = -2.0f;
+        [SerializeField] private float _gravity = 9.8f;
         [SerializeField] float correctionAmount = 0.2f;
         [SerializeField] private float jumpCancelRate = 0.5f;
         [SerializeField] private float coyoteTime = 0.13f;
@@ -97,6 +97,16 @@ namespace SR_MXM
         {
             Move();
 
+            if (_rb.linearVelocityY < 0 && _rb.linearVelocityY > -50)
+            {
+                _rb.linearVelocityY -= 2*_gravity * Time.fixedDeltaTime;
+            }
+            else
+            {
+                _rb.linearVelocityY -= _gravity * Time.fixedDeltaTime;
+            }
+
+                
             hit = RayCastCornerCorrector();
             if (hit)
             {
@@ -124,6 +134,7 @@ namespace SR_MXM
 
                 if (IsGrounded())
                 {
+                    _rb.linearVelocityY = 0f;
                     _airTime = 0;//reiniciamos cada vez que toca el suelo
                     _alreadyJumped = false;
                 }

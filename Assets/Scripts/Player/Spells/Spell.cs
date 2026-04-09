@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,14 +11,17 @@ namespace SR_MXM
     public class Spell : MonoBehaviour, IPooledObject
     {
 
+        private SpriteRenderer _spriteRenderer;
         private Rigidbody2D _body;
         private int _dmg;
         private float _speed;
         private IPoolable _pool;
         private SpellShape _shape;
+        private List<Element_SO> _elements = new();//Es una lista por si nos apeteciese de alguna forma (Muy futura) que disparen varios elementos a la vez.
 
         void Awake()
         {
+            _spriteRenderer = GetComponent<SpriteRenderer>();
             _body = GetComponent<Rigidbody2D>();
         }
 
@@ -40,12 +45,24 @@ namespace SR_MXM
                 case SpellShape.Direct:
                     transform.position = handPos;
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
+                    _body.transform.right = direction;
                     break;
                 case SpellShape.Heavy:
                     transform.position = handPos;
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
                     break;
             }
+        }
+
+        public void AssignElements(Element_SO element)
+        {
+            if (_elements == null) return; 
+            _elements.Add(element);
+            for (int i = 0; i < _elements.Count; i++)
+            {
+                _spriteRenderer.color = _elements[i].color;
+            }
+
         }
 
         public void OnSpawned()
@@ -64,13 +81,37 @@ namespace SR_MXM
             {
                 case SpellShape.Direct:
                     //Hacer daño si es enemigo
+                    if (collision.gameObject.TryGetComponent<IAttackable>(out IAttackable attackable))
+                    {
+                        attackable.TakeDMG(_dmg);
+                        for (int i = 0; i < _elements.Count; i++)
+                        {
+                            for (int j = 0; j < _elements[i].effect.Effects.Count; j++)
+                            {
+                                attackable.ApplyEffect(_elements[i].effect.Effects[j]);
+                            }
+                        }
+                    }
                     //Aplicar efectos
                     break;
                 case SpellShape.Heavy:
-                    //Marcos debe de subir a los enemigos y las interficies de atacable para poder continuar aqui...
-                    //Physics2D.OverlapCircleAll(transform.position, 3f, );//El rango molaria añadirlo al SO
-                    //Hacer daño si es enemigo
-                    //Aplicar efectos
+                    Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 3f);//El rango molaria añadirlo al SO
+
+                    for (int i = 0; i < attackables.Length; i++)
+                    {
+                        if (attackables[i].gameObject.TryGetComponent<IAttackable>(out IAttackable attack))
+                        {
+                            attack.TakeDMG(_dmg);
+                            for (int z = 0; z < _elements.Count; z++)
+                            {
+                                for (int j = 0; j < _elements[z].effect.Effects.Count; j++)
+                                {
+                                    attack.ApplyEffect(_elements[z].effect.Effects[j]);
+                                }
+                            }
+                        }
+                    }
+
                     break;
             }
             //Hacer cosas si es enemigo

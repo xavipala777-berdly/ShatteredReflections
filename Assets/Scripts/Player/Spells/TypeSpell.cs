@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    [CreateAssetMenu(fileName = "TypeSpell", menuName = "Scriptable Objects/TypeSpell")]
+    [CreateAssetMenu(fileName = "TypeSpell", menuName = "Scriptable Objects/Shape/TypeSpell")]
     public class TypeSpell : ScriptableObject
     {
 

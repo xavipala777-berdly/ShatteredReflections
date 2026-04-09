@@ -2,19 +2,17 @@ using System;
 using System.Collections;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.AI;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace SR_MXM
 {
     [Serializable]
-    public class Wet : ElementEffect
+    public class Slowness : ElementEffect
     {
-        [Header("Cantidad de reduccion de velocidad aplicada")]
+        [Header("Speed reduction")]
         [SerializeField] private int slowQuantity;
 
-        [Header("Durante cuanto tiempo se queda realentizado")]
-        [SerializeField] private int slowedTime;
+        [Header("How many time (seconds) does it get slowed")]
+        [SerializeField] private float slowedTime;
 
 
         public override async Task Apply(IAttackable target)

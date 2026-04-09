@@ -3,20 +3,17 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    [CreateAssetMenu(fileName = "Element_SO", menuName = "Scriptable Objects/Element_SO")]
+    [CreateAssetMenu(fileName = "Element_SO", menuName = "Scriptable Objects/Elements/Element_SO")]
     public class Element_SO : ScriptableObject
     {
         [SerializeField] private Sprite _sprite;
         public Sprite sprite => _sprite;
 
-        [SerializeField] private int _times;
-        public int times => _times;
+        [SerializeField] private int _extraDMG;
+        public int ExtraDMG => _extraDMG;
 
-        [SerializeField] private int _dps;
-        public int dps => _dps;
-
-        [SerializeField] private float _timeBetween;
-        public float timeBetween => _timeBetween;
+        [SerializeField] private float _extraCooldown;
+        public float ExtraCooldown => _extraCooldown;
 
         [SerializeField][ColorUsage(true, true)] private Color _color;
         public Color color => _color;
@@ -26,7 +23,6 @@ namespace SR_MXM
         
         [SerializeField] private EffectDefinition _effect;
         public EffectDefinition effect => _effect;
-        //PARA CONTINUAR CON ESTO DEBO TENER EL SISTEMA DE EFECTOS
 
         [Flags]
         public enum EElement
