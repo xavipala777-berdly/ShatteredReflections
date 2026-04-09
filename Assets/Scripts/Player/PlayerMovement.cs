@@ -24,6 +24,9 @@ namespace SR_MXM
         bool jumpBuffer = false;
         bool cancelBeforeJump = false;
 
+        float _spdY;//SpeedY, la abreviacion es mas rara de lo que pensaba
+
+
         [Header("Values")]
         [SerializeField] float _speed = 4f;
         [SerializeField] float _jumpPower = 8f;
@@ -55,8 +58,7 @@ namespace SR_MXM
                 Debug.Log("Salto");
                 _alreadyJumped = true;
                 Debug.Log(_jumpPower);
-                _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
-
+                _spdY = _jumpPower;
             }
             else
             {
@@ -64,8 +66,7 @@ namespace SR_MXM
                 {
                     Debug.Log("Coyote");
                     _alreadyJumped = true;
-                    _rb.linearVelocity = new Vector2(_rb.linearVelocity.x, _jumpPower);
-
+                    _spdY = _jumpPower;
                 }
                 else
                 {
@@ -80,10 +81,10 @@ namespace SR_MXM
 
         private void JumpStop(InputAction.CallbackContext context)
         {
-            if (_rb.linearVelocityY > 0)
+            if (_spdY > 0)
             {
                 Debug.Log("MEDIO SALTo");
-                _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _rb.linearVelocityY * jumpCancelRate);
+                _spdY *= jumpCancelRate;
             }
             if (jumpBuffer && !IsGrounded())
             {
@@ -95,29 +96,31 @@ namespace SR_MXM
 
         void FixedUpdate()
         {
-            Move();
+            float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
 
-            if (_rb.linearVelocityY < 0 && _rb.linearVelocityY > -50)
+            if (_spdY < 0 && _spdY > -50)
             {
-                _rb.linearVelocityY -= 2*_gravity * Time.fixedDeltaTime;
+                _spdY -= 2 * _gravity * Time.fixedDeltaTime;
             }
             else
             {
-                _rb.linearVelocityY -= _gravity * Time.fixedDeltaTime;
+                _spdY -= _gravity * Time.fixedDeltaTime;
             }
 
-                
+            Vector2 move = new Vector2(inputX * _speed, _spdY); //movimiento a aplicar 
+            Vector2 nextPos = _rb.position + move * Time.fixedDeltaTime;//Esta es la siguiente posicion en la que estara el player
+
             hit = RayCastCornerCorrector();
             if (hit)
             {
                 //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
-                if (_rb.linearVelocityY > 0 && _rayTopOuterRight && !_rayTopInnerRight && !_rayTopInnerLeft && !_rayTopOuterLeft)
+                if (_spdY > 0 && _rayTopOuterRight && !_rayTopInnerRight && !_rayTopInnerLeft && !_rayTopOuterLeft)
                 {
-                    transform.position -= new Vector3(correctionAmount, 0, 0);
+                    nextPos.x -= correctionAmount;
                 }
-                else if (_rb.linearVelocityY > 0 && _rayTopOuterLeft && !_rayTopInnerLeft && !_rayTopOuterRight && !_rayTopInnerRight)
+                else if (_spdY > 0 && _rayTopOuterLeft && !_rayTopInnerLeft && !_rayTopOuterRight && !_rayTopInnerRight)
                 {
-                    transform.position += new Vector3(correctionAmount, 0, 0);
+                    nextPos.x += correctionAmount;
                 }
 
             }
@@ -134,7 +137,6 @@ namespace SR_MXM
 
                 if (IsGrounded())
                 {
-                    _rb.linearVelocityY = 0f;
                     _airTime = 0;//reiniciamos cada vez que toca el suelo
                     _alreadyJumped = false;
                 }
@@ -145,10 +147,71 @@ namespace SR_MXM
                 }
 
             }
+
+            nextPos = CollisionCorrection(nextPos);
+
+            _rb.MovePosition(nextPos);//ejecutar el movimiento que hemos establecido
             if (jumpBuffer)
             {
                 jumpBuff();
             }
+        }
+
+        Vector2 CollisionCorrection(Vector2 nextPos)
+        {
+            //Calculamos cuánto nos queremos mover
+            Vector2 desiredMovement = nextPos - _rb.position;
+            Vector2 currentPos = _rb.position;
+
+            float skin = 0.045f;
+
+            //Tamaño del sprite/collider (aprox)
+            Vector2 playerSize = new Vector2(0.9f, 0.9f);
+
+            //para paredes
+            if (desiredMovement.x != 0)
+            {
+                float dirX = Mathf.Sign(desiredMovement.x);//Esto nos devolvera 1 si es  de >= 0 o -1 si es < 0
+                float distX = Mathf.Abs(desiredMovement.x) + skin;
+
+                RaycastHit2D hitX = Physics2D.BoxCast(currentPos, playerSize, 0f, new Vector2(dirX, 0), distX, _groundLayer);
+
+                if (hitX)
+                {
+                    //movemos un poco la posicion para asegurarnos de no meternos en paredes
+                    nextPos.x = currentPos.x + (hitX.distance - skin) * dirX;
+                }
+            }
+
+            //actualizamos la pos
+            Vector2 tempPos = new Vector2(nextPos.x, currentPos.y);
+
+            //para techo y suelo:
+            if (desiredMovement.y != 0)
+            {
+                float dirY = Mathf.Sign(desiredMovement.y);
+                float distY = Mathf.Abs(desiredMovement.y) + skin;
+
+                //Lanzamos el boxcast desde la nueva X pero la Y vieja (para la direcciona a la que iremos basicamente)
+                RaycastHit2D hitY = Physics2D.BoxCast(tempPos, playerSize, 0f, new Vector2(0, dirY), distY, _groundLayer);
+
+                if (hitY)
+                {
+                    if (dirY > 0)
+                    {
+                        nextPos.y = currentPos.y + (hitY.distance - skin) * dirY;
+                        _spdY = 0;
+                    }
+                    else if (dirY < 0)
+                    {
+                        nextPos.y = currentPos.y + (hitY.distance - skin) * dirY;
+                        _spdY = 0;
+                        _alreadyJumped = false;
+                    }
+                }
+            }
+
+            return nextPos;
         }
 
         //Ejecutar el salto guardado en caso de que se pueda
@@ -163,14 +226,15 @@ namespace SR_MXM
 
                 if (cancelBeforeJump)
                 {
-                    _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _rb.linearVelocityY * jumpCancelRate);
+                    _spdY = _jumpPower * jumpCancelRate;
                 }
                 else
                 {
-                    _rb.linearVelocity = new Vector2(_rb.linearVelocityX, _jumpPower);
+                    _spdY = _jumpPower;
                 }
 
                 jumpBuffer = false;
+                cancelBeforeJump = false;
             }
         }
 
@@ -182,11 +246,7 @@ namespace SR_MXM
 
 
 
-        //Movimiento horizontal
-        void Move()
-        {
-            _rb.linearVelocity = new Vector2(Input.GetAxisRaw("Horizontal") * _speed, _rb.linearVelocityY);
-        }
+
 
         //Raycast para saber si el player se chocará con alguna esquina o no
         RaycastHit2D RayCastCornerCorrector()
