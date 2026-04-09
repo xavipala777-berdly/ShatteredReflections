@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _spellShape: 1
   _prefab: {fileID: 126472088000312326, guid: 63f53854097499a48976895cdb1f4998, type: 3}
-  _speed: 4
+  _speed: 6
   _damage: 10
   _cooldown: 1
   _manaUsage: 0

@@ -1,35 +1,132 @@
-using FPS_XavierC;
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerAttack : MonoBehaviour
+namespace SR_MXM
 {
-
-
-    [SerializeField] private GameObject hand;
-    [SerializeField]private TypeSpell spellShapeSO;
-    private Pool _poolSpells;
-
-    [Header("Inputs")]
-    [SerializeField] private InputActionReference _shoot;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class PlayerAttack : MonoBehaviour
     {
-        _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);
 
-        _shoot.action.canceled += Shoot;
-        spellShapeSO.Prefab.GetComponent<Spell>();//OJO QUE HABRA QUE HACER ESTO POR CADA VEZ QUE CAMBIEMOS DE "ARMA"
-    }
 
-    private void Shoot(InputAction.CallbackContext context)
-    {
-        Spell s = _poolSpells.Get().GetComponent<Spell>();
-        s.Init(spellShapeSO);
-        //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
-        s.Shoot(transform.position, hand.transform.position );
+        [SerializeField] private GameObject hand;
+        [SerializeField] private TypeSpell spellShapeSO;
+        private Pool _poolSpells;
+
+        [Header("Inputs")]
+        [SerializeField] private InputActionReference _shootPrimary;
+        [SerializeField] private InputActionReference _shootSecondary;
+
+        [SerializeField] private bool _shootCooldown = false;
+        [SerializeField] private float _waitForCooldown;
+
+        //Info de inputs
+        private bool firstReleased = false;
+        private bool secondReleased = false;
+        private bool firstWasPressed = false;
+        private bool secondWasPressed = false;
+
+        private void Awake()
+        {
+            _shootPrimary.action.started += AddFirst;
+            _shootSecondary.action.started += AddSecond;
+            _shootPrimary.action.canceled += ReleaseFirst;
+            _shootSecondary.action.canceled += ReleaseSecond;
+        }
+
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
+        {
+            _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);//TODO Aqui hay un problema, que si cambiamos de shape, la pool sigue usando los prefab anteriores
+            _waitForCooldown = spellShapeSO.Cooldown;
+        }
+
+        /*private void Shoot(InputAction.CallbackContext context)
+        {
+            Spell s = _poolSpells.Get().GetComponent<Spell>();
+            s.Init(spellShapeSO);
+            //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+            s.Shoot(transform.position, hand.transform.position );
+        }*/
+
+        public void ChangeShape(TypeSpell newSpell)
+        {
+            spellShapeSO = newSpell;
+        }
+        private void AddFirst(InputAction.CallbackContext context)
+        {
+            firstWasPressed = true;
+            //SpellElements.Instance.AddFirstElement(Elemento1);
+        }
+
+        private void AddSecond(InputAction.CallbackContext context)
+        {
+            secondWasPressed = true;
+            //SpellElements.Instance.AddSecondElement(Elemento2);
+        }
+
+        private void ReleaseFirst(InputAction.CallbackContext context)
+        {
+            if (_shootCooldown) return;
+
+            //si se han pulsado ambos y los has soltado, disparo combinado
+            if (secondWasPressed)
+            {
+                Spell s = _poolSpells.Get().GetComponent<Spell>();
+                s.Init(spellShapeSO);
+                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.Shoot(transform.position, hand.transform.position);
+                _shootCooldown = true;
+            }
+            else
+            {
+                //Si no has pulsado el secundario y solo el primero, disparo normal
+                Spell s = _poolSpells.Get().GetComponent<Spell>();
+                s.Init(spellShapeSO);
+                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.Shoot(transform.position, hand.transform.position);
+                _shootCooldown = true;
+            }
+            StartCoroutine(CooldownShoot());
+
+            firstWasPressed = false;
+            secondWasPressed = false;
+        }
+        private void ReleaseSecond(InputAction.CallbackContext context)
+        {
+            if (_shootCooldown) return;
+
+            //si se han pulsado ambos y los has soltado, disparo combinado
+            if (firstWasPressed)
+            {
+                Spell s = _poolSpells.Get().GetComponent<Spell>();
+                s.Init(spellShapeSO);
+                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.Shoot(transform.position, hand.transform.position);
+                _shootCooldown = true;
+            }
+            else
+            {
+                //Si no has pulsado el principal y solo el segundo, disparo normal
+                Spell s = _poolSpells.Get().GetComponent<Spell>();
+                s.Init(spellShapeSO);
+                //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
+                s.Shoot(transform.position, hand.transform.position);
+                _shootCooldown = true;
+            }
+            StartCoroutine(CooldownShoot());
+
+            firstWasPressed = false;
+            secondWasPressed = false;
+        }
+
+
+
+        public IEnumerator CooldownShoot()
+        {
+            yield return new WaitForSeconds(_waitForCooldown);
+            _shootCooldown = false;
+        }
     }
 
 }
-

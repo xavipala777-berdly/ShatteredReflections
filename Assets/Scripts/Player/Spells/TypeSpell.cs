@@ -1,30 +1,33 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "TypeSpell", menuName = "Scriptable Objects/TypeSpell")]
-public class TypeSpell : ScriptableObject
+namespace SR_MXM
 {
-    
-    [SerializeField] private SpellShape _spellShape;
-    public SpellShape SpellShape => _spellShape;
+    [CreateAssetMenu(fileName = "TypeSpell", menuName = "Scriptable Objects/TypeSpell")]
+    public class TypeSpell : ScriptableObject
+    {
 
-    [SerializeField] private GameObject _prefab;
-    public GameObject Prefab => _prefab;
+        [SerializeField] private SpellShape _spellShape;
+        public SpellShape SpellShape => _spellShape;
 
-    [SerializeField] private float _speed;
-    public float Speed => _speed;
+        [SerializeField] private GameObject _prefab;
+        public GameObject Prefab => _prefab;
 
-    [SerializeField] private int _damage;
-    public int Damage => _damage;
+        [SerializeField] private float _speed;
+        public float Speed => _speed;
 
-    [SerializeField] private float _cooldown;//En segons
-    public float Cooldown => _cooldown;
+        [SerializeField] private int _damage;
+        public int Damage => _damage;
 
-    [SerializeField] private int _manaUsage;
-    public int ManaUsage => _manaUsage;
+        [SerializeField] private float _cooldown;//En segons
+        public float Cooldown => _cooldown;
 
-}
-public enum SpellShape
-{
-    Direct,
-    Heavy
+        [SerializeField] private int _manaUsage;
+        public int ManaUsage => _manaUsage;
+
+    }
+    public enum SpellShape
+    {
+        Direct,
+        Heavy
+    }
 }
