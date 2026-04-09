@@ -3,6 +3,7 @@ using System.Collections;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace SR_MXM
 {
@@ -16,18 +17,17 @@ namespace SR_MXM
         [SerializeField] private int slowedTime;
 
 
-        public override async Task Apply(Enemy target)
+        public override async Task Apply(IAttackable target)
         {
-            if (target.gameObject.TryGetComponent<Enemy>(out Enemy enemy))
-            {
-                if (enemy.TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
+            
+                /*if (enemy.TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
                 {
                     agent.speed -= slowQuantity;
                     //Sirve para hacer el waitforseconds pero sin la corrutina ni que unity se quede pillado
                     await Task.Delay((int)(slowedTime * 1000));
                     agent.speed += slowQuantity;
-                }
-            }
+                }*/
+            
         }
     }
 }

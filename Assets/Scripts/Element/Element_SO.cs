@@ -23,9 +23,9 @@ namespace SR_MXM
 
         [SerializeField] private EElement _elements;
         public EElement elements => _elements;
-        /*
+        
         [SerializeField] private EffectDefinition _effect;
-        public EffectDefinition effect => _effect;*/
+        public EffectDefinition effect => _effect;
         //PARA CONTINUAR CON ESTO DEBO TENER EL SISTEMA DE EFECTOS
 
         [Flags]
