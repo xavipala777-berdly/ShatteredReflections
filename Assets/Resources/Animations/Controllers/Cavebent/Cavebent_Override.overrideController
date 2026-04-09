@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cavebent_Override
+  m_Controller: {fileID: 9100000, guid: 4f470730458bacd43a5dce32ccce28d0, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 9e37fee10d568b6459966e3c271e82dd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 96a51a9fb6bc7504cb053c53d73024a8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a363af4b915fc0442abbee707290f0cd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: cdba081f003b1e14faa2396dfb612ceb, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 36d2ac887b2b58f41b0c4873fe93849c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 52e6c266f80e539488f25b58ca4def07, type: 2}
