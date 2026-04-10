@@ -18,7 +18,7 @@ namespace SR_MXM
         public void OnEnter()
         {
             _enemy.SetAnimBool("IsWalking", true);
-            Debug.Log("MUUUUUUUUU");
+          
         }
 
         public void FixedUpdate()
