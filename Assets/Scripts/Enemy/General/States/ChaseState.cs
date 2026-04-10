@@ -31,10 +31,10 @@ namespace SR_MXM
 
           
 
-            bool hayAgujero = (_enemy.IsGroundAhead() == false);
+           // bool hayAgujero = (_enemy.IsGroundAhead() == false);
             bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
 
-            if ((hayAgujero || hayObstaculo) && _enemy.isGrounded == true)
+            if ((hayObstaculo) && _enemy.isGrounded == true)
             {
                 _enemy.Jump();
             }

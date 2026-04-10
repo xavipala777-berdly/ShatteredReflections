@@ -4,26 +4,28 @@ namespace SR_MXM
 {
     public class EnemyController : MonoBehaviour, IAttackable
     {
+        ///////////////// HAY QUE HACER QUE EL PLAYER NO HAYA QUE PASARLO POR REFERENCIA.
+
         [SerializeField]
         private normalEnemy_SO enemy_attributes;
 
     
-        private float patrolSpeed;
-
-        private float chaseSpeed;
         private float jumpForce;
 
         private float health;
 
+        private float speedMultiplier = 1;
 
+     
 
         private float visionRange;
         private float attackRange;
         private float wallDetectionDistance;
         private float groundDetectionDistance;
 
-        
+        private SpriteRenderer spriteRenderer;
 
+       
         public LayerMask mapLayer;
         public LayerMask visionLayer;
 
@@ -43,6 +45,7 @@ namespace SR_MXM
 
         private void Awake()
         {
+            spriteRenderer = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
             _anim = GetComponent<Animator>();
 
@@ -62,16 +65,32 @@ namespace SR_MXM
             SetupFSM();
         }
 
-        public void Init()
+        public void ChangeSpeed(float speedMulti)
         {
-           
+            speedMultiplier = speedMulti;
+            
+ 
+        }
+
+        public void ChangeColor(Color col)
+        {
+         
+            spriteRenderer.color = col;
 
         }
 
+        public void ReturnColor()
+        {
+            spriteRenderer.color = new Color(255, 255, 255);
+        }
+        public void ReturnToNormalSpeed()
+        {
+            speedMultiplier = 1;
+   
+        }
         private void Start()
         {
-            patrolSpeed = enemy_attributes.patrolSpeed;
-            chaseSpeed = enemy_attributes.chaseSpeed;
+           
             jumpForce = enemy_attributes.jumpForce;
             health = enemy_attributes.health;
 
@@ -114,7 +133,7 @@ namespace SR_MXM
             _fsm.Update();
 
             // Suelo sueloso?
-            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, 1.2f, mapLayer);
+            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, mapLayer);
             if (hitSuelo.collider != null)
             {
                 isGrounded = true;
@@ -150,7 +169,7 @@ namespace SR_MXM
 
             float distToPlayer = Vector2.Distance(transform.position, player.position);
 
-            Debug.Log(distToPlayer + " de" + visionRange);
+            
 
             if (distToPlayer <= visionRange)
             {
@@ -167,10 +186,12 @@ namespace SR_MXM
 
                     RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToPlayer, visionRange, visionLayer);
 
-                    if (hit.collider != null && hit.collider.CompareTag("Player"))
+                    if(hit.collider.TryGetComponent<PlayerMovement>(out PlayerMovement playerfound))
                     {
                         return true;
                     }
+
+                    
                 }
             }
             return false;
@@ -208,16 +229,18 @@ namespace SR_MXM
 
         public bool IsGroundAhead()
         {
-            RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, groundDetectionDistance, mapLayer);
-
-            if (hit.collider != null)
-            {
+            if (Physics2D.Raycast(groundCheck.position, Vector2.down, groundDetectionDistance, mapLayer)){
                 return true;
             }
             else
             {
+               
                 return false;
             }
+
+
+               
+            
         }
 
         public bool IsInAttackRange()
@@ -242,7 +265,10 @@ namespace SR_MXM
    
         public void Move(float speed)
         {
-            rb.linearVelocity = new Vector2(speed * facingDirection, rb.linearVelocity.y);
+            
+            rb.linearVelocity = new Vector2((speed * speedMultiplier) * facingDirection, rb.linearVelocity.y);
+
+   
         }
 
         public void StopMoving()
@@ -312,14 +338,11 @@ namespace SR_MXM
             Destroy(this.gameObject);
         }
 
-        public void TakeContinuousDMG(int times, float timeBetween, int dmg)
-        {
-            throw new System.NotImplementedException();
-        }
+      
 
         public void ApplyEffect(ElementEffect effect)
         {
-            throw new System.NotImplementedException();
+            effect.Apply(this);
         }
 
         private void checkIsDead()
@@ -330,6 +353,8 @@ namespace SR_MXM
                 Die();
             }
         }
+
+        
     }
 }
    

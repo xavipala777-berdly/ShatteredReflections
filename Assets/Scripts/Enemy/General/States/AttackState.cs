@@ -22,7 +22,7 @@ namespace SR_MXM
 
 
             _enemy.SetAnimTrigger("attack");
-            Debug.Log("¡Ataque!");
+            
         }
 
         public void Update()
