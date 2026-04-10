@@ -18,6 +18,6 @@ MonoBehaviour:
   _health: 8
   _damage: 6
   _visionRange: 11
-  _attackRange: 1.45
+  _attackRange: 0.88
   _wallDetectionDistance: 1
   _groundDetectionDistance: 1

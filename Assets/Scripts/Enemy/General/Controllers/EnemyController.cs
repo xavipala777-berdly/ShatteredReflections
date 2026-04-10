@@ -114,7 +114,7 @@ namespace SR_MXM
             _fsm.Update();
 
             // Suelo sueloso?
-            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, 1.2f, mapLayer);
+            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, mapLayer);
             if (hitSuelo.collider != null)
             {
                 isGrounded = true;
@@ -150,7 +150,7 @@ namespace SR_MXM
 
             float distToPlayer = Vector2.Distance(transform.position, player.position);
 
-            Debug.Log(distToPlayer + " de" + visionRange);
+            
 
             if (distToPlayer <= visionRange)
             {
@@ -208,16 +208,18 @@ namespace SR_MXM
 
         public bool IsGroundAhead()
         {
-            RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, groundDetectionDistance, mapLayer);
-
-            if (hit.collider != null)
-            {
+            if (Physics2D.Raycast(groundCheck.position, Vector2.down, groundDetectionDistance, mapLayer)){
                 return true;
             }
             else
             {
+               
                 return false;
             }
+
+
+               
+            
         }
 
         public bool IsInAttackRange()
