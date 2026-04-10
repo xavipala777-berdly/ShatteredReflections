@@ -62,13 +62,14 @@ namespace SR_MXM
                     //Instaciamos el prefab de la sala
                     GameObject roomGO = Instantiate(
                         roomNode.RoomInfo.roomPrefab,
-                        new Vector3(roomNode.GridPos.x * 10, 0, roomNode.GridPos.y * 10),
+                        new Vector3(roomNode.GridPos.x * 10, roomNode.GridPos.y * 10, 0),
                         Quaternion.identity,
                         mapParent.transform
                     );
                     // rrecogemos el RoomInstance
                     RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
+
                 }
             }
 
@@ -101,7 +102,7 @@ namespace SR_MXM
         {
             Debug.Log("Generating map");
             InstantiateMap();
-            //DebugMap();
+            DebugMap();
         }
         private void GenerateRandomSeedInput(InputAction.CallbackContext context)
         {

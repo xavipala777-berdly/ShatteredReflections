@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: crossRoom
   m_EditorClassIdentifier: 
   roomPrefab: {fileID: 0}
-  roomType: 1
+  roomType: 0
   DebugLetter: C
   doors:
   - direction: 1

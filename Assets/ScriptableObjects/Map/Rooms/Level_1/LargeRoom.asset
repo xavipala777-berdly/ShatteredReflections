@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LargeRoom
   m_EditorClassIdentifier: 
   roomPrefab: {fileID: 0}
-  roomType: 1
+  roomType: 0
   DebugLetter: =
   doors:
   - direction: 0

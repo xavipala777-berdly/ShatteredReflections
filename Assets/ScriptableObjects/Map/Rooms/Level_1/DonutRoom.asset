@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DonutRoom
   m_EditorClassIdentifier: 
   roomPrefab: {fileID: 0}
-  roomType: 1
+  roomType: 0
   DebugLetter: D
   doors:
   - direction: 2

@@ -21,12 +21,17 @@ namespace SR_MXM
 
         public void MakeDoors(List<DoorInfo> connectedDoors)
         {
+            //Debug.Log("Making doors for room " + gameObject.name);
+            //Debug.Log("Connected doors: " + connectedDoors.Count);
+            //Debug.Log("Room doors: " + RoomDoorsBehaviours.Count);
+
             foreach (RoomDoorBehaviour doorBehaviour in RoomDoorsBehaviours)
             {
                 bool doorConnected = false;
                 foreach (DoorInfo cDoor in connectedDoors)
                 {
-                    if (cDoor == doorBehaviour.DoorInfo)
+                    Debug.Log("Comparing door " + doorBehaviour.DoorInfo.position + " with connected door " + cDoor.position);
+                    if (doorBehaviour.DoorInfo.Equals(cDoor))
                     {
                         doorConnected = true;
                         createDoorHole(doorBehaviour.DoorInfo);
