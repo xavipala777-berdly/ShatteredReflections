@@ -8,30 +8,30 @@ namespace SR_MXM
 {
     public class PlayerMovement : MonoBehaviour
     {
-        Rigidbody2D _rb;
-        RaycastHit2D _rayGroundLeft;
-        RaycastHit2D _rayGroundMid;
-        RaycastHit2D _rayGroundRight;
-        RaycastHit2D _rayTopOuterLeft;
-        RaycastHit2D _rayTopOuterRight;
-        RaycastHit2D _rayTopInnerLeft;
-        RaycastHit2D _rayTopInnerRight;
-        RaycastHit2D hit;
-        float _airTime;
-        bool _alreadyJumped = false;
-        bool _justJumped = false;
+        private Rigidbody2D _rb;
+        private RaycastHit2D _rayGroundLeft;
+        private RaycastHit2D _rayGroundMid;
+        private RaycastHit2D _rayGroundRight;
+        private RaycastHit2D _rayTopOuterLeft;
+        private RaycastHit2D _rayTopOuterRight;
+        private RaycastHit2D _rayTopInnerLeft;
+        private RaycastHit2D _rayTopInnerRight;
+        private RaycastHit2D hit;
+        private float _airTime;
+        private bool _alreadyJumped = false;
+        private bool _justJumped = false;
 
-        bool jumpBuffer = false;
-        bool cancelBeforeJump = false;
+        private bool jumpBuffer = false;
+        private bool cancelBeforeJump = false;
 
-        float _spdY;//SpeedY, la abreviacion es mas rara de lo que pensaba
+        private float _spdY;//SpeedY, la abreviacion es mas rara de lo que pensaba
 
 
         [Header("Values")]
-        [SerializeField] float _speed = 4f;
-        [SerializeField] float _jumpPower = 8f;
+        public float _speed = 4f;
+        public float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
-        [SerializeField] private float _gravity = 9.8f;
+        public float _gravity = 9.8f;
         [SerializeField] float correctionAmount = 0.2f;
         [SerializeField] private float jumpCancelRate = 0.5f;
         [SerializeField] private float coyoteTime = 0.13f;
@@ -100,7 +100,7 @@ namespace SR_MXM
 
             if (_spdY < 0 && _spdY > -50)
             {
-                _spdY -= 2 * _gravity * Time.fixedDeltaTime;
+                _spdY -= 2.5f * _gravity * Time.fixedDeltaTime;
             }
             else
             {
@@ -116,10 +116,12 @@ namespace SR_MXM
                 //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
                 if (_spdY > 0 && _rayTopOuterRight && !_rayTopInnerRight && !_rayTopInnerLeft && !_rayTopOuterLeft)
                 {
+                    Debug.Log("Corregimos esquina hacia la izquierda");
                     nextPos.x -= correctionAmount;
                 }
                 else if (_spdY > 0 && _rayTopOuterLeft && !_rayTopInnerLeft && !_rayTopOuterRight && !_rayTopInnerRight)
                 {
+                    Debug.Log("Corregimos esquina hacia la derecha");
                     nextPos.x += correctionAmount;
                 }
 
@@ -253,19 +255,19 @@ namespace SR_MXM
         {
             Vector2 pos = transform.position;
 
-            _rayTopOuterLeft = Physics2D.Raycast(pos + new Vector2(-0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
-            _rayTopInnerLeft = Physics2D.Raycast(pos + new Vector2(-0.2f, 0.30f), Vector2.up, 0.25f, _groundLayer);
-            _rayTopInnerRight = Physics2D.Raycast(pos + new Vector2(0.2f, 0.30f), Vector2.up, 0.25f, _groundLayer);
-            _rayTopOuterRight = Physics2D.Raycast(pos + new Vector2(0.5f, 0.30f), Vector2.up, 0.25f, _groundLayer);
+            _rayTopOuterLeft = Physics2D.Raycast(pos + new Vector2(-0.45f, 0.50f), Vector2.up, 0.10f, _groundLayer);
+            _rayTopInnerLeft = Physics2D.Raycast(pos + new Vector2(-0.2f, 0.50f), Vector2.up, 0.10f, _groundLayer);
+            _rayTopInnerRight = Physics2D.Raycast(pos + new Vector2(0.2f, 0.50f), Vector2.up, 0.10f, _groundLayer);
+            _rayTopOuterRight = Physics2D.Raycast(pos + new Vector2(0.45f, 0.50f), Vector2.up, 0.10f, _groundLayer);
 
 
             //Testeos Raycast
-            Vector2 leftOuterOrigin = pos + new Vector2(-0.5f, 0.30f);
-            Vector2 leftInnerOrigin = pos + new Vector2(-0.2f, 0.30f);
-            Vector2 rightInnerOrigin = pos + new Vector2(0.2f, 0.30f);
-            Vector2 rightOuterOrigin = pos + new Vector2(0.5f, 0.30f);
+            Vector2 leftOuterOrigin = pos + new Vector2(-0.45f, 0.50f);
+            Vector2 leftInnerOrigin = pos + new Vector2(-0.2f, 0.50f);
+            Vector2 rightInnerOrigin = pos + new Vector2(0.2f, 0.50f);
+            Vector2 rightOuterOrigin = pos + new Vector2(0.45f, 0.50f);
 
-            Vector2 rayDir = Vector2.up * 0.25f;
+            Vector2 rayDir = Vector2.up * 0.10f;
 
             Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);
 

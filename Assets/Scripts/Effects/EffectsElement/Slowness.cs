@@ -8,8 +8,8 @@ namespace SR_MXM
     [Serializable]
     public class Slowness : ElementEffect
     {
-        [Header("Speed reduction")]
-        [SerializeField] private int slowQuantity;
+        [Header("Speed reduction (Multiplier)")]
+        [SerializeField] private float slowMultiplier;
 
         [Header("How many time (seconds) does it get slowed")]
         [SerializeField] private float slowedTime;
@@ -17,15 +17,18 @@ namespace SR_MXM
 
         public override async Task Apply(IAttackable target)
         {
-            
-                /*if (enemy.TryGetComponent<NavMeshAgent>(out NavMeshAgent agent))
-                {
-                    agent.speed -= slowQuantity;
-                    //Sirve para hacer el waitforseconds pero sin la corrutina ni que unity se quede pillado
-                    await Task.Delay((int)(slowedTime * 1000));
-                    agent.speed += slowQuantity;
-                }*/
-            
+            if (target is not MonoBehaviour b) return;
+
+            if (b.TryGetComponent<EnemyController>(out EnemyController e))
+            {
+                e.ChangeSpeed(slowMultiplier);
+                e.ChangeColor(Color.blue);
+
+                await Task.Delay((int)(slowedTime * 1000));
+                e.ReturnColor();
+                e.ReturnToNormalSpeed();
+            }
+
         }
     }
 }

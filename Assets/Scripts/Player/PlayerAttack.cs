@@ -12,6 +12,7 @@ namespace SR_MXM
         [SerializeField] private GameObject hand;
         [SerializeField] private TypeSpell spellShapeSO;
         private Pool _poolSpells;
+        private PlayerStats _playerStats;
 
         [Header("Inputs")]
         [SerializeField] private InputActionReference _shootPrimary;
@@ -29,6 +30,7 @@ namespace SR_MXM
 
         private void Awake()
         {
+            _playerStats = GetComponent<PlayerStats>();
             _shootPrimary.action.started += AddFirst;
             _shootSecondary.action.started += AddSecond;
             _shootPrimary.action.canceled += ReleaseFirst;
@@ -41,14 +43,6 @@ namespace SR_MXM
             _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);//TODO Aqui hay un problema, que si cambiamos de shape, la pool sigue usando los prefab anteriores
             _waitForCooldown = spellShapeSO.Cooldown;
         }
-
-        /*private void Shoot(InputAction.CallbackContext context)
-        {
-            Spell s = _poolSpells.Get().GetComponent<Spell>();
-            s.Init(spellShapeSO);
-            //POR AQUI HABRIA QUE AÑADIR LOS ELEMENTOS
-            s.Shoot(transform.position, hand.transform.position );
-        }*/
 
         public void ChangeShape(TypeSpell newSpell)
         {
@@ -73,13 +67,15 @@ namespace SR_MXM
             //si se han pulsado ambos y los has soltado, disparo combinado
             if (secondWasPressed)
             {
-
+                
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO);
 
                 s.AssignElements(SpellElements.Instance.FuseElements());
+             
                 ClearSpellElements();
-                s.Shoot(transform.position, hand.transform.position);
+                
+                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
                 _shootCooldown = true;
             }
             else
@@ -89,7 +85,8 @@ namespace SR_MXM
                 s.Init(spellShapeSO);
                 s.AssignElements(SpellElements.Instance.elements[0]);
                 ClearSpellElements();
-                s.Shoot(transform.position, hand.transform.position);
+                Debug.Log(_playerStats._mana);
+                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
                 _shootCooldown = true;
             }
             StartCoroutine(CooldownShoot());
@@ -108,7 +105,7 @@ namespace SR_MXM
                 s.Init(spellShapeSO);
                 s.AssignElements(SpellElements.Instance.FuseElements());
                 ClearSpellElements();
-                s.Shoot(transform.position, hand.transform.position);
+                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
                 _shootCooldown = true;
             }
             else
@@ -118,7 +115,7 @@ namespace SR_MXM
                 s.Init(spellShapeSO);
                 s.AssignElements(SpellElements.Instance.elements[1]);
                 ClearSpellElements();
-                s.Shoot(transform.position, hand.transform.position);
+                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
 
                 _shootCooldown = true;
             }

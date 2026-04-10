@@ -17,4 +17,4 @@ MonoBehaviour:
   _extraCooldown: 0
   _color: {r: 1, g: 0.29094267, b: 0, a: 1}
   _elements: 2
-  _effect: {fileID: 0}
+  _effect: {fileID: 11400000, guid: 06e2bf905a55cee4b96ef440c95a7c23, type: 2}

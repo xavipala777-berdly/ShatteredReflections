@@ -17,4 +17,4 @@ MonoBehaviour:
   _speed: 8
   _damage: 4
   _cooldown: 0.2
-  _manaUsage: 0
+  _manaUsage: 5

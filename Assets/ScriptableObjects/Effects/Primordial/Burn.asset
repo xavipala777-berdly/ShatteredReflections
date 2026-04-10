@@ -23,11 +23,12 @@ MonoBehaviour:
       type: {class: ProlonguedDamage, ns: SR_MXM, asm: Assembly-CSharp}
       data:
         Delay: 0
-        slowQuantity: 0
-        slowedTime: 0
+        damageQuantity: 1
+        damagingHits: 3
+        damagingTime: 0.5
     - rid: 4820349352520188166
       type: {class: Slowness, ns: SR_MXM, asm: Assembly-CSharp}
       data:
         Delay: 0
-        slowQuantity: 1
+        slowMultiplier: 0.5
         slowedTime: 2

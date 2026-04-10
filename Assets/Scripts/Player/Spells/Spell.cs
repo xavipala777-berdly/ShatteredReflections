@@ -18,6 +18,7 @@ namespace SR_MXM
         private IPoolable _pool;
         private SpellShape _shape;
         private List<Element_SO> _elements = new();//Es una lista por si nos apeteciese de alguna forma (Muy futura) que disparen varios elementos a la vez.
+        private int _manaCost;
 
         void Awake()
         {
@@ -30,10 +31,20 @@ namespace SR_MXM
             _dmg = ts.Damage;
             _speed = ts.Speed;
             _shape = ts.SpellShape;
+            
+            for (int i = 0; i < _elements.Count; i++)
+            {
+                _manaCost += ts.ManaUsage;
+            }
         }
 
-        public void Shoot(Vector3 playerPos, Vector3 handPos)
+        public int Shoot(Vector3 playerPos, Vector3 handPos, int mana)
         {
+            if (mana == 0 || mana < _manaCost) 
+            { 
+                Debug.Log("no tens mana sufiecient"); 
+                return 0;
+            }
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
             mousePos.z = 0f;
 
@@ -43,15 +54,18 @@ namespace SR_MXM
             switch (_shape)
             {
                 case SpellShape.Direct:
+                    
                     transform.position = handPos;
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
                     _body.transform.right = direction;
+                    
                     break;
                 case SpellShape.Heavy:
                     transform.position = handPos;
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
                     break;
             }
+            return _manaCost;
         }
 
         public void AssignElements(Element_SO element)
@@ -75,11 +89,13 @@ namespace SR_MXM
             gameObject.SetActive(false);
         }
 
-        private void OnCollisionEnter2D(Collision2D collision)
+        private void OnTriggerEnter2D(Collider2D collision)
         {
+
             switch (_shape)
             {
                 case SpellShape.Direct:
+                    
                     //Hacer daño si es enemigo
                     if (collision.gameObject.TryGetComponent<IAttackable>(out IAttackable attackable))
                     {

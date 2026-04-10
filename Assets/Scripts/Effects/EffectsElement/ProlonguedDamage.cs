@@ -11,15 +11,29 @@ namespace SR_MXM
         [Header("How many damage does it get per hit")]
         [SerializeField] private int damageQuantity;
 
-        [Header("How many time (seconds) does it keep recieveing damage")]
+        [Header("How many hits does it keep recieveing damage")]
+        [SerializeField] private float damagingHits;
+
+        [Header("How many time (seconds) does it take between hits")]
         [SerializeField] private float damagingTime;
 
 
         public override async Task Apply(IAttackable target)
         {
-            
 
-            
+            if (target is not MonoBehaviour b) return;
+
+            if (b.TryGetComponent<EnemyController>(out EnemyController e))
+            {
+                e.ChangeColor(Color.red);
+                for (int i = 0; i < damagingHits; i++)
+                {
+                    await Task.Delay((int)(damagingTime * 1000));
+                    e.TakeDMG(damageQuantity);
+                }
+                e.ReturnToNormalSpeed();
+            }
+
         }
     }
 }

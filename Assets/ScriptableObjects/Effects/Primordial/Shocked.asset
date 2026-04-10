@@ -22,5 +22,4 @@ MonoBehaviour:
       type: {class: Stun, ns: SR_MXM, asm: Assembly-CSharp}
       data:
         Delay: 0
-        slowQuantity: 0
-        slowedTime: 0
+        stunnedTime: 3

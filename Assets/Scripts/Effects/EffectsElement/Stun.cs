@@ -10,14 +10,28 @@ namespace SR_MXM
     {
 
         [Header("Stun duration (seconds)")]
-        [SerializeField] private float slowedTime;
+        [SerializeField] private float stunnedTime;
 
 
         public override async Task Apply(IAttackable target)
         {
-            
+            if (target is not MonoBehaviour b) return;
 
-            
+            if(b.TryGetComponent<EnemyController>(out EnemyController e))
+            {
+                e.ChangeSpeed(0);
+
+                e.ChangeColor(Color.yellow);
+
+                await Task.Delay((int)(stunnedTime * 1000));
+
+                e.ReturnColor();
+
+                e.ReturnToNormalSpeed();
+            }
+
+
+
         }
     }
 }
