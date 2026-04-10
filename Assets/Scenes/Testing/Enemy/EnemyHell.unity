@@ -769,13 +769,13 @@ GameObject:
   m_Component:
   - component: {fileID: 516853826}
   - component: {fileID: 516853827}
-  m_Layer: 9
+  m_Layer: 8
   m_Name: hitAttackBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &516853826
 Transform:
   m_ObjectHideFlags: 0
@@ -1619,7 +1619,8 @@ GameObject:
   m_Component:
   - component: {fileID: 814779666}
   - component: {fileID: 814779667}
-  m_Layer: 9
+  - component: {fileID: 814779668}
+  m_Layer: 10
   m_Name: hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1687,6 +1688,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.8009052, y: 1.9437231}
   m_EdgeRadius: 0
+--- !u!114 &814779668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 814779665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc800a0caaa90834a85f9f7982b72db6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &912464408
 GameObject:
   m_ObjectHideFlags: 0
@@ -2932,13 +2945,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1660194116}
   - component: {fileID: 1660194117}
-  m_Layer: 9
+  - component: {fileID: 1660194118}
+  m_Layer: 8
   m_Name: hitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1660194116
 Transform:
   m_ObjectHideFlags: 0
@@ -3000,6 +3014,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.0792274, y: 2.0950727}
   m_EdgeRadius: 0
+--- !u!114 &1660194118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660194115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52508ca5c53b2f84a985d005b82fe1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1683962278
 GameObject:
   m_ObjectHideFlags: 0
