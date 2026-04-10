@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 namespace SR_MXM
 {
-    public class MapInterpreter : MonoBehaviour
+    public class MapInstantiator : MonoBehaviour
     {
         MapGenerator mapGenerator;
         [SerializeField] private SO_MapInfo mapInfo;
@@ -18,7 +18,7 @@ namespace SR_MXM
         [SerializeField] private InputActionReference _generateRandomSeed;
         [SerializeField] private InputActionReference _generateMap;
 
-        private List<RoomInstance> roomInstances;
+        private List<RoomNode> roomNodes;
 
         private void Awake()
         {
@@ -42,26 +42,34 @@ namespace SR_MXM
             }
             mapParent = new GameObject("Map");
 
-            roomInstances = new();
+            roomNodes = new();
             // Recojer las instancias de habitaciones del mapa generado
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
             {
                 for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
                 {
-                    if (mapGenerator.MapMatrix[x, y] != null && !roomInstances.Contains(mapGenerator.MapMatrix[x, y]))
+                    if (mapGenerator.MapMatrix[x, y] != null && !roomNodes.Contains(mapGenerator.MapMatrix[x, y]))
                     {
-                        roomInstances.Add(mapGenerator.MapMatrix[x, y]);
+                        roomNodes.Add(mapGenerator.MapMatrix[x, y]);
                     }
                 }
             }
             // Instanciar las habitaciones en el mundo
-            foreach (RoomInstance roomInstance in roomInstances)
+            foreach (RoomNode roomNode in roomNodes)
             {
-                Instantiate(
-                    roomInstance.RoomInfo.roomPrefab,
-                    new Vector3(roomInstance.GridPos.x * 10, 0, roomInstance.GridPos.y * 10), 
-                    Quaternion.identity, 
-                    mapParent.transform);
+                if (roomNode.RoomInfo.roomPrefab != null)
+                {
+                    //Instaciamos el prefab de la sala
+                    GameObject roomGO = Instantiate(
+                        roomNode.RoomInfo.roomPrefab,
+                        new Vector3(roomNode.GridPos.x * 10, 0, roomNode.GridPos.y * 10),
+                        Quaternion.identity,
+                        mapParent.transform
+                    );
+                    // rrecogemos el RoomInstance
+                    RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
+                    roomInstance.MakeDoors(roomNode.ConectedDoors);
+                }
             }
 
         }
@@ -74,7 +82,7 @@ namespace SR_MXM
 
                 for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
                 {
-                    RoomInstance ri = mapGenerator.MapMatrix[x, y];
+                    RoomNode ri = mapGenerator.MapMatrix[x, y];
 
                     if (ri != null)
                     {
@@ -92,19 +100,18 @@ namespace SR_MXM
         private void GenerateMapInput(InputAction.CallbackContext context)
         {
             Debug.Log("Generating map");
-            //InstantiateMap();
-            DebugMap();
+            InstantiateMap();
+            //DebugMap();
         }
         private void GenerateRandomSeedInput(InputAction.CallbackContext context)
         {
             seed = (int)DateTime.Now.Ticks;
-            mapGenerator.changeSeed(seed);
             mapGenerator.GenerateMap();
         }
 
         private void GenerateLastSeedInput(InputAction.CallbackContext context)
         {
-            mapGenerator.changeSeed(seed);
+            mapGenerator.Seed = seed;
             mapGenerator.GenerateMap();
         }
         private void OnDestroy()

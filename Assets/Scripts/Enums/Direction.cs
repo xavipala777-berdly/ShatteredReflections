@@ -34,5 +34,27 @@ namespace SR_MXM
                 _ => throw new System.ArgumentOutOfRangeException()
             };
         }
+        public static bool IsVertical(this Direction direction)
+        {
+            return direction switch
+            {
+                Direction.Up => true,
+                Direction.Down => true,
+                Direction.Left => false,
+                Direction.Right => false,
+                _ => throw new System.ArgumentOutOfRangeException()
+            };
+        }
+        public static bool IsHorizontal(this Direction direction)
+        {
+            return direction switch
+            {
+                Direction.Up => false,
+                Direction.Down => false,
+                Direction.Left => true,
+                Direction.Right => true,
+                _ => throw new System.ArgumentOutOfRangeException()
+            };
+        }
     }
 }

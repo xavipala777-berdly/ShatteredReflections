@@ -5,14 +5,14 @@ using UnityEngine;
 namespace SR_MXM
 {
     [System.Serializable]
-    public class RoomInstance
+    public class RoomNode
     {
         public Vector2Int GridPos;
-        public int Difficulty;
+        public Difficulty Difficulty;
         public SO_RoomInfo RoomInfo;
         public List<DoorInfo> ConectedDoors;
 
-        public RoomInstance()
+        public RoomNode()
         {
             ConectedDoors = new();
         }

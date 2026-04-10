@@ -6,15 +6,15 @@ namespace SR_MXM
     public class MapGenerator
     {
         // ScriptableObject con la información del mapa que no varia entre ejecuciones, como el tamaño del mapa, las salas posibles, la sala de inicio y la sala de fin
-
         private SO_MapInfo mapInfo;
+
         private DifficultyPerlinNoise difficultyPerlinNoise;
 
         // Semilla para la generación aleatoria del mapa, necesaria para que la generación sea reproducible, se puede cambiar para generar un mapa diferente con la misma información
-        public int Seed {get; private set; }
+        public int Seed {get; /*private*/ set; }
 
         // Matriz que representa el mapa, cada posicion puede ser null o contener una referencia a una instancia de sala
-        public RoomInstance[,] MapMatrix { get; private set; }
+        public RoomNode[,] MapMatrix { get; private set; }
 
         // Numero de salas actualmente colocadas en el mapa, necesario para saber cuando colocar la sala de fin y para limitar el numero de salas colocadas al numero deseado
         public int CurrentRooms { get; private set; }
@@ -35,53 +35,56 @@ namespace SR_MXM
             this.Seed = seed;
         }
 
-        public void changeSeed(int newSeed)
-        {
-            Seed = newSeed;
-        }
-
         public void GenerateMap()
         {
+            if (mapInfo == null)
+            {
+                Debug.LogError("The Scriptable Object mapInfo is NULL");
+                return;
+            }
             rng = new System.Random(Seed);
-
+            difficultyPerlinNoise = new DifficultyPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
+            difficultyPerlinNoise.StartGeneration(Seed, Seed);
+            MapMatrix = new RoomNode[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
             CurrentRooms = 0;
-            MapMatrix = new RoomInstance[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
-            RoomInstance startRoom = PlaceStartRoom();
+
+            RoomNode startRoom = PlaceStartRoom();
+            
             PlaceNormalRooms(startRoom);
         }
 
-        private RoomInstance PlaceStartRoom()
+        private RoomNode PlaceStartRoom()
         {
             Vector2Int center = new Vector2Int(mapInfo.MatrixMapSizeX / 2, mapInfo.MatrixMapSizeY / 2);
             int width = mapInfo.StartRoom.grid.width;
             int height = mapInfo.StartRoom.grid.height;
             Vector2Int origin = center - new Vector2Int(width / 2, height / 2);
 
-            RoomInstance startRoomInstance = new RoomInstance
+            RoomNode startRoomNode = new RoomNode
             {
                 GridPos = origin,
-                Difficulty = 0,
+                Difficulty = Difficulty.PEACE,
                 RoomInfo = mapInfo.StartRoom
             };
 
-            startRoomInstance.ConectedDoors.Add(startRoomInstance.RoomInfo.doors[0]);
-            for (int y = origin.y; y < startRoomInstance.RoomInfo.grid.height + origin.y; y++)
+            startRoomNode.ConectedDoors.Add(startRoomNode.RoomInfo.doors[0]);
+            for (int y = origin.y; y < startRoomNode.RoomInfo.grid.height + origin.y; y++)
             {
-                for (int x = origin.x; x < startRoomInstance.RoomInfo.grid.width + origin.x; x++)
+                for (int x = origin.x; x < startRoomNode.RoomInfo.grid.width + origin.x; x++)
                 {
                     if (IsInsideMap(x, y) && mapInfo.StartRoom.grid.Get(x - origin.x, y - origin.y))
                     {
-                        MapMatrix[x, y] = startRoomInstance;
+                        MapMatrix[x, y] = startRoomNode;
                     }
                 }
             }
-            return startRoomInstance;
+            return startRoomNode;
         }
 
-        private void PlaceNormalRooms(RoomInstance startRoomInstance)
+        private void PlaceNormalRooms(RoomNode startRoomNode)
         {
-            DoorInfo startDoor = startRoomInstance.ConectedDoors[0];
-            Vector2Int startDoorWorldPos = startRoomInstance.GridPos + startDoor.position;
+            DoorInfo startDoor = startRoomNode.ConectedDoors[0];
+            Vector2Int startDoorWorldPos = startRoomNode.GridPos + startDoor.position;
             PlaceRoom(startDoorWorldPos, startDoor.direction);
         }
 
@@ -101,7 +104,6 @@ namespace SR_MXM
                 recursionDepth--;
                 return false;
             }
-
 
             bool placingEndRoom = CurrentRooms >= mapInfo.Rooms;
 
@@ -123,6 +125,11 @@ namespace SR_MXM
             // Booleano que indica si he podido co0locar la sala que he querido poner
             bool canPlace = true;
 
+            Difficulty difficulty = difficultyPerlinNoise.CalculateDifficulty(
+                previousPosition.x + comingDirection.ToVector2Int().x,
+                previousPosition.y + comingDirection.ToVector2Int().y
+                );
+
             // Numero de intentos de colocación de sala (1 por sala)
             int trys = 0;
 
@@ -138,7 +145,25 @@ namespace SR_MXM
                 {
                     conectableDoors = new();
                     // Elijo una sala aleatoria de las posibles, si estoy intentando colocar la sala de fin elijo la sala de fin directamente
-                    nextRoomInfo = placingEndRoom ? mapInfo.EndRoom : RandRoom();
+                    if (placingEndRoom)
+                    {
+                        nextRoomInfo = mapInfo.EndRoom;
+                    } 
+                    else
+                    {
+                        switch (difficulty) { 
+                            case Difficulty.CHEST:
+                                nextRoomInfo = SeededRandomChestRoom();
+                                break;
+                            case Difficulty.CHECKPOINT:
+                                nextRoomInfo = SeededRandomCheckpointRoom();
+                                break;
+                            default:
+                                nextRoomInfo = SeededRandomNormalRoom();
+                                break;
+                        }
+                    }
+
                     // Compruebo que puertas de esa sala pueden conectarse a la dirección desde la que vengo
                     foreach (DoorInfo door in nextRoomInfo.doors)
                     {
@@ -199,13 +224,13 @@ namespace SR_MXM
             }
 
             // Creamos la instancia de la sala y le asignamos la puerta conectada
-            RoomInstance newRoomInstance = new RoomInstance
+            RoomNode newRoomNode = new RoomNode
             {
                 GridPos = comprovationOrigin,
-                //Difficulty = HostileRoomsStreak > 0 ? HostileRoomsStreak : 1,
+                Difficulty = difficulty,
                 RoomInfo = nextRoomInfo
             };
-            newRoomInstance.ConectedDoors.Add(doorToConect);
+            newRoomNode.ConectedDoors.Add(doorToConect);
 
             // Colocamos la sala en el mapa actualizando la matriz con la referencia a la sala en las posiciones que ocupa dicha sala
             for (int y = comprovationOrigin.y; y < nextRoomInfo.grid.height + comprovationOrigin.y; y++)
@@ -214,7 +239,7 @@ namespace SR_MXM
                 {
                     if (nextRoomInfo.grid.Get(x - comprovationOrigin.x, y - comprovationOrigin.y))
                     {
-                        MapMatrix[x, y] = newRoomInstance;
+                        MapMatrix[x, y] = newRoomNode;
                     }
                 }
             }
@@ -237,7 +262,7 @@ namespace SR_MXM
             // Excluyebdo la puerta por la que he entrado para evitar que intente vorlver hacia atrás
             List<DoorInfo> toContinueDoors = new();
             
-            foreach (DoorInfo door in newRoomInstance.RoomInfo.doors)
+            foreach (DoorInfo door in newRoomNode.RoomInfo.doors)
             {
                 if (door.direction != comingDirection.Opposite())
                 {
@@ -252,10 +277,10 @@ namespace SR_MXM
                 DoorInfo nextPossibleDoor = RandDoor(toContinueDoors);
                 toContinueDoors.Remove(nextPossibleDoor);
                 placed = PlaceRoom(
-                    newRoomInstance.GridPos + nextPossibleDoor.position,
+                    newRoomNode.GridPos + nextPossibleDoor.position,
                     nextPossibleDoor.direction
                     );
-                if (placed) newRoomInstance.ConectedDoors.Add(nextPossibleDoor);
+                if (placed) newRoomNode.ConectedDoors.Add(nextPossibleDoor);
             }
             // ====================================================================
             // El bool que retorna la función recursiva es el que indica si se ha acabado la generación del mapa
@@ -271,9 +296,17 @@ namespace SR_MXM
             }
         }
 
-        private SO_RoomInfo RandRoom()
+        private SO_RoomInfo SeededRandomNormalRoom()
         {
-            return mapInfo.PossibleRooms[rng.Next(0, mapInfo.PossibleRooms.Length)];
+            return mapInfo.PossibleNormalRooms[rng.Next(0, mapInfo.PossibleNormalRooms.Length)];
+        }
+        private SO_RoomInfo SeededRandomCheckpointRoom()
+        {
+            return mapInfo.PossibleChechpointRooms[rng.Next(0, mapInfo.PossibleChechpointRooms.Length)];
+        }
+        private SO_RoomInfo SeededRandomChestRoom()
+        {
+            return mapInfo.PossibleChestRooms[rng.Next(0, mapInfo.PossibleChestRooms.Length)];
         }
         private DoorInfo RandDoor(List<DoorInfo> doors)
         {

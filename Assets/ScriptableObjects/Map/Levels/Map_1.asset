@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Map_1
   m_EditorClassIdentifier: 
   MatrixMapSizeX: 25
-  MatrixMapSizey: 25
-  Rooms: 10
+  MatrixMapSizeY: 25
+  Rooms: 20
   MaxHostileRooms: 20
   MaxHostileRoomsStreak: 3
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
-  PossibleRooms:
-  - {fileID: 11400000, guid: 6225501f7f02d7b4ba6bb87b877398b5, type: 2}
-  - {fileID: 11400000, guid: 6a4927a2df9234d4292456d91751e227, type: 2}
+  PossibleNormalRooms:
   - {fileID: 11400000, guid: 80c74a0b9402c4f49823adbf8551aac9, type: 2}
-  - {fileID: 11400000, guid: 5299cf02af5bc4a4e869c3d0d9b0929e, type: 2}
+  PossibleChechpointRooms: []
+  PossibleChestRooms: []
+  PossibleMinibossRooms: []
   EndRoom: {fileID: 11400000, guid: dd0e3f76bb0610245a7ddd9435c63164, type: 2}

@@ -7,7 +7,7 @@ namespace SR_MXM
     // Al ser ScriptableObject, esta información se puede modificar desde el editor de Unity y se puede reutilizar en diferentes mapas sin tener que modificar el código
     public class SO_MapInfo: ScriptableObject
     {
-        //Tamaño de la matriz del mapa, no tiene que ser necesariamente igual al número de salas, ya que puede haber espacios vacíos en la matriz
+        //Tamaño de la matriz del mapa
         public int MatrixMapSizeX;
         public int MatrixMapSizeY;
 
@@ -17,9 +17,22 @@ namespace SR_MXM
         public int MaxHostileRooms;
         public int MaxHostileRoomsStreak;
 
-        //Sala de inicio, salas posibles y sala de fin, estas son referencias a ScriptableObjects de tipo SO_RoomInfo, que contienen la información de cada sala, como el número de puertas, etc.
+        //Sala de inicio, siempre la misma por nivel
         public SO_RoomInfo StartRoom;
-        public SO_RoomInfo[] PossibleRooms;
+
+        // Lista de salas normal, las más comunes en el nivel
+        public SO_RoomInfo[] PossibleNormalRooms;
+
+        // Lista de salas de Checkpoint, son forzadas
+        public SO_RoomInfo[] PossibleChechpointRooms;
+
+        // Lista de salas de cofre
+        public SO_RoomInfo[] PossibleChestRooms;
+
+        // Lista de salas de Miniboss
+        public SO_RoomInfo[] PossibleMinibossRooms;
+
+        //Sala final, siempre la misma por nivel
         public SO_RoomInfo EndRoom;
     }
 }

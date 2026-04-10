@@ -17,8 +17,10 @@ MonoBehaviour:
   DebugLetter: ^
   doors:
   - direction: 2
-    position: {x: 0, y: 4}
+    position: {x: 0, y: 1}
+  - direction: 3
+    position: {x: 2, y: 1}
   grid:
-    width: 5
-    height: 5
-    cells: 00000000000000010000000101010001010101010101010101
+    width: 3
+    height: 2
+    cells: 010001010101
