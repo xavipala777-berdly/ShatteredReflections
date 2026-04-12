@@ -10,17 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
-  m_Name: AsimetricRoom
+  m_Name: HighRoom
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 0}
-  roomType: 1
-  DebugLetter: ^
+  roomPrefab: {fileID: 2433808436637576810, guid: 7ff002d878be0fe4fb3d19efcfcd8622, type: 3}
+  roomType: 0
+  DebugLetter: H
   doors:
   - direction: 2
-    position: {x: 0, y: 1}
+    position: {x: 0, y: 0}
+  - direction: 2
+    position: {x: 0, y: 2}
   - direction: 3
-    position: {x: 2, y: 1}
+    position: {x: 1, y: 0}
+  - direction: 3
+    position: {x: 1, y: 2}
   grid:
-    width: 3
-    height: 2
-    cells: 010001010101
+    width: 2
+    height: 3
+    cells: 010101010101

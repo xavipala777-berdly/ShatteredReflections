@@ -5,7 +5,7 @@ using UnityEngine.Tilemaps;
 namespace SR_MXM
 {
     [CreateAssetMenu(menuName = "Map/Custom Tiles/Advaced Rule Tile")]
-    public class AdvacedRuleTile : RuleTile<AdvacedRuleTile.Neighbor>
+    public class AdvancedRuleTile : RuleTile<AdvancedRuleTile.Neighbor>
     {
         public bool alwaysConnect;
         public bool checkSelf;

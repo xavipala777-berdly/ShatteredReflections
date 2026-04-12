@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
-  m_Name: DebugRuleTile
+  m_Name: DebugRuletile
   m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.RuleTile
-  m_DefaultSprite: {fileID: 4083328320817141244, guid: 679fc8e6afe3b1a4591b595f24e6464c, type: 3}
+  m_DefaultSprite: {fileID: -3886802290705239929, guid: 96fee6361927b7647b7f86448f82772e, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules:

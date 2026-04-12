@@ -12,18 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
   m_Name: LargeRoom
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 0}
+  roomPrefab: {fileID: 6695391205232963605, guid: 87ce548888cbfa243892298c07be48df, type: 3}
   roomType: 0
   DebugLetter: =
   doors:
-  - direction: 0
-    position: {x: 1, y: 0}
-  - direction: 2
-    position: {x: 0, y: 0}
-  - direction: 1
-    position: {x: 1, y: 0}
   - direction: 3
     position: {x: 2, y: 0}
+  - direction: 2
+    position: {x: 0, y: 0}
   grid:
     width: 3
     height: 1

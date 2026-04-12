@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
   m_Name: StartRoom
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 0}
-  roomType: 0
+  roomPrefab: {fileID: 4986294345610511692, guid: 68c85082514470c4dac19891d0fafcfe, type: 3}
+  roomType: 1
   DebugLetter: S
   doors:
   - direction: 3

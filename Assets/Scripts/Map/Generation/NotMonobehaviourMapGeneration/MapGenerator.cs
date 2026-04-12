@@ -11,7 +11,7 @@ namespace SR_MXM
         private DifficultyPerlinNoise difficultyPerlinNoise;
 
         // Semilla para la generación aleatoria del mapa, necesaria para que la generación sea reproducible, se puede cambiar para generar un mapa diferente con la misma información
-        public int Seed {get; /*private*/ set; }
+        public int Seed { get; /*private*/ set; }
 
         // Matriz que representa el mapa, cada posicion puede ser null o contener una referencia a una instancia de sala
         public RoomNode[,] MapMatrix { get; private set; }
@@ -49,7 +49,7 @@ namespace SR_MXM
             CurrentRooms = 0;
 
             RoomNode startRoom = PlaceStartRoom();
-            
+
             PlaceNormalRooms(startRoom);
         }
 
@@ -59,7 +59,7 @@ namespace SR_MXM
             int width = mapInfo.StartRoom.grid.width;
             int height = mapInfo.StartRoom.grid.height;
             Vector2Int origin = center - new Vector2Int(width / 2, height / 2);
-
+            Debug.Log($"StartRoom origin: {origin}");
             RoomNode startRoomNode = new RoomNode
             {
                 GridPos = origin,
@@ -85,7 +85,8 @@ namespace SR_MXM
         {
             DoorInfo startDoor = startRoomNode.ConectedDoors[0];
             Vector2Int startDoorWorldPos = startRoomNode.GridPos + startDoor.position;
-            PlaceRoom(startDoorWorldPos, startDoor.direction);
+            PlaceRoom(startRoomNode, startDoor);
+            //PlaceRoom(startDoorWorldPos, startDoor.direction);
         }
 
         // Método recursivo que intenta colocar una sala conectada a la sala anterior
@@ -94,10 +95,13 @@ namespace SR_MXM
         // El método retorna un booleano que indica si se ha podido colocar la sala o no
         // necesario para el método recursivo para saber si se ha podido colocar una sala conectada a la sala actual y así intentar colocar otra sala conectada a esta nueva sala
 
-        private bool PlaceRoom(Vector2Int previousPosition, Direction comingDirection)
+        private bool PlaceRoom(RoomNode previousNode, DoorInfo comingDoor)
         {
-            // TODO Implemetar sistema de Dificultad
-            Debug.Log("Depth: " + recursionDepth + " Rooms: " + CurrentRooms);
+            Vector2Int previousPosition = previousNode.GridPos + comingDoor.position;
+            Direction comingDirection = comingDoor.direction;
+
+
+            // TODO: Solucionar Bug Salas Aisladas
             recursionDepth++;
             if (recursionDepth > maxRecursionDepth)
             {
@@ -106,8 +110,6 @@ namespace SR_MXM
             }
 
             bool placingEndRoom = CurrentRooms >= mapInfo.Rooms;
-
-            // TODO: Implementar lógica para seguir desde una sala existente en caso de llegar a una sala ya colocada, no solo retornar false
 
             //Scriptable object de la sala que se intenta colocar
             SO_RoomInfo nextRoomInfo;
@@ -121,14 +123,14 @@ namespace SR_MXM
             // Punto de la matriz desde el que se tiene que empezar a comprovar si puedo colocar la sala
             // Siempre situado arriba a la derecha de la sala que quiero colocar
             Vector2Int comprovationOrigin;
-            
+
             // Booleano que indica si he podido co0locar la sala que he querido poner
             bool canPlace = true;
 
             Difficulty difficulty = difficultyPerlinNoise.CalculateDifficulty(
-                previousPosition.x + comingDirection.ToVector2Int().x,
-                previousPosition.y + comingDirection.ToVector2Int().y
-                );
+                previousPosition.x,
+                previousPosition.y
+            );
 
             // Numero de intentos de colocación de sala (1 por sala)
             int trys = 0;
@@ -148,10 +150,11 @@ namespace SR_MXM
                     if (placingEndRoom)
                     {
                         nextRoomInfo = mapInfo.EndRoom;
-                    } 
+                    }
                     else
                     {
-                        switch (difficulty) { 
+                        switch (difficulty)
+                        {
                             case Difficulty.CHEST:
                                 nextRoomInfo = SeededRandomChestRoom();
                                 break;
@@ -183,22 +186,25 @@ namespace SR_MXM
                 doorToConect = RandDoor(conectableDoors);
 
                 // Calcular la posición de la nueva sala en base a la posición de la sala anterior, la dirección de conexión y la posición de la puerta a conectar
+
                 comprovationOrigin =
                     previousPosition
-                    + comingDirection.ToVector2Int()
+                    + (comingDirection.IsVertical() ? comingDirection.Opposite().ToVector2Int() : comingDirection.ToVector2Int())
+                    //+ comingDirection.ToVector2Int()
                     - doorToConect.position;
 
                 // Comprobar si se puede colocar la sala en esa posición, comprobando que todas las posiciones de la matriz que ocuparía la sala están vacías y dentro del mapa
                 canPlace = true;
-                for (int y = comprovationOrigin.y; y < nextRoomInfo.grid.height + comprovationOrigin.y; y++)
+                for (int x = comprovationOrigin.x; x < nextRoomInfo.grid.width + comprovationOrigin.x; x++)
                 {
-                    for (int x = comprovationOrigin.x; x < nextRoomInfo.grid.width + comprovationOrigin.x; x++)
+                    for (int y = comprovationOrigin.y; y < nextRoomInfo.grid.height + comprovationOrigin.y; y++)
                     {
+
                         // Si la posición esta dentro del mapa
-                        if (IsInsideMap(x, y)) 
+                        if (IsInsideMap(x, y))
                         {
                             // Si la posición esta ocupada por otra sala y la sala que quiero colocar ocupa esa posición, no se puede colocar la sala
-                            if (nextRoomInfo.grid.Get(x - comprovationOrigin.x, y - comprovationOrigin.y) && MapMatrix[x, y] != null) 
+                            if (nextRoomInfo.grid.Get(x - comprovationOrigin.x, y - comprovationOrigin.y) && MapMatrix[x, y] != null)
                             {
                                 canPlace = false;
                                 break;
@@ -231,11 +237,12 @@ namespace SR_MXM
                 RoomInfo = nextRoomInfo
             };
             newRoomNode.ConectedDoors.Add(doorToConect);
+            previousNode.ConectedDoors.Add(comingDoor);
 
             // Colocamos la sala en el mapa actualizando la matriz con la referencia a la sala en las posiciones que ocupa dicha sala
-            for (int y = comprovationOrigin.y; y < nextRoomInfo.grid.height + comprovationOrigin.y; y++)
+            for (int x = comprovationOrigin.x; x < nextRoomInfo.grid.width + comprovationOrigin.x; x++)
             {
-                for (int x = comprovationOrigin.x; x < nextRoomInfo.grid.width + comprovationOrigin.x; x++)
+                for (int y = comprovationOrigin.y; y < nextRoomInfo.grid.height + comprovationOrigin.y; y++)
                 {
                     if (nextRoomInfo.grid.Get(x - comprovationOrigin.x, y - comprovationOrigin.y))
                     {
@@ -260,8 +267,9 @@ namespace SR_MXM
             // Creo y relleno una lista de las puertas de la sala que acabo de colocar
             // Estas son las puertas por las que puedo seguir colocando salas, todas menos las puertas de direccion opuesta por la que he entrado
             // Excluyebdo la puerta por la que he entrado para evitar que intente vorlver hacia atrás
+
             List<DoorInfo> toContinueDoors = new();
-            
+
             foreach (DoorInfo door in newRoomNode.RoomInfo.doors)
             {
                 if (door.direction != comingDirection.Opposite())
@@ -276,20 +284,21 @@ namespace SR_MXM
             {
                 DoorInfo nextPossibleDoor = RandDoor(toContinueDoors);
                 toContinueDoors.Remove(nextPossibleDoor);
+
                 placed = PlaceRoom(
-                    newRoomNode.GridPos + nextPossibleDoor.position,
-                    nextPossibleDoor.direction
+                    newRoomNode,
+                    nextPossibleDoor
                     );
-                if (placed) newRoomNode.ConectedDoors.Add(nextPossibleDoor);
             }
             // ====================================================================
             // El bool que retorna la función recursiva es el que indica si se ha acabado la generación del mapa
             // Si una sala retorna true significa que la recursividad se acabará porque ya esta todo colocado
-            if (placed) 
+            if (placed)
             {
                 recursionDepth--;
                 return true;
-            } else
+            }
+            else
             {
                 recursionDepth--;
                 return false;

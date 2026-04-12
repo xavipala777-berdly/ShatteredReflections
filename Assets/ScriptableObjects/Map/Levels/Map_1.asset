@@ -12,15 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27b233e577d42ce4c85d3cedb8167a89, type: 3}
   m_Name: Map_1
   m_EditorClassIdentifier: 
-  MatrixMapSizeX: 25
-  MatrixMapSizeY: 25
-  Rooms: 20
+  MatrixMapSizeX: 20
+  MatrixMapSizeY: 20
+  Rooms: 70
   MaxHostileRooms: 20
   MaxHostileRoomsStreak: 3
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
   PossibleNormalRooms:
   - {fileID: 11400000, guid: 80c74a0b9402c4f49823adbf8551aac9, type: 2}
+  - {fileID: 11400000, guid: c49ba3bb34e5fe542998d0d404a6aeef, type: 2}
+  - {fileID: 11400000, guid: 773665e09d0edb643a88fa4c19195569, type: 2}
+  - {fileID: 11400000, guid: 5299cf02af5bc4a4e869c3d0d9b0929e, type: 2}
+  - {fileID: 11400000, guid: 83466713af4c8fc44b0007fbb4ecc646, type: 2}
+  - {fileID: 11400000, guid: c39ef383390400f4eaa35bbd4ad833e0, type: 2}
   PossibleChechpointRooms: []
   PossibleChestRooms: []
   PossibleMinibossRooms: []
-  EndRoom: {fileID: 11400000, guid: dd0e3f76bb0610245a7ddd9435c63164, type: 2}
+  EndRoom: {fileID: 11400000, guid: 11d1cbbdbcb246f48a2318e67262f87f, type: 2}

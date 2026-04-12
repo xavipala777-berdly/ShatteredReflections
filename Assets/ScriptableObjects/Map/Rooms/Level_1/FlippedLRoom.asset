@@ -10,21 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
-  m_Name: crossRoom
+  m_Name: FlippedLRoom
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 0}
+  roomPrefab: {fileID: 4961047226156627354, guid: 459b953ceeff7d544b2786e0837af9ad, type: 3}
   roomType: 0
-  DebugLetter: C
+  DebugLetter: L
   doors:
-  - direction: 1
-    position: {x: 1, y: 2}
   - direction: 0
-    position: {x: 1, y: 0}
+    position: {x: 2, y: 0}
   - direction: 2
-    position: {x: 0, y: 1}
-  - direction: 3
-    position: {x: 2, y: 1}
+    position: {x: 0, y: 2}
   grid:
     width: 3
     height: 3
-    cells: 000100010101000100
+    cells: 000001000001010101
