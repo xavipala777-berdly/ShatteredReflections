@@ -1,0 +1,38 @@
+using UnityEngine;
+
+namespace SR_MXM
+{
+    [CreateAssetMenu(fileName = "SO_MapInfo", menuName = "Scriptable Objects/Map/Map Info")]
+    // ScriptableObject con la información del mapa que no varia entre ejecuciones, como el tamaño del mapa, las salas posibles, la sala de inicio y la sala de fin
+    // Al ser ScriptableObject, esta información se puede modificar desde el editor de Unity y se puede reutilizar en diferentes mapas sin tener que modificar el código
+    public class SO_MapInfo: ScriptableObject
+    {
+        //Tamaño de la matriz del mapa
+        public int MatrixMapSizeX;
+        public int MatrixMapSizeY;
+
+        //Número total de salas que se quieren colocar en el mapa, sin incluir la sala de inicio y la sala de fin
+        public int Rooms;
+        //Número máximo de salas hostiles que se pueden colocar en el mapa, sin incluir la sala de inicio y la sala de fin, y el número máximo de salas hostiles que se pueden colocar seguidas
+        public int MaxHostileRooms;
+        public int MaxHostileRoomsStreak;
+
+        //Sala de inicio, siempre la misma por nivel
+        public SO_RoomInfo StartRoom;
+
+        // Lista de salas normal, las más comunes en el nivel
+        public SO_RoomInfo[] PossibleNormalRooms;
+
+        // Lista de salas de Checkpoint, son forzadas
+        public SO_RoomInfo[] PossibleChechpointRooms;
+
+        // Lista de salas de cofre
+        public SO_RoomInfo[] PossibleChestRooms;
+
+        // Lista de salas de Miniboss
+        public SO_RoomInfo[] PossibleMinibossRooms;
+
+        //Sala final, siempre la misma por nivel
+        public SO_RoomInfo EndRoom;
+    }
+}
