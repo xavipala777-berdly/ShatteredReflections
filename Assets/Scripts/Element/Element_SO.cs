@@ -24,6 +24,9 @@ namespace SR_MXM
         [SerializeField] private EffectDefinition _effect;
         public EffectDefinition effect => _effect;
 
+        [SerializeField] private float _manaUsageMultiplier;
+        public float ManaUsageMultiplier => _manaUsageMultiplier;
+
         [Flags]
         public enum EElement
         {

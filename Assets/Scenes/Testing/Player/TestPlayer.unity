@@ -448,11 +448,11 @@ GameObject:
   m_Component:
   - component: {fileID: 516106404}
   - component: {fileID: 516106403}
+  - component: {fileID: 516106407}
   - component: {fileID: 516106402}
   - component: {fileID: 516106401}
   - component: {fileID: 516106405}
   - component: {fileID: 516106406}
-  - component: {fileID: 516106407}
   m_Layer: 3
   m_Name: PJ
   m_TagString: Untagged
@@ -642,10 +642,14 @@ MonoBehaviour:
   spellShapeSO: {fileID: 11400000, guid: e85d14fdc3e4ad04d8dc00845a73bfdc, type: 2}
   _shootPrimary: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _shootSecondary: {fileID: -6685448826993396740, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _changePrimaryElement: {fileID: -3373935606169709393, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _changeSecondaryElement: {fileID: -3777246462760367364, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _shootCooldown: 0
   _waitForCooldown: 0
-  _element1: {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
-  _element2: {fileID: 11400000, guid: b666e75a3dd41b94398534568f23773b, type: 2}
+  _unlockedElements:
+  - {fileID: 11400000, guid: c77f34374f97e7f4ab2a716d914b196b, type: 2}
+  - {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
+  - {fileID: 11400000, guid: b666e75a3dd41b94398534568f23773b, type: 2}
 --- !u!114 &516106407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -655,11 +659,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 516106400}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a29c2c37a54f07b418faec74ad015668, type: 3}
+  m_Script: {fileID: 11500000, guid: 316abdfca2c3d454a992201e9c3e04f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHp: 100
-  _maxMp: 50
+  _baseStats: {fileID: 11400000, guid: b16f3e8ce51182744bd22266d15807fe, type: 2}
   _hp: 0
   _mana: 0
 --- !u!1 &522832881
@@ -936,7 +939,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!61 &1068666599
 BoxCollider2D:
   m_ObjectHideFlags: 0

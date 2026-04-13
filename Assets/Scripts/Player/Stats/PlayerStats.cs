@@ -5,20 +5,28 @@ namespace SR_MXM
 {
     public class PlayerStats : MonoBehaviour
     {
-        [SerializeField] private int _maxHp = 100;
-        [SerializeField] private int _maxMp = 50;
+
+        [Header("Base Settings")]
+        [SerializeField] private BaseStats _baseStats;
+
+        public Stats Stats { get; private set; }
+        private StatsMediator _mediator;
+
         public int _hp;
-        public int _mana;
+        public float _mana;
         private PlayerMovement playerMovement;
 
         private void Awake()
         {
             playerMovement = GetComponent<PlayerMovement>();
+
+            _mediator = new StatsMediator();
+            Stats = new Stats(_mediator, _baseStats);
         }
         void Start()
         {
-            _hp = _maxHp;
-            _mana = _maxMp;
+            _hp = Stats.MaxHP;
+            _mana = Stats.MaxMp;
         }
 
         // Update is called once per frame
@@ -57,4 +65,6 @@ namespace SR_MXM
             this.gameObject.SetActive(false);
         }
     }
+
+
 }

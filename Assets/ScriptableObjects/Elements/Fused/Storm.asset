@@ -18,3 +18,4 @@ MonoBehaviour:
   _color: {r: 0.24528301, g: 0.24528301, b: 0.24528301, a: 1}
   _elements: 5
   _effect: {fileID: 11400000, guid: 50502797e50cfcd4aad9ff01ed452885, type: 2}
+  _manaUsageMultiplier: 1.3

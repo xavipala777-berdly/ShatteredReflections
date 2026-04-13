@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -19,6 +20,9 @@ namespace SR_MXM
         private SpellShape _shape;
         private List<Element_SO> _elements = new();//Es una lista por si nos apeteciese de alguna forma (Muy futura) que disparen varios elementos a la vez.
         private int _manaCost;
+        private float _lifeTime;
+        private bool _isReturned =true;
+        private Coroutine _autoReturnRoutine;
 
         void Awake()
         {
@@ -31,14 +35,16 @@ namespace SR_MXM
             _dmg = ts.Damage;
             _speed = ts.Speed;
             _shape = ts.SpellShape;
+            _manaCost = 0;
+            _elements.Clear();
+            _lifeTime = ts.LifeTime;
+            _manaCost = ts.ManaUsage;
             
-            for (int i = 0; i < _elements.Count; i++)
-            {
-                _manaCost += ts.ManaUsage;
-            }
+            _isReturned = false;
+            HandleAutoReturn();
         }
 
-        public int Shoot(Vector3 playerPos, Vector3 handPos, int mana)
+        public int Shoot(Vector3 playerPos, Vector3 handPos, float mana)
         {
             if (mana == 0 || mana < _manaCost) 
             { 
@@ -130,13 +136,37 @@ namespace SR_MXM
 
                     break;
             }
-            //Hacer cosas si es enemigo
+
+            _isReturned = true;
+            if (_autoReturnRoutine != null)
+            {
+                StopCoroutine(_autoReturnRoutine);
+                _autoReturnRoutine = null;
+            }
             _pool.Return(this);
         }
 
         public void SetPoolReference(IPoolable pool)
         {
             _pool = pool;
+        }
+
+        public void HandleAutoReturn()
+        {
+
+            if (_isReturned) return;
+
+            _autoReturnRoutine = StartCoroutine(AutoReturn());
+
+        }
+
+        public IEnumerator AutoReturn()
+        {
+            yield return new WaitForSeconds(_lifeTime);
+            if (!_isReturned)
+            {
+                _pool.Return(this);
+            }
         }
     }
 }

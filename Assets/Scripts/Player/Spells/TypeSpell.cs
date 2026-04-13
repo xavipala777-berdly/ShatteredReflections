@@ -24,6 +24,8 @@ namespace SR_MXM
         [SerializeField] private int _manaUsage;
         public int ManaUsage => _manaUsage;
 
+        [SerializeField] private float _lifeTime;//En segons
+        public float LifeTime => _lifeTime;
     }
     public enum SpellShape
     {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,15 +15,23 @@ namespace SR_MXM
         private Pool _poolSpells;
         private PlayerStats _playerStats;
 
+        private Dictionary<GameObject, Pool> _poolsCache = new Dictionary<GameObject, Pool>();
+
         [Header("Inputs")]
         [SerializeField] private InputActionReference _shootPrimary;
         [SerializeField] private InputActionReference _shootSecondary;
+        [SerializeField] private InputActionReference _changePrimaryElement;
+        [SerializeField] private InputActionReference _changeSecondaryElement;
 
         [SerializeField] private bool _shootCooldown = false;
         [SerializeField] private float _waitForCooldown;
 
-        [SerializeField] private Element_SO _element1;
-        [SerializeField] private Element_SO _element2;
+
+        [SerializeField] private List<Element_SO> _unlockedElements;
+
+
+        private int _element1Index;
+        private int _element2Index;
 
         //Info de inputs
         private bool firstWasPressed = false;
@@ -35,94 +44,110 @@ namespace SR_MXM
             _shootSecondary.action.started += AddSecond;
             _shootPrimary.action.canceled += ReleaseFirst;
             _shootSecondary.action.canceled += ReleaseSecond;
+            _changePrimaryElement.action.started += ChangePrimaryElement;
+            _changeSecondaryElement.action.started += ChangeSecondaryElement;
         }
+
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-            _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);//TODO Aqui hay un problema, que si cambiamos de shape, la pool sigue usando los prefab anteriores
+            _element1Index = 0;
+            _element2Index = 0;
+            _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);//TODO Aqui hay un problema, que si cambiamos de shape, la pool sigue usando los prefab anteriores // quizas solucionado?
             _waitForCooldown = spellShapeSO.Cooldown;
+        }
+
+        private Pool GetPool(GameObject prefab)
+        {
+            if (!_poolsCache.ContainsKey(prefab))
+                _poolsCache[prefab] = new Pool(prefab, 10, expandable: true);
+            return _poolsCache[prefab];
         }
 
         public void ChangeShape(TypeSpell newSpell)
         {
             spellShapeSO = newSpell;
+            _poolSpells = GetPool(spellShapeSO.Prefab);
         }
+
+        private void ChangePrimaryElement(InputAction.CallbackContext context)
+        {
+            _element1Index = (_element1Index + 1) % _unlockedElements.Count;
+            Debug.Log("element primary canviata a: " + _unlockedElements[_element1Index].name);
+        }
+        private void ChangeSecondaryElement(InputAction.CallbackContext context)
+        {
+            _element2Index = (_element2Index + 1) % _unlockedElements.Count;
+            Debug.Log("element secondary canviata a: " + _unlockedElements[_element2Index].name);
+        }
+
+
         private void AddFirst(InputAction.CallbackContext context)
         {
             firstWasPressed = true;
-            SpellElements.Instance.AddFirstElement(_element1);
+            SpellElements.Instance.AddFirstElement(_unlockedElements[_element1Index]);
         }
 
         private void AddSecond(InputAction.CallbackContext context)
         {
             secondWasPressed = true;
-            SpellElements.Instance.AddSecondElement(_element2);
+            SpellElements.Instance.AddSecondElement(_unlockedElements[_element2Index]);
         }
 
         private void ReleaseFirst(InputAction.CallbackContext context)
         {
-            if (_shootCooldown) return;
+            //Si soltamos el 1 y el 2 sigue pulsado, es fusión si no, es normal
 
-            //si se han pulsado ambos y los has soltado, disparo combinado
+            string result = "primary";
             if (secondWasPressed)
             {
-                
-                Spell s = _poolSpells.Get().GetComponent<Spell>();
-                s.Init(spellShapeSO);
-
-                s.AssignElements(SpellElements.Instance.FuseElements());
-             
-                ClearSpellElements();
-                
-                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
-                _shootCooldown = true;
+                result = "fusion";
             }
-            else
-            {
-                //Si no has pulsado el secundario y solo el primero, disparo normal
-                Spell s = _poolSpells.Get().GetComponent<Spell>();
-                s.Init(spellShapeSO);
-                s.AssignElements(SpellElements.Instance.elements[0]);
-                ClearSpellElements();
-                Debug.Log(_playerStats._mana);
-                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
-                _shootCooldown = true;
-            }
-            StartCoroutine(CooldownShoot());
-
+            ExecuteAttack(result);
             firstWasPressed = false;
+
+        }
+
+        private void ReleaseSecond(InputAction.CallbackContext context)
+        {
+            string result = "secondary";
+            if (firstWasPressed)
+            {
+                result = "fusion";
+            }
+            ExecuteAttack(result);
             secondWasPressed = false;
         }
-        private void ReleaseSecond(InputAction.CallbackContext context)
+
+        private void ExecuteAttack(string type)
         {
             if (_shootCooldown) return;
 
-            //si se han pulsado ambos y los has soltado, disparo combinado
-            if (firstWasPressed)
+            //sacamos primero el elemento que queremos usar
+            Element_SO elementToUse = null;
+            if (type == "fusion") elementToUse = SpellElements.Instance.FuseElements();
+            else if (type == "primary") elementToUse = _unlockedElements[_element1Index];
+            else if (type == "secondary") elementToUse = _unlockedElements[_element2Index];
+
+            if (elementToUse == null) return;
+
+            //coste de mana
+            float estimatedCost = spellShapeSO.ManaUsage * elementToUse.ManaUsageMultiplier;
+
+            if (_playerStats._mana >= estimatedCost)
             {
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO);
-                s.AssignElements(SpellElements.Instance.FuseElements());
-                ClearSpellElements();
-                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
-                _shootCooldown = true;
-            }
-            else
-            {
-                //Si no has pulsado el principal y solo el segundo, disparo normal
-                Spell s = _poolSpells.Get().GetComponent<Spell>();
-                s.Init(spellShapeSO);
-                s.AssignElements(SpellElements.Instance.elements[1]);
-                ClearSpellElements();
+                s.AssignElements(elementToUse);
+
                 _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
 
                 _shootCooldown = true;
+                StartCoroutine(CooldownShoot());
             }
-            StartCoroutine(CooldownShoot());
 
-            firstWasPressed = false;
-            secondWasPressed = false;
+            ClearSpellElements();
         }
 
 
@@ -137,6 +162,15 @@ namespace SR_MXM
         {
             SpellElements.Instance.ClearList();
         }
+
+        private void OnDestroy()
+        {
+            _shootPrimary.action.started -= AddFirst;
+            _shootSecondary.action.started -= AddSecond;
+            _shootPrimary.action.canceled -= ReleaseFirst;
+            _shootSecondary.action.canceled -= ReleaseSecond;
+        }
+
     }
 
 }

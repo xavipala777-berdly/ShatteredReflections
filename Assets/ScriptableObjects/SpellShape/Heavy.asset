@@ -18,3 +18,4 @@ MonoBehaviour:
   _damage: 10
   _cooldown: 1
   _manaUsage: 10
+  _lifeTime: 5

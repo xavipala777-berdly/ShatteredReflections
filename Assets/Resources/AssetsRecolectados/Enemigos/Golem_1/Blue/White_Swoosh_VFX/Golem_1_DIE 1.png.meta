@@ -1,0 +1,498 @@
+fileFormatVersion: 2
+guid: 7b681488638fe2d438b925d70631440d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -189572280487795850
+    second: Golem_1_DIE 1_0
+  - first:
+      213: 7513180301226730558
+    second: Golem_1_DIE 1_1
+  - first:
+      213: -562347635731738762
+    second: Golem_1_DIE 1_2
+  - first:
+      213: -2539415125040149182
+    second: Golem_1_DIE 1_3
+  - first:
+      213: 1267914349187138247
+    second: Golem_1_DIE 1_4
+  - first:
+      213: -5567067594217761576
+    second: Golem_1_DIE 1_5
+  - first:
+      213: 4345733036206294823
+    second: Golem_1_DIE 1_6
+  - first:
+      213: -6002511686810747104
+    second: Golem_1_DIE 1_7
+  - first:
+      213: 9203554475623696000
+    second: Golem_1_DIE 1_8
+  - first:
+      213: -8090124586887396226
+    second: Golem_1_DIE 1_9
+  - first:
+      213: 6872611986346764208
+    second: Golem_1_DIE 1_10
+  - first:
+      213: 2991680708036296295
+    second: Golem_1_DIE 1_11
+  - first:
+      213: -7341025040449609953
+    second: Golem_1_DIE 1_12
+  - first:
+      213: 8514098784734323283
+    second: Golem_1_DIE 1_13
+  - first:
+      213: 8113962785043797698
+    second: Golem_1_DIE 1_14
+  - first:
+      213: -4967070966940570404
+    second: Golem_1_DIE 1_15
+  - first:
+      213: 1169446356425886495
+    second: Golem_1_DIE 1_16
+  - first:
+      213: 5523675887070457056
+    second: Golem_1_DIE 1_17
+  - first:
+      213: 2380185836631508416
+    second: Golem_1_DIE 1_18
+  - first:
+      213: -3174943795472893865
+    second: Golem_1_DIE 1_19
+  - first:
+      213: -8646730893359161634
+    second: Golem_1_DIE 1_20
+  - first:
+      213: 7144413585948153045
+    second: Golem_1_DIE 1_21
+  - first:
+      213: 3570794693879285055
+    second: Golem_1_DIE 1_22
+  - first:
+      213: 7116537233081776081
+    second: Golem_1_DIE 1_23
+  - first:
+      213: -5465259357923657857
+    second: Golem_1_DIE 1_24
+  - first:
+      213: -1651054099865074508
+    second: Golem_1_DIE 1_25
+  - first:
+      213: 217859359168411130
+    second: Golem_1_DIE 1_26
+  - first:
+      213: 6963438217845330789
+    second: Golem_1_DIE 1_27
+  - first:
+      213: -5181118949478186920
+    second: Golem_1_DIE 1_28
+  - first:
+      213: -2777380520748050481
+    second: Golem_1_DIE 1_29
+  - first:
+      213: -426432913914760948
+    second: Golem_1_DIE 1_30
+  - first:
+      213: -4155223257879913391
+    second: Golem_1_DIE 1_31
+  - first:
+      213: -6357161056000488435
+    second: Golem_1_DIE 1_32
+  - first:
+      213: -4398984545753182564
+    second: Golem_1_DIE 1_33
+  - first:
+      213: -5808409391860513885
+    second: Golem_1_DIE 1_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 11
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673a34ae3018e5df0800000000000000
+      internalID: -189572280487795850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_1
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e34e41c6dad244860800000000000000
+      internalID: 7513180301226730558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_2
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67fcde30ec32238f0800000000000000
+      internalID: -562347635731738762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_3
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d4abee56f22ccd0800000000000000
+      internalID: -2539415125040149182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_4
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c28be40269889110800000000000000
+      internalID: 1267914349187138247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_5
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4df06c48dcdb2b0800000000000000
+      internalID: -5567067594217761576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_6
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72781c7fb252f4c30800000000000000
+      internalID: 4345733036206294823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_7
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02fb38b6c6bc2bca0800000000000000
+      internalID: -6002511686810747104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_8
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086c186780899bf70800000000000000
+      internalID: 9203554475623696000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_9
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e744ce13d8a1abf80800000000000000
+      internalID: -8090124586887396226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_10
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b76a4d503c606f50800000000000000
+      internalID: 6872611986346764208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Golem_1_DIE 1_11
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 0
+        width: 90
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e74ebd0c5948920800000000000000
+      internalID: 2991680708036296295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4c903ecca0cb9314fb3e18ea17a5a1b2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Golem_1_DIE 1_0: -189572280487795850
+      Golem_1_DIE 1_1: 7513180301226730558
+      Golem_1_DIE 1_10: 6872611986346764208
+      Golem_1_DIE 1_11: 2991680708036296295
+      Golem_1_DIE 1_2: -562347635731738762
+      Golem_1_DIE 1_3: -2539415125040149182
+      Golem_1_DIE 1_4: 1267914349187138247
+      Golem_1_DIE 1_5: -5567067594217761576
+      Golem_1_DIE 1_6: 4345733036206294823
+      Golem_1_DIE 1_7: -6002511686810747104
+      Golem_1_DIE 1_8: 9203554475623696000
+      Golem_1_DIE 1_9: -8090124586887396226
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

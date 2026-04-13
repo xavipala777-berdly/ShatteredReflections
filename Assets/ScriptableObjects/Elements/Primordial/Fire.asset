@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66fb8ec5596f46044b21b0327c1a0ff6, type: 3}
-  m_Name: Water
+  m_Name: Fire
   m_EditorClassIdentifier: 
-  _sprite: {fileID: -1938792163, guid: 38c748cb1648fd747a62af6653faff31, type: 3}
+  _sprite: {fileID: -2082759952, guid: 38c748cb1648fd747a62af6653faff31, type: 3}
   _extraDMG: 0
   _extraCooldown: 0
-  _color: {r: 0.017577427, g: 0.3281365, b: 0.745283, a: 1}
-  _elements: 4
-  _effect: {fileID: 11400000, guid: 6c669e58aa20ff3418c17d0862e344f1, type: 2}
+  _color: {r: 1, g: 0.29094267, b: 0, a: 1}
+  _elements: 2
+  _effect: {fileID: 11400000, guid: 06e2bf905a55cee4b96ef440c95a7c23, type: 2}
+  _manaUsageMultiplier: 1.2

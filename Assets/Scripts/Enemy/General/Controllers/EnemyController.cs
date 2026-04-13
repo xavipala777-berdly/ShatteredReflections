@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SR_MXM
@@ -15,6 +16,8 @@ namespace SR_MXM
         private float health;
 
         private float speedMultiplier = 1;
+
+        private Color initialColor;
 
      
 
@@ -65,6 +68,7 @@ namespace SR_MXM
             SetupFSM();
         }
 
+
         public void ChangeSpeed(float speedMulti)
         {
             speedMultiplier = speedMulti;
@@ -75,13 +79,13 @@ namespace SR_MXM
         public void ChangeColor(Color col)
         {
          
-            spriteRenderer.color = col;
+            spriteRenderer.color += col;
 
         }
 
         public void ReturnColor()
         {
-            spriteRenderer.color = new Color(255, 255, 255);
+            spriteRenderer.color = initialColor;
         }
         public void ReturnToNormalSpeed()
         {
@@ -90,7 +94,7 @@ namespace SR_MXM
         }
         private void Start()
         {
-           
+            initialColor = spriteRenderer.color;
             jumpForce = enemy_attributes.jumpForce;
             health = enemy_attributes.health;
 
@@ -313,7 +317,7 @@ namespace SR_MXM
         {
             if (wallCheck == null || groundCheck == null)
             {
-                Debug.Log("ME PICAN LOS COCOSSS");
+                
                 return;
             }
 
@@ -330,11 +334,13 @@ namespace SR_MXM
         public void TakeDMG(int dmg)
         {
             this.health -= dmg;
+            SetAnimTrigger("hurt");
             checkIsDead();
         }
 
         public void Die()
         {
+            SetAnimTrigger("die");
             Destroy(this.gameObject);
         }
 

@@ -22,7 +22,7 @@ namespace SR_MXM
                 return;
             }
             Instance = this;
-
+            DontDestroyOnLoad(gameObject);
             //Metemos todos los elementos disponibles dentro de un diccionario
             _elementDict = new();
             foreach (Element_SO element in availableElements)
@@ -54,6 +54,7 @@ namespace SR_MXM
 
         public Element_SO FuseElements()
         {
+            if (elements[0] == null || elements[1] == null) return null;
             //Si la combinacion de los elementos esta en el diccionario devuelve el elemento mezclado
             EElement fusion = elements[0].elements;
             fusion |= elements[1].elements;
