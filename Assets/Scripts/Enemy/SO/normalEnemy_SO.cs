@@ -33,12 +33,15 @@ namespace SR_MXM
         [SerializeField] private float _groundDetectionDistance;
         public float groundDetectionDistance => _groundDetectionDistance;
 
+        [SerializeField] private float _deathAnimDelay;
+        public float deathAnimDelay => _deathAnimDelay;
 
 
 
 
 
-        
+
+
 
 
 

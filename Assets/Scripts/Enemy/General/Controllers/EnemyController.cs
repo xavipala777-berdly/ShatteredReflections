@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -17,9 +18,16 @@ namespace SR_MXM
 
         private float speedMultiplier = 1;
 
+        private bool dead = false;
+
         private Color initialColor;
 
-     
+        [SerializeField] 
+        private GameObject hitboxHijo;
+
+      
+
+
 
         private float visionRange;
         private float attackRange;
@@ -45,6 +53,7 @@ namespace SR_MXM
 
         public int facingDirection = 1;
         public bool isGrounded;
+
 
         private void Awake()
         {
@@ -75,6 +84,8 @@ namespace SR_MXM
             
  
         }
+
+
 
         public void ChangeColor(Color col)
         {
@@ -279,8 +290,11 @@ namespace SR_MXM
    
         public void Move(float speed)
         {
+            if (!dead)
+            {
+                rb.linearVelocity = new Vector2((speed * speedMultiplier) * facingDirection, rb.linearVelocity.y);
+            }
             
-            rb.linearVelocity = new Vector2((speed * speedMultiplier) * facingDirection, rb.linearVelocity.y);
 
    
         }
@@ -343,6 +357,7 @@ namespace SR_MXM
 
         public void TakeDMG(int dmg)
         {
+
             this.health -= dmg;
             SetAnimTrigger("hurt");
             checkIsDead();
@@ -350,8 +365,15 @@ namespace SR_MXM
 
         public void Die()
         {
+            dead = true;
+       
+            StopMoving();
+            ReturnColor();
             SetAnimTrigger("die");
-            Destroy(this.gameObject);
+            
+            
+            hitboxHijo.SetActive(false);
+            Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
         }
 
       
