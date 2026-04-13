@@ -157,12 +157,18 @@ namespace SR_MXM
         //facilidad pq si no el animator tendria que ser publico y cada estado acceder a él
         public void SetAnimBool(string name, bool value)
         {
-            if (_anim != null) _anim.SetBool(name, value);
+            if (_anim != null)
+            {
+                _anim.SetBool(name, value);
+            }
         }
 
         public void SetAnimTrigger(string name)
         {
-            if (_anim != null) _anim.SetTrigger(name);
+            if (_anim != null)
+            {
+                _anim.SetTrigger(name);
+            }
         }
 
    
@@ -218,6 +224,10 @@ namespace SR_MXM
 
         public bool IsObstacleAhead()
         {
+            if (this == null || wallCheck == null || groundCheck == null)
+            {
+                return false;
+            }
             Vector2 direction = Vector2.right * facingDirection;
             RaycastHit2D hit = Physics2D.Raycast(wallCheck.position, direction, wallDetectionDistance, mapLayer);
 
