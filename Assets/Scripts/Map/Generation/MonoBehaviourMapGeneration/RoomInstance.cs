@@ -27,10 +27,6 @@ namespace SR_MXM
 
         public void MakeDoors(List<DoorInfo> connectedDoors)
         {
-            
-
-
-
             foreach (RoomDoorBehaviour doorBehaviour in RoomDoorsBehaviours)
             {
                 bool doorConnected = false;

@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+namespace SR_MXM
+{
+    public class Crate : MonoBehaviour, IAttackable
+    {
+        private Rigidbody2D rigidbody;
+        private SpriteRenderer spriteRenderer;
+
+        [SerializeField] private List<Sprite> breakingSprites;
+
+        private int health;
+        [SerializeField] private int maxHealth;
+        [SerializeField] private float velocityDamageMultiplier;
+        //public Item containingItem;
+        void Awake()
+        {
+            rigidbody = GetComponent<Rigidbody2D>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
+            health = maxHealth;
+            Debug.Log($"maxHealth: {maxHealth}"); Debug.Log($"Health: {health}");
+            ChangeCrateSprite();
+        }
+
+        private void ChangeCrateSprite()
+        {
+            if (maxHealth <= 0) return;
+            float porcentaje = (float)health / maxHealth;
+            porcentaje = Math.Clamp(porcentaje, 0f, 1f);
+            float t = 1f - porcentaje;
+            int index = (int)(t * (breakingSprites.Count - 1));
+            spriteRenderer.sprite = breakingSprites[index];
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            // Cuando una caja colisione con algo, si su velocidad de caida es mayor que 5 se autoinflingirá daño
+            
+            if (collision.relativeVelocity.y > 2.5)
+            {
+                // La caja inflinge el doble de daño de su velocidad de caida si impacta contra un objeto atacable
+                if (collision.transform.TryGetComponent<IAttackable>(out IAttackable attackable)) attackable.TakeDMG((int)(collision.relativeVelocity.y * velocityDamageMultiplier));
+                // La caja recive el triple de daño de su velocidad de caida
+                this.TakeDMG((int)(collision.relativeVelocity.y * (velocityDamageMultiplier * .25f)));
+            }
+        }
+
+        public void TakeDMG(int dmg)
+        {
+            health -= dmg;
+            ChangeCrateSprite();
+            if (health < 0)
+            {
+                Die();
+            }
+        }
+
+        public void Die()
+        {
+            //TODO: Dropear el item que contiene la caja si lo contiene
+            gameObject.SetActive(false);
+        }
+
+        public void ApplyEffect(ElementEffect effect)
+        {
+            effect.Apply(this);
+        }
+    }
+}

@@ -38,6 +38,7 @@ namespace SR_MXM
 
             mapGenerator = new MapGenerator(mapInfo, seed);
             Debug.Log("Seed: " + seed);
+            ReGenMap();
         }
 
         private void InstantiateMap()
