@@ -43,7 +43,8 @@ namespace SR_MXM
         public void RecieveDMG(int dmg)
         {
             _hp -= dmg;
-            if( _hp <= 0)
+            UIPlayer.Instance.ChangeVisualMana(_hp, _baseStats.MaxHP);
+            if ( _hp <= 0)
             {
                 _hp = 0;
                 Die();
@@ -53,6 +54,7 @@ namespace SR_MXM
         public void ReduceMana(int reduction)
         {
             _mana -= reduction;
+            UIPlayer.Instance.ChangeVisualMana(_mana, _baseStats.MaxMP);
             if(_mana < 0)
             {
                 _mana = 0;

@@ -8,10 +8,10 @@ namespace SR_MXM
 {
     public class PlayerAttack : MonoBehaviour
     {
-
-
         [SerializeField] private GameObject hand;
         [SerializeField] private TypeSpell spellShapeSO;
+
+        [SerializeField] private TypeSpell shape2;//TESTING
         private Pool _poolSpells;
         private PlayerStats _playerStats;
 
@@ -48,12 +48,21 @@ namespace SR_MXM
             _changeSecondaryElement.action.started += ChangeSecondaryElement;
         }
 
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.K))
+            {
+                ChangeShape(shape2);
+            }
+        }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             _element1Index = 0;
             _element2Index = 0;
+            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element1Index].sprite, 0);
+            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element2Index].sprite, 1);
             _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);//TODO Aqui hay un problema, que si cambiamos de shape, la pool sigue usando los prefab anteriores // quizas solucionado?
             _waitForCooldown = spellShapeSO.Cooldown;
         }
@@ -74,11 +83,13 @@ namespace SR_MXM
         private void ChangePrimaryElement(InputAction.CallbackContext context)
         {
             _element1Index = (_element1Index + 1) % _unlockedElements.Count;
+            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element1Index].sprite, 0);
             Debug.Log("element primary canviata a: " + _unlockedElements[_element1Index].name);
         }
         private void ChangeSecondaryElement(InputAction.CallbackContext context)
         {
             _element2Index = (_element2Index + 1) % _unlockedElements.Count;
+            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element2Index].sprite, 1);
             Debug.Log("element secondary canviata a: " + _unlockedElements[_element2Index].name);
         }
 
