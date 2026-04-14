@@ -1,0 +1,76 @@
+using SR_MXM;
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SR_MXM
+{
+    public class UIPlayer : MonoBehaviour
+    {
+        public static UIPlayer Instance;//signleton
+
+        [SerializeField] private Image _facePJ;
+        [SerializeField] private Image _primaryElement;
+        [SerializeField] private Image _secondaryElement;
+        [SerializeField] private TextMeshProUGUI _textHP;
+        [SerializeField] private TextMeshProUGUI _textMP;
+        [SerializeField] private TextMeshProUGUI _textEF;
+        [SerializeField] private RectTransform _hpBar;
+        [SerializeField] private RectTransform _mpBar;
+        [SerializeField] private RectMask2D _hpMask;
+        [SerializeField] private RectMask2D _mpMask;
+
+        void Start()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+
+            _textHP.text = 100 + " / " + 100;//de momento asi
+            _textMP.text = 50 + " / " + 50;
+        }
+
+        public void ChangeVisualElementalFragments(int actualQuantity)
+        {
+            _textEF.text = actualQuantity + "";
+        }
+
+        public void ChangeVisualMana(float mana, float maxMana)
+        {
+            float width = mana * (_mpBar.rect.width - _mpMask.padding.x ) / maxMana;
+            float newMask = (_mpBar.rect.width - _mpMask.padding.x - _mpMask.padding.z) + _mpMask.padding.z - width;
+            Vector4 padding = _mpMask.padding;
+            padding.z = newMask;
+            _mpMask.padding = padding;
+            _textMP.text = mana + " / " + maxMana;
+        }
+
+        public void ChangeVisualHealth(int hp, int maxHealth)
+        {
+            float width = hp * (_hpBar.rect.width - _hpMask.padding.x) / maxHealth;
+            float newMask = (_hpBar.rect.width - _hpMask.padding.x - _hpMask.padding.z) + _hpMask.padding.z - width;
+            Vector4 padding = _hpMask.padding;
+            padding.z = newMask;
+            _hpMask.padding = padding;
+            _textHP.text = hp + " / " + maxHealth;
+        }
+        public void ChangeElementSprite(Sprite el, int elIndex)
+        {
+            if (elIndex == 0)
+            {
+                _primaryElement.sprite = el;
+            }
+            else
+            {
+                _secondaryElement.sprite = el;
+            }
+
+        }
+
+    }
+}
