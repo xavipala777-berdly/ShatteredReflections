@@ -61,6 +61,7 @@ namespace SR_MXM
         private bool isGrounded;
 
         
+
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -411,5 +412,11 @@ namespace SR_MXM
 
         
     }
+    public enum ratatopo
+        {
+            OLA,
+            CACA,
+            CUKI
+        }
 }
    
