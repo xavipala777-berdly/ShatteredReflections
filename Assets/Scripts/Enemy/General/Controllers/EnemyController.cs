@@ -60,7 +60,7 @@ namespace SR_MXM
         private int facingDirection = 1;
         private bool isGrounded;
 
-
+        
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
