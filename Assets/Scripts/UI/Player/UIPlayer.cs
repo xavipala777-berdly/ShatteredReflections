@@ -21,7 +21,7 @@ namespace SR_MXM
         [SerializeField] private RectMask2D _hpMask;
         [SerializeField] private RectMask2D _mpMask;
 
-        void Start()
+        private void Awake()
         {
             if (Instance != null && Instance != this)
             {
@@ -30,6 +30,10 @@ namespace SR_MXM
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+        }
+
+        void Start()
+        {
 
             _textHP.text = 100 + " / " + 100;//de momento asi
             _textMP.text = 50 + " / " + 50;
