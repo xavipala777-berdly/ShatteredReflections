@@ -8,6 +8,7 @@ namespace SR_MXM
 
         private normalEnemy_SO _enemy_attributes;
 
+
         public ChaseState(EnemyController enemy, normalEnemy_SO enemy_attributes)
         {
             _enemy = enemy;
@@ -34,7 +35,7 @@ namespace SR_MXM
            // bool hayAgujero = (_enemy.IsGroundAhead() == false);
             bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
 
-            if ((hayObstaculo) && _enemy.isGrounded == true)
+            if ((hayObstaculo) && _enemy.getGrounded() == true)
             {
                 _enemy.Jump();
             }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -6,7 +6,7 @@ namespace SR_MXM
 {
     public class EnemyController : MonoBehaviour, IAttackable
     {
-        ///////////////// HAY QUE HACER QUE EL PLAYER NO HAYA QUE PASARLO POR REFERENCIA.
+        
 
         [SerializeField]
         private normalEnemy_SO enemy_attributes;
@@ -36,23 +36,29 @@ namespace SR_MXM
 
         private SpriteRenderer spriteRenderer;
 
-       
-        public LayerMask mapLayer;
-        public LayerMask visionLayer;
+        [SerializeField]
+        private LayerMask mapLayer;
 
-     
-        public Transform player;
-        public Transform groundCheck;
+        [SerializeField]
+        private LayerMask visionLayer;
+
+
+        private Transform player;
+
+        [SerializeField]
+        private Transform groundCheck;
+
+       
         public Transform wallCheck;
 
 
-        public Rigidbody2D rb { get; private set; }
+        private Rigidbody2D rb;
         private FiniteStateMachine _fsm;
 
         private Animator _anim;
 
-        public int facingDirection = 1;
-        public bool isGrounded;
+        private int facingDirection = 1;
+        private bool isGrounded;
 
 
         private void Awake()
@@ -77,6 +83,15 @@ namespace SR_MXM
             SetupFSM();
         }
 
+        public int getFacing()
+        {
+            return facingDirection;
+        }
+
+        public bool getGrounded()
+        {
+            return isGrounded;
+        }
 
         public void ChangeSpeed(float speedMulti)
         {
@@ -103,6 +118,12 @@ namespace SR_MXM
             speedMultiplier = 1;
    
         }
+
+        public void SetPlayer(Transform t)
+        {
+            player = t;
+        }
+
         private void Start()
         {
             initialColor = spriteRenderer.color;
@@ -165,7 +186,7 @@ namespace SR_MXM
         }
 
 
-        //facilidad pq si no el animator tendria que ser publico y cada estado acceder a �l
+        //facilidad pq si no el animator tendria que ser publico y cada estado acceder a él
         public void SetAnimBool(string name, bool value)
         {
             if (_anim != null)
@@ -182,56 +203,56 @@ namespace SR_MXM
             }
         }
 
-   
+
         public bool CanSeePlayer()
         {
-            if (player == null) return false;
-
-
-            float distToPlayer = Vector2.Distance(transform.position, player.position);
-
-            
-
-            if (distToPlayer <= visionRange)
-            {
-
-                bool estaDelante = false;
-                if (facingDirection == 1 && player.position.x > transform.position.x) estaDelante = true;
-                if (facingDirection == -1 && player.position.x < transform.position.x) estaDelante = true;
-
-                if (estaDelante)
-                {
-
-                    Vector2 directionToPlayer = (player.position - transform.position).normalized;
-
-
-                    RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToPlayer, visionRange, visionLayer);
-
-                    if(hit.collider.TryGetComponent<PlayerMovement>(out PlayerMovement playerfound))
-                    {
-                        return true;
-                    }
-
-                    
-                }
-            }
-            return false;
-        }
-
-        // Auxiliar para ver si ya no puede verte
-        public bool CannotSeePlayer()
-        {
-            bool veAlJugador = CanSeePlayer();
-
-            if (veAlJugador == true)
-            {
-                return false;
-            }
-            else
+           
+            if (player != null)
             {
                 return true;
             }
+
+            // 2. Trazamos un círculo invisible del tamaño de la visión. 
+            // Esto se ejecuta cada frame mientras esté en el estado de Patrulla.
+            Collider2D col = Physics2D.OverlapCircle(transform.position, visionRange, visionLayer);
+
+       
+            if (col != null && col.TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
+            {
+                float playerX = col.transform.position.x;
+                float enemyX = transform.position.x;
+
+            
+                bool estaDelante = (facingDirection == 1 && playerX > enemyX) ||
+                                   (facingDirection == -1 && playerX < enemyX);
+
+                if (estaDelante)
+                {
+                    player = col.transform; 
+                    return true;
+                }
+            }
+
+            return false;
         }
+
+        public void ClearPlayer()
+        {
+            player = null;
+        }
+
+        // Auxiliar para ver si ya no puede verte
+       /* public bool CannotSeePlayer()
+        {
+            if (player == null)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }*/
 
         public bool IsObstacleAhead()
         {
@@ -270,14 +291,8 @@ namespace SR_MXM
 
         public bool IsInAttackRange()
         {
-            if (player == null)
-            {
-                return false;
-            }
-
-            float distance = Vector2.Distance(transform.position, player.position);
-
-            if (distance <= attackRange)
+          
+            if ((Physics2D.OverlapCircle(transform.position, attackRange, visionLayer)) != null)
             {
                 return true;
             }
@@ -285,9 +300,11 @@ namespace SR_MXM
             {
                 return false;
             }
+
+               
         }
 
-   
+
         public void Move(float speed)
         {
             if (!dead)
@@ -351,8 +368,8 @@ namespace SR_MXM
             Gizmos.color = Color.blue;
             Gizmos.DrawRay(groundCheck.position, Vector2.down * groundDetectionDistance);
 
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, visionRange);
+          //  Gizmos.color = Color.yellow;
+           // Gizmos.DrawWireSphere(transform.position, visionRange);
         }
 
         public void TakeDMG(int dmg)
