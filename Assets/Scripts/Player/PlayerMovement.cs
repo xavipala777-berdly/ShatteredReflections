@@ -8,6 +8,8 @@ namespace SR_MXM
 {
     public class PlayerMovement : MonoBehaviour
     {
+        public ParticleSystem movementParticles;
+
         private Rigidbody2D _rb;
         private RaycastHit2D _rayGroundLeft;
         private RaycastHit2D _rayGroundMid;
@@ -26,12 +28,13 @@ namespace SR_MXM
 
         private float _spdY;//SpeedY, la abreviacion es mas rara de lo que pensaba
 
+        private bool _lookingRight = true;
 
         [Header("Values")]
         public float _speed = 4f;
         public float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
-        public float _gravity = 9.8f;
+        public float _gravity = 20f;//La real es 9.8
         [SerializeField] float correctionAmount = 0.2f;
         [SerializeField] private float jumpCancelRate = 0.5f;
         [SerializeField] private float coyoteTime = 0.13f;
@@ -47,6 +50,11 @@ namespace SR_MXM
             jump.action.canceled += JumpStop;
         }
 
+        void GenerateMovementParticle()
+        {
+            movementParticles.Play();
+        }
+
         private void Jump(InputAction.CallbackContext context)
         {
             //Sin esto el coyote time tambien se aplicaria a el salto normal (se podria hacer doble jump o más)
@@ -59,6 +67,7 @@ namespace SR_MXM
                 _alreadyJumped = true;
                 Debug.Log(_jumpPower);
                 _spdY = _jumpPower;
+                GenerateMovementParticle();
             }
             else
             {
@@ -67,6 +76,7 @@ namespace SR_MXM
                     Debug.Log("Coyote");
                     _alreadyJumped = true;
                     _spdY = _jumpPower;
+                    GenerateMovementParticle();
                 }
                 else
                 {
@@ -98,15 +108,27 @@ namespace SR_MXM
         {
             float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
 
-            if (_spdY < 0 && _spdY > -50)
+            if (inputX < 0 && _lookingRight)
             {
-                _spdY -= 2.5f * _gravity * Time.fixedDeltaTime;
+                Flip();
+            }
+            else if(inputX > 0 && !_lookingRight)
+            {
+                Flip();
+            }
+            float currentGravity = _gravity;
+
+            if (_spdY < 8)
+            {
+                currentGravity *= 2.5f;
             }
             else
             {
-                _spdY -= _gravity * Time.fixedDeltaTime;
+                currentGravity *= 1.0f;
             }
 
+            //aplicamos la gravedad calculada
+            _spdY -= currentGravity * Time.fixedDeltaTime;
             Vector2 move = new Vector2(inputX * _speed, _spdY); //movimiento a aplicar 
             Vector2 nextPos = _rb.position + move * Time.fixedDeltaTime;//Esta es la siguiente posicion en la que estara el player
 
@@ -229,10 +251,12 @@ namespace SR_MXM
                 if (cancelBeforeJump)
                 {
                     _spdY = _jumpPower * jumpCancelRate;
+                    GenerateMovementParticle();
                 }
                 else
                 {
                     _spdY = _jumpPower;
+                    GenerateMovementParticle();
                 }
 
                 jumpBuffer = false;
@@ -321,6 +345,15 @@ namespace SR_MXM
         bool IsGrounded()
         {
             return _rayGroundLeft || _rayGroundMid || _rayGroundRight;
+        }
+
+        private void Flip()
+        {
+            _lookingRight = !_lookingRight;
+            transform.eulerAngles = new Vector3(0, transform.eulerAngles.y + 180, 0);
+            if (IsGrounded()) {
+                movementParticles.Play();
+            }
         }
 
         private void OnDestroy()

@@ -15,8 +15,8 @@ namespace SR_MXM
         [SerializeField] private float _speed;
         public float Speed => _speed;
 
-        [SerializeField] private int _damage;
-        public int Damage => _damage;
+        [SerializeField] private float _damage;
+        public float Damage => _damage;
 
         [SerializeField] private float _cooldown;//En segons
         public float Cooldown => _cooldown;

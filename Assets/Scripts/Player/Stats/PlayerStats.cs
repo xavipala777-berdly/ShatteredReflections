@@ -16,6 +16,8 @@ namespace SR_MXM
         public float _mana;
         private PlayerMovement playerMovement;
 
+        [SerializeField] private Shake shakeCam;
+
         private void Awake()
         {
             playerMovement = GetComponent<PlayerMovement>();
@@ -42,8 +44,10 @@ namespace SR_MXM
 
         public void RecieveDMG(int dmg)
         {
-            _hp -= (dmg - stats.Defense);
-            UIPlayer.Instance.ChangeVisualMana(_hp, _baseStats.MaxHP);
+            shakeCam.ScreenShake(Random.insideUnitSphere.normalized);
+            _hp -= Mathf.RoundToInt((dmg * dmg) / (stats.Defense + dmg));
+            UIPlayer.Instance.ChangeVisualHealth(_hp, _baseStats.MaxHP);
+            //def/def/100
             if ( _hp <= 0)
             {
                 _hp = 0;

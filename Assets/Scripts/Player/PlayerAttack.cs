@@ -68,7 +68,7 @@ namespace SR_MXM
             
             UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element1Index].sprite, 0);
             UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element2Index].sprite, 1);
-            _poolSpells = new Pool(spellShapeSO.Prefab, 10, expandable: true);
+            _poolSpells = new Pool(spellShapeSO.Prefab, 15, expandable: true);
             _waitForCooldown = spellShapeSO.Cooldown;
             _manaRecoverySpeed = 0.2f;
             _manaRecoveryCoroutine = null;
@@ -105,22 +105,12 @@ namespace SR_MXM
         {
             firstWasPressed = true;
             SpellElements.Instance.AddFirstElement(_unlockedElements[_element1Index]);
-            if(_manaRecoveryCoroutine != null)
-            {
-                StopCoroutine(_manaRecoveryCoroutine);
-                _manaRecoveryCoroutine = null;
-            }
         }
 
         private void AddSecond(InputAction.CallbackContext context)
         {
             secondWasPressed = true;
             SpellElements.Instance.AddSecondElement(_unlockedElements[_element2Index]);
-            if (_manaRecoveryCoroutine != null)
-            {
-                StopCoroutine(_manaRecoveryCoroutine);
-                _manaRecoveryCoroutine = null;
-            }
         }
 
         private void ReleaseFirst(InputAction.CallbackContext context)
@@ -176,6 +166,7 @@ namespace SR_MXM
             }
 
             ClearSpellElements();
+            if (_manaRecoveryCoroutine != null) StopCoroutine(_manaRecoveryCoroutine);
             _manaRecoveryCoroutine = StartCoroutine(ManaRecovery());
         }
 
@@ -190,11 +181,12 @@ namespace SR_MXM
         public IEnumerator ManaRecovery()
         {
             yield return new WaitForSeconds(2);
-            while (_playerStats._mana <= _playerStats.stats.MaxMp)
+            while (_playerStats._mana < _playerStats.stats.MaxMp)
             {
                 yield return new WaitForSeconds(_manaRecoverySpeed);
                 _playerStats.RecoverMana(1);
             }
+            _manaRecoveryCoroutine = null;
         }
 
         private void ClearSpellElements()

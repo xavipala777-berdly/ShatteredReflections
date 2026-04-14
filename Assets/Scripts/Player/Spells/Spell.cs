@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +15,7 @@ namespace SR_MXM
 
         private SpriteRenderer _spriteRenderer;
         private Rigidbody2D _body;
-        private int _dmg;
+        private float _dmg;
         private float _speed;
         private IPoolable _pool;
         private SpellShape _shape;
@@ -23,16 +24,22 @@ namespace SR_MXM
         private float _lifeTime;
         private bool _isReturned =true;
         private Coroutine _autoReturnRoutine;
+        private Animator _animator;
+        private Sprite _initialSprite;
+        private Collider2D _collider;
 
         void Awake()
         {
             _spriteRenderer = GetComponent<SpriteRenderer>();
             _body = GetComponent<Rigidbody2D>();
+            _animator = GetComponent<Animator>();
+            _initialSprite = _spriteRenderer.sprite;
+            _collider = GetComponent<Collider2D>();
         }
 
         public void Init(TypeSpell ts, PlayerStats ps)
         {
-            _dmg = ts.Damage + ps.stats.Attack;
+            _dmg = ts.Damage * (ps.stats.Attack / 10f);
             _speed = ts.Speed;
             _shape = ts.SpellShape;
             _manaCost = 0;
@@ -67,6 +74,7 @@ namespace SR_MXM
                     
                     break;
                 case SpellShape.Heavy:
+                    _animator.ResetTrigger("Explosion");
                     transform.position = handPos;
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
                     break;
@@ -105,7 +113,7 @@ namespace SR_MXM
                     //Hacer daño si es enemigo
                     if (collision.gameObject.TryGetComponent<IAttackable>(out IAttackable attackable))
                     {
-                        attackable.TakeDMG(_dmg);
+                        attackable.TakeDMG((int)_dmg);
                         for (int i = 0; i < _elements.Count; i++)
                         {
                             for (int j = 0; j < _elements[i].effect.Effects.Count; j++)
@@ -114,16 +122,25 @@ namespace SR_MXM
                             }
                         }
                     }
-                    //Aplicar efectos
+                    _isReturned = true;
+                    if (_autoReturnRoutine != null)
+                    {
+                        StopCoroutine(_autoReturnRoutine);
+                        _autoReturnRoutine = null;
+                    }
+                    _pool.Return(this);
+                    
                     break;
                 case SpellShape.Heavy:
+                    _animator.SetTrigger("Explosion");
+
                     Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 3f);//El rango molaria añadirlo al SO
 
                     for (int i = 0; i < attackables.Length; i++)
                     {
                         if (attackables[i].gameObject.TryGetComponent<IAttackable>(out IAttackable attack))
                         {
-                            attack.TakeDMG(_dmg);
+                            attack.TakeDMG((int)_dmg);
                             for (int z = 0; z < _elements.Count; z++)
                             {
                                 for (int j = 0; j < _elements[z].effect.Effects.Count; j++)
@@ -133,22 +150,36 @@ namespace SR_MXM
                             }
                         }
                     }
-
+                    StartCoroutine(WaitUntilAnimated());
                     break;
             }
 
+
+        }
+
+        public void SetPoolReference(IPoolable pool)
+        {
+            _pool = pool;
+        }
+
+        public IEnumerator WaitUntilAnimated()
+        {
+            _body.bodyType = RigidbodyType2D.Kinematic;//lo frenamos
+            
+            _body.linearVelocity = new Vector2(0,0);//lo frenamos
+
+            _collider.enabled = false;
+            yield return new WaitForSeconds(0.67f);
             _isReturned = true;
             if (_autoReturnRoutine != null)
             {
                 StopCoroutine(_autoReturnRoutine);
                 _autoReturnRoutine = null;
             }
+            _body.bodyType = RigidbodyType2D.Dynamic;
+            _spriteRenderer.sprite = _initialSprite;
+            _collider.enabled = true;
             _pool.Return(this);
-        }
-
-        public void SetPoolReference(IPoolable pool)
-        {
-            _pool = pool;
         }
 
         public void HandleAutoReturn()
