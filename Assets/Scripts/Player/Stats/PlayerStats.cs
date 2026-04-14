@@ -42,6 +42,8 @@ namespace SR_MXM
 
         public void RecieveDMG(int dmg)
         {
+
+            Debug.Log("POLNO PORQUE ME QUITAS " + dmg + "SI YO TENGO " + _hp);
             _hp -= (dmg - stats.Defense);
             UIPlayer.Instance.ChangeVisualMana(_hp, _baseStats.MaxHP);
             if ( _hp <= 0)

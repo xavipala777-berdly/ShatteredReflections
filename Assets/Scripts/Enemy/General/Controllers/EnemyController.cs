@@ -25,6 +25,13 @@ namespace SR_MXM
         [SerializeField] 
         private GameObject hitboxHijo;
 
+        private Collider2D hurtbox;
+
+        [SerializeField]
+        private EnemyType enemyType;
+
+        [SerializeField]
+        private GameObject evilProjectilePrefab;
       
 
 
@@ -60,6 +67,8 @@ namespace SR_MXM
         private int facingDirection = 1;
         private bool isGrounded;
 
+        private Pool _projectilePool;
+
         
 
         private void Awake()
@@ -67,6 +76,7 @@ namespace SR_MXM
             spriteRenderer = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
             _anim = GetComponent<Animator>();
+            hurtbox = GetComponent<Collider2D>();
 
             if (player == null)
             {
@@ -78,7 +88,7 @@ namespace SR_MXM
             }
 
 
-
+            _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true);
             
 
             SetupFSM();
@@ -108,6 +118,11 @@ namespace SR_MXM
          
             spriteRenderer.color += col;
 
+        }
+
+        public Transform GetPlayerTransform()
+        {
+            return player;
         }
 
         public void ReturnColor()
@@ -143,24 +158,29 @@ namespace SR_MXM
 
             PatrolState patrol = new PatrolState(this, enemy_attributes);
             ChaseState chase = new ChaseState(this, enemy_attributes);
-            AttackState attack = new AttackState(this, 1f, enemy_attributes);
 
-
-            _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
-
-            _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
-            // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
-
-            _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
-
-            /*if (enemyType == EnemyType.Cabreado)
+            if (enemyType != EnemyType.EVILMAGE)
             {
                 AttackState attack = new AttackState(this, 1f, enemy_attributes);
-                _fsm.AddTransitionWithCondition(attack, Ataque1, attack.IsFinished);
-                _fsm.AddTransitionWithCondition(Ataque1, attack, attack.IsFinished);
+                _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
+                _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
+            }
+            
+
+            _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
+            _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
 
 
-            }*/
+            if (enemyType == EnemyType.EVILMAGE)
+            {
+                AttackShootState attackShoot = new AttackShootState(this, 1f, enemy_attributes, this.transform, player, _projectilePool);
+
+        
+                _fsm.AddTransitionWithCondition(chase, attackShoot, IsInAttackRange);
+
+              
+                _fsm.AddTransitionWithCondition(attackShoot, chase, () => !IsInAttackRange());
+            }
 
             _fsm.SetState(patrol);
         }
@@ -243,7 +263,7 @@ namespace SR_MXM
         }
 
         // Auxiliar para ver si ya no puede verte
-       /* public bool CannotSeePlayer()
+        public bool CannotSeePlayer()
         {
             if (player == null)
             {
@@ -253,7 +273,7 @@ namespace SR_MXM
             {
                 return false;
             }
-        }*/
+        }
 
         public bool IsObstacleAhead()
         {
@@ -319,7 +339,7 @@ namespace SR_MXM
 
         public void StopMoving()
         {
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(0, 0);
         }
 
         public void Jump()
@@ -386,6 +406,7 @@ namespace SR_MXM
             dead = true;
        
             StopMoving();
+            hurtbox.enabled = false;
             ReturnColor();
             SetAnimTrigger("die");
             
@@ -412,11 +433,11 @@ namespace SR_MXM
 
         
     }
-    public enum ratatopo
+    public enum EnemyType
         {
-            OLA,
-            CACA,
-            CUKI
+            DAVID,
+            CAVEBENT,
+            EVILMAGE
         }
 }
    
