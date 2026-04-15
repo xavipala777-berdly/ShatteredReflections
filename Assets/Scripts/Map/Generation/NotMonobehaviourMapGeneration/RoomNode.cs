@@ -10,12 +10,16 @@ namespace SR_MXM
         public Vector2Int GridPos;
         public Difficulty Difficulty;
         public SO_RoomInfo RoomInfo;
-        public List<DoorInfo> ConectedDoors;
-
-        public RoomNode()
-        {
-            ConectedDoors = new();
-        }
-
+        public bool hasCheckpoint = false;
+        public bool isLastInBranch = false;
+        public List<DoorInfo> ConectedDoors = new();
+        public List<Pinpan> EnemiesInRoom = new();
+        public List<Pinpan> CratesInRoom = new();
+        public List<Pinpan> CandlesInRoom = new();
+    }
+    public struct Pinpan
+    {
+        public int index;
+        public GameObject prefab;
     }
 }

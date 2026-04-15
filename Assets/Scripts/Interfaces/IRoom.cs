@@ -7,9 +7,12 @@ namespace SR_MXM {
     {
         public Vector2Int GetGridPosition();
         public Vector2 GetWorldPosition();
-        public List<DoorInfo> GetAllDoors();
-        public List<DoorInfo> GetConectedDoors();
-        public List<DoorInfo> GetAvailableDoors();
+        public List<RoomDoorBehaviour> GetAllDoorBehaviours();
+        public List<RoomTrapBehaviour> GetAllTrapBehaviour();
+        public List<Transform> GetAllEnemySpawnpoints();
+        //public List<Transform> GetAllEnemySpawnpoints();
+        
+
 
     }
 }
