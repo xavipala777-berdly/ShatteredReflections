@@ -42,7 +42,7 @@ namespace SR_MXM
             {
                 // La caja inflinge el doble de daño de su velocidad de caida si impacta contra un objeto atacable
                 if (collision.transform.TryGetComponent<IAttackable>(out IAttackable attackable)) attackable.TakeDMG((int)(collision.relativeVelocity.y * velocityDamageMultiplier));
-                if (collision.transform.TryGetComponent<PlayerStats>(out PlayerStats player)) player.RecieveDMG((int)(collision.relativeVelocity.y * velocityDamageMultiplier));
+                if (collision.transform.TryGetComponent<PlayerStats>(out PlayerStats player)) player.RecieveDMG((int)(collision.relativeVelocity.y * velocityDamageMultiplier), 0, transform);
                 // La caja recive el triple de daño de su velocidad de caida
                 this.TakeDMG((int)(collision.relativeVelocity.y * (velocityDamageMultiplier * .25f)));
             }
