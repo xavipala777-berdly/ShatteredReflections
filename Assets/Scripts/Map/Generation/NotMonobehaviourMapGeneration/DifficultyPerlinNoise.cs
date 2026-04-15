@@ -11,7 +11,7 @@ namespace SR_MXM
 
         public bool isVerbose;
 
-        private float scale = 1.0f;
+        private float scale = 7f;
 
         private float[,] perlinDiff;
 
@@ -36,10 +36,12 @@ namespace SR_MXM
 
         public Difficulty CalculateDifficulty(int x, int y)
         {
+            Debug.Log("X:" + x + " Y:" + y);
             float xCoord = (seedX + x) / rows * scale;
             float yCoord = (seedY + y) / cols * scale;
             float noise = Mathf.PerlinNoise(xCoord, yCoord);
             perlinDiff[y, x] = noise;
+            Debug.Log(noise);
             return ChooseType(noise);
         }
 

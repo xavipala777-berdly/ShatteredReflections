@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SR_MXM
@@ -18,6 +20,7 @@ namespace SR_MXM
 
         // Numero de salas actualmente colocadas en el mapa, necesario para saber cuando colocar la sala de fin y para limitar el numero de salas colocadas al numero deseado
         public int CurrentRooms { get; private set; }
+        public int CurrentDirectRooms { get; private set; }
 
         // Numero de salas hostiles colocadas seguidas, necesario para limitar el numero de salas hostiles seguidas y asi evitar mapas con muchas salas hostiles seguidas que pueden ser muy dificiles
         private int ActualHostileRoomsStreak;
@@ -26,8 +29,8 @@ namespace SR_MXM
         private System.Random rng;
 
         private int maxRoomPlaceTrys = 10;
-        private int recursionDepth = 0;
-        private int maxRecursionDepth = 200;
+        //private int recursionDepth = 0;
+        //private int maxRecursionDepth = 200;
 
         public MapGenerator(SO_MapInfo mapInfo, int seed)
         {
@@ -83,10 +86,12 @@ namespace SR_MXM
 
         private void PlaceNormalRooms(RoomNode startRoomNode)
         {
+            //ResetStats();
             DoorInfo startDoor = startRoomNode.ConectedDoors[0];
             Vector2Int startDoorWorldPos = startRoomNode.GridPos + startDoor.position;
             PlaceRoom(startRoomNode, startDoor);
             //PlaceRoom(startDoorWorldPos, startDoor.direction);
+            //LogStats();
         }
 
         // Método recursivo que intenta colocar una sala conectada a la sala anterior
@@ -102,12 +107,12 @@ namespace SR_MXM
 
 
             // TODO: Solucionar Bug Salas Aisladas
-            recursionDepth++;
+            /*recursionDepth++;
             if (recursionDepth > maxRecursionDepth)
             {
                 recursionDepth--;
                 return false;
-            }
+            }*/
 
             bool placingEndRoom = CurrentRooms >= mapInfo.Rooms;
 
@@ -127,10 +132,10 @@ namespace SR_MXM
             // Booleano que indica si he podido co0locar la sala que he querido poner
             bool canPlace = true;
 
-            Difficulty difficulty = difficultyPerlinNoise.CalculateDifficulty(
+            /*Difficulty difficulty = difficultyPerlinNoise.CalculateDifficulty(
                 previousPosition.x,
                 previousPosition.y
-            );
+            );*/
 
             // Numero de intentos de colocación de sala (1 por sala)
             int trys = 0;
@@ -153,18 +158,8 @@ namespace SR_MXM
                     }
                     else
                     {
-                        switch (difficulty)
-                        {
-                            case Difficulty.CHEST:
-                                nextRoomInfo = SeededRandomChestRoom();
-                                break;
-                            case Difficulty.CHECKPOINT:
-                                nextRoomInfo = SeededRandomCheckpointRoom();
-                                break;
-                            default:
-                                nextRoomInfo = SeededRandomNormalRoom();
-                                break;
-                        }
+                        //TODO: Meter cosa chackpoint
+                        nextRoomInfo = SeededRandomNormalRoom();
                     }
 
                     // Compruebo que puertas de esa sala pueden conectarse a la dirección desde la que vengo
@@ -178,7 +173,7 @@ namespace SR_MXM
                 } while (conectableDoors.Count == 0 && !placingEndRoom);
                 if (conectableDoors.Count == 0 && placingEndRoom)
                 {
-                    recursionDepth--;
+                    //recursionDepth--;
                     return false;
                 }
                 // Elijo aleatoriamente una de las puertas conectables
@@ -225,7 +220,7 @@ namespace SR_MXM
             // Si no se ha podido colocar ninguna sala se retorna false
             if (!canPlace)
             {
-                recursionDepth--;
+                //recursionDepth--;
                 return false;
             }
 
@@ -233,11 +228,15 @@ namespace SR_MXM
             RoomNode newRoomNode = new RoomNode
             {
                 GridPos = comprovationOrigin,
-                Difficulty = difficulty,
+                //Difficulty = difficulty,
                 RoomInfo = nextRoomInfo
             };
+            //AddDifficumties(difficulty);
             newRoomNode.ConectedDoors.Add(doorToConect);
             previousNode.ConectedDoors.Add(comingDoor);
+            //Script del prefab de la sala que se va a colocar para acceder a los puntos de spawn de enemigos, cofres, etc y colocar dichos objetos en la sala
+            PopulateSpawnsForRoom(newRoomNode);
+
 
             // Colocamos la sala en el mapa actualizando la matriz con la referencia a la sala en las posiciones que ocupa dicha sala
             for (int x = comprovationOrigin.x; x < nextRoomInfo.grid.width + comprovationOrigin.x; x++)
@@ -252,11 +251,11 @@ namespace SR_MXM
             }
 
             CurrentRooms++;
-
+            int roomNum = CurrentRooms;
             // Si la sala que se ha colocado es la sala de fin se retorna true para indicar que se ha acabado la generación del mapa
             if (placingEndRoom)
             {
-                recursionDepth--;
+                //recursionDepth--;
                 return true;
             }
             // ====================================================================
@@ -295,34 +294,98 @@ namespace SR_MXM
             // Si una sala retorna true significa que la recursividad se acabará porque ya esta todo colocado
             if (placed)
             {
-                recursionDepth--;
-                return true;
+                CurrentDirectRooms++;
+                if (CurrentDirectRooms > mapInfo.roomsBetweenChechpoints)
+                {
+                    newRoomNode.hasCheckpoint = true;
+                    CurrentDirectRooms = 0;
+                }
             }
             else
             {
-                recursionDepth--;
-                return false;
+                if (roomNum == CurrentRooms)
+                {
+                    newRoomNode.isLastInBranch = true;
+                }
             }
+            return placed;
+        }
+
+        private void PopulateSpawnsForRoom(RoomNode newRoomNode)
+        {
+            RoomInstance roomInstance = newRoomNode.RoomInfo.roomPrefab.GetComponent<RoomInstance>();
+
+            int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
+            if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
+            for (int i = 0; i < quantityOfEnemies; i++)
+            {
+                Pinpan EnemieSpawn = new Pinpan()
+                {
+                    index = SeededRandomIndex(roomInstance.EnemiesSpawnpoints),
+                    prefab = mapInfo.PossibleEnemiesPrefabs[SeededRandomIndex(mapInfo.PossibleEnemiesPrefabs)].gameObject
+                };
+                if (newRoomNode.EnemiesInRoom.Where(es => es.index == EnemieSpawn.index).Count() == 0)
+                {
+                    newRoomNode.EnemiesInRoom.Add(EnemieSpawn);
+                }
+                else
+                {
+                    i--;
+                }
+            }
+
+            int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints);
+            for (int i = 0; i < quantityOfCrates; i++)
+            {
+                Pinpan crateSpawn = new Pinpan()
+                {
+                    index = SeededRandomIndex(roomInstance.CratesSpawnpoints),
+                    prefab = mapInfo.PossibleCratesStructurePrefabs[SeededRandomIndex(mapInfo.PossibleCratesStructurePrefabs)].gameObject
+                };
+                if (newRoomNode.EnemiesInRoom.Where(es => es.index == crateSpawn.index).Count() == 0)
+                {
+                    newRoomNode.EnemiesInRoom.Add(crateSpawn);
+                }
+                else
+                {
+                    i--;
+                }
+            }
+
+            int quantityOfCandles = SeededRandomIndex(roomInstance.CandlesSpawnpoints);
+            for (int i = 0; i < quantityOfCandles; i++)
+            {
+                Pinpan candleSpawn = new Pinpan()
+                {
+                    index = SeededRandomIndex(roomInstance.CandlesSpawnpoints),
+                    prefab = mapInfo.PossibleCandlesPrefabs[SeededRandomIndex(mapInfo.PossibleCandlesPrefabs)].gameObject
+                };
+                if (newRoomNode.EnemiesInRoom.Where(es => es.index == candleSpawn.index).Count() == 0)
+                {
+                    newRoomNode.EnemiesInRoom.Add(candleSpawn);
+                }
+                else
+                {
+                    i--;
+                }
+            }
+
         }
 
         private SO_RoomInfo SeededRandomNormalRoom()
         {
             return mapInfo.PossibleNormalRooms[rng.Next(0, mapInfo.PossibleNormalRooms.Length)];
         }
-        private SO_RoomInfo SeededRandomCheckpointRoom()
-        {
-            return mapInfo.PossibleChechpointRooms[rng.Next(0, mapInfo.PossibleChechpointRooms.Length)];
-        }
-        private SO_RoomInfo SeededRandomChestRoom()
-        {
-            return mapInfo.PossibleChestRooms[rng.Next(0, mapInfo.PossibleChestRooms.Length)];
-        }
         private DoorInfo RandDoor(List<DoorInfo> doors)
         {
             if (doors.Count == 0) return null;
             return doors[rng.Next(0, doors.Count)];
         }
-
+        private int SeededRandomIndex<T>(IList<T> list)
+        {
+            if (list.Count == 0) return -1; 
+            return rng.Next(0, list.Count);
+        }
         private bool IsInsideMap(int x, int y)
         {
             return (x >= 0 && y >= 0 && x < MapMatrix.GetLength(0) && y < MapMatrix.GetLength(1));
