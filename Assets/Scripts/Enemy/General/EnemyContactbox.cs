@@ -12,7 +12,7 @@ namespace SR_MXM{
 
             if (other.gameObject.TryGetComponent<PlayerStats>(out PlayerStats player))
             {
-                player.RecieveDMG(5);
+                player.RecieveDMG(5, 15, this.transform);
                 Debug.Log("TOMA MANGO");
             }
 

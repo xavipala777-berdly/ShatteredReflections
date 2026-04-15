@@ -51,13 +51,10 @@ namespace SR_MXM
         {
             if (collision.gameObject.TryGetComponent<PlayerStats>(out PlayerStats player))
             {
-                player.RecieveDMG(_dmg);
-                Debug.Log("PORQUEEEE");
+                player.RecieveDMG(_dmg, 7, this.transform);
+            
             }
-            else
-            {
-                Debug.Log("PORQUE TE TATUATIS");
-            }
+            
 
                 _isReturned = true;
             if (_autoReturnRoutine != null)

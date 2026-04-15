@@ -47,6 +47,9 @@ namespace SR_MXM
         private LayerMask mapLayer;
 
         [SerializeField]
+        private LayerMask detectionLayer;
+
+        [SerializeField]
         private LayerMask visionLayer;
 
 
@@ -87,8 +90,11 @@ namespace SR_MXM
                 }
             }
 
-
-            _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true);
+            if (enemyType == EnemyType.EVILMAGE)
+            {
+                _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true);
+            }
+            
             
 
             SetupFSM();
@@ -102,6 +108,11 @@ namespace SR_MXM
         public bool getGrounded()
         {
             return isGrounded;
+        }
+
+        public float getSightRange()
+        {
+            return enemy_attributes.visionRange;
         }
 
         public void ChangeSpeed(float speedMulti)
@@ -168,7 +179,7 @@ namespace SR_MXM
             
 
             _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
-            _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
+           // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
 
 
             if (enemyType == EnemyType.EVILMAGE)
@@ -227,53 +238,50 @@ namespace SR_MXM
 
         public bool CanSeePlayer()
         {
-           
-            if (player != null)
-            {
-                return true;
-            }
-
-            // 2. Trazamos un círculo invisible del tamaño de la visión. 
-            // Esto se ejecuta cada frame mientras esté en el estado de Patrulla.
             Collider2D col = Physics2D.OverlapCircle(transform.position, visionRange, visionLayer);
 
-       
             if (col != null && col.TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
             {
                 float playerX = col.transform.position.x;
                 float enemyX = transform.position.x;
 
-            
                 bool estaDelante = (facingDirection == 1 && playerX > enemyX) ||
                                    (facingDirection == -1 && playerX < enemyX);
 
                 if (estaDelante)
                 {
-                    player = col.transform; 
-                    return true;
+                    // Usamos Linecast: traza una línea directa desde el enemigo hasta el jugador.
+                    // Si choca con mapLayer en ese trayecto, devuelve el golpe.
+                    // ¡Nos ahorramos calcular Vector2.Distance y .normalized!
+                    RaycastHit2D hit = Physics2D.Linecast(transform.position, col.transform.position, mapLayer);
+
+                    // Si es null, no hay pared de por medio
+                    if (hit.collider == null)
+                    {
+                        player = col.transform;
+                        return true;
+                    }
                 }
             }
 
+            // Si llegamos hasta aquí, es porque está fuera de rango, detrás nuestro, o hay una pared.
+            player = null;
             return false;
         }
+
+        public bool CannotSeePlayer()
+        {
+            return !CanSeePlayer();
+        }
+
+       
 
         public void ClearPlayer()
         {
             player = null;
         }
 
-        // Auxiliar para ver si ya no puede verte
-        public bool CannotSeePlayer()
-        {
-            if (player == null)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
+      
 
         public bool IsObstacleAhead()
         {

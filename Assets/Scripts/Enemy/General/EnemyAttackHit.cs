@@ -8,8 +8,8 @@ public class EnemyAttackHit : MonoBehaviour
     {
         if (other.gameObject.TryGetComponent<PlayerStats>(out PlayerStats player))
         {
-            player.RecieveDMG(attackDMG);
-            Debug.Log("COLLEJA");
+            player.RecieveDMG(attackDMG, 15, this.transform);
+            
             
         }
     }
