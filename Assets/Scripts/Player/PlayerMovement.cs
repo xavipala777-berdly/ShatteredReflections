@@ -297,14 +297,14 @@ namespace SR_MXM
             //Raycast hacia abajo para Coyote time
             Vector2 pos = transform.position;
 
-            _rayGroundLeft = Physics2D.Raycast(pos + new Vector2(-0.5f, -0.27f), Vector2.down, 0.25f, _groundLayer);
+            _rayGroundLeft = Physics2D.Raycast(pos + new Vector2(-0.48f, -0.27f), Vector2.down, 0.25f, _groundLayer);
             _rayGroundMid = Physics2D.Raycast(pos + new Vector2(0, -0.27f), Vector2.down, 0.25f, _groundLayer);
-            _rayGroundRight = Physics2D.Raycast(pos + new Vector2(0.5f, -0.27f), Vector2.down, 0.25f, _groundLayer);
+            _rayGroundRight = Physics2D.Raycast(pos + new Vector2(0.48f, -0.27f), Vector2.down, 0.25f, _groundLayer);
 
             //Testeos Raycast
-            Vector2 leftOrigin = pos + new Vector2(-0.5f, -0.27f);
+            Vector2 leftOrigin = pos + new Vector2(-0.48f, -0.27f);
             Vector2 midOrigin = pos + new Vector2(0f, -0.27f);
-            Vector2 rightOrigin = pos + new Vector2(0.5f, -0.27f);
+            Vector2 rightOrigin = pos + new Vector2(0.48f, -0.27f);
 
             Vector2 rayDir = Vector2.down * 0.25f;
 

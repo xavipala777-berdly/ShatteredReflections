@@ -9,7 +9,7 @@ namespace SR_MXM
         [Header("Base Settings")]
         [SerializeField] private BaseStats _baseStats;
 
-        public Stats Stats { get; private set; }
+        public Stats stats;
         private StatsMediator _mediator;
 
         public int _hp;
@@ -21,12 +21,12 @@ namespace SR_MXM
             playerMovement = GetComponent<PlayerMovement>();
 
             _mediator = new StatsMediator();
-            Stats = new Stats(_mediator, _baseStats);
+            stats = new Stats(_mediator, _baseStats);
         }
         void Start()
         {
-            _hp = Stats.MaxHP;
-            _mana = Stats.MaxMp;
+            _hp = stats.MaxHP;
+            _mana = stats.MaxMp;
         }
 
         // Update is called once per frame
@@ -42,8 +42,9 @@ namespace SR_MXM
 
         public void RecieveDMG(int dmg)
         {
-            _hp -= dmg;
-            if( _hp <= 0)
+            _hp -= (dmg - stats.Defense);
+            UIPlayer.Instance.ChangeVisualMana(_hp, _baseStats.MaxHP);
+            if ( _hp <= 0)
             {
                 _hp = 0;
                 Die();
@@ -57,6 +58,17 @@ namespace SR_MXM
             {
                 _mana = 0;
             }
+            UIPlayer.Instance.ChangeVisualMana(_mana, _baseStats.MaxMP);
+        }
+
+        public void RecoverMana(int recovery)
+        {
+            _mana += recovery;
+            if (_mana > _baseStats.MaxMP)
+            {
+                _mana = _baseStats.MaxMP;
+            }
+            UIPlayer.Instance.ChangeVisualMana(_mana, _baseStats.MaxMP);
         }
 
         private void Die()

@@ -30,9 +30,9 @@ namespace SR_MXM
             _body = GetComponent<Rigidbody2D>();
         }
 
-        public void Init(TypeSpell ts)
+        public void Init(TypeSpell ts, PlayerStats ps)
         {
-            _dmg = ts.Damage;
+            _dmg = ts.Damage + ps.stats.Attack;
             _speed = ts.Speed;
             _shape = ts.SpellShape;
             _manaCost = 0;

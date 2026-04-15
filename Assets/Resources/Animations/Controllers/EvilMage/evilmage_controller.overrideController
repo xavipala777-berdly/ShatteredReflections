@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: evilmage_controller
+  m_Controller: {fileID: 9100000, guid: 4f470730458bacd43a5dce32ccce28d0, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 63a6d63f0563657469bc020c002745c7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f5f8b8cdd6f0ba0499bc2b2b9cc4bfc1, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 36d2ac887b2b58f41b0c4873fe93849c, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3e10c358c8c3de44887366f5da2e3135, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 9e37fee10d568b6459966e3c271e82dd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 69e803dd5ed2f854da96412b58575a53, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a363af4b915fc0442abbee707290f0cd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 26113e4515411ef449b36c4aedb7842e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a1631ea415e7dbc4ea67099e3731a633, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 69e803dd5ed2f854da96412b58575a53, type: 2}

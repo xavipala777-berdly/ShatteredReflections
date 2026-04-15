@@ -18,6 +18,7 @@ MonoBehaviour:
   _health: 12
   _damage: 6
   _visionRange: 10
-  _attackRange: 1.6
+  _attackRange: 2.09
   _wallDetectionDistance: 1
   _groundDetectionDistance: 2.02
+  _deathAnimDelay: 1.3
