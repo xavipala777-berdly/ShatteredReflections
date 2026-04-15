@@ -17,6 +17,7 @@ namespace SR_MXM
         [SerializeField] private SO_MapInfo mapInfo;
 
         private GameObject mapRoomsParent;
+        private GameObject mapEnviormentParent;
 
 
         [SerializeField] private RuleTile noRoomRuletile;
@@ -38,19 +39,27 @@ namespace SR_MXM
 
             mapGenerator = new MapGenerator(mapInfo, seed);
             Debug.Log("Seed: " + seed);
-            ReGenMap();
+            //ReGenMap();
         }
 
         private void InstantiateMap()
         {
             // Destruir el mapa anterior si existe
-            if (mapRoomsParent != null)
-            {
-                Destroy(mapRoomsParent);
-            }
+            if (mapRoomsParent != null) Destroy(mapRoomsParent);
+            if (mapEnviormentParent != null) Destroy(mapEnviormentParent);
 
             mapRoomsParent = new GameObject("Map");
+            mapEnviormentParent = new GameObject("Environment");
 
+            ListMapInstances();
+
+            CreateRooms();
+
+        }
+
+        private void ListMapInstances()
+        {
+            // Limpiar mapa y refs
             roomsNodes = new();
             roomsInstances = new();
             noRoomTilemap.ClearAllTiles();
@@ -60,26 +69,33 @@ namespace SR_MXM
             {
                 for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
                 {
+                    // Recoger la instancia de la sala siempre y cuando no la hayamos recogido ya
                     if (mapGenerator.MapMatrix[x, y] != null && !roomsNodes.Contains(mapGenerator.MapMatrix[x, y]))
                     {
                         roomsNodes.Add(mapGenerator.MapMatrix[x, y]);
                     }
-                    else if (mapGenerator.MapMatrix[x,y] == null)
+                    // si no hay sala crear una tile de relleno
+                    else if (mapGenerator.MapMatrix[x, y] == null)
                     {
-                        noRoomTilemap.SetTile(new Vector3Int(x, -y-1, 0), noRoomRuletile);
+                        noRoomTilemap.SetTile(new Vector3Int(x, -y - 1, 0), noRoomRuletile);
                     }
                 }
             }
-            for (int x = -1; x < mapInfo.MatrixMapSizeX+1; x++)
+            // rellenar los bordes del mapa con tiles de relleno
+            for (int x = -1; x < mapInfo.MatrixMapSizeX + 1; x++)
             {
-                for (int y = 0; y < mapInfo.MatrixMapSizeY+2; y++)
+                for (int y = 0; y < mapInfo.MatrixMapSizeY + 2; y++)
                 {
-                    if (x == -1 || y == 0 || x == mapInfo.MatrixMapSizeX || y == mapInfo.MatrixMapSizeY+1)
+                    if (x == -1 || y == 0 || x == mapInfo.MatrixMapSizeX || y == mapInfo.MatrixMapSizeY + 1)
                     {
                         noRoomTilemap.SetTile(new Vector3Int(x, -y, 0), noRoomRuletile);
                     }
                 }
             }
+        }
+
+        private void CreateRooms()
+        {
             // Instanciar las habitaciones en el mundo
             foreach (RoomNode roomNode in roomsNodes)
             {
@@ -96,11 +112,13 @@ namespace SR_MXM
                     RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
                     roomsInstances.Add(roomInstance);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
+                    roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom);
+                    Debug.Log("Enemies: " + roomNode.EnemiesInRoom.Count);
 
                 }
             }
-
         }
+
         private void DebugMap()
         {
             for (int y = 0; y < mapInfo.MatrixMapSizeY; y++) 
@@ -131,7 +149,6 @@ namespace SR_MXM
             mapGenerator.GenerateMap();
             InstantiateMap();
         }
-
         private void GenerateMapInput(InputAction.CallbackContext context)
         {
             if (isVerbose) Debug.Log("Generating map...");
@@ -142,7 +159,6 @@ namespace SR_MXM
                 Debug.Log("Map generated with seed: " + seed);
             }
         }
-
         private void OnDestroy()
         { 
             _generateMap.action.performed -= GenerateMapInput;

@@ -7,15 +7,23 @@ using static UnityEngine.UI.Image;
 
 namespace SR_MXM
 {
-    public class RoomInstance : MonoBehaviour
+    public class RoomInstance : MonoBehaviour//, IRoom
     {
 
         [SerializeField] private Tilemap RoomWallsTilemap;
         [SerializeField] private RuleTile RoomRuleTile;
         [SerializeField] private List<RoomDoorBehaviour> RoomDoorsBehaviours;
-        [SerializeField] private List<Transform> EnemiesSpawnpoints;
-        [SerializeField] private List<RoomTrapBehaviour> RoomTrapsBehaviours;
 
+        [SerializeField] private List<Transform> enemiesSpawnpoints;
+        public List<Transform> EnemiesSpawnpoints => enemiesSpawnpoints;
+        [SerializeField] private List<Transform> cratesSpawnpoints;
+        public List<Transform> CratesSpawnpoints => cratesSpawnpoints;
+        [SerializeField] private List<Transform> candlesSpawnpoints;
+        public List<Transform> CandlesSpawnpoints => candlesSpawnpoints;
+        [SerializeField] private Transform chestSpawnpoint;
+        public Transform ChestSpawnpoint => chestSpawnpoint;
+        [SerializeField] private Transform checkPointSpawnpoint;
+        public Transform CheckPointSpawnpoint => checkPointSpawnpoint;
         [Header("Generate Room")]
         [SerializeField] private Vector2Int roomSize;
 
@@ -36,6 +44,10 @@ namespace SR_MXM
                     {
                         doorConnected = true;
                         createDoorHole(doorBehaviour.DoorInfo);
+                        foreach (GameObject sp in doorBehaviour.BloquedEnviormentSpawnpoints)
+                        {
+                            sp.SetActive(false);
+                        }
                         break;
                     }
                 }
@@ -48,6 +60,7 @@ namespace SR_MXM
 
 
         }
+        
         // Funcion que crea un agujero en el tilemap de la habitacion a partir de una puerta
         public void createDoorHole(DoorInfo door)
         {
@@ -88,6 +101,28 @@ namespace SR_MXM
             }
         }
 
+        public void PlaceObjects(GameObject parent, List<Pinpan> enemies, List<Pinpan> crates, List<Pinpan> candles)//, bool hasChest, bool hasCheckpoint)
+        {
+            foreach (Pinpan enemy in enemies)
+            {
+                Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
+            }
+            foreach (Pinpan crate in crates)
+            {
+                if (CratesSpawnpoints[crate.index].gameObject.activeInHierarchy)
+                {
+                    Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
+                }
+            }
+            foreach (Pinpan candle in candles)
+            {
+                if (CandlesSpawnpoints[candle.index].gameObject.activeInHierarchy)
+                {
+                    Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
+                }
+            }
+        }
+
         [ContextMenu("Generate Room")]
         private void GenerateRoom()
         {
@@ -110,11 +145,15 @@ namespace SR_MXM
         public DoorInfo DoorInfo;
         // GameObject Padre de el camino que se crea cuando cuando la puerta esta abierta
         public GameObject DoorWay;
+        // GameObjects de los spawnpoints de objetos de entorno que no pueden aparecer cuando la puerta esta abierta
+        public GameObject[] BloquedEnviormentSpawnpoints;
     }
     [Serializable]
     public struct RoomTrapBehaviour
     {
+        // Trampa como tal
         public GameObject TrapGameObject;
+        // Camino obligatorio para poder esquivarla
         public GameObject TrapWay;
     }
 }

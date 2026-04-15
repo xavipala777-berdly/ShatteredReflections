@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace SR_MXM
 {
@@ -13,9 +14,6 @@ namespace SR_MXM
 
         //Número total de salas que se quieren colocar en el mapa, sin incluir la sala de inicio y la sala de fin
         public int Rooms;
-        //Número máximo de salas hostiles que se pueden colocar en el mapa, sin incluir la sala de inicio y la sala de fin, y el número máximo de salas hostiles que se pueden colocar seguidas
-        public int MaxHostileRooms;
-        public int MaxHostileRoomsStreak;
 
         //Sala de inicio, siempre la misma por nivel
         public SO_RoomInfo StartRoom;
@@ -24,15 +22,35 @@ namespace SR_MXM
         public SO_RoomInfo[] PossibleNormalRooms;
 
         // Lista de salas de Checkpoint, son forzadas
-        public SO_RoomInfo[] PossibleChechpointRooms;
-
-        // Lista de salas de cofre
-        public SO_RoomInfo[] PossibleChestRooms;
+        public SO_RoomInfo[] PossibleCheckpointRooms;
 
         // Lista de salas de Miniboss
         public SO_RoomInfo[] PossibleMinibossRooms;
 
         //Sala final, siempre la misma por nivel
         public SO_RoomInfo EndRoom;
+
+        //Listas de los diferentes prefabs que se usaran a la hora de poblar salas
+        public GameObject[] PossibleEnemiesPrefabs;
+        public GameObject[] PossibleCratesStructurePrefabs;
+        public GameObject[] PossibleCandlesPrefabs;
+        public GameObject[] PossibleChestPrefabs;
+
+        //Número máximo de salas hostiles que se pueden colocar en el mapa, sin incluir la sala de inicio y la sala de fin, y el número máximo de salas hostiles que se pueden colocar seguidas
+        public int MaxHostileRooms;
+        public int MaxHostileRoomsStreak;
+
+        public int roomsBetweenChechpoints;
+        
+        public int minEnemiesPerRoom;
+
+        public int maxChest;
+        public int minChest;
+
+        public int maxLoot;
+        public int minLoot;
+
+        public int maxTraps;
+        public int minTraps;
     }
 }
