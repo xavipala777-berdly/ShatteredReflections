@@ -315,26 +315,22 @@ namespace SR_MXM
         {
             RoomInstance roomInstance = newRoomNode.RoomInfo.roomPrefab.GetComponent<RoomInstance>();
 
-            int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
+            int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints)+1;
             if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
             for (int i = 0; i < quantityOfEnemies; i++)
             {
-                Pinpan EnemieSpawn = new Pinpan()
+                Pinpan enemySpawn = new Pinpan()
                 {
                     index = SeededRandomIndex(roomInstance.EnemiesSpawnpoints),
                     prefab = mapInfo.PossibleEnemiesPrefabs[SeededRandomIndex(mapInfo.PossibleEnemiesPrefabs)].gameObject
                 };
-                if (newRoomNode.EnemiesInRoom.Where(es => es.index == EnemieSpawn.index).Count() == 0)
+                if (newRoomNode.EnemiesInRoom.Where(es => es.index == enemySpawn.index).Count() == 0 && enemySpawn.index != -1)
                 {
-                    newRoomNode.EnemiesInRoom.Add(EnemieSpawn);
-                }
-                else
-                {
-                    i--;
+                    newRoomNode.EnemiesInRoom.Add(enemySpawn);
                 }
             }
 
-            int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints);
+            int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints)+1;
             for (int i = 0; i < quantityOfCrates; i++)
             {
                 Pinpan crateSpawn = new Pinpan()
@@ -342,17 +338,13 @@ namespace SR_MXM
                     index = SeededRandomIndex(roomInstance.CratesSpawnpoints),
                     prefab = mapInfo.PossibleCratesStructurePrefabs[SeededRandomIndex(mapInfo.PossibleCratesStructurePrefabs)].gameObject
                 };
-                if (newRoomNode.EnemiesInRoom.Where(es => es.index == crateSpawn.index).Count() == 0)
+                if (newRoomNode.CratesInRoom.Where(es => es.index == crateSpawn.index).Count() == 0 && crateSpawn.index != -1)
                 {
-                    newRoomNode.EnemiesInRoom.Add(crateSpawn);
-                }
-                else
-                {
-                    i--;
+                    newRoomNode.CratesInRoom.Add(crateSpawn);
                 }
             }
 
-            int quantityOfCandles = SeededRandomIndex(roomInstance.CandlesSpawnpoints);
+            int quantityOfCandles = SeededRandomIndex(roomInstance.CandlesSpawnpoints)+1;
             for (int i = 0; i < quantityOfCandles; i++)
             {
                 Pinpan candleSpawn = new Pinpan()
@@ -360,13 +352,9 @@ namespace SR_MXM
                     index = SeededRandomIndex(roomInstance.CandlesSpawnpoints),
                     prefab = mapInfo.PossibleCandlesPrefabs[SeededRandomIndex(mapInfo.PossibleCandlesPrefabs)].gameObject
                 };
-                if (newRoomNode.EnemiesInRoom.Where(es => es.index == candleSpawn.index).Count() == 0)
+                if (newRoomNode.CandlesInRoom.Where(es => es.index == candleSpawn.index).Count() == 0 && candleSpawn.index != -1)
                 {
-                    newRoomNode.EnemiesInRoom.Add(candleSpawn);
-                }
-                else
-                {
-                    i--;
+                    newRoomNode.CandlesInRoom.Add(candleSpawn);
                 }
             }
 

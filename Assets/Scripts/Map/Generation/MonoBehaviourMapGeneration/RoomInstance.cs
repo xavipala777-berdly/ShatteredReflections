@@ -105,18 +105,19 @@ namespace SR_MXM
         {
             foreach (Pinpan enemy in enemies)
             {
+                Debug.Log(enemy.index);
                 Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
             }
             foreach (Pinpan crate in crates)
             {
-                if (CratesSpawnpoints[crate.index].gameObject.activeInHierarchy)
+                if (CratesSpawnpoints[crate.index].gameObject.activeSelf)
                 {
                     Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
                 }
             }
             foreach (Pinpan candle in candles)
             {
-                if (CandlesSpawnpoints[candle.index].gameObject.activeInHierarchy)
+                if (CandlesSpawnpoints[candle.index].gameObject.activeSelf)
                 {
                     Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
                 }

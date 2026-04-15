@@ -18,16 +18,18 @@ MonoBehaviour:
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
   PossibleNormalRooms:
   - {fileID: 11400000, guid: 80c74a0b9402c4f49823adbf8551aac9, type: 2}
-  - {fileID: 11400000, guid: 5299cf02af5bc4a4e869c3d0d9b0929e, type: 2}
   PossibleCheckpointRooms: []
   PossibleMinibossRooms: []
   EndRoom: {fileID: 11400000, guid: 11d1cbbdbcb246f48a2318e67262f87f, type: 2}
   PossibleEnemiesPrefabs:
-  - {fileID: 4113393966791274754, guid: f748bed0462d8624eb8975324fa54ae6, type: 3}
-  - {fileID: 6924414782518246082, guid: ff4969e7d74aaf64aa702fe541cf7871, type: 3}
-  - {fileID: 6523664665074838802, guid: 62f89b40045e040449a24b892bf5abf3, type: 3}
-  PossibleCratesStructurePrefabs: []
-  PossibleCandlesPrefabs: []
+  - {fileID: 7068700363723283801, guid: 7be2e34a0ad398f4a91a6a09ee818e50, type: 3}
+  - {fileID: 7593778166622206843, guid: 40da59c3dd174fd4ba5ad39057ba3313, type: 3}
+  - {fileID: 7352341477485637952, guid: f60af2624981a5840bca9230e7e6413a, type: 3}
+  PossibleCratesStructurePrefabs:
+  - {fileID: 39696134077344573, guid: 44c3961d96c715f4aa20bd7f949197f0, type: 3}
+  - {fileID: 8046084826688136066, guid: b15fcb112850fa143b55155aa6695028, type: 3}
+  PossibleCandlesPrefabs:
+  - {fileID: 7816351209902088392, guid: da0cd3a556a05044d95e8f896fdb9622, type: 3}
   PossibleChestPrefabs: []
   MaxHostileRooms: 20
   MaxHostileRoomsStreak: 3
