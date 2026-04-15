@@ -47,7 +47,6 @@ namespace SR_MXM
             shakeCam.ScreenShake(Random.insideUnitSphere.normalized);
             _hp -= Mathf.RoundToInt((dmg * dmg) / (stats.Defense + dmg));
             UIPlayer.Instance.ChangeVisualHealth(_hp, _baseStats.MaxHP);
-            //def/def/100
             if ( _hp <= 0)
             {
                 _hp = 0;

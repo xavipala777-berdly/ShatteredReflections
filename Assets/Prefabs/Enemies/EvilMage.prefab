@@ -176,7 +176,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4272039666374289722
 Transform:
   m_ObjectHideFlags: 0
@@ -296,7 +296,7 @@ GameObject:
   - component: {fileID: 477004782407191490}
   - component: {fileID: 5399783964276431819}
   - component: {fileID: 985137618652309021}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: EvilMage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ Transform:
   m_GameObject: {fileID: 7352341477485637952}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.1281383, y: 3.058296, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -415,6 +415,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemy_attributes: {fileID: 11400000, guid: 80619e287538d3547b5825f41cd5ec01, type: 2}
   hitboxHijo: {fileID: 8350071164737524333}
+  enemyType: 2
+  evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
   mapLayer:
     serializedVersion: 2
     m_Bits: 128

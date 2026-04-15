@@ -15,10 +15,10 @@ MonoBehaviour:
   _patrolSpeed: 1.52
   _chaseSpeed: 3
   _jumpForce: 7
-  _health: 12
+  _health: 45
   _damage: 4
   _visionRange: 11
-  _attackRange: 0.76
+  _attackRange: 5.45
   _wallDetectionDistance: 1
   _groundDetectionDistance: 1
   _deathAnimDelay: 1.5
