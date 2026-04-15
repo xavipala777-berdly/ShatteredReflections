@@ -30,6 +30,11 @@ namespace SR_MXM
 
         private bool _lookingRight = true;
 
+        private bool _activeKnockback = false;
+        private Vector2 _knockbackDirection = Vector2.zero;
+        private float _knockbackPower = 0f;
+        private float _timePassedOnKnockback;
+
         [Header("Values")]
         public float _speed = 4f;
         public float _jumpPower = 8f;
@@ -38,6 +43,7 @@ namespace SR_MXM
         [SerializeField] float correctionAmount = 0.2f;
         [SerializeField] private float jumpCancelRate = 0.5f;
         [SerializeField] private float coyoteTime = 0.13f;
+        [SerializeField] private float knockbackTime = 1.25f;
 
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
@@ -54,6 +60,18 @@ namespace SR_MXM
         {
             movementParticles.Play();
         }
+        /// <summary>
+        /// TEMPORAL
+        /// </summary>
+        /// <param name="context"></param>
+        /// 
+        public void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Z))///TESTING
+            {
+                KnockBack(Vector2.up, 15);
+            }
+        }//////////////////////
 
         private void Jump(InputAction.CallbackContext context)
         {
@@ -93,7 +111,6 @@ namespace SR_MXM
         {
             if (_spdY > 0)
             {
-                Debug.Log("MEDIO SALTo");
                 _spdY *= jumpCancelRate;
             }
             if (jumpBuffer && !IsGrounded())
@@ -171,7 +188,11 @@ namespace SR_MXM
                 }
 
             }
-
+          
+            if (_activeKnockback)
+            {
+                nextPos = UpdateKnockback(nextPos);
+            }
             nextPos = CollisionCorrection(nextPos);
 
             _rb.MovePosition(nextPos);//ejecutar el movimiento que hemos establecido
@@ -181,7 +202,24 @@ namespace SR_MXM
             }
         }
 
-        Vector2 CollisionCorrection(Vector2 nextPos)
+        private Vector2 UpdateKnockback(Vector2 nextPos)
+        {
+            if(_timePassedOnKnockback < knockbackTime)
+            {
+                _timePassedOnKnockback += Time.fixedDeltaTime;
+                nextPos += ((_knockbackDirection * _knockbackPower) * Time.fixedDeltaTime);
+                return nextPos;
+
+            }
+            else
+            {
+                _activeKnockback = false;
+                _timePassedOnKnockback = 0f;
+                return nextPos;
+            }
+        }
+
+        private Vector2 CollisionCorrection(Vector2 nextPos)
         {
             //Calculamos cuánto nos queremos mover
             Vector2 desiredMovement = nextPos - _rb.position;
@@ -271,11 +309,16 @@ namespace SR_MXM
         }
 
 
-
+        public void KnockBack(Vector2 trans, float knockback)
+        {
+            _activeKnockback = true;
+            _knockbackPower = knockback;
+            _knockbackDirection = trans;
+        }
 
 
         //Raycast para saber si el player se chocará con alguna esquina o no
-        RaycastHit2D RayCastCornerCorrector()
+        private RaycastHit2D RayCastCornerCorrector()
         {
             Vector2 pos = transform.position;
 

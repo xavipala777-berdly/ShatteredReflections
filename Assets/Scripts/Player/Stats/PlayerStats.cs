@@ -41,12 +41,13 @@ namespace SR_MXM
         {
             playerMovement._speed += amount; 
         }
-
-        public void RecieveDMG(int dmg)
+        
+        public void RecieveDMG(int dmg , float knockback, Transform menace)
         {
             shakeCam.ScreenShake(Random.insideUnitSphere.normalized);
             _hp -= Mathf.RoundToInt((dmg * dmg) / (stats.Defense + dmg));
             UIPlayer.Instance.ChangeVisualHealth(_hp, _baseStats.MaxHP);
+            playerMovement.KnockBack((transform.position - menace.position),knockback);
             if ( _hp <= 0)
             {
                 _hp = 0;
