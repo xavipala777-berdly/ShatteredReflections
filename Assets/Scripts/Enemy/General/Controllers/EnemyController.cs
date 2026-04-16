@@ -11,8 +11,9 @@ namespace SR_MXM
         [SerializeField]
         private normalEnemy_SO enemy_attributes;
 
-    
-        private float jumpForce;
+        [SerializeField]
+        private Vector2 wallCheckSize = new Vector2(0.2f, 1f); 
+
 
         private float health;
 
@@ -34,13 +35,6 @@ namespace SR_MXM
         private GameObject evilProjectilePrefab;
       
 
-
-
-        private float visionRange;
-        private float attackRange;
-        private float wallDetectionDistance;
-        private float groundDetectionDistance;
-
         private SpriteRenderer spriteRenderer;
 
         [SerializeField]
@@ -50,7 +44,7 @@ namespace SR_MXM
         private LayerMask detectionLayer;
 
         [SerializeField]
-        private LayerMask visionLayer;
+        private LayerMask playerLayer;
 
 
         private Transform player;
@@ -72,7 +66,10 @@ namespace SR_MXM
 
         private Pool _projectilePool;
 
-        
+        private float habilityCooldownTimer = 0f;
+
+        private float defaultGravity;
+
 
         private void Awake()
         {
@@ -80,15 +77,6 @@ namespace SR_MXM
             rb = GetComponent<Rigidbody2D>();
             _anim = GetComponent<Animator>();
             hurtbox = GetComponent<Collider2D>();
-
-            if (player == null)
-            {
-                GameObject playerObj = GameObject.FindGameObjectWithTag("Player"); //esto mejor diferente
-                if (playerObj != null)
-                {
-                    player = playerObj.transform;
-                }
-            }
 
             if (enemyType == EnemyType.EVILMAGE)
             {
@@ -123,7 +111,6 @@ namespace SR_MXM
         }
 
 
-
         public void ChangeColor(Color col)
         {
          
@@ -154,13 +141,11 @@ namespace SR_MXM
         private void Start()
         {
             initialColor = spriteRenderer.color;
-            jumpForce = enemy_attributes.jumpForce;
+            
             health = enemy_attributes.health;
+            defaultGravity = rb.gravityScale;
 
-            visionRange = enemy_attributes.visionRange;
-            attackRange = enemy_attributes.attackRange;
-            wallDetectionDistance = enemy_attributes.wallDetectionDistance;
-            groundDetectionDistance = enemy_attributes.groundDetectionDistance;
+
         }
 
         private void SetupFSM()
@@ -193,6 +178,16 @@ namespace SR_MXM
                 _fsm.AddTransitionWithCondition(attackShoot, chase, () => !IsInAttackRange());
             }
 
+            if (enemyType == EnemyType.CAVEBENT)
+            {
+                HabilityAttackState hability = new HabilityAttackState(this);
+
+            
+                _fsm.AddTransitionWithCondition(chase, hability, CanUseHability);
+
+              
+                _fsm.AddTransitionWithCondition(hability, chase, hability.IsFinished);
+            }
             _fsm.SetState(patrol);
         }
 
@@ -210,6 +205,12 @@ namespace SR_MXM
             {
                 isGrounded = false;
             }
+
+            if (enemyType == EnemyType.CAVEBENT && habilityCooldownTimer > 0)
+            {
+                habilityCooldownTimer -= Time.deltaTime;
+            }
+
         }
 
         private void FixedUpdate()
@@ -217,6 +218,44 @@ namespace SR_MXM
             _fsm.FixedUpdate();
         }
 
+        public bool CanUseHability()
+        {
+           
+            if (habilityCooldownTimer <= 0f && isGrounded && player != null)
+            {
+            
+                habilityCooldownTimer = UnityEngine.Random.Range(4f, 7f);
+
+             
+                bool decideAtacar = UnityEngine.Random.Range(0, 100) < 37;
+
+                return decideAtacar;
+            }
+            return false;
+        }
+
+        public void JumpTowardsPlayer()
+        {
+            if (player == null) return;
+
+            FacePlayer();
+
+            float forceX = enemy_attributes.chaseSpeed * 3f * facingDirection;
+
+       
+            float forceY = enemy_attributes.jumpForce * 2f;
+
+   
+            rb.gravityScale = defaultGravity * 3f;
+
+            rb.linearVelocity = new Vector2(forceX, forceY);
+        }
+
+   
+        public void ResetGravity()
+        {
+            rb.gravityScale = defaultGravity;
+        }
 
         //facilidad pq si no el animator tendria que ser publico y cada estado acceder a él
         public void SetAnimBool(string name, bool value)
@@ -238,7 +277,7 @@ namespace SR_MXM
 
         public bool CanSeePlayer()
         {
-            Collider2D col = Physics2D.OverlapCircle(transform.position, visionRange, visionLayer);
+            Collider2D col = Physics2D.OverlapCircle(transform.position, enemy_attributes.visionRange, playerLayer);
 
             if (col != null && col.TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
             {
@@ -250,12 +289,10 @@ namespace SR_MXM
 
                 if (estaDelante)
                 {
-                    // Usamos Linecast: traza una línea directa desde el enemigo hasta el jugador.
-                    // Si choca con mapLayer en ese trayecto, devuelve el golpe.
-                    // ¡Nos ahorramos calcular Vector2.Distance y .normalized!
+                    
                     RaycastHit2D hit = Physics2D.Linecast(transform.position, col.transform.position, mapLayer);
 
-                    // Si es null, no hay pared de por medio
+                  
                     if (hit.collider == null)
                     {
                         player = col.transform;
@@ -264,7 +301,7 @@ namespace SR_MXM
                 }
             }
 
-            // Si llegamos hasta aquí, es porque está fuera de rango, detrás nuestro, o hay una pared.
+            
             player = null;
             return false;
         }
@@ -281,7 +318,7 @@ namespace SR_MXM
             player = null;
         }
 
-      
+
 
         public bool IsObstacleAhead()
         {
@@ -289,8 +326,11 @@ namespace SR_MXM
             {
                 return false;
             }
+
             Vector2 direction = Vector2.right * facingDirection;
-            RaycastHit2D hit = Physics2D.Raycast(wallCheck.position, direction, wallDetectionDistance, mapLayer);
+
+            
+            RaycastHit2D hit = Physics2D.BoxCast(wallCheck.position, wallCheckSize, 0f, direction,enemy_attributes.wallDetectionDistance, mapLayer);
 
             if (hit.collider != null)
             {
@@ -304,7 +344,7 @@ namespace SR_MXM
 
         public bool IsGroundAhead()
         {
-            if (Physics2D.Raycast(groundCheck.position, Vector2.down, groundDetectionDistance, mapLayer)){
+            if (Physics2D.Raycast(groundCheck.position, Vector2.down, enemy_attributes.groundDetectionDistance, mapLayer)){
                 return true;
             }
             else
@@ -321,7 +361,7 @@ namespace SR_MXM
         public bool IsInAttackRange()
         {
           
-            if ((Physics2D.OverlapCircle(transform.position, attackRange, visionLayer)) != null)
+            if ((Physics2D.OverlapCircle(transform.position, enemy_attributes.attackRange, playerLayer)) != null)
             {
                 return true;
             }
@@ -354,7 +394,7 @@ namespace SR_MXM
         {
             if (isGrounded == true)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                rb.linearVelocity = new Vector2(rb.linearVelocity.x, enemy_attributes.jumpForce);
             }
         }
 
@@ -387,18 +427,21 @@ namespace SR_MXM
         {
             if (wallCheck == null || groundCheck == null)
             {
-                
                 return;
             }
 
+          
             Gizmos.color = Color.red;
-            Gizmos.DrawRay(wallCheck.position, Vector2.right * facingDirection * wallDetectionDistance);
+            Vector3 wallEndPos = wallCheck.position + (Vector3.right * facingDirection * enemy_attributes.wallDetectionDistance);
 
+        
+            
+            Gizmos.DrawWireCube(wallEndPos, wallCheckSize); //ya se mirara si overlapbox
+            
+
+            
             Gizmos.color = Color.blue;
-            Gizmos.DrawRay(groundCheck.position, Vector2.down * groundDetectionDistance);
-
-          //  Gizmos.color = Color.yellow;
-           // Gizmos.DrawWireSphere(transform.position, visionRange);
+            Gizmos.DrawRay(groundCheck.position, Vector2.down * enemy_attributes.groundDetectionDistance);
         }
 
         public void TakeDMG(int dmg)

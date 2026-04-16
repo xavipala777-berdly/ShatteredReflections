@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1416125340602217768}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.937, z: 0}
+  m_LocalPosition: {x: 0.29, y: -0.793, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -123,6 +123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackDMG: 10
+  knockback: 15
 --- !u!1 &3339611675355213046
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +318,7 @@ Transform:
   m_GameObject: {fileID: 6014388627954837156}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.21, y: 0.06, z: 0}
+  m_LocalPosition: {x: 0.11, y: -0.047, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -353,7 +354,7 @@ Transform:
   m_GameObject: {fileID: 7068700363723283801}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.52, y: -0.89, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -454,6 +455,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy_attributes: {fileID: 11400000, guid: d29ba70d4d2dcbb4cbb14baf9f418f61, type: 2}
+  wallCheckSize: {x: 0.2, y: 1.24}
   hitboxHijo: {fileID: 3339611675355213046}
   enemyType: 0
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
@@ -463,7 +465,7 @@ MonoBehaviour:
   detectionLayer:
     serializedVersion: 2
     m_Bits: 192
-  visionLayer:
+  playerLayer:
     serializedVersion: 2
     m_Bits: 64
   groundCheck: {fileID: 554615163387943702}
