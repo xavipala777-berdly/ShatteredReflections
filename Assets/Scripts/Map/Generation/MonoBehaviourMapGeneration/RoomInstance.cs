@@ -105,7 +105,6 @@ namespace SR_MXM
         {
             foreach (Pinpan enemy in enemies)
             {
-                Debug.Log(enemy.index);
                 Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
             }
             foreach (Pinpan crate in crates)

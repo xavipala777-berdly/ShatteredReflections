@@ -62,7 +62,6 @@ namespace SR_MXM
             int width = mapInfo.StartRoom.grid.width;
             int height = mapInfo.StartRoom.grid.height;
             Vector2Int origin = center - new Vector2Int(width / 2, height / 2);
-            Debug.Log($"StartRoom origin: {origin}");
             RoomNode startRoomNode = new RoomNode
             {
                 GridPos = origin,
@@ -315,7 +314,7 @@ namespace SR_MXM
         {
             RoomInstance roomInstance = newRoomNode.RoomInfo.roomPrefab.GetComponent<RoomInstance>();
 
-            int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints)+1;
+            int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
             if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
             for (int i = 0; i < quantityOfEnemies; i++)
             {
@@ -330,7 +329,8 @@ namespace SR_MXM
                 }
             }
 
-            int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints)+1;
+            int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints);
+            if (roomInstance.CratesSpawnpoints.Count == 1) quantityOfCrates += rng.Next(0, 2);
             for (int i = 0; i < quantityOfCrates; i++)
             {
                 Pinpan crateSpawn = new Pinpan()
@@ -344,7 +344,8 @@ namespace SR_MXM
                 }
             }
 
-            int quantityOfCandles = SeededRandomIndex(roomInstance.CandlesSpawnpoints)+1;
+            int quantityOfCandles = SeededRandomIndex(roomInstance.CandlesSpawnpoints);
+            if (roomInstance.CandlesSpawnpoints.Count == 1) quantityOfCandles += rng.Next(0, 2);
             for (int i = 0; i < quantityOfCandles; i++)
             {
                 Pinpan candleSpawn = new Pinpan()

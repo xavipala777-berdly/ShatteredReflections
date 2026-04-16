@@ -22,9 +22,9 @@ MonoBehaviour:
   PossibleMinibossRooms: []
   EndRoom: {fileID: 11400000, guid: 11d1cbbdbcb246f48a2318e67262f87f, type: 2}
   PossibleEnemiesPrefabs:
-  - {fileID: 7068700363723283801, guid: 7be2e34a0ad398f4a91a6a09ee818e50, type: 3}
-  - {fileID: 7593778166622206843, guid: 40da59c3dd174fd4ba5ad39057ba3313, type: 3}
-  - {fileID: 7352341477485637952, guid: f60af2624981a5840bca9230e7e6413a, type: 3}
+  - {fileID: 7068700363723283801, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
+  - {fileID: 7593778166622206843, guid: e8ef23ae81df15440b620b8b52b014f0, type: 3}
+  - {fileID: 6990269677298303629, guid: 1f22efc710d72c04e822dcbf17fd2f43, type: 3}
   PossibleCratesStructurePrefabs:
   - {fileID: 39696134077344573, guid: 44c3961d96c715f4aa20bd7f949197f0, type: 3}
   - {fileID: 8046084826688136066, guid: b15fcb112850fa143b55155aa6695028, type: 3}
