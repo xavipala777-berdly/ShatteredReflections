@@ -26,11 +26,13 @@ namespace SR_MXM
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
-        [SerializeField] private InputActionReference _generateMap;
+        [SerializeField] private InputActionReference _generateMapRandom;
+        [SerializeField] private InputActionReference _generateMapSeed;
 
         private void Awake()
         {
-            _generateMap.action.performed += GenerateMapInput;
+            _generateMapRandom.action.performed += GenerateMapInputRandom;
+            _generateMapSeed.action.performed += GenerateMapInputSeed;
         }
         private void Start()
         {
@@ -39,7 +41,7 @@ namespace SR_MXM
 
             mapGenerator = new MapGenerator(mapInfo, seed);
             Debug.Log("Seed: " + seed);
-            ReGenMap();
+            GenMap();
         }
 
         private void InstantiateMap()
@@ -113,8 +115,6 @@ namespace SR_MXM
                     roomsInstances.Add(roomInstance);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
                     roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom);
-                    Debug.Log("Enemies: " + roomNode.EnemiesInRoom.Count);
-
                 }
             }
         }
@@ -142,26 +142,30 @@ namespace SR_MXM
             }
             Debug.Log("Rooms: " + mapGenerator.CurrentRooms);
         }
-        private void ReGenMap()
+        private void GenMap()
         {
-            seed = (int)DateTime.Now.Ticks;
             mapGenerator.Seed = seed;
             mapGenerator.GenerateMap();
             InstantiateMap();
-        }
-        private void GenerateMapInput(InputAction.CallbackContext context)
-        {
-            if (isVerbose) Debug.Log("Generating map...");
-            ReGenMap();
             if (isVerbose)
             {
                 DebugMap();
                 Debug.Log("Map generated with seed: " + seed);
             }
         }
+        private void GenerateMapInputRandom(InputAction.CallbackContext context)
+        {  
+            seed = (int)DateTime.Now.Ticks;
+            GenMap();
+        }
+        private void GenerateMapInputSeed(InputAction.CallbackContext context)
+        {
+            GenMap();
+        }
         private void OnDestroy()
         { 
-            _generateMap.action.performed -= GenerateMapInput;
+            _generateMapRandom.action.performed -= GenerateMapInputRandom;
+            _generateMapSeed.action.performed -= GenerateMapInputSeed;
         }
     }
 }

@@ -5,8 +5,8 @@ namespace SR_MXM
 {
     public class Candle : MonoBehaviour, IAttackable
     {
-        private Rigidbody2D rigidbody;
-        private SpriteRenderer spriteRenderer;
+        private Rigidbody2D rb;
+        private SpriteRenderer sr;
 
         [SerializeField] private Sprite fallingSprite;
         
@@ -17,15 +17,15 @@ namespace SR_MXM
         
         void Awake()
         {
-            rigidbody = GetComponent<Rigidbody2D>();
-            spriteRenderer = GetComponent<SpriteRenderer>();
-            rigidbody.bodyType = RigidbodyType2D.Kinematic;
-            rigidbody.gravityScale = velocityDamageMultiplier;
+            rb = GetComponent<Rigidbody2D>();
+            sr = GetComponent<SpriteRenderer>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            rb.gravityScale = velocityDamageMultiplier;
         }
 
         private void ChangeCandleSprite()
         {
-            if (fallingSprite != null) spriteRenderer.sprite = fallingSprite;
+            if (fallingSprite != null) sr.sprite = fallingSprite;
         }
 
         private void OnCollisionEnter2D(Collision2D collision)
@@ -50,8 +50,8 @@ namespace SR_MXM
             if (falling) return;
             falling = true;
             ChangeCandleSprite();
-            rigidbody.bodyType = RigidbodyType2D.Dynamic;
-            rigidbody.AddForce(Vector2.down * velocityDamageMultiplier, ForceMode2D.Impulse);
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.AddForce(Vector2.down * velocityDamageMultiplier, ForceMode2D.Impulse);
             ignoringCoroutine = StartCoroutine(IgnoreProyectileCoroutine());
         }
         public void Die()

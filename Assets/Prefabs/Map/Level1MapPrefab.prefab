@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 6861571742469151343}
   - component: {fileID: 7913229336002894341}
   m_Layer: 0
-  m_Name: MapPrefab
+  m_Name: Level1MapPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -218,4 +218,5 @@ MonoBehaviour:
   mapInfo: {fileID: 11400000, guid: 612d9e28d4d8515489fc17f3b3072f28, type: 2}
   noRoomRuletile: {fileID: 11400000, guid: 5bc3ef2a53c02124193087379648828f, type: 2}
   noRoomTilemap: {fileID: 7209210902658622070}
-  _generateMap: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _generateMapRandom: {fileID: 7476244043514120974, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _generateMapSeed: {fileID: 2411907206095950430, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -7,7 +7,7 @@ namespace SR_MXM
 {
     public class Crate : MonoBehaviour, IAttackable
     {
-        private Rigidbody2D rigidbody;
+        //private Rigidbody2D rigidbody;
         private SpriteRenderer spriteRenderer;
 
         [SerializeField] private List<Sprite> breakingSprites;
@@ -18,7 +18,7 @@ namespace SR_MXM
         //public Item containingItem;
         void Awake()
         {
-            rigidbody = GetComponent<Rigidbody2D>();
+            //rigidbody = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             health = maxHealth;
             ChangeCrateSprite();
