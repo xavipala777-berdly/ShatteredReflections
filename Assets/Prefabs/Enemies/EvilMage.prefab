@@ -92,7 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackDMG: 10
-  knockback: 15
+  knockback: 7
 --- !u!1 &2054259187998736848
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,6 +243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52508ca5c53b2f84a985d005b82fe1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  knockback: 4
 --- !u!1 &6990269677298303629
 GameObject:
   m_ObjectHideFlags: 0
@@ -263,7 +264,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3801464657239654817
 Transform:
   m_ObjectHideFlags: 0
@@ -389,6 +390,7 @@ MonoBehaviour:
     m_Bits: 64
   groundCheck: {fileID: 1970024781149787275}
   wallCheck: {fileID: 1035153728132562148}
+  coinPrefab: {fileID: 2121676734410802217, guid: 2622e482d8f658a49b356ff4ce2d6ada, type: 3}
 --- !u!50 &2412697395929544176
 Rigidbody2D:
   serializedVersion: 5
