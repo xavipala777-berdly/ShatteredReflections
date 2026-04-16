@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27b233e577d42ce4c85d3cedb8167a89, type: 3}
   m_Name: Map_1
   m_EditorClassIdentifier: 
-  MatrixMapSizeX: 20
-  MatrixMapSizeY: 20
+  MatrixMapSizeX: 50
+  MatrixMapSizeY: 50
   Rooms: 70
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
   PossibleNormalRooms:
   - {fileID: 11400000, guid: 80c74a0b9402c4f49823adbf8551aac9, type: 2}
+  - {fileID: 11400000, guid: d04b31d38b13f4b429ba3a92d307c034, type: 2}
+  - {fileID: 11400000, guid: 9f5c6f82df5d86e4ea803d0c62151ff2, type: 2}
   PossibleCheckpointRooms: []
   PossibleMinibossRooms: []
   EndRoom: {fileID: 11400000, guid: 11d1cbbdbcb246f48a2318e67262f87f, type: 2}

@@ -70,7 +70,7 @@ namespace SR_MXM
             UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element2Index].sprite, 1);
             _poolSpells = new Pool(spellShapeSO.Prefab, 15, expandable: true);
             _waitForCooldown = spellShapeSO.Cooldown;
-            _manaRecoverySpeed = 0.2f;
+            _manaRecoverySpeed = 0.05f;
             _manaRecoveryCoroutine = null;
         }
 
@@ -180,7 +180,7 @@ namespace SR_MXM
 
         public IEnumerator ManaRecovery()
         {
-            yield return new WaitForSeconds(2);
+            yield return new WaitForSeconds(1);
             while (_playerStats._mana < _playerStats.stats.MaxMp)
             {
                 yield return new WaitForSeconds(_manaRecoverySpeed);
@@ -203,5 +203,4 @@ namespace SR_MXM
         }
 
     }
-
-}
+    }
