@@ -390,6 +390,7 @@ MonoBehaviour:
     m_Bits: 64
   groundCheck: {fileID: 3158035263712615865}
   wallCheck: {fileID: 8515261791097796146}
+  coinPrefab: {fileID: 2121676734410802217, guid: 2622e482d8f658a49b356ff4ce2d6ada, type: 3}
 --- !u!50 &5112709390799588907
 Rigidbody2D:
   serializedVersion: 5

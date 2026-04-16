@@ -129,7 +129,7 @@ MonoBehaviour:
   _secondaryElement: {fileID: 6236011366471288933}
   _textHP: {fileID: 515868524540222902}
   _textMP: {fileID: 595460070660376513}
-  _textEF: {fileID: 3212519540535740314}
+  _textShards: {fileID: 3212519540535740314}
   _hpBar: {fileID: 5953652836914188447}
   _mpBar: {fileID: 7463872917695397670}
   _hpMask: {fileID: 8656392640923701434}
