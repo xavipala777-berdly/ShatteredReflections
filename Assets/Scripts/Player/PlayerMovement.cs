@@ -27,6 +27,7 @@ namespace SR_MXM
         private bool cancelBeforeJump = false;
 
         private float _spdY;//SpeedY, la abreviacion es mas rara de lo que pensaba
+        private float _spdX;//SpeedX, la abreviacion es mas rara de lo que pensaba
 
         private bool _lookingRight = true;
 
@@ -40,10 +41,11 @@ namespace SR_MXM
         public float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
         public float _gravity = 20f;//La real es 9.8
+        public float _knockbackGravity = 5f;//La real es 9.8
         [SerializeField] float correctionAmount = 0.2f;
         [SerializeField] private float jumpCancelRate = 0.5f;
         [SerializeField] private float coyoteTime = 0.13f;
-        [SerializeField] private float knockbackTime = 1.25f;
+        [SerializeField] private float knockbackTime = 0.5f;
 
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
@@ -69,7 +71,7 @@ namespace SR_MXM
         {
             if (Input.GetKeyDown(KeyCode.Z))///TESTING
             {
-                KnockBack(Vector2.up, 15);
+                KnockBack(Vector2.up, 7);
             }
         }//////////////////////
 
@@ -81,9 +83,7 @@ namespace SR_MXM
 
             if (IsGrounded())
             {
-                Debug.Log("Salto");
                 _alreadyJumped = true;
-                Debug.Log(_jumpPower);
                 _spdY = _jumpPower;
                 GenerateMovementParticle();
             }
@@ -91,7 +91,6 @@ namespace SR_MXM
             {
                 if (_airTime < coyoteTime)
                 {
-                    Debug.Log("Coyote");
                     _alreadyJumped = true;
                     _spdY = _jumpPower;
                     GenerateMovementParticle();
@@ -133,8 +132,22 @@ namespace SR_MXM
             {
                 Flip();
             }
+
+            if (!_activeKnockback)
+            {
+                _spdX = inputX * _speed;
+            }
+            else
+            {
+                inputX = 0;
+            }
+
             float currentGravity = _gravity;
 
+            if (_activeKnockback)
+            {
+                currentGravity = _knockbackGravity;
+            }
             if (_spdY < 8)
             {
                 currentGravity *= 2.5f;
@@ -146,7 +159,7 @@ namespace SR_MXM
 
             //aplicamos la gravedad calculada
             _spdY -= currentGravity * Time.fixedDeltaTime;
-            Vector2 move = new Vector2(inputX * _speed, _spdY); //movimiento a aplicar 
+            Vector2 move = new Vector2(_spdX, _spdY); //movimiento a aplicar 
             Vector2 nextPos = _rb.position + move * Time.fixedDeltaTime;//Esta es la siguiente posicion en la que estara el player
 
             hit = RayCastCornerCorrector();
@@ -191,7 +204,8 @@ namespace SR_MXM
           
             if (_activeKnockback)
             {
-                nextPos = UpdateKnockback(nextPos);
+                _spdX *= 0.9f;
+                UpdateKnockback();
             }
             nextPos = CollisionCorrection(nextPos);
 
@@ -202,20 +216,19 @@ namespace SR_MXM
             }
         }
 
-        private Vector2 UpdateKnockback(Vector2 nextPos)
+        private void UpdateKnockback()
         {
             if(_timePassedOnKnockback < knockbackTime)
             {
                 _timePassedOnKnockback += Time.fixedDeltaTime;
-                nextPos += ((_knockbackDirection * _knockbackPower) * Time.fixedDeltaTime);
-                return nextPos;
+                _spdX = _knockbackDirection.x * _knockbackPower;
+                _spdY = _knockbackDirection.y * _knockbackPower;
 
             }
             else
             {
                 _activeKnockback = false;
                 _timePassedOnKnockback = 0f;
-                return nextPos;
             }
         }
 
