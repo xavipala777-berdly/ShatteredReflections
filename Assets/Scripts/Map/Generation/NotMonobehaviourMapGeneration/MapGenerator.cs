@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Xml;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -21,10 +22,8 @@ namespace SR_MXM
         // Numero de salas actualmente colocadas en el mapa, necesario para saber cuando colocar la sala de fin y para limitar el numero de salas colocadas al numero deseado
         public int CurrentRooms { get; private set; }
         public int CurrentDirectRooms { get; private set; }
-
-        // Numero de salas hostiles colocadas seguidas, necesario para limitar el numero de salas hostiles seguidas y asi evitar mapas con muchas salas hostiles seguidas que pueden ser muy dificiles
-        private int ActualHostileRoomsStreak;
-
+        public int CurrentPlacedChests { get; private set; }
+        
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
         private System.Random rng;
 
@@ -50,6 +49,7 @@ namespace SR_MXM
             difficultyPerlinNoise.StartGeneration(Seed, Seed);
             MapMatrix = new RoomNode[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
             CurrentRooms = 0;
+            CurrentPlacedChests = 0;
 
             RoomNode startRoom = PlaceStartRoom();
 
@@ -233,9 +233,6 @@ namespace SR_MXM
             //AddDifficumties(difficulty);
             newRoomNode.ConectedDoors.Add(doorToConect);
             previousNode.ConectedDoors.Add(comingDoor);
-            //Script del prefab de la sala que se va a colocar para acceder a los puntos de spawn de enemigos, cofres, etc y colocar dichos objetos en la sala
-            PopulateSpawnsForRoom(newRoomNode);
-
 
             // Colocamos la sala en el mapa actualizando la matriz con la referencia a la sala en las posiciones que ocupa dicha sala
             for (int x = comprovationOrigin.x; x < nextRoomInfo.grid.width + comprovationOrigin.x; x++)
@@ -294,7 +291,7 @@ namespace SR_MXM
             if (placed)
             {
                 CurrentDirectRooms++;
-                if (CurrentDirectRooms > mapInfo.roomsBetweenChechpoints)
+                if (CurrentDirectRooms > mapInfo.roomsBetweenCheckpoints)
                 {
                     newRoomNode.hasCheckpoint = true;
                     CurrentDirectRooms = 0;
@@ -307,14 +304,18 @@ namespace SR_MXM
                     newRoomNode.isLastInBranch = true;
                 }
             }
+            //Script del prefab de la sala que se va a colocar para acceder a los puntos de spawn de enemigos, cofres, etc y colocar dichos objetos en la sala
+            PopulateSpawnsForRoom(newRoomNode);
+
             return placed;
         }
 
         private void PopulateSpawnsForRoom(RoomNode newRoomNode)
         {
             RoomInstance roomInstance = newRoomNode.RoomInfo.roomPrefab.GetComponent<RoomInstance>();
-
+            if (!newRoomNode.hasCheckpoint) { 
             int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
+            quantityOfEnemies += rng.Next(0, 2);
             if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
             for (int i = 0; i < quantityOfEnemies; i++)
             {
@@ -328,9 +329,10 @@ namespace SR_MXM
                     newRoomNode.EnemiesInRoom.Add(enemySpawn);
                 }
             }
-
+        }
             int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints);
-            if (roomInstance.CratesSpawnpoints.Count == 1) quantityOfCrates += rng.Next(0, 2);
+            quantityOfCrates += rng.Next(0, 2);
+            //if (roomInstance.CratesSpawnpoints.Count == 1) quantityOfCrates += rng.Next(0, 2);
             for (int i = 0; i < quantityOfCrates; i++)
             {
                 Pinpan crateSpawn = new Pinpan()
@@ -345,7 +347,8 @@ namespace SR_MXM
             }
 
             int quantityOfCandles = SeededRandomIndex(roomInstance.CandlesSpawnpoints);
-            if (roomInstance.CandlesSpawnpoints.Count == 1) quantityOfCandles += rng.Next(0, 2);
+            quantityOfCandles += rng.Next(0, 2);
+            //if (roomInstance.CandlesSpawnpoints.Count == 1) quantityOfCandles += rng.Next(0, 2);
             for (int i = 0; i < quantityOfCandles; i++)
             {
                 Pinpan candleSpawn = new Pinpan()
@@ -358,7 +361,15 @@ namespace SR_MXM
                     newRoomNode.CandlesInRoom.Add(candleSpawn);
                 }
             }
-
+            if (newRoomNode.hasCheckpoint)
+            {
+                newRoomNode.Checkpoint = mapInfo.PossibleCheckpointPrefabs[SeededRandomIndex(mapInfo.PossibleCheckpointPrefabs)];
+            }
+            if (newRoomNode.isLastInBranch && CurrentPlacedChests < mapInfo.maxChest)
+            {
+                newRoomNode.Chest = mapInfo.PossibleChestPrefabs[SeededRandomIndex(mapInfo.PossibleChestPrefabs)];
+                CurrentPlacedChests++;
+            }
         }
 
         private SO_RoomInfo SeededRandomNormalRoom()

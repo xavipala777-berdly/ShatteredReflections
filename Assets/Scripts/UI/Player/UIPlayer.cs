@@ -15,11 +15,13 @@ namespace SR_MXM
         [SerializeField] private Image _secondaryElement;
         [SerializeField] private TextMeshProUGUI _textHP;
         [SerializeField] private TextMeshProUGUI _textMP;
-        [SerializeField] private TextMeshProUGUI _textEF;
+        [SerializeField] private TextMeshProUGUI _textShards;
         [SerializeField] private RectTransform _hpBar;
         [SerializeField] private RectTransform _mpBar;
         [SerializeField] private RectMask2D _hpMask;
         [SerializeField] private RectMask2D _mpMask;
+
+        GameManager _gameManager;
 
         private void Awake()
         {
@@ -30,18 +32,24 @@ namespace SR_MXM
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            
+
         }
 
         void Start()
         {
-
+            _gameManager = GameManager._instance;
+            _gameManager.updateShards += ChangeVisualElementalFragments;
+            ChangeVisualElementalFragments(_gameManager.getShards());
             _textHP.text = 100 + " / " + 100;//de momento asi
             _textMP.text = 50 + " / " + 50;
         }
 
         public void ChangeVisualElementalFragments(int actualQuantity)
         {
-            _textEF.text = actualQuantity + "";
+            
+            _textShards.text = actualQuantity + "";
         }
 
         public void ChangeVisualMana(float mana, float maxMana)
@@ -75,6 +83,7 @@ namespace SR_MXM
             }
 
         }
+
 
     }
 }

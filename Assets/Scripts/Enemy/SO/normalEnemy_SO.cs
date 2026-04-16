@@ -36,6 +36,12 @@ namespace SR_MXM
         [SerializeField] private float _deathAnimDelay;
         public float deathAnimDelay => _deathAnimDelay;
 
+        [SerializeField] private float _maxShardsToDrop;
+        public float maxShardsToDrop => _maxShardsToDrop;
+
+        [SerializeField] private float _minShardsToDrop;
+        public float minShardsToDrop => _minShardsToDrop;
+
 
 
 

@@ -70,6 +70,9 @@ namespace SR_MXM
 
         private float defaultGravity;
 
+        [SerializeField] private GameObject coinPrefab;
+       
+
 
         private void Awake()
         {
@@ -460,13 +463,34 @@ namespace SR_MXM
             hurtbox.enabled = false;
             ReturnColor();
             SetAnimTrigger("die");
-            
+            DropShards();
             
             hitboxHijo.SetActive(false);
             Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
         }
 
-      
+        
+        private void DropShards()
+        {
+            float shards = UnityEngine.Random.Range(enemy_attributes.minShardsToDrop, enemy_attributes.maxShardsToDrop);
+            for (int i = 0; i < shards; i++)
+            {
+                GameObject shard = Instantiate(coinPrefab, this.transform.position, Quaternion.identity);
+
+                float randomX = UnityEngine.Random.Range(-4f, 4f);
+                float randomY = UnityEngine.Random.Range(5f, 9f);
+
+                Rigidbody2D shardRb = shard.GetComponent<Rigidbody2D>();
+              
+                shardRb.AddForce(new Vector2(randomX, randomY), ForceMode2D.Impulse);
+
+
+
+
+
+
+            }
+        }
 
         public void ApplyEffect(ElementEffect effect)
         {
