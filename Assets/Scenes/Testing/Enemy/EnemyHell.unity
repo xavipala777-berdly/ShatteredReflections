@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 824563850114088243, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
+      propertyPath: knockback
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2639158889907049281, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.25
@@ -170,6 +174,10 @@ PrefabInstance:
     - target: {fileID: 7068700363723283801, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
       propertyPath: m_Name
       value: David (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894382383704716795, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
+      propertyPath: knockback
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -579,6 +587,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4606148633885037241, guid: 1f22efc710d72c04e822dcbf17fd2f43, type: 3}
+      propertyPath: knockback
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 6990269677298303629, guid: 1f22efc710d72c04e822dcbf17fd2f43, type: 3}
       propertyPath: m_Name
       value: EvilMage 1 (1)
@@ -586,6 +598,10 @@ PrefabInstance:
     - target: {fileID: 6990269677298303629, guid: 1f22efc710d72c04e822dcbf17fd2f43, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9065212248251687482, guid: 1f22efc710d72c04e822dcbf17fd2f43, type: 3}
+      propertyPath: knockback
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

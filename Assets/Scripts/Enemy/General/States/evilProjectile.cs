@@ -14,6 +14,9 @@ namespace SR_MXM
 
         [SerializeField]
         private int _dmg = 5;
+
+        [SerializeField]
+        private int _knockback = 5;
         [SerializeField]
         private float _speed = 3;
         private Rigidbody2D _body;
@@ -51,7 +54,7 @@ namespace SR_MXM
         {
             if (collision.gameObject.TryGetComponent<PlayerStats>(out PlayerStats player))
             {
-                player.RecieveDMG(_dmg, 7, this.transform);
+                player.RecieveDMG(_dmg, _knockback, this.transform);
             
             }
             

@@ -123,7 +123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackDMG: 10
-  knockback: 15
+  knockback: 4
 --- !u!1 &6490972956498481577
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,6 +216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52508ca5c53b2f84a985d005b82fe1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  knockback: 15
 --- !u!50 &4354102483347334327
 Rigidbody2D:
   serializedVersion: 5

@@ -103,6 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _dmg: 5
+  _knockback: 7
   _speed: 6
 --- !u!50 &-7570596477518513731
 Rigidbody2D:
