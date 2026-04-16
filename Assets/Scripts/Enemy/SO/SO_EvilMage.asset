@@ -22,3 +22,5 @@ MonoBehaviour:
   _wallDetectionDistance: 0.37
   _groundDetectionDistance: 1
   _deathAnimDelay: 1.5
+  _maxShardsToDrop: 5
+  _minShardsToDrop: 2

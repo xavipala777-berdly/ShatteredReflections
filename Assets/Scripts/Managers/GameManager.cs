@@ -39,6 +39,7 @@ public class GameManager : MonoBehaviour
         _instance = this;
         DontDestroyOnLoad(gameObject);
         LoadGameData();
+        Debug.Log("GAMEMANAGER CREAT");
     }
 
 
