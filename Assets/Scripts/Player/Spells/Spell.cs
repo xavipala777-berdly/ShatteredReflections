@@ -134,7 +134,7 @@ namespace SR_MXM
                 case SpellShape.Heavy:
                     _animator.SetTrigger("Explosion");
 
-                    Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 3f);//El rango molaria añadirlo al SO
+                    Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 1.5f);//El rango molaria añadirlo al SO
 
                     for (int i = 0; i < attackables.Length; i++)
                     {
@@ -156,6 +156,7 @@ namespace SR_MXM
 
 
         }
+
 
         public void SetPoolReference(IPoolable pool)
         {
