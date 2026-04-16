@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3786803193227ba4a865e5f8edfc8e63, type: 3}
   m_Name: BaseStatsPJ
   m_EditorClassIdentifier: 
-  _attack: 50
-  _defense: 50
+  _attack: 10
+  _defense: 15
   _maxHP: 100
   _maxMP: 50
