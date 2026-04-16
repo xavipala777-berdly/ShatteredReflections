@@ -39,7 +39,7 @@ namespace SR_MXM
 
         public void Init(TypeSpell ts, PlayerStats ps)
         {
-            _dmg = ts.Damage * (ps.stats.Attack / 10f);
+            _dmg = ts.Damage * (1 + ps.stats.Attack / 15f);//El +1 para que nunca pueda ser 0 y al final tratamos el daño como un multiplicador
             _speed = ts.Speed;
             _shape = ts.SpellShape;
             _manaCost = 0;

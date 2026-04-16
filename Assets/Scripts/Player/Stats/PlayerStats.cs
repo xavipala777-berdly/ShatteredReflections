@@ -45,7 +45,9 @@ namespace SR_MXM
         public void RecieveDMG(int dmg , float knockback, Transform menace)
         {
             shakeCam.ScreenShake(Random.insideUnitSphere.normalized);
-            _hp -= Mathf.RoundToInt((dmg * dmg) / (stats.Defense + dmg));
+            float reduction = stats.Defense / (stats.Defense + 15f);//esta formula hace que se asegure de que nunca tengas 100% de defensa (puedes tener 100 de defensa pero no te cubre todo el daño basicamente)
+            int finalDmg = Mathf.RoundToInt(dmg * (1 - reduction));//el -1 para tenerlo en 0. y que sea int nomas
+            _hp -= Mathf.Max(1, finalDmg);//Asi siempre hacen daño igual
             UIPlayer.Instance.ChangeVisualHealth(_hp, _baseStats.MaxHP);
             playerMovement.KnockBack((transform.position - menace.position),knockback);
             if ( _hp <= 0)
