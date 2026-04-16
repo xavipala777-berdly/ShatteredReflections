@@ -33,15 +33,14 @@ namespace SR_MXM
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-          _gameManager = GameManager._instance;
-            _gameManager.updateShards += ChangeVisualElementalFragments;
             
 
         }
 
         void Start()
         {
-
+            _gameManager = GameManager._instance;
+            _gameManager.updateShards += ChangeVisualElementalFragments;
             ChangeVisualElementalFragments(_gameManager.getShards());
             _textHP.text = 100 + " / " + 100;//de momento asi
             _textMP.text = 50 + " / " + 50;
