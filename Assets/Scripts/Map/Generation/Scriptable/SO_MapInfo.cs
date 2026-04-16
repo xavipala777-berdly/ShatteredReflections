@@ -21,9 +21,6 @@ namespace SR_MXM
         // Lista de salas normal, las más comunes en el nivel
         public SO_RoomInfo[] PossibleNormalRooms;
 
-        // Lista de salas de Checkpoint, son forzadas
-        public SO_RoomInfo[] PossibleCheckpointRooms;
-
         // Lista de salas de Miniboss
         public SO_RoomInfo[] PossibleMinibossRooms;
 
@@ -35,12 +32,13 @@ namespace SR_MXM
         public GameObject[] PossibleCratesStructurePrefabs;
         public GameObject[] PossibleCandlesPrefabs;
         public GameObject[] PossibleChestPrefabs;
+        public GameObject[] PossibleCheckpointPrefabs;
 
         //Número máximo de salas hostiles que se pueden colocar en el mapa, sin incluir la sala de inicio y la sala de fin, y el número máximo de salas hostiles que se pueden colocar seguidas
         public int MaxHostileRooms;
         public int MaxHostileRoomsStreak;
 
-        public int roomsBetweenChechpoints;
+        public int roomsBetweenCheckpoints;
         
         public int minEnemiesPerRoom;
 

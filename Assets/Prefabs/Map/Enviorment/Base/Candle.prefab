@@ -176,4 +176,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fallingSprite: {fileID: -6244361495144544390, guid: d68e178e18082c246a2dfbbdbe1b73a3, type: 3}
+  minTime: 5
+  maxTime: 10
+  layers:
+    serializedVersion: 2
+    m_Bits: 192
   velocityDamageMultiplier: 2.5

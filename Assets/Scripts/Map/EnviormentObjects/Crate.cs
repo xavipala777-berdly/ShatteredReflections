@@ -7,7 +7,7 @@ namespace SR_MXM
 {
     public class Crate : MonoBehaviour, IAttackable
     {
-        //private Rigidbody2D rigidbody;
+        private Rigidbody2D rb;
         private SpriteRenderer spriteRenderer;
 
         [SerializeField] private List<Sprite> breakingSprites;
@@ -18,7 +18,7 @@ namespace SR_MXM
         //public Item containingItem;
         void Awake()
         {
-            //rigidbody = GetComponent<Rigidbody2D>();
+            rb = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             health = maxHealth;
             ChangeCrateSprite();
@@ -38,7 +38,7 @@ namespace SR_MXM
         {
             // Cuando una caja colisione con algo, si su velocidad de caida es mayor que 5 se autoinflingirá daño
             
-            if (collision.relativeVelocity.y > 2.5)
+            if (collision.relativeVelocity.y > 2.5 && rb.linearVelocityY < -2)
             {
                 // La caja inflinge el doble de daño de su velocidad de caida si impacta contra un objeto atacable
                 if (collision.transform.TryGetComponent<IAttackable>(out IAttackable attackable)) attackable.TakeDMG((int)(collision.relativeVelocity.y * velocityDamageMultiplier));

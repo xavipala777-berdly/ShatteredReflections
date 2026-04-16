@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27b233e577d42ce4c85d3cedb8167a89, type: 3}
   m_Name: Map_1
   m_EditorClassIdentifier: 
-  MatrixMapSizeX: 20
-  MatrixMapSizeY: 20
-  Rooms: 70
+  MatrixMapSizeX: 50
+  MatrixMapSizeY: 50
+  Rooms: 100
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
   PossibleNormalRooms:
   - {fileID: 11400000, guid: 80c74a0b9402c4f49823adbf8551aac9, type: 2}
-  PossibleCheckpointRooms: []
+  - {fileID: 11400000, guid: 5299cf02af5bc4a4e869c3d0d9b0929e, type: 2}
   PossibleMinibossRooms: []
   EndRoom: {fileID: 11400000, guid: 11d1cbbdbcb246f48a2318e67262f87f, type: 2}
   PossibleEnemiesPrefabs:
@@ -30,12 +30,15 @@ MonoBehaviour:
   - {fileID: 8046084826688136066, guid: b15fcb112850fa143b55155aa6695028, type: 3}
   PossibleCandlesPrefabs:
   - {fileID: 7816351209902088392, guid: da0cd3a556a05044d95e8f896fdb9622, type: 3}
-  PossibleChestPrefabs: []
+  PossibleChestPrefabs:
+  - {fileID: 450867112578229739, guid: 6253646aa21b2294d82714c347b532ba, type: 3}
+  PossibleCheckpointPrefabs:
+  - {fileID: 2190954674371135815, guid: 279d7dab599ec0c469c52352a6895cf1, type: 3}
   MaxHostileRooms: 20
   MaxHostileRoomsStreak: 3
-  roomsBetweenChechpoints: 0
+  roomsBetweenCheckpoints: 7
   minEnemiesPerRoom: 1
-  maxChest: 0
+  maxChest: 1000
   minChest: 0
   maxLoot: 0
   minLoot: 0
