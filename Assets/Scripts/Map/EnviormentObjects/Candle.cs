@@ -13,6 +13,10 @@ namespace SR_MXM
         private bool falling = false;
         private bool ignoring = false;
         private Coroutine ignoringCoroutine;
+        private Coroutine randomFallCoroutine;
+        [SerializeField] private int minTime;
+        [SerializeField] private int maxTime;
+        [SerializeField] private LayerMask layers;
         [SerializeField] private float velocityDamageMultiplier;
         
         void Awake()
@@ -21,6 +25,11 @@ namespace SR_MXM
             sr = GetComponent<SpriteRenderer>();
             rb.bodyType = RigidbodyType2D.Kinematic;
             rb.gravityScale = velocityDamageMultiplier;
+        }
+
+        private void Start()
+        {
+            randomFallCoroutine = StartCoroutine(RandomFall());
         }
 
         private void ChangeCandleSprite()
@@ -53,6 +62,18 @@ namespace SR_MXM
             rb.bodyType = RigidbodyType2D.Dynamic;
             rb.AddForce(Vector2.down * velocityDamageMultiplier, ForceMode2D.Impulse);
             ignoringCoroutine = StartCoroutine(IgnoreProyectileCoroutine());
+        }
+        private IEnumerator RandomFall()
+        {
+            while (!falling) {
+                yield return new WaitForSeconds(Random.Range(minTime, maxTime));
+                RaycastHit2D hit = Physics2D.Raycast(transform.position+Vector3.down, Vector2.down, 30, layers);
+                if (hit.transform.TryGetComponent<PlayerMovement>(out PlayerMovement pl))
+                {
+                    this.TakeDMG(0);
+                }
+            }
+            randomFallCoroutine = null;
         }
         public void Die()
         {

@@ -16,6 +16,8 @@ namespace SR_MXM
         public List<Pinpan> EnemiesInRoom = new();
         public List<Pinpan> CratesInRoom = new();
         public List<Pinpan> CandlesInRoom = new();
+        public GameObject Checkpoint;
+        public GameObject Chest;
     }
     public struct Pinpan
     {

@@ -101,7 +101,7 @@ namespace SR_MXM
             }
         }
 
-        public void PlaceObjects(GameObject parent, List<Pinpan> enemies, List<Pinpan> crates, List<Pinpan> candles)//, bool hasChest, bool hasCheckpoint)
+        public void PlaceObjects(GameObject parent, List<Pinpan> enemies, List<Pinpan> crates, List<Pinpan> candles, GameObject Chest, GameObject Checkpoint)
         {
             foreach (Pinpan enemy in enemies)
             {
@@ -120,6 +120,14 @@ namespace SR_MXM
                 {
                     Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
                 }
+            }
+            if (Checkpoint != null && checkPointSpawnpoint != null)
+            {
+                Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
+            }
+            if (Chest != null && chestSpawnpoint != null)
+            {
+                Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
             }
         }
 

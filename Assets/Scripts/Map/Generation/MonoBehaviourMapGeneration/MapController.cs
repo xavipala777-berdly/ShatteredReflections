@@ -38,7 +38,7 @@ namespace SR_MXM
         {
             if (noRoomTilemap == null) Debug.LogError("noRoomsTilemap is NULL");
             if (noRoomRuletile == null) Debug.LogError("RoomRuletile is NULL");
-
+            seed = (int)DateTime.Now.Ticks;
             mapGenerator = new MapGenerator(mapInfo, seed);
             Debug.Log("Seed: " + seed);
             GenMap();
@@ -114,7 +114,7 @@ namespace SR_MXM
                     RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
                     roomsInstances.Add(roomInstance);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
-                    roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom);
+                    roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
                 }
             }
         }
