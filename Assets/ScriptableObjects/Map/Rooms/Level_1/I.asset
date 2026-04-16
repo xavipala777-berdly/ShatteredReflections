@@ -10,15 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
-  m_Name: StartRoom
+  m_Name: I
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 4986294345610511692, guid: 68c85082514470c4dac19891d0fafcfe, type: 3}
-  roomType: 1
-  DebugLetter: S
+  roomPrefab: {fileID: 7657444961060683486, guid: 18ad5e4e291fdc14a8034d38319ca384, type: 3}
+  roomType: 0
+  DebugLetter: 
   doors:
+  - direction: 2
+    position: {x: 0, y: 0}
+  - direction: 2
+    position: {x: 0, y: 2}
   - direction: 3
-    position: {x: 1, y: 0}
+    position: {x: 2, y: 0}
+  - direction: 3
+    position: {x: 2, y: 2}
   grid:
-    width: 2
-    height: 1
-    cells: 0101
+    width: 3
+    height: 3
+    cells: 010101000100010101

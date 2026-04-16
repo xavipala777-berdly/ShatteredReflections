@@ -105,7 +105,10 @@ namespace SR_MXM
         {
             foreach (Pinpan enemy in enemies)
             {
-                Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
+                if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
+                {
+                    Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
+                }
             }
             foreach (Pinpan crate in crates)
             {

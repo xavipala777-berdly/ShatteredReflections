@@ -10,6 +10,7 @@ namespace SR_MXM
     public class MapController : MonoBehaviour
     {
         [SerializeField] private bool isVerbose;
+        [SerializeField] private bool generateInStart;
 
         [SerializeField] private int seed = 0;
 
@@ -41,7 +42,7 @@ namespace SR_MXM
             seed = (int)DateTime.Now.Ticks;
             mapGenerator = new MapGenerator(mapInfo, seed);
             Debug.Log("Seed: " + seed);
-            GenMap();
+            if (generateInStart) GenMap();
         }
 
         private void InstantiateMap()

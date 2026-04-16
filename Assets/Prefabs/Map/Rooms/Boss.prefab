@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 677148106685091859}
   - component: {fileID: 2718757602851002031}
   m_Layer: 7
-  m_Name: FinalBossRoom
+  m_Name: Boss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

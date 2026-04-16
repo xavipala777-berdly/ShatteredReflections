@@ -10,17 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
-  m_Name: FinalBoss
+  m_Name: Cross
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 32726947951562127, guid: 3e5b8ae55ad159c42a64b52fd026db20, type: 3}
-  roomType: 4
-  DebugLetter: B
+  roomPrefab: {fileID: 765761257683324294, guid: 11c42817557b23f40889f47783e7f955, type: 3}
+  roomType: 0
+  DebugLetter: 
   doors:
+  - direction: 0
+    position: {x: 1, y: 0}
   - direction: 2
     position: {x: 0, y: 1}
   - direction: 3
-    position: {x: 3, y: 1}
+    position: {x: 2, y: 1}
+  - direction: 1
+    position: {x: 1, y: 2}
   grid:
-    width: 4
-    height: 2
-    cells: 0101010101010101
+    width: 3
+    height: 3
+    cells: 000100010101000100

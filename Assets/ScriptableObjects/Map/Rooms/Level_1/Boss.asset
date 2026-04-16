@@ -10,19 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
-  m_Name: URoom
+  m_Name: Boss
   m_EditorClassIdentifier: 
-  roomPrefab: {fileID: 9049427143873066716, guid: 4c48a59591d013f49a5ead2ed7811302, type: 3}
-  roomType: 0
-  DebugLetter: 
+  roomPrefab: {fileID: 32726947951562127, guid: 3e5b8ae55ad159c42a64b52fd026db20, type: 3}
+  roomType: 4
+  DebugLetter: B
   doors:
-  - direction: 0
-    position: {x: 1, y: 1}
   - direction: 2
-    position: {x: 0, y: 0}
+    position: {x: 0, y: 1}
   - direction: 3
-    position: {x: 2, y: 0}
+    position: {x: 3, y: 1}
   grid:
-    width: 3
+    width: 4
     height: 2
-    cells: 010001010101
+    cells: 0101010101010101

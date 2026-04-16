@@ -1050,7 +1050,7 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 2
       m_TileSpriteIndex: 5
-      m_TileMatrixIndex: 5
+      m_TileMatrixIndex: 6
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
@@ -2147,6 +2147,24 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
+  - m_RefCount: 0
+    m_Data:
+      e00: -8.820036e+28
+      e01: -189668350
+      e02: 0
+      e03: -8.820776e+28
+      e10: 9.2e-44
+      e11: 6.88e-43
+      e12: 0
+      e13: 9.2e-44
+      e20: -180509570
+      e21: 0
+      e22: 0
+      e23: 0
+      e30: 6.88e-43
+      e31: 0
+      e32: 0
+      e33: 0
   - m_RefCount: 1
     m_Data:
       e00: -1
@@ -2165,24 +2183,6 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
-  - m_RefCount: 0
-    m_Data:
-      e00: -1.2821229e+18
-      e01: 8.121557e+9
-      e02: 0
-      e03: -1.2822307e+18
-      e10: 3.4e-43
-      e11: 8.73e-43
-      e12: 0
-      e13: 3.4e-43
-      e20: 8.1024246e+9
-      e21: 0
-      e22: 0
-      e23: -4.1317888e+17
-      e30: 8.73e-43
-      e31: 0
-      e32: 0
-      e33: 8.7e-43
   - m_RefCount: 113
     m_Data:
       e00: 1
@@ -2473,7 +2473,7 @@ GameObject:
   - component: {fileID: 7170093797847016856}
   - component: {fileID: 523340268536724498}
   m_Layer: 7
-  m_Name: LargeRoom
+  m_Name: Large
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2528,6 +2528,12 @@ MonoBehaviour:
       position: {x: 0, y: 0}
     DoorWay: {fileID: 0}
     BloquedEnviormentSpawnpoints: []
+  - DoorInfo:
+      direction: 1
+      position: {x: 1, y: 0}
+    DoorWay: {fileID: 0}
+    BloquedEnviormentSpawnpoints:
+    - {fileID: 1556134804442626376}
   enemiesSpawnpoints:
   - {fileID: 4536566666099030625}
   - {fileID: 8947614704937142734}

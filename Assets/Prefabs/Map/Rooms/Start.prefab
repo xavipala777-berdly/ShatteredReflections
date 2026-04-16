@@ -1738,7 +1738,7 @@ GameObject:
   - component: {fileID: 3005953506378933079}
   - component: {fileID: 9037860610329827731}
   m_Layer: 7
-  m_Name: StartRoom
+  m_Name: Start
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

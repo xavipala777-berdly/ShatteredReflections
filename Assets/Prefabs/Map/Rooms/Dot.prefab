@@ -822,7 +822,7 @@ GameObject:
   - component: {fileID: 1317837307473605039}
   - component: {fileID: 5232906284059940297}
   m_Layer: 7
-  m_Name: DotRoom
+  m_Name: Dot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

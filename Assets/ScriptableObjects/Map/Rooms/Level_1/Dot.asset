@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1fbca0ec2c044b147a3b0c2dbf7d17c4, type: 3}
-  m_Name: DotRoom
+  m_Name: Dot
   m_EditorClassIdentifier: 
   roomPrefab: {fileID: 7657444961060683486, guid: 97fdd37cba910524c8114e5eb298f8f6, type: 3}
   roomType: 0
