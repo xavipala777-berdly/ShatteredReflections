@@ -457,6 +457,10 @@ namespace SR_MXM
 
         public void Die()
         {
+            if (dead)
+            {
+                return;
+            }
             dead = true;
        
             StopMoving();
