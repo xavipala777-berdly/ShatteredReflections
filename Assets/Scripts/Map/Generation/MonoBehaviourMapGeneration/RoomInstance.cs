@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
@@ -9,9 +11,15 @@ namespace SR_MXM
 {
     public class RoomInstance : MonoBehaviour//, IRoom
     {
+        [Header("Cumming")]
+        private Vector2Int roomSize;
+        [SerializeField] private BoxCollider2D roomTrigger;
+        private List<RoomInstance> rinjin = new();
 
         [SerializeField] private Tilemap RoomWallsTilemap;
         [SerializeField] private RuleTile RoomRuleTile;
+
+        [Header("Spawnpoints")]
         [SerializeField] private List<RoomDoorBehaviour> RoomDoorsBehaviours;
 
         [SerializeField] private List<Transform> enemiesSpawnpoints;
@@ -24,11 +32,13 @@ namespace SR_MXM
         public Transform ChestSpawnpoint => chestSpawnpoint;
         [SerializeField] private Transform checkPointSpawnpoint;
         public Transform CheckPointSpawnpoint => checkPointSpawnpoint;
+        
         [Header("Generate Room")]
-        [SerializeField] private Vector2Int roomSize;
+        [SerializeField] private Vector2Int roomSizeGeneration;
 
         private void Awake()
         {
+            roomTrigger.isTrigger = true;
             if (RoomWallsTilemap == null) Debug.LogError("RoomWallsTilemap is NULL");
             if (RoomRuleTile == null) Debug.LogError("RoomRuleTile is NULL");
         }
@@ -105,10 +115,8 @@ namespace SR_MXM
         {
             foreach (Pinpan enemy in enemies)
             {
-                if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
-                {
-                    Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
-                }
+                //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
+                Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
             }
             foreach (Pinpan crate in crates)
             {
@@ -137,16 +145,23 @@ namespace SR_MXM
         [ContextMenu("Generate Room")]
         private void GenerateRoom()
         {
-            for (int x = 0; x < roomSize.x*10; x++)
+            for (int x = 0; x < roomSizeGeneration.x*10; x++)
             {
-                for (int y = -1; y >= roomSize.y*-10; y--)
+                for (int y = -1; y >= roomSizeGeneration.y*-10; y--)
                 {
-                    if (x == 0 || x == (roomSize.x * 10) - 1 || y == -1 || y == (roomSize.y * -10))
+                    if (x == 0 || x == (roomSizeGeneration.x * 10) - 1 || y == -1 || y == (roomSizeGeneration.y * -10))
                     {
                         RoomWallsTilemap.SetTile(new Vector3Int(x, y, 0), RoomRuleTile);
                     }
                 }
             }
+        }
+        
+        public void SetRoomSize(int width, int height)
+        {
+            roomSize = new Vector2Int(width, height);
+            roomTrigger.offset = new Vector2Int(width*10/2, -height*10/2);
+            roomTrigger.size = roomSize*10;
         }
     }
     [Serializable]

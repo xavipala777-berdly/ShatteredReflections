@@ -114,6 +114,7 @@ namespace SR_MXM
                     // recogemos el RoomInstance
                     RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
                     roomsInstances.Add(roomInstance);
+                    roomInstance.SetRoomSize(roomNode.RoomInfo.grid.width, roomNode.RoomInfo.grid.height);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
                     roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
                 }
