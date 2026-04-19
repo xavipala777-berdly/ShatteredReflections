@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SR_MXM
@@ -23,7 +21,7 @@ namespace SR_MXM
         public int CurrentRooms { get; private set; }
         public int CurrentDirectRooms { get; private set; }
         public int CurrentPlacedChests { get; private set; }
-        
+
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
         private System.Random rng;
 
@@ -113,8 +111,8 @@ namespace SR_MXM
                 return false;
             }*/
 
-            bool placingEndRoom = CurrentRooms >= mapInfo.Rooms;
-
+            bool placingEndRoom = CurrentRooms >= mapInfo.Rooms || mapInfo.PossibleNormalRooms.Length == 0;
+            
             //Scriptable object de la sala que se intenta colocar
             SO_RoomInfo nextRoomInfo;
 
@@ -313,23 +311,25 @@ namespace SR_MXM
         private void PopulateSpawnsForRoom(RoomNode newRoomNode)
         {
             RoomInstance roomInstance = newRoomNode.RoomInfo.roomPrefab.GetComponent<RoomInstance>();
-            if (!newRoomNode.hasCheckpoint) { 
-            int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
-            quantityOfEnemies += rng.Next(0, 2);
-            if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
-            for (int i = 0; i < quantityOfEnemies; i++)
+
+            if (!newRoomNode.hasCheckpoint)
             {
-                Pinpan enemySpawn = new Pinpan()
+                int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
+                quantityOfEnemies += rng.Next(0, 2);
+                if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
+                for (int i = 0; i < quantityOfEnemies; i++)
                 {
-                    index = SeededRandomIndex(roomInstance.EnemiesSpawnpoints),
-                    prefab = mapInfo.PossibleEnemiesPrefabs[SeededRandomIndex(mapInfo.PossibleEnemiesPrefabs)].gameObject
-                };
-                if (newRoomNode.EnemiesInRoom.Where(es => es.index == enemySpawn.index).Count() == 0 && enemySpawn.index != -1)
-                {
-                    newRoomNode.EnemiesInRoom.Add(enemySpawn);
+                    Pinpan enemySpawn = new Pinpan()
+                    {
+                        index = SeededRandomIndex(roomInstance.EnemiesSpawnpoints),
+                        prefab = mapInfo.PossibleEnemiesPrefabs[SeededRandomIndex(mapInfo.PossibleEnemiesPrefabs)].gameObject
+                    };
+                    if (newRoomNode.EnemiesInRoom.Where(es => es.index == enemySpawn.index).Count() == 0 && enemySpawn.index != -1)
+                    {
+                        newRoomNode.EnemiesInRoom.Add(enemySpawn);
+                    }
                 }
             }
-        }
             int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints);
             quantityOfCrates += rng.Next(0, 2);
             //if (roomInstance.CratesSpawnpoints.Count == 1) quantityOfCrates += rng.Next(0, 2);
@@ -383,7 +383,7 @@ namespace SR_MXM
         }
         private int SeededRandomIndex<T>(IList<T> list)
         {
-            if (list.Count == 0) return -1; 
+            if (list.Count == 0) return -1;
             return rng.Next(0, list.Count);
         }
         private bool IsInsideMap(int x, int y)
