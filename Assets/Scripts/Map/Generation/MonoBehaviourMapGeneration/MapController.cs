@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -57,6 +58,8 @@ namespace SR_MXM
 
             CreateRooms();
 
+            SetRinjin();
+
         }
 
         private void ListMapInstances()
@@ -69,22 +72,25 @@ namespace SR_MXM
             // Recojer las instancias de habitaciones del mapa generado
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
             {
+                bool placingStructure = false;
                 for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
                 {
+                    
                     // Recoger la instancia de la sala siempre y cuando no la hayamos recogido ya
-                    if (mapGenerator.MapMatrix[x, y] != null && !roomsNodes.Contains(mapGenerator.MapMatrix[x, y]))
+                    if (mapGenerator.MapMatrix[x, y] != null)
                     {
-                        roomsNodes.Add(mapGenerator.MapMatrix[x, y]);
+                        if (!placingStructure) placingStructure = true;
+                        if (!roomsNodes.Contains(mapGenerator.MapMatrix[x, y])) roomsNodes.Add(mapGenerator.MapMatrix[x, y]);
                     }
                     // si no hay sala crear una tile de relleno
-                    else if (mapGenerator.MapMatrix[x, y] == null)
+                    else if (mapGenerator.MapMatrix[x, y] == null && placingStructure)
                     {
                         noRoomTilemap.SetTile(new Vector3Int(x, -y - 1, 0), noRoomRuletile);
                     }
                 }
             }
             // rellenar los bordes del mapa con tiles de relleno
-            for (int x = -1; x < mapInfo.MatrixMapSizeX + 1; x++)
+            /*for (int x = -1; x < mapInfo.MatrixMapSizeX + 1; x++)
             {
                 for (int y = 0; y < mapInfo.MatrixMapSizeY + 2; y++)
                 {
@@ -93,7 +99,7 @@ namespace SR_MXM
                         noRoomTilemap.SetTile(new Vector3Int(x, -y, 0), noRoomRuletile);
                     }
                 }
-            }
+            }*/
         }
 
         private void CreateRooms()
@@ -121,7 +127,7 @@ namespace SR_MXM
             }
         }
 
-        private void SetRinjins()
+        private void SetRinjin()
         {
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
             {
@@ -133,7 +139,16 @@ namespace SR_MXM
                         {
                             for (int ly = y-1; ly < y+2; ly++)
                             {
-                                
+                                if (
+                                    mapGenerator.IsInsideMap(lx, ly) 
+                                    && mapGenerator.MapMatrix[lx, ly] != null 
+                                    && mapGenerator.MapMatrix[lx, ly] != mapGenerator.MapMatrix[x,y]
+                                    && !mapGenerator.MapMatrix[x, y].roomInstatiated.Rinjin.Contains(mapGenerator.MapMatrix[lx, ly].roomInstatiated)
+                                    )
+                                {
+                                        mapGenerator.MapMatrix[x, y].roomInstatiated.Rinjin.Add(mapGenerator.MapMatrix[lx, ly].roomInstatiated);
+                                    
+                                }
                             }
                         }
                     }

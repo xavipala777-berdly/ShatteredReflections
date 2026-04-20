@@ -386,7 +386,7 @@ namespace SR_MXM
             if (list.Count == 0) return -1;
             return rng.Next(0, list.Count);
         }
-        private bool IsInsideMap(int x, int y)
+        public bool IsInsideMap(int x, int y)
         {
             return (x >= 0 && y >= 0 && x < MapMatrix.GetLength(0) && y < MapMatrix.GetLength(1));
         }

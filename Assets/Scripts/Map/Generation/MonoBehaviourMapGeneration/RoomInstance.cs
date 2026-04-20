@@ -1,21 +1,21 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.UIElements;
-using static UnityEngine.UI.Image;
 
 namespace SR_MXM
 {
     public class RoomInstance : MonoBehaviour//, IRoom
     {
+        public static List<RoomInstance> roomsWithPlayer = new();
+        public static HashSet<RoomInstance> currentLoaded = new();
         [Header("Cumming")]
         private Vector2Int roomSize;
-        [SerializeField] private BoxCollider2D roomTrigger;
-        private List<RoomInstance> rinjin = new();
+        private RoomTrigger roomTrigger;
+        [SerializeField] private List<RoomInstance> rinjin = new List<RoomInstance>();
+        public List<RoomInstance> Rinjin => rinjin;
 
+        [SerializeField] private List<GameObject> gameObjectsInRoom = new();
         [SerializeField] private Tilemap RoomWallsTilemap;
         [SerializeField] private RuleTile RoomRuleTile;
 
@@ -37,11 +37,67 @@ namespace SR_MXM
         [SerializeField] private Vector2Int roomSizeGeneration;
 
         private void Awake()
-        {
-            roomTrigger.isTrigger = true;
+        { 
             if (RoomWallsTilemap == null) Debug.LogError("RoomWallsTilemap is NULL");
             if (RoomRuleTile == null) Debug.LogError("RoomRuleTile is NULL");
+            roomTrigger = GetComponentInChildren<RoomTrigger>();
+            Debug.Log(roomTrigger);
         }
+        private void Start()
+        {
+            roomTrigger.OnGameObjectEnter += AddObjectToRoom;
+            roomTrigger.OnGameObjectExit += DeleteObjectToRoom;
+            roomTrigger.OnPlayerEnter += OnPlayerEnterInRoom;
+            roomTrigger.OnPlayerExit += OnPlayerExitTheRoom;
+        }
+
+        private void OnPlayerEnterInRoom()
+        {
+            print($"Y joel le dijo a Victor: {this.gameObject.name}");
+            roomsWithPlayer.Add(this);
+            CheckActiveRinjin(true);
+        }
+
+        private void OnPlayerExitTheRoom()
+        {
+            print($"Y entonces Joel respondió: {this.gameObject.name}");
+
+            roomsWithPlayer.Remove(this);
+            CheckActiveRinjin(false);
+        }
+
+        private void CheckActiveRinjin(bool isLoading)
+        {
+            List<RoomInstance> roomsLoaded = new(roomsWithPlayer);
+            foreach (RoomInstance room in roomsWithPlayer) { roomsLoaded.AddRange(room.Rinjin); }
+
+            //cambiar a foreach
+            if (isLoading) roomsLoaded.ForEach((a) => currentLoaded.Add(a));
+
+            foreach (RoomInstance room in currentLoaded)
+            {
+                bool shouldBeActive = rinjin.Contains(room) || roomsWithPlayer.Contains(room);
+                room.gameObject.SetActive(shouldBeActive);
+            }
+
+            if (!isLoading)
+            {
+                currentLoaded.RemoveWhere((room) => { return !roomsLoaded.Contains(room); });
+            }
+        }
+
+        private void AddObjectToRoom(GameObject obj)
+        {
+            //Debug.Log("Objeto Pa Dentro");
+            gameObjectsInRoom.Add(obj);
+        }
+        private void DeleteObjectToRoom(GameObject obj)
+        {
+            //Debug.Log("Objecto Pa Fuera");
+            gameObjectsInRoom.Remove(obj);
+        }
+
+        
 
         public void MakeDoors(List<DoorInfo> connectedDoors)
         {
@@ -113,6 +169,7 @@ namespace SR_MXM
 
         public void PlaceObjects(GameObject parent, List<Pinpan> enemies, List<Pinpan> crates, List<Pinpan> candles, GameObject Chest, GameObject Checkpoint)
         {
+            roomTrigger.setTriggerSize(roomSize.x, roomSize.y);
             foreach (Pinpan enemy in enemies)
             {
                 //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
@@ -160,8 +217,6 @@ namespace SR_MXM
         public void SetRoomSize(int width, int height)
         {
             roomSize = new Vector2Int(width, height);
-            roomTrigger.offset = new Vector2Int(width*10/2, -height*10/2);
-            roomTrigger.size = roomSize*10;
         }
     }
     [Serializable]

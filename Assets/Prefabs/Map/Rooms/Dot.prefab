@@ -759,6 +759,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3769957297142597427}
   - component: {fileID: 4298094729995039462}
+  - component: {fileID: 1199749911526359347}
   m_Layer: 15
   m_Name: RoomDetectionBox
   m_TagString: Untagged
@@ -827,6 +828,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1199749911526359347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5997747302812868752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 571c0dae52c25d4479846789a5e8fbd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  roomTrigger: {fileID: 0}
 --- !u!1 &6736607182693548744
 GameObject:
   m_ObjectHideFlags: 0
@@ -937,7 +951,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e871f3fea61ed74dbb9e0889e0eeb81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roomTrigger: {fileID: 4298094729995039462}
+  rinjin: []
+  gameObjectsInRoom: []
   RoomWallsTilemap: {fileID: 7829076283587265654}
   RoomRuleTile: {fileID: 11400000, guid: f7aa00210655ee344a89ed16ab7f458d, type: 2}
   RoomDoorsBehaviours:
