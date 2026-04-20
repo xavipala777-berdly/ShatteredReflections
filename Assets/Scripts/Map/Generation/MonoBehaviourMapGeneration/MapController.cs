@@ -1,4 +1,3 @@
-using NUnit.Framework.Internal.Filters;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -114,6 +113,7 @@ namespace SR_MXM
                     // recogemos el RoomInstance
                     RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
                     roomsInstances.Add(roomInstance);
+                    roomNode.roomInstatiated = roomInstance;
                     roomInstance.SetRoomSize(roomNode.RoomInfo.grid.width, roomNode.RoomInfo.grid.height);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
                     roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
@@ -121,9 +121,29 @@ namespace SR_MXM
             }
         }
 
+        private void SetRinjins()
+        {
+            for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
+            {
+                for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
+                {
+                    if (mapGenerator.MapMatrix[x, y] != null)
+                    {
+                        for (int lx = x-1; lx < x+2; lx++)
+                        {
+                            for (int ly = y-1; ly < y+2; ly++)
+                            {
+                                
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         private void DebugMap()
         {
-            for (int y = 0; y < mapInfo.MatrixMapSizeY; y++) 
+            for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
             {
                 string str = "";
 
@@ -156,7 +176,7 @@ namespace SR_MXM
             }
         }
         private void GenerateMapInputRandom(InputAction.CallbackContext context)
-        {  
+        {
             seed = (int)DateTime.Now.Ticks;
             GenMap();
         }
@@ -165,7 +185,7 @@ namespace SR_MXM
             GenMap();
         }
         private void OnDestroy()
-        { 
+        {
             _generateMapRandom.action.performed -= GenerateMapInputRandom;
             _generateMapSeed.action.performed -= GenerateMapInputSeed;
         }

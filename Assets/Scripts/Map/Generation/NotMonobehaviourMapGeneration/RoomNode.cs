@@ -10,6 +10,7 @@ namespace SR_MXM
         public Vector2Int GridPos;
         public Difficulty Difficulty;
         public SO_RoomInfo RoomInfo;
+        public RoomInstance roomInstatiated;
         public bool hasCheckpoint = false;
         public bool isLastInBranch = false;
         public List<DoorInfo> ConectedDoors = new();
