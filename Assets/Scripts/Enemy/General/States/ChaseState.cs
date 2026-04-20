@@ -32,7 +32,7 @@ namespace SR_MXM
 
           
 
-           // bool hayAgujero = (_enemy.IsGroundAhead() == false);
+           
             bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
 
             if ((hayObstaculo) && _enemy.getGrounded() == true)
