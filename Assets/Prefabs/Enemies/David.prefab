@@ -227,6 +227,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1584870519002621182}
   - component: {fileID: 4010188661694995257}
+  - component: {fileID: 6627901346786832685}
   m_Layer: 9
   m_Name: pushBox
   m_TagString: Untagged
@@ -295,6 +296,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.8620496, y: 1.4751695}
   m_EdgeRadius: 0
+--- !u!114 &6627901346786832685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4251406821061599085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59427034a07d0154a8b255fa26b7c7d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6014388627954837156
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,7 +485,7 @@ MonoBehaviour:
     m_Bits: 64
   groundCheck: {fileID: 554615163387943702}
   wallCheck: {fileID: 8817783014109162136}
-  coinPrefab: {fileID: 2121676734410802217, guid: 2622e482d8f658a49b356ff4ce2d6ada, type: 3}
+  coinPrefab: {fileID: 8556764045000196647, guid: 8f2ca0382b6fffa4a95707107a36eb14, type: 3}
 --- !u!50 &6200960768498984877
 Rigidbody2D:
   serializedVersion: 5

@@ -508,7 +508,7 @@ namespace SR_MXM
                 float randomX = UnityEngine.Random.Range(-4f, 4f);
                 float randomY = UnityEngine.Random.Range(5f, 9f);
 
-                Rigidbody2D shardRb = shard.GetComponent<Rigidbody2D>();
+                Rigidbody2D shardRb = shard.GetComponentInChildren<Rigidbody2D>();
               
                 shardRb.AddForce(new Vector2(randomX, randomY), ForceMode2D.Impulse);
 
