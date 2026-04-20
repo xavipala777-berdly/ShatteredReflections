@@ -76,7 +76,7 @@ namespace SR_MXM
 
             foreach (RoomInstance room in currentLoaded)
             {
-                bool shouldBeActive = rinjin.Contains(room) || roomsWithPlayer.Contains(room);
+                bool shouldBeActive = room == this || rinjin.Contains(room) || roomsWithPlayer.Contains(room);
                 room.gameObject.SetActive(shouldBeActive);
             }
 
