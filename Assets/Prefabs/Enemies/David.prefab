@@ -134,7 +134,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8025739783917139793}
   - component: {fileID: 6580487045796887898}
-  - component: {fileID: 824563850114088243}
+  - component: {fileID: 7356149048192391601}
   m_Layer: 8
   m_Name: hitBox
   m_TagString: Untagged
@@ -203,7 +203,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.74940705, y: 1.2519449}
   m_EdgeRadius: 0
---- !u!114 &824563850114088243
+--- !u!114 &7356149048192391601
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -212,9 +212,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3339611675355213046}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52508ca5c53b2f84a985d005b82fe1ee, type: 3}
+  m_Script: {fileID: 11500000, guid: 0438b0a95442c66488259b513246b9f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attackDMG: 5
   knockback: 5
 --- !u!1 &4251406821061599085
 GameObject:

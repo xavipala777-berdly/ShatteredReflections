@@ -70,7 +70,7 @@ namespace SR_MXM
             _enemy.SetAnimTrigger("Vanish");
 
          
-            _timer = 1f;
+            _timer = 0.1f;
         }
 
         private void StartAppearing()
@@ -78,19 +78,25 @@ namespace SR_MXM
             _currentPhase = HauntPhase.Appearing;
 
             Transform player = _enemy.GetPlayerTransform();
+          
             if (player != null)
             {
-              
+                if (player.TryGetComponent<PlayerMovement>(out PlayerMovement realPlayer))
+                {
+                    Vector3 directionPlayer = new Vector3(realPlayer._spdX, realPlayer._spdY, realPlayer.transform.position.z).normalized;
              
-                _enemy.transform.position = new Vector3(player.position.x, player.position.y, _enemy.transform.position.z);
+               // Vector3 directionPlayer = p 
 
-                _enemy.FacePlayer(); 
+                _enemy.transform.position = (new Vector3(player.position.x, player.position.y, _enemy.transform.position.z)) + (directionPlayer * 2);
+
+                _enemy.FacePlayer();
+                }
             }
 
             _enemy.SetAnimTrigger("Appear");
 
             
-            _timer = 0.8f;
+            _timer = 0.1f;
         }
 
         private void StartAttacking()
