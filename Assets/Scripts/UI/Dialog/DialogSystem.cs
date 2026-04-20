@@ -1,16 +1,32 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class DialogSystem : MonoBehaviour
+
+namespace SR_MXM
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class DialogSystem : MonoBehaviour
     {
-        
+        public bool finished { get; private set; }
+
+        protected IEnumerator WriteText(string input, TextMeshProUGUI textHolder, Color textColor, float delay, float delayBetweenLines)
+        {
+            
+
+
+            for (int i = 0; i < input.Length; i++)
+            {
+                textHolder.text += input[i];
+                //play SONIDO XAVI U, en el video sale el audiomanager
+                yield return new WaitForSeconds(delay);
+            }
+            yield return new WaitForSeconds(delayBetweenLines);
+            finished = true;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    
+
 }
+
