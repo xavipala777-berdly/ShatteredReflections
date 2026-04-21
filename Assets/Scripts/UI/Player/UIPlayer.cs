@@ -20,6 +20,7 @@ namespace SR_MXM
         [SerializeField] private RectTransform _mpBar;
         [SerializeField] private RectMask2D _hpMask;
         [SerializeField] private RectMask2D _mpMask;
+        [SerializeField] private TextMeshProUGUI _textItem;
 
         GameManager _gameManager;
 
@@ -82,6 +83,19 @@ namespace SR_MXM
                 _secondaryElement.sprite = el;
             }
 
+        }
+
+        public void InsideItem(ItemData id, bool inside)
+        {
+            if (inside)
+            {
+                _textItem.text = "Prem F per a recollir: " + id.Name;
+
+            }
+            else
+            {
+                _textItem.text = "";
+            }
         }
 
 

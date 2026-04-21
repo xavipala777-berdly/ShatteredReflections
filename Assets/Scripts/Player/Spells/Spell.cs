@@ -53,7 +53,7 @@ namespace SR_MXM
 
         public int Shoot(Vector3 playerPos, Vector3 handPos, float mana)
         {
-            if (mana == 0 || mana < _manaCost) 
+            if (mana < 0 || mana < _manaCost) 
             { 
                 Debug.Log("no tens mana sufiecient"); 
                 return 0;

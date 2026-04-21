@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0140336f0fa6f34449f1f89e3d78879d, type: 3}
+  m_Name: Banana
+  m_EditorClassIdentifier: 
+  _icon: {fileID: -1176685810, guid: 38c748cb1648fd747a62af6653faff31, type: 3}
+  _name: Banana
+  _description: Una banana normal, creo.
+  _rarity: 0
+  _defense: 0
+  _attack: 0
+  _extraMaxHP: 0
+  _extraMaxMP: 0
+  _hpRegen: 20
+  _mpRegen: 0
+  _type: 1
+  _isStackeable: 1
