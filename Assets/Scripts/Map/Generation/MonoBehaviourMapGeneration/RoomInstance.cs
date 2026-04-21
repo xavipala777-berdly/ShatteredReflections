@@ -101,7 +101,7 @@ namespace SR_MXM
         }
         private void AddObjectToRoom(GameObject obj)
         {
-            Debug.Log("Objeto Pa Dentro");
+            Debug.Log("Objeto Pa Dentro "+obj.name);
             gameObjectsInRoom.Add(obj);
         }
         private void DeleteObjectToRoom(GameObject obj)
@@ -186,29 +186,35 @@ namespace SR_MXM
             foreach (Pinpan enemy in enemies)
             {
                 //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
-                Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
+                GameObject e = Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
+                gameObjectsInRoom.Add(e);
+
             }
             foreach (Pinpan crate in crates)
             {
                 if (CratesSpawnpoints[crate.index].gameObject.activeSelf)
                 {
-                    Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
+                    GameObject e = Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
+                    gameObjectsInRoom.Add(e);
                 }
             }
             foreach (Pinpan candle in candles)
             {
                 if (CandlesSpawnpoints[candle.index].gameObject.activeSelf)
                 {
-                    Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
+                    GameObject e = Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
+                    gameObjectsInRoom.Add(e);
                 }
             }
             if (Checkpoint != null && checkPointSpawnpoint != null)
             {
-                Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
+                GameObject e = Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
+                gameObjectsInRoom.Add(e);
             }
             if (Chest != null && chestSpawnpoint != null)
             {
-                Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
+                GameObject e = Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
+                gameObjectsInRoom.Add(e);
             }
         }
 

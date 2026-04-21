@@ -46,10 +46,12 @@ namespace SR_MXM
             }
             if (collision.TryGetComponent(out EnemyPushbox ep))
             {
+                if (!ep.gameObject.activeInHierarchy) return;
                 OnGameObjectExit?.Invoke(ep.parent.gameObject);
                 return;
             }
-            OnGameObjectExit?.Invoke(collision.gameObject);
+            if (!collision.gameObject.activeInHierarchy) return; 
+                OnGameObjectExit?.Invoke(collision.gameObject);
         }
     }
 }
