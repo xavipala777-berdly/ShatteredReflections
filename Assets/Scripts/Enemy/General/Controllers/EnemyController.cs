@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    public class EnemyController : MonoBehaviour, IAttackable
+    public class EnemyController : MonoBehaviour, IAttackable, ICulleable
     {
         
 
@@ -72,6 +72,8 @@ namespace SR_MXM
         private float defaultGravity;
 
         [SerializeField] private GameObject coinPrefab;
+
+        private bool isCulled;
        
 
 
@@ -91,6 +93,7 @@ namespace SR_MXM
 
             SetupFSM();
         }
+
 
         public int getFacing()
         {
@@ -534,7 +537,15 @@ namespace SR_MXM
             }
         }
 
-        
+        public void setCulled(bool culled)
+        {
+            isCulled = culled;
+        }
+
+        public bool getCulled()
+        {
+            return isCulled;
+        }
     }
     public enum EnemyType
         {
@@ -544,5 +555,7 @@ namespace SR_MXM
             HELLHOUND,
             PHANTOM
         }
+
+   
 }
    
