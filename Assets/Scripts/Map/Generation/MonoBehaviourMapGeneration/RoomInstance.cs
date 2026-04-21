@@ -9,7 +9,8 @@ namespace SR_MXM
     {
         [SerializeField] public static List<RoomInstance> roomsWithPlayer = new();
         [SerializeField] public static List<RoomInstance> currentLoaded = new();
-        [Header("Cumming")]
+
+        [Header("Culling")]
         private Vector2Int roomSize;
         private RoomTrigger roomTrigger;
         [SerializeField] private List<RoomInstance> rinjin = new List<RoomInstance>();
@@ -100,12 +101,12 @@ namespace SR_MXM
         }
         private void AddObjectToRoom(GameObject obj)
         {
-            //Debug.Log("Objeto Pa Dentro");
+            Debug.Log("Objeto Pa Dentro");
             gameObjectsInRoom.Add(obj);
         }
         private void DeleteObjectToRoom(GameObject obj)
         {
-            //Debug.Log("Objecto Pa Fuera");
+            Debug.Log("Objecto Pa Fuera");
             gameObjectsInRoom.Remove(obj);
         }
 

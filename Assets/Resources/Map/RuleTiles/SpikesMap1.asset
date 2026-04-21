@@ -9,22 +9,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
-  m_Name: noRoomRuletile
+  m_Script: {fileID: 11500000, guid: 11ce17016d726f64a91c09e90320ddde, type: 3}
+  m_Name: SpikesMap1
   m_EditorClassIdentifier: 
-  m_DefaultSprite: {fileID: 21300000, guid: 2ba7c8a1339c7a248ab31a3c2da18cc7, type: 3}
+  m_DefaultSprite: {fileID: -415098787, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
   m_DefaultGameObject: {fileID: 0}
   m_DefaultColliderType: 1
   m_TilingRules:
   - m_Id: 0
     m_Sprites:
-    - {fileID: 21300000, guid: 2ba7c8a1339c7a248ab31a3c2da18cc7, type: 3}
+    - {fileID: -415098787, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+    - {fileID: -1538939417, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+    - {fileID: 2026969544, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+    - {fileID: 835088812, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+    - {fileID: 438912928, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+    - {fileID: 692435611, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
     m_GameObject: {fileID: 0}
     m_MinAnimationSpeed: 1
     m_MaxAnimationSpeed: 1
     m_PerlinScale: 0.5
-    m_Output: 0
-    m_ColliderType: 1
+    m_Output: 1
+    m_ColliderType: 2
     m_RandomTransform: 0
     m_Neighbors: 
     m_NeighborPositions:
@@ -37,3 +42,6 @@ MonoBehaviour:
     - {x: 0, y: -1, z: 0}
     - {x: 1, y: -1, z: 0}
     m_RuleTransform: 0
+  alwaysConnect: 0
+  checkSelf: 0
+  tilesToConnect: []
