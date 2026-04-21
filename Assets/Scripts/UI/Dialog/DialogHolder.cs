@@ -7,8 +7,9 @@ namespace SR_MXM
     public class DialogHolder : MonoBehaviour
     {
 
-        private void Awake()
+        private void OnEnable()
         {
+
             StartCoroutine(dialogueSequence());   
         }
 
@@ -20,6 +21,7 @@ namespace SR_MXM
                 transform.GetChild(i).gameObject.SetActive(true);
                 yield return new WaitUntil(() => transform.GetChild(i).GetComponent<DialogLine>().finished);
             }
+            gameObject.SetActive(false);
         }
 
         private void Deactivate()

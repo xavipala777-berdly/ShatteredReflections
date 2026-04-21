@@ -8,25 +8,25 @@ namespace SR_MXM
 {
     public class DialogSystem : MonoBehaviour
     {
-        public bool finished { get; private set; }
+        public bool finished { get; protected set; }
+        protected bool nextLineTriggered;
 
-        protected IEnumerator WriteText(string input, TextMeshProUGUI textHolder, Color textColor, float delay, float delayBetweenLines)
+        protected IEnumerator WriteText(string input, TextMeshProUGUI textHolder, Color textColor, float delay)
         {
-            
-
+            finished = false;
+            textHolder.color = textColor;
+            textHolder.text = ""; 
 
             for (int i = 0; i < input.Length; i++)
             {
                 textHolder.text += input[i];
-                //play SONIDO XAVI U, en el video sale el audiomanager
                 yield return new WaitForSeconds(delay);
             }
-            yield return new WaitForSeconds(delayBetweenLines);
-            finished = true;
+            
         }
     }
 
-    
+
 
 }
 
