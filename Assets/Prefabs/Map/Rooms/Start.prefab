@@ -1774,7 +1774,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e871f3fea61ed74dbb9e0889e0eeb81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roomTrigger: {fileID: 7558316021091824290}
+  rinjin: []
+  gameObjectsInRoom: []
   RoomWallsTilemap: {fileID: 1698522798661715186}
   RoomRuleTile: {fileID: 11400000, guid: f7aa00210655ee344a89ed16ab7f458d, type: 2}
   RoomDoorsBehaviours:
@@ -1829,6 +1830,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1346227541755168624}
+  - component: {fileID: 8368706895292468240}
   - component: {fileID: 7558316021091824290}
   m_Layer: 15
   m_Name: RoomDetectionBox
@@ -1852,6 +1854,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3005953506378933079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8368706895292468240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6379249437305845974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 571c0dae52c25d4479846789a5e8fbd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  roomTrigger: {fileID: 0}
 --- !u!61 &7558316021091824290
 BoxCollider2D:
   m_ObjectHideFlags: 0

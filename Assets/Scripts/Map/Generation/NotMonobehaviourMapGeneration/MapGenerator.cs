@@ -21,7 +21,7 @@ namespace SR_MXM
         public int CurrentRooms { get; private set; }
         public int CurrentDirectRooms { get; private set; }
         public int CurrentPlacedChests { get; private set; }
-
+        public RoomNode startRoom { get; private set; }
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
         private System.Random rng;
 
@@ -49,7 +49,7 @@ namespace SR_MXM
             CurrentRooms = 0;
             CurrentPlacedChests = 0;
 
-            RoomNode startRoom = PlaceStartRoom();
+            startRoom = PlaceStartRoom();
 
             PlaceNormalRooms(startRoom);
         }
@@ -386,7 +386,7 @@ namespace SR_MXM
             if (list.Count == 0) return -1;
             return rng.Next(0, list.Count);
         }
-        private bool IsInsideMap(int x, int y)
+        public bool IsInsideMap(int x, int y)
         {
             return (x >= 0 && y >= 0 && x < MapMatrix.GetLength(0) && y < MapMatrix.GetLength(1));
         }

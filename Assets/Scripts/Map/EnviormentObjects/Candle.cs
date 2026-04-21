@@ -29,7 +29,7 @@ namespace SR_MXM
 
         private void Start()
         {
-            randomFallCoroutine = StartCoroutine(RandomFall());
+            //randomFallCoroutine = StartCoroutine(RandomFall());
         }
 
         private void ChangeCandleSprite()

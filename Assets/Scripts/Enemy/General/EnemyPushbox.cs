@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class EnemyPushbox : MonoBehaviour
+namespace SR_MXM
 {
-    public GameObject parent { get; private set; }
-
-    private void Awake()
+    public class EnemyPushbox : MonoBehaviour
     {
-        parent = GetComponentInParent<GameObject>();
-    }
+        public EnemyController parent { get; private set; }
 
+        private void Awake()
+        {
+            parent = this.GetComponentInParent<EnemyController>();
+        }
+
+    }
 }
