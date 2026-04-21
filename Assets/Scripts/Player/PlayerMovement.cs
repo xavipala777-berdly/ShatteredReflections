@@ -26,8 +26,8 @@ namespace SR_MXM
         private bool jumpBuffer = false;
         private bool cancelBeforeJump = false;
 
-        private float _spdY;//SpeedY, la abreviacion es mas rara de lo que pensaba
-        private float _spdX;//SpeedX, la abreviacion es mas rara de lo que pensaba
+        public float _spdY { get; private set; } //SpeedY, la abreviacion es mas rara de lo que pensaba
+        public float _spdX { get; private set; }//SpeedX, la abreviacion es mas rara de lo que pensaba
 
         private bool _lookingRight = true;
 
@@ -37,7 +37,7 @@ namespace SR_MXM
         private float _timePassedOnKnockback;
 
         [Header("Values")]
-        public float _speed = 4f;
+        public float _speed = 4f; 
         public float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
         public float _gravity = 20f;//La real es 9.8

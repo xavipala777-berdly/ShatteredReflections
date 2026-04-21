@@ -1,17 +1,21 @@
 using SR_MXM;
 using UnityEngine;
 
-public class EnemyAttackHit : MonoBehaviour
+namespace SR_MXM
 {
-    [SerializeField] int attackDMG;
-    [SerializeField] int knockback;
-    private void OnTriggerEnter2D(Collider2D other)
+    public class EnemyAttackHit : MonoBehaviour
     {
-        if (other.gameObject.TryGetComponent<PlayerStats>(out PlayerStats player))
+        [SerializeField] int attackDMG;
+        [SerializeField] int knockback;
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            player.RecieveDMG(attackDMG, knockback, this.transform);
-            
-            
+            if (other.gameObject.TryGetComponent<PlayerStats>(out PlayerStats player))
+            {
+                player.RecieveDMG(attackDMG, knockback, this.transform);
+
+
+            }
         }
     }
+
 }

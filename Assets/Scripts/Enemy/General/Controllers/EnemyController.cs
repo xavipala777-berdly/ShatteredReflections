@@ -1,5 +1,6 @@
 ﻿using System;
 using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 namespace SR_MXM
@@ -155,43 +156,64 @@ namespace SR_MXM
         {
             _fsm = new FiniteStateMachine();
 
-            PatrolState patrol = new PatrolState(this, enemy_attributes);
-            ChaseState chase = new ChaseState(this, enemy_attributes);
+          
 
-            if (enemyType != EnemyType.EVILMAGE)
+
+            if (enemyType != EnemyType.PHANTOM)
             {
-                AttackState attack = new AttackState(this, 1f, enemy_attributes);
-                _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
-                _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
-            }
+
+                PatrolState patrol = new PatrolState(this, enemy_attributes);
+
+                ChaseState chase = new ChaseState(this, enemy_attributes);
+
+                if (enemyType != EnemyType.EVILMAGE)
+                {
+                    AttackState attack = new AttackState(this, 1f, enemy_attributes);
+                    _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
+                    _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
+                }
             
 
-            _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
-           // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
+                _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
+               // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
 
 
-            if (enemyType == EnemyType.EVILMAGE)
-            {
-                AttackShootState attackShoot = new AttackShootState(this, 1f, enemy_attributes, this.transform, player, _projectilePool);
+                if (enemyType == EnemyType.EVILMAGE)
+                {
+                    AttackShootState attackShoot = new AttackShootState(this, 1f, enemy_attributes, this.transform, player, _projectilePool);
 
         
-                _fsm.AddTransitionWithCondition(chase, attackShoot, IsInAttackRange);
+                    _fsm.AddTransitionWithCondition(chase, attackShoot, IsInAttackRange);
 
               
-                _fsm.AddTransitionWithCondition(attackShoot, chase, () => !IsInAttackRange());
-            }
+                    _fsm.AddTransitionWithCondition(attackShoot, chase, () => !IsInAttackRange());
+                }
 
-            if (enemyType == EnemyType.CAVEBENT)
-            {
-                HabilityAttackState hability = new HabilityAttackState(this);
+                if (enemyType == EnemyType.CAVEBENT)
+                {
+                    HabilityAttackState hability = new HabilityAttackState(this);
 
             
-                _fsm.AddTransitionWithCondition(chase, hability, CanUseHability);
+                    _fsm.AddTransitionWithCondition(chase, hability, CanUseHability);
 
               
-                _fsm.AddTransitionWithCondition(hability, chase, hability.IsFinished);
+                    _fsm.AddTransitionWithCondition(hability, chase, hability.IsFinished);
+                }
+
+                _fsm.SetState(patrol);
             }
-            _fsm.SetState(patrol);
+            else
+            {
+                IdleState idle = new IdleState(this);
+                HauntingState haunt = new HauntingState(this, enemy_attributes);
+
+                
+                _fsm.AddTransitionWithCondition(idle, haunt, CanSeePlayer);
+
+                
+                _fsm.SetState(idle);
+            }
+            
         }
 
         private void Update()
@@ -449,8 +471,10 @@ namespace SR_MXM
 
         public void TakeDMG(int dmg)
         {
+            if (dead) return;
 
             this.health -= dmg;
+            
             SetAnimTrigger("hurt");
             checkIsDead();
         }
@@ -484,7 +508,7 @@ namespace SR_MXM
                 float randomX = UnityEngine.Random.Range(-4f, 4f);
                 float randomY = UnityEngine.Random.Range(5f, 9f);
 
-                Rigidbody2D shardRb = shard.GetComponent<Rigidbody2D>();
+                Rigidbody2D shardRb = shard.GetComponentInChildren<Rigidbody2D>();
               
                 shardRb.AddForce(new Vector2(randomX, randomY), ForceMode2D.Impulse);
 
@@ -516,7 +540,9 @@ namespace SR_MXM
         {
             DAVID,
             CAVEBENT,
-            EVILMAGE
+            EVILMAGE,
+            HELLHOUND,
+            PHANTOM
         }
 }
    
