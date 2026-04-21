@@ -14,7 +14,7 @@ PlayerSettings:
   accelerometerFrequency: 60
   companyName: DefaultCompany
   productName: shattered_reflections
-  defaultCursor: {fileID: 2800000, guid: a7c5ed273cf06bc47a773d1e10f7ff76, type: 3}
+  defaultCursor: {fileID: 0}
   cursorHotspot: {x: 2, y: 2}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
   m_ShowUnitySplashScreen: 1

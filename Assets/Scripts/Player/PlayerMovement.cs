@@ -122,6 +122,11 @@ namespace SR_MXM
 
         void FixedUpdate()
         {
+            RayCastCoyote();
+
+            hit = RayCastCornerCorrector();
+
+
             float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
 
             if (inputX < 0 && _lookingRight)
@@ -162,7 +167,6 @@ namespace SR_MXM
             Vector2 move = new Vector2(_spdX, _spdY); //movimiento a aplicar 
             Vector2 nextPos = _rb.position + move * Time.fixedDeltaTime;//Esta es la siguiente posicion en la que estara el player
 
-            hit = RayCastCornerCorrector();
             if (hit)
             {
                 //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
@@ -180,7 +184,6 @@ namespace SR_MXM
             }
 
 
-            RayCastCoyote();
 
             if (_justJumped)
             {
