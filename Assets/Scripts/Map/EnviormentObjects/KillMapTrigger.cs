@@ -1,6 +1,7 @@
 using SR_MXM;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace SR_MXM {
     public class KillMapTrigger : MonoBehaviour
@@ -17,11 +18,11 @@ namespace SR_MXM {
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.TryGetComponent<PlayerStats>(out PlayerStats p))
+            if (collision.transform.TryGetComponent<PlayerStats>(out PlayerStats p))
             {
                 playerInside = true;
                 if (playerStats == null) playerStats = p;
-                if (damageCoroutine != null) damageCoroutine = StartCoroutine(makeDamage());
+                if (damageCoroutine == null) damageCoroutine = StartCoroutine(makeDamage());
             }
         }
         private void OnTriggerExit2D(Collider2D collision)
@@ -35,6 +36,7 @@ namespace SR_MXM {
         {
             while (playerInside)
             {
+                
                 playerStats.RecieveDMG(1, 0, transform);
                 yield return new WaitForSeconds(0.1f);
             }
