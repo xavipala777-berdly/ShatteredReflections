@@ -21,7 +21,7 @@ namespace SR_MXM
         public int CurrentRooms { get; private set; }
         public int CurrentDirectRooms { get; private set; }
         public int CurrentPlacedChests { get; private set; }
-
+        public RoomNode startRoom { get; private set; }
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
         private System.Random rng;
 
@@ -49,7 +49,7 @@ namespace SR_MXM
             CurrentRooms = 0;
             CurrentPlacedChests = 0;
 
-            RoomNode startRoom = PlaceStartRoom();
+            startRoom = PlaceStartRoom();
 
             PlaceNormalRooms(startRoom);
         }

@@ -59,7 +59,14 @@ namespace SR_MXM
             CreateRooms();
 
             SetRinjin();
+        }
 
+        private void UnloadRooms()
+        {
+            foreach (RoomInstance rooms in roomsInstances) {
+                rooms.gameObject.SetActive(false);
+            } 
+            mapGenerator.startRoom.roomInstatiated.gameObject.SetActive(true);
         }
 
         private void ListMapInstances()
@@ -147,7 +154,6 @@ namespace SR_MXM
                                     )
                                 {
                                         mapGenerator.MapMatrix[x, y].roomInstatiated.Rinjin.Add(mapGenerator.MapMatrix[lx, ly].roomInstatiated);
-                                    
                                 }
                             }
                         }
@@ -189,6 +195,10 @@ namespace SR_MXM
                 DebugMap();
                 Debug.Log("Map generated with seed: " + seed);
             }
+            //UnloadRooms();
+            RoomInstance.currentLoaded.AddRange(roomsInstances);
+            //RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
+
         }
         private void GenerateMapInputRandom(InputAction.CallbackContext context)
         {

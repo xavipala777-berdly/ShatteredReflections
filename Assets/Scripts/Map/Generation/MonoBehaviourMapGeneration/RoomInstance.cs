@@ -7,8 +7,8 @@ namespace SR_MXM
 {
     public class RoomInstance : MonoBehaviour//, IRoom
     {
-        public static List<RoomInstance> roomsWithPlayer = new();
-        public static HashSet<RoomInstance> currentLoaded = new();
+        [SerializeField] public static List<RoomInstance> roomsWithPlayer = new();
+        [SerializeField] public static List<RoomInstance> currentLoaded = new();
         [Header("Cumming")]
         private Vector2Int roomSize;
         private RoomTrigger roomTrigger;
@@ -41,7 +41,6 @@ namespace SR_MXM
             if (RoomWallsTilemap == null) Debug.LogError("RoomWallsTilemap is NULL");
             if (RoomRuleTile == null) Debug.LogError("RoomRuleTile is NULL");
             roomTrigger = GetComponentInChildren<RoomTrigger>();
-            Debug.Log(roomTrigger);
         }
         private void Start()
         {
@@ -53,39 +52,52 @@ namespace SR_MXM
 
         private void OnPlayerEnterInRoom()
         {
-            print($"Y joel le dijo a Victor: {this.gameObject.name}");
+            print($"Entra en: {this.gameObject.name}");
             roomsWithPlayer.Add(this);
-            CheckActiveRinjin(true);
+            CheckActiveRinjin();
         }
 
         private void OnPlayerExitTheRoom()
         {
-            print($"Y entonces Joel respondió: {this.gameObject.name}");
+            print($"Sale de: {this.gameObject.name}");
 
             roomsWithPlayer.Remove(this);
-            CheckActiveRinjin(false);
+            CheckActiveRinjin();
         }
 
-        private void CheckActiveRinjin(bool isLoading)
+        private void CheckActiveRinjin()
         {
-            List<RoomInstance> roomsLoaded = new(roomsWithPlayer);
-            foreach (RoomInstance room in roomsWithPlayer) { roomsLoaded.AddRange(room.Rinjin); }
+            List<RoomInstance> roomsToLoad = new(roomsWithPlayer);
 
-            //cambiar a foreach
-            if (isLoading) roomsLoaded.ForEach((a) => currentLoaded.Add(a));
-
-            foreach (RoomInstance room in currentLoaded)
-            {
-                bool shouldBeActive = room == this || rinjin.Contains(room) || roomsWithPlayer.Contains(room);
-                room.gameObject.SetActive(shouldBeActive);
+            foreach (RoomInstance room in roomsWithPlayer) {
+                roomsToLoad.AddRange(room.Rinjin);
             }
-
-            if (!isLoading)
+            for (int i = currentLoaded.Count - 1; i >= 0; i--)
             {
-                currentLoaded.RemoveWhere((room) => { return !roomsLoaded.Contains(room); });
+                if (!roomsToLoad.Contains(currentLoaded[i]))
+                {
+                    currentLoaded[i].LoadRoom(false);
+                    currentLoaded.Remove(currentLoaded[i]);
+                    
+                }
+            }
+            foreach (RoomInstance room in roomsToLoad)
+            {
+                if (!currentLoaded.Contains(room))
+                {
+                    currentLoaded.Add(room);
+                    room.LoadRoom(true);
+                }
             }
         }
-
+        private void LoadRoom(bool state)
+        {
+            foreach (GameObject obj in gameObjectsInRoom)
+            {
+                obj.SetActive(state);
+            }
+            this.gameObject.SetActive(state);
+        }
         private void AddObjectToRoom(GameObject obj)
         {
             //Debug.Log("Objeto Pa Dentro");
