@@ -22,5 +22,5 @@ MonoBehaviour:
   _extraMaxMP: 0
   _hpRegen: 20
   _mpRegen: 0
-  _type: 1
+  _type: 5
   _isStackeable: 1
