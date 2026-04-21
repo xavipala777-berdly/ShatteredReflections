@@ -18,6 +18,13 @@ namespace SR_MXM
         public GameObject[] itemPrefabs;
         public List<ItemData> inventory = new List<ItemData>();
 
+        private ItemData hat;
+        private ItemData chest;
+        private ItemData legs;
+        private ItemData boots;
+        private ItemData gloves;
+        private ItemData hotConsumable;
+
         void Awake()
         {
             if (Instance != null && Instance != this)
@@ -46,26 +53,11 @@ namespace SR_MXM
                     i.Init(data);
                     slot.currentItem = i;
                     slot.isUsed = true;
-                    break;
+                    return;
                 }
             }
         }
-        public void RefreshUI()
-        {
-            foreach (Slot slot in slots)
-            {
-                foreach (Transform child in slot.transform)
-                {
-                    Destroy(child.gameObject);
-                }
-                slot.isUsed = false;
-            }
 
-            foreach (ItemData data in inventory)
-            {
-                UpdateUI(data);
-            }
-        }
         public void AddItem(ItemData item)
         {
             if (item.IsStackeable)
@@ -88,8 +80,46 @@ namespace SR_MXM
 
         public void RemoveItem(ItemData item)
         {
+            Debug.Log("Manubrio");//Estaria bien hacer esto con el clic derecho.
+            if (item.IsStackeable)
+            {
+                foreach (Slot slot in slots)
+                {
+                    if (slot.isUsed && slot.currentItem != null && slot.currentItem.itemData == item)
+                    {
+                        slot.currentItem.RemoveAmount(1);
+                        inventory.Remove(item);
+                        return;
+                    }
+                }
+            }
             inventory.Remove(item);
-            //Faltan cosetes
+            UpdateUI(item);
+        }
+
+        public void Equip(ItemData item)
+        {
+            switch(item.Type)
+            {
+                case ItemType.Hat:
+                    //Equipar en el slot de la cabeza
+                    break;
+                case ItemType.Chest:
+                    //Equipar en el slot de el pecho
+                    break;
+                case ItemType.Legs:
+                    //Slot de las piernas...
+                    break;
+                case ItemType.Boots:
+                    //Slot de las botas..
+                    break;
+                case ItemType.Gloves:
+                    //Guantes
+                    break;
+                case ItemType.Consumable:
+                    //Acceso rapido a algun consumible
+                    break;
+            }
         }
     }
 }

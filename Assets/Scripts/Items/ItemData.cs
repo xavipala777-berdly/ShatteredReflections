@@ -38,7 +38,11 @@ namespace SR_MXM
     }
     public enum ItemType
     {
-        Armor,
+        Hat,
+        Chest,
+        Legs,
+        Boots,
+        Gloves,
         Consumable,
         CraftingMaterial,
         Shape
