@@ -95,19 +95,48 @@ namespace SR_MXM
         {
             foreach (GameObject obj in gameObjectsInRoom)
             {
+                if (obj == null) {
+                    Debug.Log("Ojo cuidao");
+                    continue;
+                }
+                if (!state && obj.TryGetComponent(out ICulleable c))
+                {
+                    c.setCulled(true);
+                }
                 obj.SetActive(state);
             }
             this.gameObject.SetActive(state);
         }
-        private void AddObjectToRoom(GameObject obj)
+        private void AddObjectToRoom(MonoBehaviour obj)
         {
-            Debug.Log("Objeto Pa Dentro "+obj.name);
-            gameObjectsInRoom.Add(obj);
+            if (obj is ICulleable c)
+            {
+                if (c.getCulled())
+                {
+                    c.setCulled(false);
+                    return;
+                }
+            }
+            //Debug.Log("Objeto Pa Dentro "+obj.name);
+            if (gameObjectsInRoom.Contains(obj.gameObject))
+            {
+                return;
+            }
+            gameObjectsInRoom.Add(obj.gameObject);
         }
-        private void DeleteObjectToRoom(GameObject obj)
+        private void DeleteObjectToRoom(MonoBehaviour obj)
         {
-            Debug.Log("Objecto Pa Fuera");
-            gameObjectsInRoom.Remove(obj);
+            if (obj == null)
+            {
+                Debug.Log("Ojo cuidao");
+            }
+            if (!gameObjectsInRoom.Contains(obj.gameObject)) return;
+            if (obj is ICulleable c)
+            {
+                if (c.getCulled()) return;
+            }
+            //Debug.Log("Objecto Pa Fuera");
+            gameObjectsInRoom.Remove(obj.gameObject);
         }
 
         

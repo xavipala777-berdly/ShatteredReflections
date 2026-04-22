@@ -41,7 +41,7 @@ MonoBehaviour:
   PossibleCandlesPrefabs:
   - {fileID: 7816351209902088392, guid: da0cd3a556a05044d95e8f896fdb9622, type: 3}
   PossibleChestPrefabs:
-  - {fileID: 450867112578229739, guid: 6253646aa21b2294d82714c347b532ba, type: 3}
+  - {fileID: 431378321566520198, guid: d37c5619905fbf94d9d826b11469b548, type: 3}
   PossibleCheckpointPrefabs:
   - {fileID: 2190954674371135815, guid: 279d7dab599ec0c469c52352a6895cf1, type: 3}
   MaxHostileRooms: 0

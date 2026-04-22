@@ -9,8 +9,8 @@ namespace SR_MXM
 
         public event Action OnPlayerEnter;
         public event Action OnPlayerExit;
-        public event Action<GameObject> OnGameObjectEnter;
-        public event Action<GameObject> OnGameObjectExit;
+        public event Action<MonoBehaviour> OnGameObjectEnter;
+        public event Action<MonoBehaviour> OnGameObjectExit;
 
         void Awake()
         {
@@ -29,12 +29,12 @@ namespace SR_MXM
                 OnPlayerEnter?.Invoke();
                 return;
             }
+            GameObject go = collision.gameObject;
             if (collision.TryGetComponent(out EnemyPushbox ep))
-                {
-                    OnGameObjectEnter?.Invoke(ep.parent.gameObject);
-                    return;
-                }
-            OnGameObjectEnter?.Invoke(collision.gameObject);
+            {
+                go = ep.parent.gameObject;
+            }
+            OnGameObjectEnter?.Invoke(go.GetComponent<MonoBehaviour>());
         }
 
         private void OnTriggerExit2D(Collider2D collision)
@@ -44,14 +44,12 @@ namespace SR_MXM
                 OnPlayerExit?.Invoke();
                 return;
             }
+            GameObject go = collision.gameObject;
             if (collision.TryGetComponent(out EnemyPushbox ep))
             {
-                if (!ep.gameObject.activeInHierarchy) return;
-                OnGameObjectExit?.Invoke(ep.parent.gameObject);
-                return;
+                go = ep.parent.gameObject;
             }
-            if (!collision.gameObject.activeInHierarchy) return; 
-                OnGameObjectExit?.Invoke(collision.gameObject);
+            OnGameObjectExit?.Invoke(go.GetComponent<MonoBehaviour>());
         }
     }
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    public class Candle : MonoBehaviour, IAttackable
+    public class Candle : MonoBehaviour, IAttackable, ICulleable
     {
         private Rigidbody2D rb;
         private SpriteRenderer sr;
@@ -18,7 +18,7 @@ namespace SR_MXM
         [SerializeField] private int maxTime;
         [SerializeField] private LayerMask layers;
         [SerializeField] private float velocityDamageMultiplier;
-        
+        private bool isCulled = false;
         void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -81,5 +81,14 @@ namespace SR_MXM
         }
 
         public void ApplyEffect(ElementEffect effect) {}
+        public void setCulled(bool culled)
+        {
+            isCulled = culled;
+        }
+
+        public bool getCulled()
+        {
+            return isCulled;
+        }
     }
 }
