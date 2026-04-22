@@ -188,6 +188,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PJ
       objectReference: {fileID: 0}
+    - target: {fileID: 4377328436758035556, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 1.0625
@@ -420,6 +424,10 @@ PrefabInstance:
       propertyPath: mapInfo
       value: 
       objectReference: {fileID: 11400000, guid: 8a6d6adedd9dd3f41ac2138d11745fc5, type: 2}
+    - target: {fileID: 7913229336002894341, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
+      propertyPath: isVerbose
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7913229336002894341, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
       propertyPath: generateInStart
       value: 1

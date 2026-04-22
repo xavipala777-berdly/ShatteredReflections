@@ -164,7 +164,7 @@ Grid:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4040209279937276320}
   m_Enabled: 1
-  m_CellSize: {x: 10, y: 10, z: 0}
+  m_CellSize: {x: 1, y: 1, z: 0}
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
@@ -214,9 +214,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isVerbose: 0
+  generateInStart: 1
   seed: 0
-  mapInfo: {fileID: 11400000, guid: 612d9e28d4d8515489fc17f3b3072f28, type: 2}
-  noRoomRuletile: {fileID: 11400000, guid: 5bc3ef2a53c02124193087379648828f, type: 2}
+  mapInfo: {fileID: 11400000, guid: 8a6d6adedd9dd3f41ac2138d11745fc5, type: 2}
+  noRoomRuletile: {fileID: 11400000, guid: a4b5022d5cd13004bb1c07f225d848d7, type: 2}
   noRoomTilemap: {fileID: 7209210902658622070}
   _generateMapRandom: {fileID: 7476244043514120974, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _generateMapSeed: {fileID: 2411907206095950430, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
