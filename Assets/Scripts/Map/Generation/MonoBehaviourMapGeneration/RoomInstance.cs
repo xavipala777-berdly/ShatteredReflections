@@ -126,9 +126,10 @@ namespace SR_MXM
         }
         private void DeleteObjectToRoom(MonoBehaviour obj)
         {
-            if (obj == null)
+            if (obj == null) 
             {
                 Debug.Log("Ojo cuidao");
+                return;
             }
             if (!gameObjectsInRoom.Contains(obj.gameObject)) return;
             if (obj is ICulleable c)

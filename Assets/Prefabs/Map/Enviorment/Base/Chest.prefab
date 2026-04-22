@@ -43,9 +43,8 @@ GameObject:
   - component: {fileID: 288226089357277541}
   - component: {fileID: 5241727919448887449}
   - component: {fileID: 4782730225216039584}
-  - component: {fileID: 4373032434040514954}
-  - component: {fileID: 3040579562234401274}
   - component: {fileID: 4222229557900064231}
+  - component: {fileID: 6571236639716623224}
   m_Layer: 7
   m_Name: ChestObject
   m_TagString: Untagged
@@ -65,7 +64,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7585581154532997865}
   m_Father: {fileID: 939182415099049135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5241727919448887449
@@ -150,7 +150,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!61 &4373032434040514954
+--- !u!114 &4222229557900064231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4125685306795576489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf9ccc62248992045869ed80969ef15a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  openedSprite: {fileID: -92331114, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+  closedSprite: {fileID: 1773856944, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
+  pickupInput: {fileID: 7589876120857346416, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+--- !u!61 &6571236639716623224
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -184,7 +199,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -194,15 +209,47 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.4, y: 1}
+  m_Size: {x: 0.8, y: 0.8}
   m_EdgeRadius: 0
---- !u!58 &3040579562234401274
+--- !u!1 &7405349239267665673
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7585581154532997865}
+  - component: {fileID: 945556753333196176}
+  m_Layer: 15
+  m_Name: trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7585581154532997865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7405349239267665673}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 288226089357277541}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &945556753333196176
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4125685306795576489}
+  m_GameObject: {fileID: 7405349239267665673}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -230,20 +277,5 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.67
---- !u!114 &4222229557900064231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4125685306795576489}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf9ccc62248992045869ed80969ef15a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  openedSprite: {fileID: -92331114, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
-  closedSprite: {fileID: 1773856944, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
-  pickupInput: {fileID: 0}
+  m_Offset: {x: 0, y: -0.1}
+  m_Radius: 1.5
