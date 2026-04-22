@@ -6,6 +6,9 @@ namespace SR_MXM
     [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
     public class ItemData : ScriptableObject
     {
+        [SerializeField] private GameObject prefab;
+        public GameObject Prefab => prefab;
+
         [SerializeField] private Sprite _icon;
         public Sprite Icon => _icon;
         [SerializeField] private string _name;

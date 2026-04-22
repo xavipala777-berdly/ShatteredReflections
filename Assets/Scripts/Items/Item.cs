@@ -24,32 +24,44 @@ namespace SR_MXM
             _spriteRenderer.sprite = data.Icon;
         }
 
+        public void Init(ItemData item)
+        {
+            _spriteRenderer.sprite = item.Icon;
+            data = item;
+        }
+
         private void PickUp(InputAction.CallbackContext context)
         {
+            
             if (_isInRange)
             {
                 if (data.Type == ItemType.Shape)
                 {
+                    
                     //decirle que cambie la shape actual por la otra
                 }
-                Debug.Log("Destruye");
 
                 Destroy(gameObject);//De momento, se podria mirar de hacer una pool
-                InventoryController.Instance.AddItem(data);
+                InventoryController.Instance.AddItem(data, null);
             }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            Debug.Log("itemdentro");
-            _isInRange = true;
-            UIPlayer.Instance.InsideItem(data, _isInRange);
+            if(other.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
+            {
+                _isInRange = true;
+                UIPlayer.Instance.InsideItem(data, _isInRange);
+            }
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            _isInRange = false;
-            UIPlayer.Instance.InsideItem(data, _isInRange);
+            if (other.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
+            {
+                _isInRange = false;
+                UIPlayer.Instance.InsideItem(data, _isInRange);
+            }
         }
 
         private void OnDestroy()

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0140336f0fa6f34449f1f89e3d78879d, type: 3}
   m_Name: Humble Chesplate
   m_EditorClassIdentifier: 
+  prefab: {fileID: 5997403135821787053, guid: 8cee764be8acdee4ead18d738d28d174, type: 3}
   _icon: {fileID: -986588018, guid: 38c748cb1648fd747a62af6653faff31, type: 3}
   _name: Humble Chesplate
   _description: Una pechera bastante inutil, pero mejor que nada.
