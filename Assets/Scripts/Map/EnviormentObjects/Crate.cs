@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    public class Crate : MonoBehaviour, IAttackable
+    public class Crate : MonoBehaviour, IAttackable, ICulleable
     {
         private Rigidbody2D rb;
         private SpriteRenderer spriteRenderer;
@@ -15,6 +15,8 @@ namespace SR_MXM
         private int health;
         [SerializeField] private int maxHealth;
         [SerializeField] private float velocityDamageMultiplier;
+        
+        private bool isCulled = false;
         //public Item containingItem;
         void Awake()
         {
@@ -67,6 +69,16 @@ namespace SR_MXM
         public void ApplyEffect(ElementEffect effect)
         {
             effect.Apply(this);
+        }
+
+        public void setCulled(bool culled)
+        {
+            isCulled = culled;
+        }
+
+        public bool getCulled()
+        {
+            return isCulled;
         }
     }
 }
