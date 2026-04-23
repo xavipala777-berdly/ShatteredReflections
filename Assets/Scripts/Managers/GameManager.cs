@@ -17,7 +17,11 @@ namespace SR_MXM {
 
         public event Action<int> updateShards;
 
-     
+        [Header("Pool de Shards Global")]
+        [SerializeField] private GameObject shardPrefab;
+        private Pool _globalShardPool;
+
+
         public int ShardsCount
         {
             get
@@ -57,7 +61,9 @@ namespace SR_MXM {
 
             LoadGameData();
             Debug.Log("GAMEMANAGER CREAT");
-            Debug.Log("Ruta de guardado: " + saveFilePath);
+           // Debug.Log(saveFilePath);
+
+            _globalShardPool = new Pool(shardPrefab, 50, expandable: true);
         }
 
         public void AddShards(int amount)
@@ -67,6 +73,11 @@ namespace SR_MXM {
             updateShards?.Invoke(ShardsCount);
 
             SaveGameData();
+        }
+
+        public GameObject GetShardFromPool()
+        {
+            return _globalShardPool.Get();
         }
 
         public void SaveGameData()

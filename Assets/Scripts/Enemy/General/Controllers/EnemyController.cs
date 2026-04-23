@@ -71,11 +71,9 @@ namespace SR_MXM
 
         private float defaultGravity;
 
-        [SerializeField] private GameObject coinPrefab;
-
         private bool isCulled;
-       
 
+       
 
         private void Awake()
         {
@@ -88,8 +86,8 @@ namespace SR_MXM
             {
                 _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true);
             }
-            
-            
+
+   
 
             SetupFSM();
         }
@@ -500,26 +498,35 @@ namespace SR_MXM
             Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
         }
 
-        
+
         private void DropShards()
         {
-            float shards = UnityEngine.Random.Range(enemy_attributes.minShardsToDrop, enemy_attributes.maxShardsToDrop);
+            int shards = (int)UnityEngine.Random.Range(enemy_attributes.minShardsToDrop, enemy_attributes.maxShardsToDrop);
+
             for (int i = 0; i < shards; i++)
             {
-                GameObject shard = Instantiate(coinPrefab, this.transform.position, Quaternion.identity);
+             
+                GameObject shardObj = GameManager._instance.GetShardFromPool();
+                shardObj.transform.position = this.transform.position;
 
+         
+                ShardPoolController shardController = shardObj.GetComponent<ShardPoolController>();
+                if (shardController != null)
+                {
+                    shardController.Init();
+                }
+
+              
                 float randomX = UnityEngine.Random.Range(-4f, 4f);
                 float randomY = UnityEngine.Random.Range(5f, 9f);
 
-                Rigidbody2D shardRb = shard.GetComponentInChildren<Rigidbody2D>();
-              
-                shardRb.AddForce(new Vector2(randomX, randomY), ForceMode2D.Impulse);
-
-
-
-
-
-
+                Rigidbody2D shardRb = shardObj.GetComponentInChildren<Rigidbody2D>();
+                if (shardRb != null)
+                {
+                    // Reseteamos inercia anterior y aplicamos fuerza
+                    shardRb.linearVelocity = Vector2.zero;
+                    shardRb.AddForce(new Vector2(randomX, randomY), ForceMode2D.Impulse);
+                }
             }
         }
 
