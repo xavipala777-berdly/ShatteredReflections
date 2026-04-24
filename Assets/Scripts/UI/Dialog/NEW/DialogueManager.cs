@@ -46,23 +46,23 @@ namespace SR_MXM
             }
 
             _instance = this;
-            DontDestroyOnLoad(gameObject);
 
 
             dialogueButton = dialoguePanel.GetComponent<Button>();
             dialogueButton.onClick.AddListener(HandleDialogueInteraction);
 
-            // NUEVO: Configurar las posiciones para la animación
+      
             panelRect = dialoguePanel.GetComponent<RectTransform>();
-            visiblePosition = panelRect.anchoredPosition; // Guarda la posición donde lo has puesto en el editor
-            hiddenPosition = visiblePosition + new Vector2(0, hiddenYOffset); // Calcula la posición oculta
+            visiblePosition = panelRect.anchoredPosition; 
+            hiddenPosition = visiblePosition + new Vector2(0, hiddenYOffset); 
 
-            // Colocamos el panel abajo del todo al empezar
+            
             panelRect.anchoredPosition = hiddenPosition;
         }
 
         private void HandleDialogueInteraction()
         {
+            Debug.Log("Fuersa peru");
             if (isTyping)
             {
                 CompleteTextInstantly();
@@ -115,7 +115,7 @@ namespace SR_MXM
 
             UpdatePortrait();
 
-            // Asegurarnos de que el panel está activo para poder animarlo
+           
             dialoguePanel.SetActive(true);
             dialogueButton.interactable = true;
 
@@ -126,7 +126,7 @@ namespace SR_MXM
                 StopCoroutine(typingCoroutine);
             }
 
-            // NUEVO: Lanzar la animación de subida
+          
             if (panelAnimCoroutine != null) StopCoroutine(panelAnimCoroutine);
             panelAnimCoroutine = StartCoroutine(AnimatePanel(visiblePosition, false));
 
@@ -163,7 +163,7 @@ namespace SR_MXM
                     }
                     else
                     {
-                        Debug.LogWarning("GameManager no encontrado en la escena.");
+                        Debug.LogWarning("GameManager no trobat.");
                     }
                     break;
             }
@@ -173,24 +173,24 @@ namespace SR_MXM
         {
             if (this == null) return;
 
-            // Paramos de escribir por seguridad
+      
             if (typingCoroutine != null)
             {
                 StopCoroutine(typingCoroutine);
             }
             ClearChoices();
 
-            // NUEVO: En vez de desactivarlo de golpe, lanzamos la animación de bajada
+         
             if (panelAnimCoroutine != null) StopCoroutine(panelAnimCoroutine);
 
-            // Si el objeto está activo, animamos. Si no, lo saltamos.
+      
             if (gameObject.activeInHierarchy)
             {
                 panelAnimCoroutine = StartCoroutine(AnimatePanel(hiddenPosition, true));
             }
         }
 
-        // NUEVO: Corrutina que se encarga de mover el panel suavemente
+    
         private IEnumerator AnimatePanel(Vector2 targetPosition, bool deactivateAtEnd)
         {
             Vector2 startPosition = panelRect.anchoredPosition;
@@ -198,16 +198,15 @@ namespace SR_MXM
 
             while (elapsedTime < animationDuration)
             {
-                // Lerp hace una transición suave entre dos puntos
+         
                 panelRect.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, elapsedTime / animationDuration);
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }
 
-            // Nos aseguramos de que llegue exactamente al punto final
+      
             panelRect.anchoredPosition = targetPosition;
 
-            // Si le hemos dicho que se apague al terminar (cuando baja), lo apagamos
             if (deactivateAtEnd)
             {
                 dialoguePanel.SetActive(false);

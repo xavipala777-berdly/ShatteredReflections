@@ -180,5 +180,5 @@ MonoBehaviour:
   - {fileID: -491125000, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   - {fileID: -1285396523, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   - {fileID: 524352214, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
-  maxHealth: 25
+  maxHealth: 45
   velocityDamageMultiplier: 3

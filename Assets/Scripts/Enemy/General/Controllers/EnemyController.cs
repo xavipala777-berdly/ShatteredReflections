@@ -303,11 +303,11 @@ namespace SR_MXM
 
         public bool CanSeePlayer()
         {
-            Collider2D col = Physics2D.OverlapCircle(transform.position, enemy_attributes.visionRange, playerLayer);
+            Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, enemy_attributes.visionRange, playerLayer);
 
-            if (col != null && col.TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
+            if (col[0] != null && col[0].TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
             {
-                float playerX = col.transform.position.x;
+                float playerX = col[0].transform.position.x;
                 float enemyX = transform.position.x;
 
                 bool estaDelante = (facingDirection == 1 && playerX > enemyX) ||
@@ -316,12 +316,12 @@ namespace SR_MXM
                 if (estaDelante)
                 {
                     
-                    RaycastHit2D hit = Physics2D.Linecast(transform.position, col.transform.position, mapLayer);
+                    RaycastHit2D hit = Physics2D.Linecast(transform.position, col[0].transform.position, mapLayer);
 
                   
                     if (hit.collider == null)
                     {
-                        player = col.transform;
+                        player = col[0].transform;
                         return true;
                     }
                 }

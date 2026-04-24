@@ -85,7 +85,7 @@ namespace SR_MXM
                 {
                     Vector3 directionPlayer = new Vector3(realPlayer._spdX, realPlayer._spdY, realPlayer.transform.position.z).normalized;
              
-               // Vector3 directionPlayer = p 
+          
 
                 _enemy.transform.position = (new Vector3(player.position.x, player.position.y, _enemy.transform.position.z)) + (directionPlayer * 2);
 

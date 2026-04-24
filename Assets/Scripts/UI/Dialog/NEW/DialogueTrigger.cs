@@ -41,8 +41,12 @@ namespace SR_MXM
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            indicator.SetActive(true);
-            inside = true;
+            if (collision.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
+            {
+                indicator.SetActive(true);
+                inside = true;  
+            }
+            
         }
 
         private void OnTriggerExit2D(Collider2D collision)
