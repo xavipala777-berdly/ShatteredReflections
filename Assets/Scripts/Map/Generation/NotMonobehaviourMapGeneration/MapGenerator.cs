@@ -9,7 +9,7 @@ namespace SR_MXM
         // ScriptableObject con la información del mapa que no varia entre ejecuciones, como el tamaño del mapa, las salas posibles, la sala de inicio y la sala de fin
         private SO_MapInfo mapInfo;
 
-        private DifficultyPerlinNoise difficultyPerlinNoise;
+        private DecorationPerlinNoise difficultyPerlinNoise;
 
         // Semilla para la generación aleatoria del mapa, necesaria para que la generación sea reproducible, se puede cambiar para generar un mapa diferente con la misma información
         public int Seed { get; /*private*/ set; }
@@ -43,8 +43,8 @@ namespace SR_MXM
                 return;
             }
             rng = new System.Random(Seed);
-            difficultyPerlinNoise = new DifficultyPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
-            difficultyPerlinNoise.StartGeneration(Seed, Seed);
+            difficultyPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
+            difficultyPerlinNoise.StartGeneration(Seed);
             MapMatrix = new RoomNode[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
             CurrentRooms = 0;
             CurrentPlacedChests = 0;

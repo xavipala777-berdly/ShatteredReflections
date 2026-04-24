@@ -16,14 +16,17 @@ namespace SR_MXM
 
         private MapGenerator mapGenerator;
         [SerializeField] private SO_MapInfo mapInfo;
+        private DecorationPerlinNoise decorationPerlinNoise;
 
         private GameObject mapRoomsParent;
         private GameObject mapEnviormentParent;
 
-
         [SerializeField] private RuleTile noRoomRuletile;
+        [SerializeField] private RuleTile roomDecorationRuletile;
+        [SerializeField] private RuleTile mapBorderRuletile;
         [SerializeField] private Tilemap noRoomTilemap;
 
+        public readonly int tilesPerUnit = 10;
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
@@ -34,14 +37,19 @@ namespace SR_MXM
         {
             _generateMapRandom.action.performed += GenerateMapInputRandom;
             _generateMapSeed.action.performed += GenerateMapInputSeed;
+
+            seed = (int)DateTime.Now.Ticks;
+            mapGenerator = new MapGenerator(mapInfo, seed);
+            decorationPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
+            decorationPerlinNoise.StartGeneration(seed/100);
+            Debug.Log("Seed: " + seed);
+
         }
         private void Start()
         {
             if (noRoomTilemap == null) Debug.LogError("noRoomsTilemap is NULL");
             if (noRoomRuletile == null) Debug.LogError("RoomRuletile is NULL");
-            seed = (int)DateTime.Now.Ticks;
-            mapGenerator = new MapGenerator(mapInfo, seed);
-            Debug.Log("Seed: " + seed);
+            
             if (generateInStart) GenMap();
         }
 
@@ -54,7 +62,7 @@ namespace SR_MXM
             mapRoomsParent = new GameObject("Map");
             mapEnviormentParent = new GameObject("Environment");
 
-            ListMapInstances();
+            InterpretateMap();
 
             CreateRooms();
 
@@ -70,7 +78,7 @@ namespace SR_MXM
             mapGenerator.startRoom.roomInstatiated.gameObject.SetActive(true);
         }
 
-        private void ListMapInstances()
+        private void InterpretateMap()
         {
             // Limpiar mapa y refs
             roomsNodes = new();
@@ -88,39 +96,45 @@ namespace SR_MXM
                     // Recoger la instancia de la sala siempre y cuando no la hayamos recogido ya
                     if (mapGenerator.MapMatrix[x, y] != null)
                     {
+                        PlaceRoomDecorationBackground(x, y);
                         if (!placingStructure) placingStructure = true;
                         if (!roomsNodes.Contains(mapGenerator.MapMatrix[x, y])) roomsNodes.Add(mapGenerator.MapMatrix[x, y]);
                     }
                     // si no hay sala crear una tile de relleno
                     else if (mapGenerator.MapMatrix[x, y] == null && placingStructure && y < bottomRoomIndex+3)
                     {
-                        for (int lx = x*10; lx < (x*10)+10; lx++)
-                        {
-                            for (int ly = y*10; ly < (y * 10)+10; ly++)
-                            {
-                                noRoomTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), noRoomRuletile);
-                            }
-                        }
+                        PlaceNoRoomBlock(x, y);
                     }
                 }
             }
-            // rellenar los bordes del mapa con tiles de relleno
-            /*for (int x = -1; x < mapInfo.MatrixMapSizeX + 1; x++)
+        }
+        private void PlaceNoRoomBlock(int x, int y)
+        {
+            for (int lx = x * tilesPerUnit; lx < (x * tilesPerUnit) + tilesPerUnit; lx++)
             {
-                for (int y = 0; y < mapInfo.MatrixMapSizeY + 2; y++)
+                for (int ly = y * tilesPerUnit; ly < (y * tilesPerUnit) + tilesPerUnit; ly++)
                 {
-                    if (x == -1 || y == 0 || x == mapInfo.MatrixMapSizeX || y == mapInfo.MatrixMapSizeY + 1)
+                    noRoomTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), noRoomRuletile);
+                }
+            }
+        }
+        private void PlaceRoomDecorationBackground(int x, int y)
+        {
+            for (int lx = x * tilesPerUnit; lx < (x * tilesPerUnit) + tilesPerUnit; lx++)
+            {
+                for (int ly = y * tilesPerUnit; ly < (y * tilesPerUnit) + tilesPerUnit; ly++)
+                {
+                    if (decorationPerlinNoise.GetNoise(lx, ly) < 0.5f)
                     {
-                        noRoomTilemap.SetTile(new Vector3Int(x, -y, 0), noRoomRuletile);
+                        noRoomTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), roomDecorationRuletile);
                     }
                 }
-            }*/
+            }
         }
-
         private int GetBottomRoomIndex()
         {
-            for (int y = mapInfo.MatrixMapSizeY-1; y >= 0 ; y--)
-            { 
+            for (int y = mapInfo.MatrixMapSizeY - 1; y >= 0; y--)
+            {
                 for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
                 {
                     if (mapGenerator.MapMatrix[x, y] != null)
@@ -131,7 +145,6 @@ namespace SR_MXM
             }
             return mapInfo.MatrixMapSizeY;
         }
-
         private void CreateRooms()
         {
             // Instanciar las habitaciones en el mundo
@@ -142,7 +155,7 @@ namespace SR_MXM
                     //Instaciamos el prefab de la sala
                     GameObject roomGO = Instantiate(
                         roomNode.RoomInfo.roomPrefab,
-                        new Vector3(roomNode.GridPos.x * 10, roomNode.GridPos.y * -10, 0),
+                        new Vector3(roomNode.GridPos.x * tilesPerUnit, roomNode.GridPos.y * -tilesPerUnit, 0),
                         Quaternion.identity,
                         mapRoomsParent.transform
                     );
@@ -157,7 +170,6 @@ namespace SR_MXM
                 }
             }
         }
-
         private void SetRinjin()
         {
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
@@ -185,7 +197,6 @@ namespace SR_MXM
                 }
             }
         }
-
         private void DebugMap()
         {
             for (int y = 0; y < mapInfo.MatrixMapSizeY; y++)
