@@ -16,7 +16,7 @@ namespace SR_MXM
         private void Awake()
         {
             pickUp.action.started += PickUp;
-            PlayerAttack.OnPreviousShape += DropPreviousShape;
+            //PlayerAttack.OnPreviousShape += DropPreviousShape;
 
         }
         private void PickUp(InputAction.CallbackContext context)
@@ -31,11 +31,11 @@ namespace SR_MXM
                     Debug.Log("Primer item: " +  itemFirst.data.Name + " " + itemFirst.data.Type);
                     if (itemFirst.data.Type == ItemType.Shape)
                     {
-                        if (currentShapeData != null)
-                        {
-                            InventoryController.Instance.RemoveItem(currentShapeData, true, null);
-                        }
-                        currentShapeData = itemFirst.data;
+                        //if (currentShapeData != null)
+                        //{
+                        //    InventoryController.Instance.RemoveItem(currentShapeData, true, null);
+                        //}
+                        //currentShapeData = itemFirst.data;
                         OnPickShape?.Invoke(itemFirst.data.Shape);
 
                         Destroy(itemFirst.gameObject);
@@ -52,14 +52,14 @@ namespace SR_MXM
 
         }
         //Con esta funcion pedimos la forma que teniamos equipada previamente, para dropearla.
-        private void DropPreviousShape(TypeSpell ty)
+        /*private void DropPreviousShape(TypeSpell ty)
         {
             if (currentShapeData != null)
             {
                 InventoryController.Instance.DropItem(currentShapeData);
                 currentShapeData = null;
             }
-        }
+        }*/
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.yellow;
