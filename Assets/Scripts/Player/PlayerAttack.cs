@@ -84,6 +84,7 @@ namespace SR_MXM
             OnPreviousShape?.Invoke(spellShapeSO);
             spellShapeSO = newSpell;
             _poolSpells = GetPool(spellShapeSO.Prefab);
+            _waitForCooldown = spellShapeSO.Cooldown;
         }
 
         private void ChangePrimaryElement(InputAction.CallbackContext context)

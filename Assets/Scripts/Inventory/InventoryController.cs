@@ -118,10 +118,9 @@ namespace SR_MXM
 
         public void RemoveItem(ItemData item, bool drop, Slot slot)
         {
-            if(slot == null && drop)
+            if(drop)
             {
                 DropItem(item);
-                return;
             }
             if (slot.isUsed && slot.itemData != null && slot.itemData == item)
             {
@@ -138,12 +137,16 @@ namespace SR_MXM
                     slot.isUsed = false;
                     slot.icon.sprite = null;
                 }
+                else if (slot == null)
+                {
+                    inventory.Remove(item);
+                }
             }
 
 
 
         }
-        private void DropItem(ItemData item)
+        public void DropItem(ItemData item)
         {
             if (item.Prefab != null)
             {

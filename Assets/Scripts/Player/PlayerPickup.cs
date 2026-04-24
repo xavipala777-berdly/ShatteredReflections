@@ -11,12 +11,12 @@ namespace SR_MXM
         [SerializeField] private float pickupRange;
         [SerializeField] private InputActionReference pickUp;
         public static Action<TypeSpell> OnPickShape;
-        public Item dataHolder;//MALMALMAL
+        private ItemData currentShapeData;
 
         private void Awake()
         {
             pickUp.action.started += PickUp;
-            PlayerAttack.OnPreviousShape += EquipPreviousShape;//QUIZASMAl
+            PlayerAttack.OnPreviousShape += DropPreviousShape;
 
         }
         private void PickUp(InputAction.CallbackContext context)
@@ -31,8 +31,13 @@ namespace SR_MXM
                     Debug.Log("Primer item: " +  itemFirst.data.Name + " " + itemFirst.data.Type);
                     if (itemFirst.data.Type == ItemType.Shape)
                     {
+                        if (currentShapeData != null)
+                        {
+                            InventoryController.Instance.RemoveItem(currentShapeData, true, null);
+                        }
+                        currentShapeData = itemFirst.data;
                         OnPickShape?.Invoke(itemFirst.data.Shape);
-                        dataHolder = itemFirst;
+
                         Destroy(itemFirst.gameObject);
                         
                         return;
@@ -47,11 +52,13 @@ namespace SR_MXM
 
         }
         //Con esta funcion pedimos la forma que teniamos equipada previamente, para dropearla.
-        private void EquipPreviousShape(TypeSpell ty)
+        private void DropPreviousShape(TypeSpell ty)
         {
-            //dataHolder._ts = ty;
-            //ItemData i = new ItemData(); DE MOMENTO ESTO ESTA MAL MAL MAL
-            InventoryController.Instance.RemoveItem(dataHolder.data, true, null);
+            if (currentShapeData != null)
+            {
+                InventoryController.Instance.DropItem(currentShapeData);
+                currentShapeData = null;
+            }
         }
         private void OnDrawGizmos()
         {
