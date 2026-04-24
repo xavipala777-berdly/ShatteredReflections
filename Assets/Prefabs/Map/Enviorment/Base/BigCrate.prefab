@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1362058913294850930, guid: 5b5a7edeee74d4d4e9634e003da1861c, type: 3}
+  m_Sprite: {fileID: -74554347, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -176,6 +176,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   breakingSprites:
-  - {fileID: -1362058913294850930, guid: 5b5a7edeee74d4d4e9634e003da1861c, type: 3}
+  - {fileID: -74554347, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
+  - {fileID: 1181656118, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
+  - {fileID: -401782302, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
+  - {fileID: -330242748, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   maxHealth: 50
   velocityDamageMultiplier: 4

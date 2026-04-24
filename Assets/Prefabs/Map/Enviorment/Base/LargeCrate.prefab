@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 729063466, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
+  m_Sprite: {fileID: -1198768805, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -176,12 +176,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   breakingSprites:
-  - {fileID: 729063466, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
-  - {fileID: -2088542761, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
-  - {fileID: -1324761143, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
-  - {fileID: -872868171, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
-  - {fileID: 248678886, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
-  - {fileID: 8471035, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
-  - {fileID: 1438967500, guid: 5d22b205fdd9be84484a6f2b5fc4a0f4, type: 3}
+  - {fileID: -1198768805, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
+  - {fileID: -491125000, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
+  - {fileID: -1285396523, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
+  - {fileID: 524352214, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   maxHealth: 25
   velocityDamageMultiplier: 3
