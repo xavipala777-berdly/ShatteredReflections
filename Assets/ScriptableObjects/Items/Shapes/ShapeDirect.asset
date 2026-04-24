@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0140336f0fa6f34449f1f89e3d78879d, type: 3}
+  m_Name: ShapeDirect
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 5997403135821787053, guid: 8cee764be8acdee4ead18d738d28d174, type: 3}
+  _icon: {fileID: 4032743333870214694, guid: 5c27a1d73be0f374e975a73f0355c007, type: 3}
+  _name: Straight Shape
+  _description: "Un disparo recto, menos da\xF1o, m\xE1s precision"
+  _rarity: 1
+  _defense: 0
+  _attack: 0
+  _extraMaxHP: 0
+  _extraMaxMP: 0
+  _hpRegen: 0
+  _mpRegen: 0
+  _type: 7
+  _shape: {fileID: 11400000, guid: e85d14fdc3e4ad04d8dc00845a73bfdc, type: 2}
+  _isStackeable: 0

@@ -4958,6 +4958,7 @@ GameObject:
   - component: {fileID: 6522963276313488783}
   - component: {fileID: 6952585938678876981}
   - component: {fileID: 4846579858387622829}
+  - component: {fileID: 8192697509723697547}
   m_Layer: 6
   m_Name: PJ
   m_TagString: Untagged
@@ -5194,6 +5195,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   screenShake: {fileID: 8259192689718681080, guid: 1e32305addf72c0449ee0fc13fa3cf34, type: 3}
   powerAmount: 1
+--- !u!114 &8192697509723697547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4377328436758035556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7a7d0851c59e874e97929268bdfb824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemLayer:
+    serializedVersion: 2
+    m_Bits: 4096
+  pickupRange: 0.5
+  pickUp: {fileID: 7589876120857346416, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &4791166988582404136
 GameObject:
   m_ObjectHideFlags: 0

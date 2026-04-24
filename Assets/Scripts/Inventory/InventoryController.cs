@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace SR_MXM
@@ -37,7 +38,7 @@ namespace SR_MXM
                 Destroy(gameObject);
                 return;
             }
-
+            DontDestroyOnLoad(gameObject);//Aun que no haria falta al 100% ya que a penas hay cambios de escena
             Instance = this;
         }
 
@@ -57,39 +58,58 @@ namespace SR_MXM
             }
         }
 
+        public bool InventoryFull()
+        {
+            foreach (Slot sloti in slots)
+            {
+                if (!sloti.isUsed)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         public void AddItem(ItemData item, Slot slot)
         {
+            if (InventoryFull())
+            {
+                Debug.Log("inventari full");
+                return;
+            }
+
             if (slot == null)
             {
                 if (item.IsStackeable)
                 {
                     foreach (Slot sloti in slots)
                     {
-                        if (!sloti.isUsed)
+                        if (sloti.isUsed && sloti.itemData == item)
                         {
                             sloti.AddAmount(1);
+                            Debug.Log("Stacked: " + sloti.amount);
                             inventory.Add(item);
-                            sloti.itemData = item;
                             return;
                         }
                     }
                 }
-            }
-            else
-            {
-                if (item.IsStackeable)
-                {
 
-                    if (slot.isUsed && slot.itemData != null && slot.itemData == item)
+            }
+            else {
+                foreach (Slot sloti in slots)
+                {
+                    if (!sloti.isUsed)
                     {
-                        slot.AddAmount(slot.amount-1);
+                        sloti.itemData = item;
+                        sloti.icon.sprite = item.Icon;
+                        sloti.isUsed = true;
+                        sloti.SetAmount(slot.amount);
                         inventory.Add(item);
-                        slot.itemData = item;
                         return;
                     }
-
                 }
             }
+
             inventory.Add(item);
 
             UpdateUI(item);
@@ -98,17 +118,22 @@ namespace SR_MXM
 
         public void RemoveItem(ItemData item, bool drop, Slot slot)
         {
-
+            if(slot == null && drop)
+            {
+                DropItem(item);
+                return;
+            }
             if (slot.isUsed && slot.itemData != null && slot.itemData == item)
             {
                 bool deleted = slot.RemoveAmount(1);
-                Debug.Log(deleted);
+                Debug.Log("Amount al quitar: " + slot.amount);
                 Debug.Log("Drop " + drop);
-                if (drop) DropItem(item);
+                
                 if (deleted)
                 {
                     inventory.Remove(item);
-
+                    
+                    slot.SetAmount(1);//le pongo 1 para que cuando entre un item siempre tenga minimo 1
                     slot.itemData = null;
                     slot.isUsed = false;
                     slot.icon.sprite = null;
@@ -185,17 +210,13 @@ namespace SR_MXM
 
                 slot.itemData = null;
                 slot.icon.sprite = null;
-                targ.amount = slot.amount;
-                slot.amount = 0;
                 slot.isUsed = false;
+                targ.SetAmount(slot.amount);
+                slot.SetAmount(0);
                 targ.icon.sprite = item.Icon;
                 targ.itemData = item;
                 targ.isUsed = true;
-                if (item.IsStackeable)
-                {
-
-                    targ.AddAmount(targ.amount - 1);
-                }
+                
             }
         }
         public void UnEquip(ItemData item, Slot slot)
@@ -236,8 +257,10 @@ namespace SR_MXM
                 //si ya había algo equipado, lo devolvemos
                 if (targ.isUsed)
                 {
-                    AddItem(targ.itemData, null);
+                    AddItem(targ.itemData, targ);
+                    Debug.Log("Desnudarsus");
                     //cambiamos el objeto visual anterior (de la armor(
+                    targ.SetAmount(0);
                     targ.icon.sprite = null;
                     targ.isUsed = false;
                     targ.itemData = null;

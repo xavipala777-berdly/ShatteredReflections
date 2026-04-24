@@ -8,6 +8,10 @@ namespace SR_MXM
 {
     public class PlayerAttack : MonoBehaviour
     {
+        public static event Action<Sprite, int> OnElChanged;
+        public static Action<TypeSpell> OnPreviousShape;
+
+
         [SerializeField] private GameObject hand;
         [SerializeField] private TypeSpell spellShapeSO;
 
@@ -50,15 +54,9 @@ namespace SR_MXM
             _shootSecondary.action.canceled += ReleaseSecond;
             _changePrimaryElement.action.started += ChangePrimaryElement;
             _changeSecondaryElement.action.started += ChangeSecondaryElement;
+            PlayerPickup.OnPickShape += ChangeShape;
         }
 
-        private void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.K))///TESTING
-            {
-                ChangeShape(shape2);
-            }
-        }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -66,8 +64,8 @@ namespace SR_MXM
             _element1Index = 0;
             _element2Index = 0;
             
-            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element1Index].sprite, 0);
-            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element2Index].sprite, 1);
+            OnElChanged?.Invoke(_unlockedElements[_element1Index].sprite, 0);
+            OnElChanged?.Invoke(_unlockedElements[_element2Index].sprite, 1);
             _poolSpells = new Pool(spellShapeSO.Prefab, 15, expandable: true);
             _waitForCooldown = spellShapeSO.Cooldown;
             _manaRecoverySpeed = 0.05f;
@@ -83,6 +81,7 @@ namespace SR_MXM
 
         public void ChangeShape(TypeSpell newSpell)
         {
+            OnPreviousShape?.Invoke(spellShapeSO);
             spellShapeSO = newSpell;
             _poolSpells = GetPool(spellShapeSO.Prefab);
         }
@@ -90,13 +89,13 @@ namespace SR_MXM
         private void ChangePrimaryElement(InputAction.CallbackContext context)
         {
             _element1Index = (_element1Index + 1) % _unlockedElements.Count;
-            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element1Index].sprite, 0);
+            OnElChanged?.Invoke(_unlockedElements[_element1Index].sprite, 0);
             Debug.Log("element primary canviata a: " + _unlockedElements[_element1Index].name);
         }
         private void ChangeSecondaryElement(InputAction.CallbackContext context)
         {
             _element2Index = (_element2Index + 1) % _unlockedElements.Count;
-            UIPlayer.Instance.ChangeElementSprite(_unlockedElements[_element2Index].sprite, 1);
+            OnElChanged?.Invoke(_unlockedElements[_element2Index].sprite, 1);
             Debug.Log("element secondary canviata a: " + _unlockedElements[_element2Index].name);
         }
 
@@ -194,13 +193,17 @@ namespace SR_MXM
             SpellElements.Instance.ClearList();
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
             _shootPrimary.action.started -= AddFirst;
             _shootSecondary.action.started -= AddSecond;
             _shootPrimary.action.canceled -= ReleaseFirst;
             _shootSecondary.action.canceled -= ReleaseSecond;
+            PlayerPickup.OnPickShape -= ChangeShape;
+
         }
+
+
 
     }
     }

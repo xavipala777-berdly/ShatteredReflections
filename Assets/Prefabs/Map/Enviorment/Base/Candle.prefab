@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -5862022666285825741, guid: d68e178e18082c246a2dfbbdbe1b73a3, type: 3}
+  m_Sprite: {fileID: 142010345178595130, guid: 6f3fc77029ae1c344832c473fc42d603, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -128,7 +128,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 1}
+    oldSize: {x: 4.8125, y: 4.75}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -175,7 +175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19e3138137feebb4dbb43b84b6f40543, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fallingSprite: {fileID: -6244361495144544390, guid: d68e178e18082c246a2dfbbdbe1b73a3, type: 3}
+  fallingSprite: {fileID: 142010345178595130, guid: 6f3fc77029ae1c344832c473fc42d603, type: 3}
   minTime: 5
   maxTime: 10
   layers:

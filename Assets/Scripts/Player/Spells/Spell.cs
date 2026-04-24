@@ -1,8 +1,5 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -22,7 +19,7 @@ namespace SR_MXM
         private List<Element_SO> _elements = new();//Es una lista por si nos apeteciese de alguna forma (Muy futura) que disparen varios elementos a la vez.
         private int _manaCost;
         private float _lifeTime;
-        private bool _isReturned =true;
+        private bool _isReturned = true;
         private Coroutine _autoReturnRoutine;
         private Animator _animator;
         private Sprite _initialSprite;
@@ -46,18 +43,57 @@ namespace SR_MXM
             _elements.Clear();
             _lifeTime = ts.LifeTime;
             _manaCost = ts.ManaUsage;
-            
+
             _isReturned = false;
             HandleAutoReturn();
         }
 
         public int Shoot(Vector3 playerPos, Vector3 handPos, float mana)
         {
-            if (mana < 0 || mana < _manaCost) 
-            { 
-                Debug.Log("no tens mana sufiecient"); 
+            if (mana < 0 || mana < _manaCost)
+            {
+                Debug.Log("no tens mana sufiecient");
                 return 0;
             }
+
+            /*foreach (Element_SO e in _elements)
+            {
+                if (e.elements == EElement.Chistorra)
+                {
+                    _animator.ResetTrigger("Explosion");
+                    _animator.SetTrigger("Explosion");
+
+                    Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 1.5f);//El rango molaria añadirlo al SO
+
+                    for (int i = 0; i < attackables.Length; i++)
+                    {
+                        if (attackables[i].gameObject.TryGetComponent<IAttackable>(out IAttackable attack))
+                        {
+
+                            attack.TakeDMG((int)_dmg);
+                            for (int z = 0; z < _elements.Count; z++)
+                            {
+                                for (int j = 0; j < _elements[z].effect.Effects.Count; j++)
+                                {
+                                    attack.ApplyEffect(_elements[z].effect.Effects[j]);
+                                }
+                            }
+
+                        }
+                        if (attackables[i].gameObject.TryGetComponent<PlayerStats>(out PlayerStats plj))
+                        {
+                            plj.RecieveDMG(25, 7, transform);
+
+                        }
+
+                    }
+
+                    StartCoroutine(WaitUntilAnimated());
+                    break;
+
+                }
+            }*/
+
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
             mousePos.z = 0f;
 
@@ -67,11 +103,11 @@ namespace SR_MXM
             switch (_shape)
             {
                 case SpellShape.Direct:
-                    
+
                     transform.position = handPos;
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
                     _body.transform.right = direction;
-                    
+
                     break;
                 case SpellShape.Heavy:
                     _animator.ResetTrigger("Explosion");
@@ -84,7 +120,7 @@ namespace SR_MXM
 
         public void AssignElements(Element_SO element)
         {
-            if (_elements == null) return; 
+            if (_elements == null) return;
             _elements.Add(element);
             for (int i = 0; i < _elements.Count; i++)
             {
@@ -109,7 +145,7 @@ namespace SR_MXM
             switch (_shape)
             {
                 case SpellShape.Direct:
-                    
+
                     //Hacer daño si es enemigo
                     if (collision.gameObject.TryGetComponent<IAttackable>(out IAttackable attackable))
                     {
@@ -129,7 +165,7 @@ namespace SR_MXM
                         _autoReturnRoutine = null;
                     }
                     _pool.Return(this);
-                    
+
                     break;
                 case SpellShape.Heavy:
                     _animator.SetTrigger("Explosion");
@@ -166,8 +202,8 @@ namespace SR_MXM
         public IEnumerator WaitUntilAnimated()
         {
             _body.bodyType = RigidbodyType2D.Kinematic;//lo frenamos
-            
-            _body.linearVelocity = new Vector2(0,0);//lo frenamos
+
+            _body.linearVelocity = new Vector2(0, 0);//lo frenamos
 
             _collider.enabled = false;
             yield return new WaitForSeconds(0.67f);

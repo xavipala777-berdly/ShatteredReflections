@@ -30,11 +30,17 @@ namespace SR_MXM
             amount += value;
             RefreshCount();
         }
+        public void SetAmount(int value)
+        {
+            amount = value;
+            RefreshCount();
+        }
         public bool RemoveAmount(int value)
         {
             amount -= value;
             if (amount <= 0)
             {
+
                 RefreshCount();
                 return true;
             }

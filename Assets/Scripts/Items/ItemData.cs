@@ -35,6 +35,9 @@ namespace SR_MXM
         [SerializeField] private ItemType _type;
         public ItemType Type => _type;
 
+        [SerializeField] private TypeSpell _shape;//esto es solo por si el item es una shape
+        public TypeSpell Shape => _shape;
+
         [SerializeField] private bool _isStackeable;
         public bool IsStackeable => _isStackeable;
 

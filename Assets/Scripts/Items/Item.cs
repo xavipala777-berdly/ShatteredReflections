@@ -6,16 +6,15 @@ namespace SR_MXM
 {
     public class Item : MonoBehaviour
     {
+        public static event Action<ItemData, bool> OnEnterItem;
+
+
         public ItemData data;
         private bool _isInRange;
         private SpriteRenderer _spriteRenderer;
 
-
-        [SerializeField] private InputActionReference pickUp;
-
         private void Awake()
         {
-            pickUp.action.started += PickUp;
             _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
@@ -30,28 +29,12 @@ namespace SR_MXM
             data = item;
         }
 
-        private void PickUp(InputAction.CallbackContext context)
-        {
-            
-            if (_isInRange)
-            {
-                if (data.Type == ItemType.Shape)
-                {
-                    
-                    //decirle que cambie la shape actual por la otra
-                }
-
-                Destroy(gameObject);//De momento, se podria mirar de hacer una pool
-                InventoryController.Instance.AddItem(data, null);
-            }
-        }
-
         private void OnTriggerEnter2D(Collider2D other)
         {
             if(other.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
                 _isInRange = true;
-                UIPlayer.Instance.InsideItem(data, _isInRange);
+                OnEnterItem?.Invoke(data, _isInRange);
             }
         }
 
@@ -60,14 +43,8 @@ namespace SR_MXM
             if (other.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
                 _isInRange = false;
-                UIPlayer.Instance.InsideItem(data, _isInRange);
+                OnEnterItem?.Invoke(data, _isInRange);
             }
-        }
-
-        private void OnDestroy()
-        {
-
-            pickUp.action.started -= PickUp;
         }
     }
 }

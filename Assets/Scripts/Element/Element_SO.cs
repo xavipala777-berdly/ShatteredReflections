@@ -27,15 +27,16 @@ namespace SR_MXM
         [SerializeField] private float _manaUsageMultiplier;
         public float ManaUsageMultiplier => _manaUsageMultiplier;
 
-        [Flags]
-        public enum EElement
-        {
-            None = 0, //0
-            Thunder = 1 << 0, //1
-            Fire = 1 << 1, //10
-            Water = 1 << 2, //100
+        
+    }
+    [Flags]
+    public enum EElement
+    {
+        Chistorra = 0, //0
+        Thunder = 1 << 0, //1
+        Fire = 1 << 1, //10
+        Water = 1 << 2, //100
 
-            Storm = Water | Thunder, //Aigua y Raig
-        }
+        Storm = Water | Thunder, //Aigua y Raig
     }
 }

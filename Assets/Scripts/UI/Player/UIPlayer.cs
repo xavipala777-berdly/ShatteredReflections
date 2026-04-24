@@ -8,8 +8,6 @@ namespace SR_MXM
 {
     public class UIPlayer : MonoBehaviour
     {
-        public static UIPlayer Instance;//signleton
-
         [SerializeField] private Image _facePJ;
         [SerializeField] private Image _primaryElement;
         [SerializeField] private Image _secondaryElement;
@@ -24,18 +22,30 @@ namespace SR_MXM
 
         GameManager _gameManager;
 
-        private void Awake()
+        private void OnEnable()
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
 
-            
+            PlayerStats.OnHealthChanged += ChangeVisualHealth;
+            PlayerStats.OnManaChanged += ChangeVisualMana;
 
+            PlayerAttack.OnElChanged += ChangeElementSprite;
+
+            Item.OnEnterItem += InsideItem;
+
+            GameManager._instance.updateShards += ChangeVisualElementalFragments;
+        }
+
+
+        private void OnDisable()
+        {
+            PlayerStats.OnHealthChanged -= ChangeVisualHealth;
+            PlayerStats.OnManaChanged -= ChangeVisualMana;
+
+            PlayerAttack.OnElChanged -= ChangeElementSprite;
+
+            Item.OnEnterItem -= InsideItem;
+
+            GameManager._instance.updateShards -= ChangeVisualElementalFragments;
         }
 
         void Start()

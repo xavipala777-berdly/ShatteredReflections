@@ -53,3 +53,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
   availableCombinations:
   - {fileID: 11400000, guid: efaba9551461d054398ba09a5f4b43ca, type: 2}
+  - {fileID: 11400000, guid: 41d3ef719c163494da5fd8f7358e2c18, type: 2}

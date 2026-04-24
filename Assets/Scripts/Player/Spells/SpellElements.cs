@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using static SR_MXM.Element_SO;
@@ -65,7 +64,9 @@ namespace SR_MXM
                 return el;
             }
 
-            Debug.LogWarning("No hay ninguna mezcla asignada a esta combinacion");
+            Debug.LogWarning("No hay ninguna mezcla asignada a esta combinacion, jiji");
+
+            //return _elementDict[EElement.Chistorra];//Este en la version finalisima del juego seria la Chistorra
             return null;//Este en la version finalisima del juego seria la Chistorra
         }
     }

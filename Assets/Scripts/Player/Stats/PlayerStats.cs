@@ -1,11 +1,16 @@
+using System;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 
 namespace SR_MXM
 {
     public class PlayerStats : MonoBehaviour
     {
+
+        public static event Action<int, int> OnHealthChanged;
+        public static event Action<float, float> OnManaChanged;
 
         [Header("Base Settings")]
         [SerializeField] private BaseStats _baseStats;
@@ -52,7 +57,7 @@ namespace SR_MXM
             float reduction = stats.Defense / (stats.Defense + 15f);//esta formula hace que se asegure de que nunca tengas 100% de defensa (puedes tener 100 de defensa pero no te cubre todo el daño basicamente)
             int finalDmg = Mathf.RoundToInt(dmg * (1 - reduction));//el -1 para tenerlo en 0. y que sea int nomas
             _hp -= Mathf.Max(1, finalDmg);//Asi siempre hacen daño igual
-            UIPlayer.Instance.ChangeVisualHealth(_hp, _baseStats.MaxHP);
+            OnHealthChanged?.Invoke(_hp, _baseStats.MaxHP);
 
             Vector2 knockbackDirection = Vector2.one;
             if (menace.position.x > transform.position.x)
@@ -85,7 +90,7 @@ namespace SR_MXM
             {
                 _mana = 0;
             }
-            UIPlayer.Instance.ChangeVisualMana(_mana, _baseStats.MaxMP);
+            OnManaChanged(_mana, _baseStats.MaxMP);
         }
 
         public void RecoverMana(int recovery)
@@ -95,7 +100,7 @@ namespace SR_MXM
             {
                 _mana = _baseStats.MaxMP;
             }
-            UIPlayer.Instance.ChangeVisualMana(_mana, _baseStats.MaxMP);
+            OnManaChanged(_mana, _baseStats.MaxMP);
         }
 
         private void Die()
