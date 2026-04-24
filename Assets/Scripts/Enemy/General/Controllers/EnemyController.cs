@@ -305,6 +305,11 @@ namespace SR_MXM
         {
             Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, enemy_attributes.visionRange, playerLayer);
 
+            if (col.Length <= 0)
+            {
+                return false;
+            }
+
             if (col[0] != null && col[0].TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
             {
                 float playerX = col[0].transform.position.x;
