@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: No (Clinex)
   m_EditorClassIdentifier: 
   choices: []
-  npcPortrait: {fileID: 21300000, guid: 9672f49e33e78bc4e880ded14765e7ed, type: 3}
+  npcPortrait: {fileID: 21300000, guid: 253e67beeb5ad2843834c5b1b1d9fdaa, type: 3}
   optionName: No vull
   dialogueText:
-  - Oh, doncs ens veiem a juny
+  - Oh, doncs ens veiem a juny.
   actionOnEnter: 0

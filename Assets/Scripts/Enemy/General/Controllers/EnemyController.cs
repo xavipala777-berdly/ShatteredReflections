@@ -462,7 +462,7 @@ namespace SR_MXM
 
         
             
-            Gizmos.DrawWireCube(wallEndPos, wallCheckSize); //ya se mirara si overlapbox
+            Gizmos.DrawWireCube(wallEndPos, wallCheckSize); 
             
 
             
@@ -523,7 +523,7 @@ namespace SR_MXM
                 Rigidbody2D shardRb = shardObj.GetComponentInChildren<Rigidbody2D>();
                 if (shardRb != null)
                 {
-                    // Reseteamos inercia anterior y aplicamos fuerza
+                  
                     shardRb.linearVelocity = Vector2.zero;
                     shardRb.AddForce(new Vector2(randomX, randomY), ForceMode2D.Impulse);
                 }

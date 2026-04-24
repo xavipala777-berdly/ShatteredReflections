@@ -10,6 +10,8 @@ namespace SR_MXM
 {
     public class DialogueManager : MonoBehaviour
     {
+        public static DialogueManager _instance;
+
         [SerializeField] GameObject dialoguePanel;
         private Button dialogueButton;
         [SerializeField] TextMeshProUGUI dialogueText;
@@ -17,6 +19,16 @@ namespace SR_MXM
         [SerializeField] Transform buttonsParent;
 
         [SerializeField] Image npcPortraitImage;
+
+        // NUEVO: Variables para la animación del panel
+        [Header("Animation Settings")]
+        [SerializeField] float animationDuration = 0.25f; // Lo que tarda en subir/bajar
+        [SerializeField] float hiddenYOffset = -500f;     // Cuánto baja el panel al ocultarse
+
+        private RectTransform panelRect;
+        private Vector2 visiblePosition;
+        private Vector2 hiddenPosition;
+        private Coroutine panelAnimCoroutine;
 
         private Coroutine typingCoroutine;
         private bool isTyping = false;
@@ -26,21 +38,37 @@ namespace SR_MXM
 
         private void Awake()
         {
+            if (_instance != null && _instance != this)
+            {
+                Debug.Log("DIALOGUE MANAGER JA CREAT");
+                Destroy(gameObject);
+                return;
+            }
+
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+
+
             dialogueButton = dialoguePanel.GetComponent<Button>();
-          
             dialogueButton.onClick.AddListener(HandleDialogueInteraction);
+
+            // NUEVO: Configurar las posiciones para la animación
+            panelRect = dialoguePanel.GetComponent<RectTransform>();
+            visiblePosition = panelRect.anchoredPosition; // Guarda la posición donde lo has puesto en el editor
+            hiddenPosition = visiblePosition + new Vector2(0, hiddenYOffset); // Calcula la posición oculta
+
+            // Colocamos el panel abajo del todo al empezar
+            panelRect.anchoredPosition = hiddenPosition;
         }
 
         private void HandleDialogueInteraction()
         {
             if (isTyping)
             {
-                
                 CompleteTextInstantly();
             }
             else
             {
-              
                 NextText();
             }
         }
@@ -61,21 +89,18 @@ namespace SR_MXM
             bool textExists = currentDialogue.DialogueText.Count > currentTextLine;
 
             if (!textExists)
-            {         
-                //comprobar si tengo choices
+            {
                 if (currentDialogue.Choices.Count > 0)
                 {
                     ShowChoices(currentDialogue);
                 }
                 else
-                {     
-                    //si no hay choices, cerrar
+                {
                     CloseDialogue();
                 }
             }
             else
             {
-                //mostrar siguiente texto
                 typingCoroutine = StartCoroutine(TypeText());
             }
         }
@@ -90,19 +115,20 @@ namespace SR_MXM
 
             UpdatePortrait();
 
-            // Cursor.lockState = CursorLockMode.None;
-            // Cursor.visible = true;
+            // Asegurarnos de que el panel está activo para poder animarlo
             dialoguePanel.SetActive(true);
-
             dialogueButton.interactable = true;
 
             ClearChoices();
-
 
             if (typingCoroutine != null)
             {
                 StopCoroutine(typingCoroutine);
             }
+
+            // NUEVO: Lanzar la animación de subida
+            if (panelAnimCoroutine != null) StopCoroutine(panelAnimCoroutine);
+            panelAnimCoroutine = StartCoroutine(AnimatePanel(visiblePosition, false));
 
             typingCoroutine = StartCoroutine(TypeText());
         }
@@ -114,12 +140,11 @@ namespace SR_MXM
                 if (currentDialogue.NPCPortrait != null)
                 {
                     npcPortraitImage.sprite = currentDialogue.NPCPortrait;
-                    
-                    npcPortraitImage.gameObject.SetActive(true); 
+                    npcPortraitImage.gameObject.SetActive(true);
                 }
                 else
                 {
-                    npcPortraitImage.gameObject.SetActive(false); 
+                    npcPortraitImage.gameObject.SetActive(false);
                 }
             }
         }
@@ -129,11 +154,9 @@ namespace SR_MXM
             switch (action)
             {
                 case DialogueAction.None:
-                    
                     break;
 
                 case DialogueAction.Spend5Shards:
-                
                     if (GameManager._instance != null)
                     {
                         GameManager._instance.SpendShards(5);
@@ -148,23 +171,52 @@ namespace SR_MXM
 
         public void CloseDialogue()
         {
-            dialoguePanel.SetActive(false);
-           // Cursor.lockState = CursorLockMode.Locked;
-           // Cursor.visible = false;
+            if (this == null) return;
 
-            // NUEVO: Por seguridad, si el jugador se aleja a mitad de una frase,
-            // paramos la corrutina y limpiamos los botones.
+            // Paramos de escribir por seguridad
             if (typingCoroutine != null)
             {
                 StopCoroutine(typingCoroutine);
             }
             ClearChoices();
+
+            // NUEVO: En vez de desactivarlo de golpe, lanzamos la animación de bajada
+            if (panelAnimCoroutine != null) StopCoroutine(panelAnimCoroutine);
+
+            // Si el objeto está activo, animamos. Si no, lo saltamos.
+            if (gameObject.activeInHierarchy)
+            {
+                panelAnimCoroutine = StartCoroutine(AnimatePanel(hiddenPosition, true));
+            }
+        }
+
+        // NUEVO: Corrutina que se encarga de mover el panel suavemente
+        private IEnumerator AnimatePanel(Vector2 targetPosition, bool deactivateAtEnd)
+        {
+            Vector2 startPosition = panelRect.anchoredPosition;
+            float elapsedTime = 0f;
+
+            while (elapsedTime < animationDuration)
+            {
+                // Lerp hace una transición suave entre dos puntos
+                panelRect.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, elapsedTime / animationDuration);
+                elapsedTime += Time.deltaTime;
+                yield return null;
+            }
+
+            // Nos aseguramos de que llegue exactamente al punto final
+            panelRect.anchoredPosition = targetPosition;
+
+            // Si le hemos dicho que se apague al terminar (cuando baja), lo apagamos
+            if (deactivateAtEnd)
+            {
+                dialoguePanel.SetActive(false);
+            }
         }
 
         private IEnumerator TypeText()
         {
             isTyping = true;
-
             StringBuilder textToShow = new StringBuilder();
             dialogueText.text = "";
 
@@ -190,11 +242,10 @@ namespace SR_MXM
                 GameObject newButton = Instantiate(buttonPrefab, buttonsParent);
                 newButton.GetComponentInChildren<TextMeshProUGUI>().text = choice.OptionName;
 
-           
                 Dialogue currentChoice = choice;
 
                 newButton.GetComponent<Button>().onClick.AddListener(() => {
-                    Debug.Log("Clic en: " + currentChoice.OptionName); 
+                    Debug.Log("Clic en: " + currentChoice.OptionName);
                     BeginDialogue(currentChoice, true);
                 });
             }
@@ -212,7 +263,5 @@ namespace SR_MXM
         {
             return dialoguePanel.activeInHierarchy;
         }
-
-
     }
 }

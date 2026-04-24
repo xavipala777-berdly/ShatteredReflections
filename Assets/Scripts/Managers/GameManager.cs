@@ -84,7 +84,7 @@ namespace SR_MXM {
         {
             if (gameData == null)
             {
-                Debug.LogError("No se puede guardar: gameData no está asignado.");
+                Debug.LogError("NO S'HA POGUT GUARDAT NO HI HA GAMEDATA.");
                 return;
             }
 

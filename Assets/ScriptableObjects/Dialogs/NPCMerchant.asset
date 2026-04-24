@@ -15,9 +15,9 @@ MonoBehaviour:
   choices:
   - {fileID: 11400000, guid: 2c7822e38769ba647ab650d2ac55e930, type: 2}
   - {fileID: 11400000, guid: d949282a9a4eab042aa5417a0c8e255f, type: 2}
-  npcPortrait: {fileID: 21300000, guid: 9672f49e33e78bc4e880ded14765e7ed, type: 3}
+  npcPortrait: {fileID: 21300000, guid: 253e67beeb5ad2843834c5b1b1d9fdaa, type: 3}
   optionName: 
   dialogueText:
-  - Bon dia, soc un legendari professor de Frontend
+  - Bon dia, soc un legendari professor de Frontend.
   - Vols un paquet de clinex? (5 shards)
   actionOnEnter: 0

@@ -8,10 +8,12 @@ namespace SR_MXM
     public class DialogueTrigger : MonoBehaviour, IInteractable
     {
 
-        [SerializeField] DialogueManager dialogueManager;
+    
         [SerializeField] Dialogue dialogue;
 
         [SerializeField] InputActionReference interact;
+
+        [SerializeField] GameObject indicator;
 
         private bool inside = false;
 
@@ -20,7 +22,14 @@ namespace SR_MXM
             interact.action.performed += Interact;
         }
 
-    
+        private void OnDestroy()
+        {
+            if (interact != null)
+            {
+                interact.action.performed -= Interact;
+            }
+        }
+
         private void Interact(InputAction.CallbackContext context)
         {
             if (inside)
@@ -32,30 +41,36 @@ namespace SR_MXM
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-
+            indicator.SetActive(true);
             inside = true;
         }
 
         private void OnTriggerExit2D(Collider2D collision)
         {
+            indicator.SetActive(false);
             inside = false;
 
-        
-            if (dialogueManager.IsDialogueActive())
+
+            if (DialogueManager._instance != null && DialogueManager._instance.IsDialogueActive())
             {
-                dialogueManager.CloseDialogue();
+                DialogueManager._instance.CloseDialogue();
             }
         }
 
         public void Interact()
         {
-       
-            if (dialogueManager.IsDialogueActive())
+            if (DialogueManager._instance == null)
+            {
+                Debug.LogWarning("DIALOGUEMANAGER NOT FOUNDD");
+                return;
+            }
+
+            if (DialogueManager._instance.IsDialogueActive())
             {
                 return;
             }
 
-            dialogueManager.BeginDialogue(dialogue);
+            DialogueManager._instance.BeginDialogue(dialogue);
         }
     }
 }
