@@ -26,6 +26,8 @@ namespace SR_MXM {
 
         private bool isPaused = false;
 
+        private bool isInGame = false;
+
         public int ShardsCount
         {
             get
@@ -168,6 +170,21 @@ namespace SR_MXM {
             return ShardsCount;
         }
 
+        public void setInGame(bool playing)
+        {
+            isInGame = playing;
+        }
+
+        public bool getIsPaused()
+        {
+           return isPaused;
+        }
+
+        public void setIsPaused(bool paused)
+        {
+            isPaused = paused;
+        }
+
         public void LoadScene(string sceneName)
         {
             SceneManager.LoadScene(sceneName);
@@ -175,18 +192,31 @@ namespace SR_MXM {
 
         public void Pause(InputAction.CallbackContext context)
         {
-            if (!isPaused)
+
+            Debug.Log("MAMAMAMAM");
+            if (isInGame)
             {
-                SceneManager.LoadScene("PauseAndOptions",LoadSceneMode.Additive);
-                Time.timeScale = 0f;
-                isPaused = true;
+                if (!isPaused)
+                {
+                    SceneManager.LoadScene("PauseAndOptions", LoadSceneMode.Additive);
+                    Time.timeScale = 0f;
+                    isPaused = true;
+                 
+                }
+                else
+                {
+                    SceneManager.UnloadSceneAsync("PauseAndOptions");
+                  
+                    Time.timeScale = 1f;
+                    isPaused = false;
+                }
             }
-            else
-            {
-                SceneManager.UnloadSceneAsync("PauseAndOptions");
-                Time.timeScale = 1f;
-                isPaused = false; 
-            }
+            
+        }
+
+        public void ToggleFullscreen()
+        {
+            Screen.fullScreen = !Screen.fullScreen;
         }
         
 

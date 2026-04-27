@@ -5,15 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/BuildScenes/Sprint1.unity
     guid: 2640e1ce0e9b5a14e8b20d561d19fdf8
   - enabled: 1
-    path: Assets/Scenes/Testing/Enemy/EnemyAndDialog.unity
-    guid: 1fd72a13eab10364c843ea7fa419375a
+    path: Assets/Scenes/Testing/Menu/Menu.unity
+    guid: e2de615ca2c595341a2bbcc3d74f89fb
   - enabled: 1
     path: Assets/Scenes/Testing/Menu/PauseAndOptions.unity
     guid: ee564efd05520ae44a715479f1dd523c
+  - enabled: 1
+    path: Assets/Scenes/Testing/Enemy/EnemyAndDialog.unity
+    guid: 1fd72a13eab10364c843ea7fa419375a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

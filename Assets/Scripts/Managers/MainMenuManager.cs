@@ -27,7 +27,22 @@ namespace SR_MXM
 
         public void PlayGame()
         {
-            SceneManager.LoadScene("EnemyHell");
+            GameManager._instance.setInGame(true);
+            SceneManager.LoadScene("EnemyAndDialog");
+        }
+
+        public void Resume()
+        {
+            Time.timeScale = 1f;
+            SceneManager.UnloadSceneAsync("PauseAndOptions");
+            GameManager._instance.setIsPaused(false);
+
+
+        }
+
+        public void ToggleFullScreen()
+        {
+            GameManager._instance.ToggleFullscreen();
         }
     }
 
