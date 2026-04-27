@@ -179,7 +179,7 @@ namespace SR_MXM
                // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
 
 
-                if (enemyType == EnemyType.EVILMAGE)
+                if (enemyType == EnemyType.EVILMAGE )
                 {
                     AttackShootState attackShoot = new AttackShootState(this, 1f, enemy_attributes, this.transform, player, _projectilePool);
 
@@ -391,7 +391,10 @@ namespace SR_MXM
 
         public bool IsInAttackRange()
         {
-          
+            if (dead)
+            {
+                return false;
+            }
             if ((Physics2D.OverlapCircle(transform.position, enemy_attributes.attackRange, playerLayer)) != null)
             {
                 return true;

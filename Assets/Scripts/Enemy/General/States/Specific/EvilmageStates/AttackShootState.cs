@@ -48,7 +48,7 @@ namespace SR_MXM
             if (Time.time >= _lastShootTime + _shootInterval)
             {
               
-                if (_playerPos != null)
+                if (_playerPos != null )
                 {
                     PerformShoot();
                 }
