@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace SR_MXM {
@@ -21,6 +22,9 @@ namespace SR_MXM {
         [SerializeField] private GameObject shardPrefab;
         private Pool _globalShardPool;
 
+        [SerializeField] InputActionReference pause;
+
+        private bool isPaused = false;
 
         public int ShardsCount
         {
@@ -63,7 +67,8 @@ namespace SR_MXM {
             Debug.Log("GAMEMANAGER CREAT");
            // Debug.Log(saveFilePath);
 
-            _globalShardPool = new Pool(shardPrefab, 50, expandable: true);
+            _globalShardPool = new Pool(shardPrefab, 50, expandable: true, this.transform);
+            pause.action.performed += Pause;
         }
 
         public void AddShards(int amount)
@@ -167,6 +172,25 @@ namespace SR_MXM {
         {
             SceneManager.LoadScene(sceneName);
         }
+
+        public void Pause(InputAction.CallbackContext context)
+        {
+            if (!isPaused)
+            {
+                SceneManager.LoadScene("PauseAndOptions",LoadSceneMode.Additive);
+                Time.timeScale = 0f;
+                isPaused = true;
+            }
+            else
+            {
+                SceneManager.UnloadSceneAsync("PauseAndOptions");
+                Time.timeScale = 1f;
+                isPaused = false; 
+            }
+        }
+        
+
+       
     }
 }
 

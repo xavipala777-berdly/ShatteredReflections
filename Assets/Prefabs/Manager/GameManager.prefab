@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 221786e108d82194ca238d9bb77be503, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameData: {fileID: 0}
-  shardPrefab: {fileID: 0}
+  gameData: {fileID: 11400000, guid: 91766b08cad08054b95975af49876d6a, type: 2}
+  shardPrefab: {fileID: 8556764045000196647, guid: 8f2ca0382b6fffa4a95707107a36eb14, type: 3}
 --- !u!114 &2041062056814534046
 MonoBehaviour:
   m_ObjectHideFlags: 0

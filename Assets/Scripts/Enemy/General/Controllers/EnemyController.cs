@@ -84,7 +84,7 @@ namespace SR_MXM
 
             if (enemyType == EnemyType.EVILMAGE)
             {
-                _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true);
+                _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true, this.transform);
             }
 
    
