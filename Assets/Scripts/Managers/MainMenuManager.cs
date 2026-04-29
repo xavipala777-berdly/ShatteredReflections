@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace SR_MXM
 {
@@ -7,6 +9,18 @@ namespace SR_MXM
     {
         public GameObject optionsMenu;
         public GameObject mainMenu;
+
+        public event Action<float> updateSFXVol;
+        public event Action<float> updateMusicVol;
+
+        [SerializeField] private Slider SFXSlider;
+        [SerializeField] private Slider MusicSlider;
+
+        private void Start()
+        {
+            GameManager._instance.setSFXVol(0.001f);
+            GameManager._instance.setMusicVol(0.001f);
+        }
 
         public void showOptions()
         {
@@ -43,6 +57,16 @@ namespace SR_MXM
         public void ToggleFullScreen()
         {
             GameManager._instance.ToggleFullscreen();
+        }
+
+        public void ChangeSFXVolume() //PREGUNTAR HACER CON EVENTOS PQ EL MENUMANAGER YA NO ES SINGLETONE
+        {
+            GameManager._instance.setSFXVol(SFXSlider.value);
+            
+        }
+        public void ChangeMusicVolume()
+        {
+            GameManager._instance.setMusicVol(MusicSlider.value);
         }
     }
 
