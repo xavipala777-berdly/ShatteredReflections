@@ -1,5 +1,3 @@
-using SR_MXM;
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -51,21 +49,27 @@ namespace SR_MXM
         void Start()
         {
             _gameManager = GameManager._instance;
-            _gameManager.updateShards += ChangeVisualElementalFragments;
+            //_gameManager.updateShards += ChangeVisualElementalFragments;
             ChangeVisualElementalFragments(_gameManager.getShards());
-            _textHP.text = 100 + " / " + 100;//de momento asi
-            _textMP.text = 50 + " / " + 50;
+
+        }
+
+        public void Init(Stats stats)
+        {
+            _textHP.text = stats.MaxHP + " / " + stats.MaxHP;//de momento asi
+            _textMP.text = stats.MaxMp + " / " + stats.MaxMp
+                ;
         }
 
         public void ChangeVisualElementalFragments(int actualQuantity)
         {
-            
+
             _textShards.text = actualQuantity + "";
         }
 
         public void ChangeVisualMana(float mana, float maxMana)
         {
-            float width = mana * (_mpBar.rect.width - _mpMask.padding.x ) / maxMana;
+            float width = mana * (_mpBar.rect.width - _mpMask.padding.x) / maxMana;
             float newMask = (_mpBar.rect.width - _mpMask.padding.x - _mpMask.padding.z) + _mpMask.padding.z - width;
             Vector4 padding = _mpMask.padding;
             padding.z = newMask;

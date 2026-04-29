@@ -23,7 +23,7 @@ namespace SR_MXM
 
                 e.ChangeColor(Color.yellow);
 
-                await Task.Delay((int)(stunnedTime * 1000));
+                await Awaitable.WaitForSecondsAsync(stunnedTime);
 
                 e.ReturnColor();
 

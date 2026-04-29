@@ -8,7 +8,13 @@ namespace SR_MXM
         readonly StatType type;
         readonly Func<int, int> op;
 
-        public BasicStatModifier(StatType type,float duration ,Func<int, int> op) : base(duration) { 
+        public BasicStatModifier(StatType type, Func<int, int> op) : base(-1)
+        {
+            this.type = type;
+            this.op = op;
+        }
+        public BasicStatModifier(StatType type, float duration, Func<int, int> op) : base(duration)
+        {
             this.type = type;
             this.op = op;
         }
@@ -22,7 +28,7 @@ namespace SR_MXM
         }
 
     }
-    public abstract class StatModifier: IDisposable {
+    public abstract class StatModifier : IDisposable {
         public bool MarkedForRemoval;
 
         readonly CountdownTimer _timer;

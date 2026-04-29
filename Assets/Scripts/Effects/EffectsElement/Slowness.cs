@@ -24,7 +24,8 @@ namespace SR_MXM
                 e.ChangeSpeed(slowMultiplier);
                 e.ChangeColor(Color.blue);
 
-                await Task.Delay((int)(slowedTime * 1000));
+                await Awaitable.WaitForSecondsAsync(slowedTime);
+
                 e.ReturnColor();
                 e.ReturnToNormalSpeed();
             }
