@@ -8,8 +8,9 @@ namespace SR_MXM
     public enum DialogueAction
     {
         None,          
-        Spend5Shards   
-        
+        Spend5Shards,
+        OpenShop
+
     }
 
     [CreateAssetMenu(menuName = "New Dialogue", fileName = "New Dialogue")]

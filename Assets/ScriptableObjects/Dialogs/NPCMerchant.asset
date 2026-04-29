@@ -19,5 +19,5 @@ MonoBehaviour:
   optionName: 
   dialogueText:
   - Bon dia, soc un legendari professor de Frontend.
-  - Vols un paquet de clinex? (5 shards)
+  - Vols obrir la tenda?
   actionOnEnter: 0

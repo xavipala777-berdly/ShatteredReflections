@@ -41,6 +41,10 @@ namespace SR_MXM
         [SerializeField] private bool _isStackeable;
         public bool IsStackeable => _isStackeable;
 
+        //Atributo exclusivo para la tienda
+        [SerializeField] private int _price = 10;
+        public int Price => _price;
+
     }
     public enum ItemType
     {

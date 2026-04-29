@@ -20,10 +20,10 @@ namespace SR_MXM
 
         [SerializeField] Image npcPortraitImage;
 
-        // NUEVO: Variables para la animación del panel
+     
         [Header("Animation Settings")]
-        [SerializeField] float animationDuration = 0.25f; // Lo que tarda en subir/bajar
-        [SerializeField] float hiddenYOffset = -500f;     // Cuánto baja el panel al ocultarse
+        [SerializeField] float animationDuration = 0.25f; 
+        [SerializeField] float hiddenYOffset = -500f;    
 
         private RectTransform panelRect;
         private Vector2 visiblePosition;
@@ -35,6 +35,9 @@ namespace SR_MXM
 
         Dialogue currentDialogue;
         int currentTextLine = 0;
+
+        [Header("Shop System")]
+        [SerializeField] private ShopManager shopManager; 
 
         private void Awake()
         {
@@ -165,6 +168,15 @@ namespace SR_MXM
                     {
                         Debug.LogWarning("GameManager no trobat.");
                     }
+                    break;
+
+                case DialogueAction.OpenShop:
+                    if (shopManager != null)
+                    {
+                        shopManager.OpenShop();
+                        CloseDialogue(); 
+                    }
+                    
                     break;
             }
         }
