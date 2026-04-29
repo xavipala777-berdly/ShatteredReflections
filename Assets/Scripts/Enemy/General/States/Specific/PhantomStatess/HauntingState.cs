@@ -38,7 +38,7 @@ namespace SR_MXM
             _timer -= Time.deltaTime;
 
         
-            if (_timer <= 0f)
+            if (_timer <= 0f && !_enemy.hasDied())
             {
                 switch (_currentPhase)
                 {

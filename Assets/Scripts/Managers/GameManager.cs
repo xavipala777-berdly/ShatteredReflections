@@ -88,8 +88,9 @@ namespace SR_MXM {
             ShardsCount += amount;
             Debug.Log("Shards actuals: " + ShardsCount);
             updateShards?.Invoke(ShardsCount);
+            Debug.Log("INVOCO CON " + ShardsCount);
 
-            SaveGameData();
+           // SaveGameData();
         }
 
         public GameObject GetShardFromPool()

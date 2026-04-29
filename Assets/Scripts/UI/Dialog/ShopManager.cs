@@ -86,6 +86,16 @@ namespace SR_MXM
             if (GameManager._instance != null && GameManager._instance.SpendShards(item.Price))
             {
                 Debug.Log("Comprado: " + item.Name);
+
+                if (InventoryController.Instance != null && InventoryController.Instance.InventoryFull() == false)
+                {
+                    InventoryController.Instance.AddItem(item,null);
+                }
+                else
+                {
+                    Debug.Log("Inventory Full");
+                }
+                
             }
         }
     }

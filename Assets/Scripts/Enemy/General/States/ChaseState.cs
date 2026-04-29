@@ -25,20 +25,25 @@ namespace SR_MXM
         public void FixedUpdate()
         {
          
-            _enemy.FacePlayer();
-
-         
-            _enemy.Move(_enemy_attributes.chaseSpeed);
-
-          
-
            
-            bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
 
-            if ((hayObstaculo) && _enemy.getGrounded() == true)
+            if (!_enemy.hasDied())
             {
-                _enemy.Jump();
+                _enemy.FacePlayer();
+
+                _enemy.Move(_enemy_attributes.chaseSpeed);
+
+
+
+
+                bool hayObstaculo = (_enemy.IsObstacleAhead() == true);
+
+                if ((hayObstaculo) && _enemy.getGrounded() == true)
+                {
+                    _enemy.Jump();
+                }
             }
+          
         }
 
         public void Update() { }

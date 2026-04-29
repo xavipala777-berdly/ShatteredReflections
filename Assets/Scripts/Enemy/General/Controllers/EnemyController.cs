@@ -20,7 +20,7 @@ namespace SR_MXM
 
         private float speedMultiplier = 1;
 
-        private bool dead = false;
+        private bool dead = false ;
 
         private Color initialColor;
 
@@ -108,6 +108,11 @@ namespace SR_MXM
             return enemy_attributes.visionRange;
         }
 
+        public bool hasDied()
+        {
+            return dead;
+        }
+
         public void ChangeSpeed(float speedMulti)
         {
             speedMultiplier = speedMulti;
@@ -157,7 +162,15 @@ namespace SR_MXM
         {
             _fsm = new FiniteStateMachine();
 
-          
+            /*
+             * if (bossStatesSO != null) {SetBossStates(); return;}
+             * 
+             * void SetBossStates(){
+             *      if (bossStatesSO.chase){
+             *       _fsm.add
+             * 
+             * }
+             */
 
 
             if (enemyType != EnemyType.PHANTOM)

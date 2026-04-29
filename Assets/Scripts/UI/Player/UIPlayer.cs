@@ -29,8 +29,11 @@ namespace SR_MXM
             PlayerAttack.OnElChanged += ChangeElementSprite;
 
             Item.OnEnterItem += InsideItem;
-
-            GameManager._instance.updateShards += ChangeVisualElementalFragments;
+            if (GameManager._instance != null)
+            {
+                GameManager._instance.updateShards += ChangeVisualElementalFragments;
+            }
+            
         }
 
 
@@ -50,6 +53,7 @@ namespace SR_MXM
         {
             _gameManager = GameManager._instance;
             //_gameManager.updateShards += ChangeVisualElementalFragments;
+            GameManager._instance.updateShards += ChangeVisualElementalFragments;
             ChangeVisualElementalFragments(_gameManager.getShards());
 
         }
@@ -57,14 +61,15 @@ namespace SR_MXM
         public void Init(Stats stats)
         {
             _textHP.text = stats.MaxHP + " / " + stats.MaxHP;//de momento asi
-            _textMP.text = stats.MaxMp + " / " + stats.MaxMp
-                ;
+            _textMP.text = stats.MaxMp + " / " + stats.MaxMp;
+
         }
 
         public void ChangeVisualElementalFragments(int actualQuantity)
         {
-
+           
             _textShards.text = actualQuantity + "";
+            Debug.Log("UI ACTUALIZADA A " + _textShards.text);
         }
 
         public void ChangeVisualMana(float mana, float maxMana)
