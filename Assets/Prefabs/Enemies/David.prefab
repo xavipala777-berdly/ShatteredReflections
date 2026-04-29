@@ -141,7 +141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8025739783917139793
 Transform:
   m_ObjectHideFlags: 0
@@ -485,7 +485,6 @@ MonoBehaviour:
     m_Bits: 64
   groundCheck: {fileID: 554615163387943702}
   wallCheck: {fileID: 8817783014109162136}
-  coinPrefab: {fileID: 8556764045000196647, guid: 8f2ca0382b6fffa4a95707107a36eb14, type: 3}
 --- !u!50 &6200960768498984877
 Rigidbody2D:
   serializedVersion: 5

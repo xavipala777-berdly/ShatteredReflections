@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,21 +8,32 @@ namespace SR_MXM
     public class InventoryController : MonoBehaviour
     {
 
-        public static InventoryController Instance;
+        public static event Action<int> OnMaxHpChanged;
+        public static event Action<float> OnMaxMpChanged;
 
-        public Slot[] slots;
-        public GameObject itemUIPrefab;
+
+        public static InventoryController Instance;
 
         public Dictionary<string, int> invItems = new Dictionary<string, int>();
 
         public List<ItemData> inventory = new List<ItemData>();
 
-        private ItemData hat;//Estaria bien asignar estos a los items que les toca a la hora de aplicar las modificaciones de stats.
-        private ItemData chest;
-        private ItemData legs;
-        private ItemData boots;
-        private ItemData gloves;
-        private ItemData hotConsumable;
+        /*        private ItemData hat;//Estaria bien asignar estos a los items que les toca a la hora de aplicar las modificaciones de stats.
+                private ItemData chest;
+                private ItemData legs;
+                private ItemData boots;
+                private ItemData gloves;
+                private ItemData hotConsumable;*/
+
+        public GameObject panelInventory;
+
+
+        private Dictionary<ItemType, List<StatModifier>> modsList = new Dictionary<ItemType, List<StatModifier>>();
+
+        [Header("Slots")]
+        public Slot[] slots;
+
+
         [SerializeField] private Slot _slotHat;
         [SerializeField] private Slot _slotChest;
         [SerializeField] private Slot _slotLegs;
@@ -58,6 +70,24 @@ namespace SR_MXM
             }
         }
 
+        public int GetTotalAmount(ItemData item)
+        {
+            int total = 0;
+            foreach (Slot slot in slots)
+            {
+                if (slot.isUsed && slot.itemData == item)
+                {
+                    total += slot.amount;
+                }
+            }
+            return total;
+        }
+
+        public void UseForCrafting(ItemData itemData, int amount)
+        {
+            
+        }
+
         public bool InventoryFull()
         {
             foreach (Slot sloti in slots)
@@ -69,6 +99,8 @@ namespace SR_MXM
             }
             return true;
         }
+
+
 
         public void AddItem(ItemData item, Slot slot)
         {
@@ -118,16 +150,14 @@ namespace SR_MXM
 
         public void RemoveItem(ItemData item, bool drop, Slot slot)
         {
-            if(drop)
-            {
-                DropItem(item);
-            }
+
             if (slot.isUsed && slot.itemData != null && slot.itemData == item)
             {
+
                 bool deleted = slot.RemoveAmount(1);
-                Debug.Log("Amount al quitar: " + slot.amount);
+                Debug.Log(deleted);
                 Debug.Log("Drop " + drop);
-                
+                if (drop) DropItem(item);
                 if (deleted)
                 {
                     inventory.Remove(item);
@@ -137,64 +167,69 @@ namespace SR_MXM
                     slot.isUsed = false;
                     slot.icon.sprite = null;
                 }
-                else if (slot == null)
-                {
-                    inventory.Remove(item);
-                }
             }
 
 
 
         }
-        public void DropItem(ItemData item)
+        private void DropItem(ItemData item)
         {
             if (item.Prefab != null)
             {
-
-                Vector3 spawnPos = pj.transform.position;
-
-                GameObject i = Instantiate(item.Prefab, spawnPos, Quaternion.identity);//Pool porfavor
-                i.GetComponentInChildren<Item>().Init(item);
+                ItemGenerator.Instance.SpawnItem(item, pj.transform);
             }
         }
 
         public void Equip(ItemData item, Slot slot)
         {
+            ItemType type = ItemType.Boots;//por si acaso
             Slot targ = null;
             if (item == null) return;
+            PlayerStats playerStats = pj.GetComponent<PlayerStats>();
+
+
+
             switch (item.Type)
             {
                 case ItemType.Hat:
-                    hat = item;
+                    //hat = item;
                     targ = _slotHat;
+                    type = ItemType.Hat;
                     //Equipar en el slot de la cabeza
                     break;
                 case ItemType.Chest:
-                    chest = item;
+                    //chest = item;
                     targ = _slotChest;
+                    type = ItemType.Chest;
                     //Equipar en el slot de el pecho
                     break;
                 case ItemType.Legs:
-                    legs = item;
+                    //legs = item;
                     targ = _slotLegs;
+                    type = ItemType.Legs;
                     //Slot de las piernas...
                     break;
                 case ItemType.Boots:
-                    boots = item;
+                    //boots = item;
                     targ = _slotBoots;
+                    type = ItemType.Boots;
                     //Slot de las botas..
                     break;
                 case ItemType.Gloves:
-                    gloves = item;
+                    //gloves = item;
                     targ = _slotGloves;
+                    type = ItemType.Gloves;
                     //Guantes
                     break;
                 case ItemType.Consumable:
-                    hotConsumable = item;
+                    //hotConsumable = item;
                     targ = _slotHotConsumable;
+                    type = ItemType.Consumable;
                     //Acceso rapido a algun consumible
                     break;
             }
+
+
 
             if (targ != null)
             {
@@ -208,8 +243,42 @@ namespace SR_MXM
                     targ.itemData = null;
                 }
 
+
                 //quitamos el ítem del inventario
                 RemoveItem(item, false, targ);
+                List<StatModifier> modifiers = new List<StatModifier>();
+                // Creamos un modificador, pongo -1 porque asi es infinito
+                if (item.ATK > 0)
+                {
+                    StatModifier mod = new BasicStatModifier(StatType.Attack, actualValue => actualValue + (int)item.ATK);
+                    playerStats.stats.Mediator.AddModifier(mod);
+                    modifiers.Add(mod);
+                }
+                if (item.DEF > 0)
+                {
+                    StatModifier mod = new BasicStatModifier(StatType.Defense, actualValue => actualValue + (int)item.DEF);
+                    playerStats.stats.Mediator.AddModifier(mod);
+                    modifiers.Add(mod);
+                }
+                if (item.ExtraMaxHP > 0)
+                {
+                    StatModifier mod = new BasicStatModifier(StatType.MaxHP, actualValue => actualValue + (int)item.ExtraMaxHP);
+                    playerStats.stats.Mediator.AddModifier(mod);
+                    modifiers.Add(mod);
+                    OnMaxHpChanged?.Invoke(playerStats.stats.MaxHP);
+                }
+                if (item.ExtraMaxMP > 0)
+                {
+                    StatModifier mod = new BasicStatModifier(StatType.MaxMP, actualValue => actualValue + (int)item.ExtraMaxMP);
+                    playerStats.stats.Mediator.AddModifier(mod);
+                    modifiers.Add(mod);
+                    OnMaxMpChanged?.Invoke(playerStats.stats.MaxMp);
+                }
+                Debug.Log(modifiers.Count);
+
+                modsList[type] = modifiers;
+
+
 
                 slot.itemData = null;
                 slot.icon.sprite = null;
@@ -224,34 +293,48 @@ namespace SR_MXM
         }
         public void UnEquip(ItemData item, Slot slot)
         {
+            ItemType type = ItemType.Boots;//por si acaso
+
             Debug.Log("QUITA");
             Slot targ = null;
             if (item == null) return;
             switch (item.Type)
             {
                 case ItemType.Hat:
-                    hat = item;
+                    //hat = item;
                     targ = _slotHat;
+                    type = ItemType.Hat;
+                    //Equipar en el slot de la cabeza
                     break;
                 case ItemType.Chest:
-                    chest = item;
+                    //chest = item;
                     targ = _slotChest;
+                    type = ItemType.Chest;
+                    //Equipar en el slot de el pecho
                     break;
                 case ItemType.Legs:
-                    legs = item;
+                    //legs = item;
                     targ = _slotLegs;
+                    type = ItemType.Legs;
+                    //Slot de las piernas...
                     break;
                 case ItemType.Boots:
-                    boots = item;
+                    //boots = item;
                     targ = _slotBoots;
+                    type = ItemType.Boots;
+                    //Slot de las botas..
                     break;
                 case ItemType.Gloves:
-                    gloves = item;
+                    //gloves = item;
                     targ = _slotGloves;
+                    type = ItemType.Gloves;
+                    //Guantes
                     break;
                 case ItemType.Consumable:
-                    hotConsumable = item;
+                    //hotConsumable = item;
                     targ = _slotHotConsumable;
+                    type = ItemType.Consumable;
+                    //Acceso rapido a algun consumible
                     break;
             }
 
@@ -260,6 +343,7 @@ namespace SR_MXM
                 //si ya había algo equipado, lo devolvemos
                 if (targ.isUsed)
                 {
+                    PlayerStats ps = pj.GetComponent<PlayerStats>();
                     AddItem(targ.itemData, targ);
                     Debug.Log("Desnudarsus");
                     //cambiamos el objeto visual anterior (de la armor(
@@ -267,9 +351,35 @@ namespace SR_MXM
                     targ.icon.sprite = null;
                     targ.isUsed = false;
                     targ.itemData = null;
+
+                    if (modsList.ContainsKey(type))
+                    {
+                        foreach (var mod in modsList[type])
+                        {
+                            mod.Dispose();
+                        }
+                        modsList.Remove(type);
+                    }
+                    OnMaxHpChanged?.Invoke(ps.stats.MaxHP);
+                    OnMaxMpChanged?.Invoke(ps.stats.MaxMp);
+
                 }
 
             }
+        }
+
+        public List<float> HotbarItem()
+        {
+            if (_slotHotConsumable.itemData == null) return new List<float>();
+            List<float> list = new List<float>();
+            list.Add(_slotHotConsumable.itemData.HpRegen);
+            list.Add(_slotHotConsumable.itemData.MpRegen);
+            RemoveItem(_slotHotConsumable.itemData, false, _slotHotConsumable);
+            if(_slotHotConsumable.amount < 0)
+            {
+                UnEquip(_slotHotConsumable.itemData, _slotHotConsumable);
+            }
+            return list;            
         }
     }
 }

@@ -4,24 +4,24 @@ using UnityEngine.InputSystem;
 
 namespace SR_MXM
 {
-    public class Item : MonoBehaviour
+    public class Item : MonoBehaviour, IPooledObject
+
     {
         public static event Action<ItemData, bool> OnEnterItem;
-
 
         public ItemData data;
         private bool _isInRange;
         private SpriteRenderer _spriteRenderer;
+        private IPoolable _pool;
+
+        public Stats stats;
 
         private void Awake()
         {
             _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        private void Start()
-        {
-            _spriteRenderer.sprite = data.Icon;
-        }
+
 
         public void Init(ItemData item)
         {
@@ -45,6 +45,32 @@ namespace SR_MXM
                 _isInRange = false;
                 OnEnterItem?.Invoke(data, _isInRange);
             }
+        }
+        public void Picked()
+        {
+            if (_pool != null)
+            {
+                _pool.Return(this);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        public void OnSpawned()
+        {
+            gameObject.SetActive(true);
+        }
+
+        public void OnReturned()
+        {
+            gameObject.SetActive(false);
+        }
+
+        public void SetPoolReference(IPoolable pool)
+        {
+            _pool = pool;
         }
     }
 }

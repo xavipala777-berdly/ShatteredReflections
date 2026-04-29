@@ -63,7 +63,7 @@ namespace SR_MXM
         {
             _element1Index = 0;
             _element2Index = 0;
-            
+
             OnElChanged?.Invoke(_unlockedElements[_element1Index].sprite, 0);
             OnElChanged?.Invoke(_unlockedElements[_element2Index].sprite, 1);
             _poolSpells = new Pool(spellShapeSO.Prefab, 15, expandable: true);
@@ -166,6 +166,7 @@ namespace SR_MXM
             }
 
             ClearSpellElements();
+            if (_playerStats._mana < estimatedCost) return;//Esto es para que se recarge el mana si no tienes suficiente y sigues spameando para disparar
             if (_manaRecoveryCoroutine != null) StopCoroutine(_manaRecoveryCoroutine);
             _manaRecoveryCoroutine = StartCoroutine(ManaRecovery());
         }
@@ -207,4 +208,4 @@ namespace SR_MXM
 
 
     }
-    }
+}

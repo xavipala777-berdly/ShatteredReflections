@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0140336f0fa6f34449f1f89e3d78879d, type: 3}
   m_Name: Humble Boots
   m_EditorClassIdentifier: 
-  prefab: {fileID: 5997403135821787053, guid: 8cee764be8acdee4ead18d738d28d174, type: 3}
+  prefab: {fileID: 659817965682998943, guid: c311acf93174d5a41bc73117dfe6d9f8, type: 3}
   _icon: {fileID: -1143753332, guid: 38c748cb1648fd747a62af6653faff31, type: 3}
   _name: Humble Boots
   _description: Unas botas bastante inutiles, pero mejores que nada.
@@ -24,4 +24,5 @@ MonoBehaviour:
   _hpRegen: 0
   _mpRegen: 0
   _type: 3
+  _shape: {fileID: 0}
   _isStackeable: 0

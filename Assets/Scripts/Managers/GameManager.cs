@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace SR_MXM {
@@ -9,9 +11,16 @@ namespace SR_MXM {
     {
         public static GameManager _instance;
 
+        [SerializeField] private AudioMixer aMixer;
+
+        [SerializeField] private float SFXvol;
+        [SerializeField] private float Musicvol;
+
         [Header("Save Data")]
         [SerializeField]
         private SaveGame gameData; 
+
+     
 
         private string saveFilePath;
 
@@ -21,6 +30,11 @@ namespace SR_MXM {
         [SerializeField] private GameObject shardPrefab;
         private Pool _globalShardPool;
 
+        [SerializeField] InputActionReference pause;
+
+        private bool isPaused = false;
+
+        private bool isInGame = false;
 
         public int ShardsCount
         {
@@ -53,6 +67,8 @@ namespace SR_MXM {
                 return;
             }
 
+            
+
             _instance = this;
             DontDestroyOnLoad(gameObject);
 
@@ -63,7 +79,8 @@ namespace SR_MXM {
             Debug.Log("GAMEMANAGER CREAT");
            // Debug.Log(saveFilePath);
 
-            _globalShardPool = new Pool(shardPrefab, 50, expandable: true);
+            _globalShardPool = new Pool(shardPrefab, 50, expandable: true, this.transform);
+            pause.action.performed += Pause;
         }
 
         public void AddShards(int amount)
@@ -163,10 +180,68 @@ namespace SR_MXM {
             return ShardsCount;
         }
 
+        public void setInGame(bool playing)
+        {
+            isInGame = playing;
+        }
+
+        public bool getIsPaused()
+        {
+           return isPaused;
+        }
+
+        public void setIsPaused(bool paused)
+        {
+            isPaused = paused;
+        }
+
+        public void setSFXVol(float vol)
+        {
+            SFXvol = vol;
+            aMixer.SetFloat("SFXVolume", Mathf.Log10(SFXvol) * 20);
+        }
+        public void setMusicVol(float vol)
+        {
+            Musicvol = vol;
+            aMixer.SetFloat("MusicVolume", Mathf.Log10(Musicvol) * 20);
+        }
+
         public void LoadScene(string sceneName)
         {
             SceneManager.LoadScene(sceneName);
         }
+
+        public void Pause(InputAction.CallbackContext context)
+        {
+
+            Debug.Log("MAMAMAMAM");
+            if (isInGame)
+            {
+                if (!isPaused)
+                {
+                    SceneManager.LoadScene("PauseAndOptions", LoadSceneMode.Additive);
+                    Time.timeScale = 0f;
+                    isPaused = true;
+                 
+                }
+                else
+                {
+                    SceneManager.UnloadSceneAsync("PauseAndOptions");
+                  
+                    Time.timeScale = 1f;
+                    isPaused = false;
+                }
+            }
+            
+        }
+
+        public void ToggleFullscreen()
+        {
+            Screen.fullScreen = !Screen.fullScreen;
+        }
+        
+
+       
     }
 }
 

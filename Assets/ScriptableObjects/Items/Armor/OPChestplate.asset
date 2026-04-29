@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0140336f0fa6f34449f1f89e3d78879d, type: 3}
+  m_Name: OPChestplate
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 659817965682998943, guid: c311acf93174d5a41bc73117dfe6d9f8, type: 3}
+  _icon: {fileID: 2033588848, guid: 5c27a1d73be0f374e975a73f0355c007, type: 3}
+  _name: OP CHESPLATE
+  _description: esta op y ya
+  _rarity: 4
+  _defense: 99
+  _attack: 99
+  _extraMaxHP: 99
+  _extraMaxMP: 99
+  _hpRegen: 0
+  _mpRegen: 0
+  _type: 1
+  _shape: {fileID: 0}
+  _isStackeable: 0

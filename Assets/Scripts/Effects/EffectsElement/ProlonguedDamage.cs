@@ -28,7 +28,7 @@ namespace SR_MXM
                 e.ChangeColor(Color.red);
                 for (int i = 0; i < damagingHits; i++)
                 {
-                    await Task.Delay((int)(damagingTime * 1000));
+                    await Awaitable.WaitForSecondsAsync(damagingTime);
                     e.TakeDMG(damageQuantity);
                 }
                 e.ReturnToNormalSpeed();

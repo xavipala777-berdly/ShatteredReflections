@@ -37,13 +37,34 @@ namespace SR_MXM
             spriteRenderer = GetComponent<SpriteRenderer>();
             _mediator = new StatsMediator();
             stats = new Stats(_mediator, _baseStats);
+            InventoryController.OnMaxHpChanged += ChangeMaxHp;
+            InventoryController.OnMaxMpChanged += ChangeMaxMp;
+
         }
         void Start()
         {
             _hp = stats.MaxHP;
             _mana = stats.MaxMp;
+            OnHealthChanged?.Invoke(_hp, stats.MaxHP);
+            OnManaChanged?.Invoke(_mana, stats.MaxMp);
         }
 
+        private void ChangeMaxHp(int newMax)
+        {
+            if (_hp > newMax)
+            {
+                _hp = newMax;
+            }
+            OnHealthChanged?.Invoke(_hp, newMax);
+        }
+        private void ChangeMaxMp(float newMax)
+        {
+            if(_mana > newMax)
+            {
+                _mana = newMax;
+            }
+            OnManaChanged?.Invoke(_mana, newMax);
+        }
 
         public void ChangeSpeed(float amount)
         {
@@ -57,7 +78,7 @@ namespace SR_MXM
             float reduction = stats.Defense / (stats.Defense + 15f);//esta formula hace que se asegure de que nunca tengas 100% de defensa (puedes tener 100 de defensa pero no te cubre todo el daño basicamente)
             int finalDmg = Mathf.RoundToInt(dmg * (1 - reduction));//el -1 para tenerlo en 0. y que sea int nomas
             _hp -= Mathf.Max(1, finalDmg);//Asi siempre hacen daño igual
-            OnHealthChanged?.Invoke(_hp, _baseStats.MaxHP);
+            OnHealthChanged?.Invoke(_hp, stats.MaxHP);
 
             Vector2 knockbackDirection = Vector2.one;
             if (menace.position.x > transform.position.x)
@@ -90,17 +111,27 @@ namespace SR_MXM
             {
                 _mana = 0;
             }
-            OnManaChanged(_mana, _baseStats.MaxMP);
+            OnManaChanged(_mana, stats.MaxMp);
         }
 
         public void RecoverMana(int recovery)
         {
             _mana += recovery;
-            if (_mana > _baseStats.MaxMP)
+            if (_mana > stats.MaxMp)
             {
-                _mana = _baseStats.MaxMP;
+                _mana = stats.MaxMp;
             }
-            OnManaChanged(_mana, _baseStats.MaxMP);
+            OnManaChanged(_mana, stats.MaxMp);
+        }
+
+        public void RecoverHealth(int recovery)
+        {
+            _hp += recovery;
+            if (_hp > stats.MaxHP)
+            {
+                _hp = stats.MaxHP;
+            }
+            OnHealthChanged(_hp, stats.MaxHP);
         }
 
         private void Die()
@@ -109,6 +140,4 @@ namespace SR_MXM
             this.gameObject.SetActive(false);
         }
     }
-
-
 }

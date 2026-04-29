@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 namespace SR_MXM
@@ -18,6 +19,7 @@ namespace SR_MXM
         private void Awake()
         {
             stats = new Stats(new StatsMediator(), baseStats);
+
         }
         public void Equip(IEquipable equipable)
         {

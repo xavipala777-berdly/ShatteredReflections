@@ -36,7 +36,7 @@ namespace SR_MXM
             }
 
             //Eliminar todos los que hayan acabado
-            node = _mods.Last;
+            /*node = _mods.Last;
             while (node != null)
             {
                 var nextNode = node.Next;
@@ -45,7 +45,7 @@ namespace SR_MXM
                     node.Value.Dispose();
                 }
                 node = nextNode;
-            }
+            }*/
         }
 
     }

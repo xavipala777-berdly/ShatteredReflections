@@ -5212,6 +5212,8 @@ MonoBehaviour:
     m_Bits: 4096
   pickupRange: 0.5
   pickUp: {fileID: 7589876120857346416, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  initialShapeData: {fileID: 11400000, guid: b2defb93b654b2c41b87bc4af26c19db, type: 2}
+  spawnShapeData: {fileID: 11400000, guid: b294d61b97c5fa840b9a63da8e85fc80, type: 2}
 --- !u!1 &4791166988582404136
 GameObject:
   m_ObjectHideFlags: 0
@@ -5324,7 +5326,7 @@ GameObject:
   - component: {fileID: 4195975531808666592}
   - component: {fileID: 3393688210801686707}
   - component: {fileID: 9168905861421144856}
-  m_Layer: 3
+  m_Layer: 5
   m_Name: Cursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
