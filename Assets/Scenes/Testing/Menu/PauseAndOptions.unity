@@ -645,7 +645,7 @@ GameObject:
   - component: {fileID: 182079341}
   - component: {fileID: 182079342}
   m_Layer: 5
-  m_Name: MusicSlider
+  m_Name: SFXSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -717,13 +717,25 @@ MonoBehaviour:
   m_FillRect: {fileID: 329147610}
   m_HandleRect: {fileID: 96816980}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 0.001
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 353815542}
+        m_TargetAssemblyTypeName: SR_MXM.MainMenuManager, Assembly-CSharp
+        m_MethodName: ChangeSFXVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &247013368
 GameObject:
   m_ObjectHideFlags: 0
@@ -1244,6 +1256,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   optionsMenu: {fileID: 1898852458}
   mainMenu: {fileID: 686933774}
+  SFXSlider: {fileID: 182079342}
+  MusicSlider: {fileID: 1183110417}
 --- !u!1 &450983481
 GameObject:
   m_ObjectHideFlags: 0
@@ -1840,67 +1854,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 930062677}
   m_CullTransparentMesh: 1
---- !u!1001 &1054342412
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -5.914418
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.2505622
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.0619443
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2335650312885065738, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7625237764591846866, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_Name
-      value: GameManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 7625237764591846866, guid: 87c26b00421df8442a69834d27e21187, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 87c26b00421df8442a69834d27e21187, type: 3}
 --- !u!1 &1077687666
 GameObject:
   m_ObjectHideFlags: 0
@@ -2181,7 +2134,7 @@ GameObject:
   - component: {fileID: 1183110416}
   - component: {fileID: 1183110417}
   m_Layer: 5
-  m_Name: SFXSlider
+  m_Name: MusicSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2253,13 +2206,25 @@ MonoBehaviour:
   m_FillRect: {fileID: 1187971816}
   m_HandleRect: {fileID: 1778534979}
   m_Direction: 0
-  m_MinValue: 0
+  m_MinValue: 0.001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 0.001
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 353815542}
+        m_TargetAssemblyTypeName: SR_MXM.MainMenuManager, Assembly-CSharp
+        m_MethodName: ChangeMusicVolume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1187971815
 GameObject:
   m_ObjectHideFlags: 0
@@ -3358,4 +3323,3 @@ SceneRoots:
   - {fileID: 1237232120}
   - {fileID: 2102532695}
   - {fileID: 353815541}
-  - {fileID: 1054342412}

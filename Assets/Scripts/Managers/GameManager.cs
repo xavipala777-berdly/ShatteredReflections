@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -10,9 +11,16 @@ namespace SR_MXM {
     {
         public static GameManager _instance;
 
+        [SerializeField] private AudioMixer aMixer;
+
+        [SerializeField] private float SFXvol;
+        [SerializeField] private float Musicvol;
+
         [Header("Save Data")]
         [SerializeField]
         private SaveGame gameData; 
+
+     
 
         private string saveFilePath;
 
@@ -58,6 +66,8 @@ namespace SR_MXM {
                 Destroy(gameObject);
                 return;
             }
+
+            
 
             _instance = this;
             DontDestroyOnLoad(gameObject);
@@ -183,6 +193,17 @@ namespace SR_MXM {
         public void setIsPaused(bool paused)
         {
             isPaused = paused;
+        }
+
+        public void setSFXVol(float vol)
+        {
+            SFXvol = vol;
+            aMixer.SetFloat("SFXVolume", Mathf.Log10(SFXvol) * 20);
+        }
+        public void setMusicVol(float vol)
+        {
+            Musicvol = vol;
+            aMixer.SetFloat("MusicVolume", Mathf.Log10(Musicvol) * 20);
         }
 
         public void LoadScene(string sceneName)
