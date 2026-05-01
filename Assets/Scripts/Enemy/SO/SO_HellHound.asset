@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 186ed429bbca23f428ef083268e7e83a, type: 3}
+  m_Name: SO_HellHound
+  m_EditorClassIdentifier: 
+  _patrolSpeed: 5.6
+  _chaseSpeed: 7
+  _jumpForce: 7
+  _health: 20
+  _damage: 6
+  _visionRange: 11
+  _attackRange: 0.88
+  _wallDetectionDistance: 0.37
+  _groundDetectionDistance: 1
+  _deathAnimDelay: 0.6
+  _maxShardsToDrop: 6
+  _minShardsToDrop: 3
