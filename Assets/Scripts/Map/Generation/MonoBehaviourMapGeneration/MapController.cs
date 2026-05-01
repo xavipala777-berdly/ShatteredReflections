@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
+using static UnityEngine.UI.Image;
 
 namespace SR_MXM
 {
@@ -25,6 +27,7 @@ namespace SR_MXM
         [SerializeField] private RuleTile roomDecorationRuletile;
         [SerializeField] private RuleTile mapBorderRuletile;
         [SerializeField] private Tilemap noRoomTilemap;
+        [SerializeField] private Tilemap inRoomDecorationTilemap;
 
         public readonly int tilesPerUnit = 10;
         private List<RoomNode> roomsNodes;
@@ -42,7 +45,7 @@ namespace SR_MXM
             mapGenerator = new MapGenerator(mapInfo, seed);
             decorationPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
             decorationPerlinNoise.StartGeneration(seed/100);
-            Debug.Log("Seed: " + seed);
+            if (isVerbose) Debug.Log("Seed: " + seed);
 
         }
         private void Start()
@@ -66,6 +69,8 @@ namespace SR_MXM
 
             CreateRooms();
 
+            CreateMapBorders();
+
             SetRinjin();
         }
 
@@ -76,6 +81,7 @@ namespace SR_MXM
                 rooms.gameObject.SetActive(false);
             }
             mapGenerator.startRoom.roomInstatiated.gameObject.SetActive(true);
+            RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
         }
 
         private void InterpretateMap()
@@ -85,6 +91,7 @@ namespace SR_MXM
             roomsInstances = new();
             noRoomTilemap.ClearAllTiles();
             int bottomRoomIndex = GetBottomRoomIndex();
+            
             Debug.Log("BtomIndex = " + bottomRoomIndex);
             // Recojer las instancias de habitaciones del mapa generado
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
@@ -103,11 +110,70 @@ namespace SR_MXM
                     // si no hay sala crear una tile de relleno
                     else if (mapGenerator.MapMatrix[x, y] == null && placingStructure && y < bottomRoomIndex+3)
                     {
-                        PlaceNoRoomBlock(x, y);
+                        PlaceNoRoomBlock(x, y);                       
                     }
                 }
             }
         }
+        private void CreateMapBorders()
+        {
+            for (int x = -1; x <= mapInfo.MatrixMapSizeX; x++)
+            {
+                List<Direction> directions = new();
+                for (int y = -1; y <= mapInfo.MatrixMapSizeY; y++)
+                {
+                    if (mapGenerator.IsInsideMap(x, y) && mapGenerator.MapMatrix[x, y] != null)
+                    {
+                        break;
+                    }
+                    foreach (Direction direction in directions)
+                    {
+                        PlaceMapBorder(x, y, direction);
+                    }
+                    for (int lx = x - 1; lx <= x + 1; lx++)
+                    {
+                        for (int ly = y; ly <= y + 1; ly++)
+                        {
+                            if (mapGenerator.IsInsideMap(lx, ly) && mapGenerator.MapMatrix[lx, ly] != null)
+                            {
+                                if ((ly != y) != (lx != x))
+                                {
+                                    Direction direction = DirectionExtensions.vector2IntToDirection(new Vector2Int(lx - x, ly - y));
+                                    PlaceMapBorder(x, y, direction);
+                                    directions.Add(direction);
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+
+        private void PlaceMapBorder(int x, int y, Direction direction)
+        {
+            int originX = (x * 10);
+            int originY = (y * -10);
+
+            if (direction == Direction.Right) originX += tilesPerUnit - 1;
+            if (direction == Direction.Down) originY -= -9;
+
+            if (direction.IsHorizontal())
+            {
+                for (int i = 0; i < tilesPerUnit; i++)
+                {
+                    noRoomTilemap.SetTile(new Vector3Int(originX, originY - i, 0), mapBorderRuletile);
+                }
+            }
+            else
+            {
+                for (int i = 0; i < tilesPerUnit; i++)
+                {
+                    noRoomTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit, 0), mapBorderRuletile);
+                }
+            }
+        }
+
         private void PlaceNoRoomBlock(int x, int y)
         {
             for (int lx = x * tilesPerUnit; lx < (x * tilesPerUnit) + tilesPerUnit; lx++)
@@ -126,7 +192,7 @@ namespace SR_MXM
                 {
                     if (decorationPerlinNoise.GetNoise(lx, ly) < 0.5f)
                     {
-                        noRoomTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), roomDecorationRuletile);
+                        inRoomDecorationTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), roomDecorationRuletile);
                     }
                 }
             }
@@ -159,6 +225,7 @@ namespace SR_MXM
                         Quaternion.identity,
                         mapRoomsParent.transform
                     );
+                    roomGO.name += "x"+ roomNode.GridPos.x + ",y" + roomNode.GridPos.y;
                     // recogemos el RoomInstance
                     RoomInstance roomInstance = roomGO.GetComponent<RoomInstance>();
                     roomsInstances.Add(roomInstance);

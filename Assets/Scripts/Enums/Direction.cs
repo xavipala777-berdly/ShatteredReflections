@@ -56,5 +56,13 @@ namespace SR_MXM
                 _ => throw new System.ArgumentOutOfRangeException()
             };
         }
+        public static Direction vector2IntToDirection(Vector2Int vector)
+        {
+            if (vector == new Vector2Int(0, 1)) return Direction.Up;
+            if (vector == new Vector2Int(0, -1)) return Direction.Down;
+            if (vector == new Vector2Int(-1, 0)) return Direction.Left;
+            if (vector == new Vector2Int(1, 0)) return Direction.Right;
+            throw new System.ArgumentException("Invalid vector for direction");
+        }
     }
 }

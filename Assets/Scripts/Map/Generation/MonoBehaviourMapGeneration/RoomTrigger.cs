@@ -34,7 +34,10 @@ namespace SR_MXM
             {
                 go = ep.parent.gameObject;
             }
-            OnGameObjectEnter?.Invoke(go.GetComponent<MonoBehaviour>());
+            if (go != null)
+            {
+                OnGameObjectEnter?.Invoke(go.GetComponent<MonoBehaviour>());
+            }
         }
 
         private void OnTriggerExit2D(Collider2D collision)
@@ -49,7 +52,11 @@ namespace SR_MXM
             {
                 go = ep.parent.gameObject;
             }
-            OnGameObjectExit?.Invoke(go.GetComponent<MonoBehaviour>());
+            if (go != null)
+            {
+                if (go.GetComponent<MonoBehaviour>() == null) Debug.Log("Ojo Cuidao Trigger"+go.name);
+                OnGameObjectExit?.Invoke(go.GetComponent<MonoBehaviour>());
+            }
         }
     }
 }

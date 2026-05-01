@@ -96,7 +96,7 @@ namespace SR_MXM
             foreach (GameObject obj in gameObjectsInRoom)
             {
                 if (obj == null) {
-                    Debug.Log("Ojo cuidao");
+                    Debug.Log("Ojo cuidao Load -> "+ this.name);
                     continue;
                 }
                 if (!state && obj.TryGetComponent(out ICulleable c))
@@ -109,6 +109,7 @@ namespace SR_MXM
         }
         private void AddObjectToRoom(MonoBehaviour obj)
         {
+            if (obj == null) return;
             if (obj is ICulleable c)
             {
                 if (c.getCulled())
@@ -128,7 +129,7 @@ namespace SR_MXM
         {
             if (obj == null) 
             {
-                Debug.Log("Ojo cuidao");
+                Debug.Log("Ojo cuidao Delete -> "+this.name);
                 return;
             }
             if (!gameObjectsInRoom.Contains(obj.gameObject)) return;
