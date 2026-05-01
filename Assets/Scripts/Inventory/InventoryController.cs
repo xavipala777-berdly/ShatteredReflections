@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace SR_MXM
@@ -26,6 +25,7 @@ namespace SR_MXM
                 private ItemData hotConsumable;*/
 
         public GameObject panelInventory;
+        public GameObject panelCraft;
 
 
         private Dictionary<ItemType, List<StatModifier>> modsList = new Dictionary<ItemType, List<StatModifier>>();
@@ -61,7 +61,7 @@ namespace SR_MXM
             {
                 if (!slot.isUsed)
                 {
-                    
+
                     slot.itemData = data;
                     slot.icon.sprite = data.Icon;
                     slot.isUsed = true;
@@ -85,7 +85,7 @@ namespace SR_MXM
 
         public void UseForCrafting(ItemData itemData, int amount)
         {
-            
+
         }
 
         public bool InventoryFull()
@@ -102,7 +102,7 @@ namespace SR_MXM
 
 
 
-        public void AddItem(ItemData item, Slot slot)
+        public void AddItem(ItemData item, Slot slot, int amount = 1)
         {
             if (InventoryFull())
             {
@@ -114,11 +114,17 @@ namespace SR_MXM
             {
                 if (item.IsStackeable)
                 {
+                    if(_slotHotConsumable.itemData == item)
+                    {
+                        _slotHotConsumable.AddAmount(amount);
+                        inventory.Add(item);
+                        return;
+                    }
                     foreach (Slot sloti in slots)
                     {
                         if (sloti.isUsed && sloti.itemData == item)
                         {
-                            sloti.AddAmount(1);
+                            sloti.AddAmount(amount);
                             Debug.Log("Stacked: " + sloti.amount);
                             inventory.Add(item);
                             return;
@@ -127,7 +133,8 @@ namespace SR_MXM
                 }
 
             }
-            else {
+            else
+            {
                 foreach (Slot sloti in slots)
                 {
                     if (!sloti.isUsed)
@@ -148,30 +155,46 @@ namespace SR_MXM
 
         }
 
-        public void RemoveItem(ItemData item, bool drop, Slot slot)
+        public void RemoveItem(ItemData item, bool drop, Slot slot, int amount = 1)
         {
 
-            if (slot.isUsed && slot.itemData != null && slot.itemData == item)
+            if (slot == null)
             {
 
-                bool deleted = slot.RemoveAmount(1);
+                foreach (Slot sloti in slots)
+                {
+                    if (sloti.isUsed && sloti.itemData == item)
+                    {
+                        bool deleted = sloti.RemoveAmount(amount);
+                        if (deleted)
+                        {
+                            inventory.Remove(item);
+                        }
+                        return;
+                    }
+
+                }
+            }
+
+            else if (slot.isUsed && slot.itemData != null && slot.itemData == item)
+            {
+
+                bool deleted = slot.RemoveAmount(amount);
                 Debug.Log(deleted);
                 Debug.Log("Drop " + drop);
                 if (drop) DropItem(item);
                 if (deleted)
                 {
                     inventory.Remove(item);
-                    
+
                     slot.SetAmount(1);//le pongo 1 para que cuando entre un item siempre tenga minimo 1
                     slot.itemData = null;
                     slot.isUsed = false;
                     slot.icon.sprite = null;
                 }
             }
-
-
-
         }
+
         private void DropItem(ItemData item)
         {
             if (item.Prefab != null)
@@ -288,7 +311,7 @@ namespace SR_MXM
                 targ.icon.sprite = item.Icon;
                 targ.itemData = item;
                 targ.isUsed = true;
-                
+
             }
         }
         public void UnEquip(ItemData item, Slot slot)
@@ -375,11 +398,11 @@ namespace SR_MXM
             list.Add(_slotHotConsumable.itemData.HpRegen);
             list.Add(_slotHotConsumable.itemData.MpRegen);
             RemoveItem(_slotHotConsumable.itemData, false, _slotHotConsumable);
-            if(_slotHotConsumable.amount < 0)
+            if (_slotHotConsumable.amount < 0)
             {
                 UnEquip(_slotHotConsumable.itemData, _slotHotConsumable);
             }
-            return list;            
+            return list;
         }
     }
 }

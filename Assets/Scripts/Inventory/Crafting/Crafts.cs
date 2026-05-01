@@ -9,18 +9,18 @@ namespace SR_MXM
     public class Crafts : ScriptableObject
     {
 
-        [SerializeField] private List<Input> input;
-        public List<Input> InputItem => input;
+        [SerializeField] private List<CraftInputEntry> input;
+        public List<CraftInputEntry> InputItem => input;
 
         [SerializeField] private int requiredShards;
         public int RequiredShards => requiredShards;
 
-        [SerializeField] private Output output;
-        public Output OutputItem => output;
+        [SerializeField] private CraftOutputEntry output;
+        public CraftOutputEntry OutputItem => output;
 
 
         [Serializable]
-        public struct Input
+        public struct CraftInputEntry
         {
             [SerializeField] private ItemData itemRequirements;
             public ItemData ItemRequirements => itemRequirements;
@@ -28,7 +28,7 @@ namespace SR_MXM
         }
 
         [Serializable]
-        public struct Output
+        public struct CraftOutputEntry
         {
             [SerializeField] private ItemData outputItem;
             public ItemData OutputItem => outputItem;

@@ -22,6 +22,24 @@ namespace SR_MXM
             interact.action.performed += Interact;
         }
 
+        private void OnEnable()
+        {
+        
+            if (interact != null)
+            {
+                interact.action.Enable();
+                interact.action.performed += Interact;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (interact != null)
+            {
+                interact.action.performed -= Interact;
+            }
+        }
+
         private void OnDestroy()
         {
             if (interact != null)

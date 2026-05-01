@@ -376,6 +376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy_attributes: {fileID: 11400000, guid: 80619e287538d3547b5825f41cd5ec01, type: 2}
+  _attackHitbox: {fileID: 8800822151151876595}
   wallCheckSize: {x: 0.2, y: 0.81}
   hitboxHijo: {fileID: 4766972548528560147}
   enemyType: 2

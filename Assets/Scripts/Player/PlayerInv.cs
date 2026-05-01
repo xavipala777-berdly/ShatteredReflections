@@ -9,12 +9,32 @@ namespace SR_MXM
     {
         [SerializeField] private InputActionReference consume;
         [SerializeField] private InputActionReference openCloseInventory;
+        [SerializeField] private InputActionReference openCloseCrafting;
         private PlayerStats playerStats;
         void Awake()
         {
             playerStats = GetComponent<PlayerStats>();
             consume.action.started += Consume;
             openCloseInventory.action.started += OpenCloseInventory;
+            openCloseCrafting.action.started += OpenCloseCrafting;
+        }
+
+        private void OpenCloseCrafting(InputAction.CallbackContext context)
+        {
+            if (InventoryController.Instance != null)
+            {
+                if (InventoryController.Instance.panelCraft.activeSelf)
+                {
+                    InventoryController.Instance.panelCraft.SetActive(false);
+                    Time.timeScale = 1f;//Reanudamos tiempo
+                }
+                else
+                {
+                    InventoryController.Instance.panelInventory.SetActive(false);
+                    InventoryController.Instance.panelCraft.SetActive(true);
+                    Time.timeScale = 0f;//Paramos tiempo
+                }
+            }
         }
 
         private void OpenCloseInventory(InputAction.CallbackContext context)
@@ -28,6 +48,7 @@ namespace SR_MXM
                 }
                 else
                 {
+                    InventoryController.Instance.panelCraft.SetActive(false);
                     InventoryController.Instance.panelInventory.SetActive(true);
                     Time.timeScale = 0f;//Paramos tiempo
                 }
@@ -36,7 +57,6 @@ namespace SR_MXM
 
         private void Consume(InputAction.CallbackContext context)
         {
-            Debug.Log("Consume");
             List<float> statsProvided = InventoryController.Instance.HotbarItem();
             if (statsProvided.Count > 0)
             {

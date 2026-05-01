@@ -36,12 +36,10 @@ namespace SR_MXM
         {
             if (InventoryIsFull()) return;
             Collider2D[] items = Physics2D.OverlapCircleAll(transform.position, pickupRange, itemLayer);//El rango molaria añadirlo al SO
-            Debug.Log("Items encontrados: " + items.Length);
             if (items.Length > 0)
             {
                 if (items[0].TryGetComponent<Item>(out Item itemFirst))
                 {
-                    Debug.Log("Primer item: " +  itemFirst.data.Name + " " + itemFirst.data.Type);
                     if (itemFirst.data.Type == ItemType.Shape)
                     {
                         if (currentShapeData != null)

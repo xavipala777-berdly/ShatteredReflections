@@ -12,6 +12,9 @@ namespace SR_MXM
         [SerializeField]
         private normalEnemy_SO enemy_attributes;
 
+        [SerializeField] 
+        private EnemyAttackHit _attackHitbox;
+
         [SerializeField]
         private Vector2 wallCheckSize = new Vector2(0.2f, 1f); 
 
@@ -20,7 +23,7 @@ namespace SR_MXM
 
         private float speedMultiplier = 1;
 
-        private bool dead = false;
+        private bool dead = false ;
 
         private Color initialColor;
 
@@ -73,7 +76,9 @@ namespace SR_MXM
 
         private bool isCulled;
 
-       
+        
+
+
 
         private void Awake()
         {
@@ -108,12 +113,34 @@ namespace SR_MXM
             return enemy_attributes.visionRange;
         }
 
+        public bool hasDied()
+        {
+            return dead;
+        }
+
         public void ChangeSpeed(float speedMulti)
         {
             speedMultiplier = speedMulti;
             
  
         }
+
+        public void ChangeDamage(float dmgMulti)
+        {
+            if (_attackHitbox != null)
+            {
+                _attackHitbox.SetMultiplier(dmgMulti);
+            }
+        }
+
+        public void ReturnToNormalDamage()
+        {
+            if (_attackHitbox != null)
+            {
+                _attackHitbox.SetMultiplier(1f);
+            }
+        }
+
 
 
         public void ChangeColor(Color col)
@@ -157,7 +184,15 @@ namespace SR_MXM
         {
             _fsm = new FiniteStateMachine();
 
-          
+            /*
+             * if (bossStatesSO != null) {SetBossStates(); return;}
+             * 
+             * void SetBossStates(){
+             *      if (bossStatesSO.chase){
+             *       _fsm.add
+             * 
+             * }
+             */
 
 
             if (enemyType != EnemyType.PHANTOM)
@@ -167,16 +202,19 @@ namespace SR_MXM
 
                 ChaseState chase = new ChaseState(this, enemy_attributes);
 
-                if (enemyType != EnemyType.EVILMAGE)
+                if (enemyType != EnemyType.EVILMAGE && enemyType != EnemyType.HELLHOUND)
                 {
                     AttackState attack = new AttackState(this, 1f, enemy_attributes);
                     _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
                     _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
                 }
-            
 
-                _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
-               // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
+
+                if (enemyType != EnemyType.HELLHOUND)
+                {
+                    _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
+                    // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
+                }
 
 
                 if (enemyType == EnemyType.EVILMAGE )
@@ -199,6 +237,21 @@ namespace SR_MXM
 
               
                     _fsm.AddTransitionWithCondition(hability, chase, hability.IsFinished);
+                }
+
+                if (enemyType == EnemyType.HELLHOUND)
+                {
+                    WarningState warning = new WarningState(this, 1f);
+                    ChargeState charge = new ChargeState(this, enemy_attributes, 3f);
+
+                    
+                    _fsm.AddTransitionWithCondition(patrol, warning, CanSeePlayer);
+
+                   
+                    _fsm.AddTransitionWithCondition(warning, charge, warning.IsFinished);
+
+                   
+                    _fsm.AddTransitionWithCondition(charge, patrol, charge.HasHitObstacle);
                 }
 
                 _fsm.SetState(patrol);

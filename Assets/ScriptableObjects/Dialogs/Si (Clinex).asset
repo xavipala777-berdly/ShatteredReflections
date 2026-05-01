@@ -17,4 +17,4 @@ MonoBehaviour:
   optionName: Si vull
   dialogueText:
   - Perfecte, ens veiem a juny igualment.
-  actionOnEnter: 1
+  actionOnEnter: 2
