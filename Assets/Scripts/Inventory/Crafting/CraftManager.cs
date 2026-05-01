@@ -5,19 +5,18 @@ namespace SR_MXM
 {
     public class CraftManager : MonoBehaviour
     {
-        
-        [SerializeField] private List<Crafts> avaiableCrafts = new List<Crafts>();
-        private List<ItemData> intemsInventory;
-
-
-        void Start()
-        {
-
-        }
+       
 
 
         private bool TryCraft(Crafts recipe)
         {
+            // check for full inv
+            if (InventoryController.Instance.InventoryFull()) return false;
+
+            // check for shards
+            if(GameManager._instance.ShardsCount < recipe.RequiredShards) return false;
+
+            // check for items
             foreach (var item in recipe.InputItem)
             {
                 if (InventoryController.Instance.GetTotalAmount(item.ItemRequirements) < item.amount)
@@ -26,8 +25,6 @@ namespace SR_MXM
                 }
             }
 
-            if (InventoryController.Instance.InventoryFull()) return false;
-
             return true;
         }
 
@@ -35,19 +32,15 @@ namespace SR_MXM
         {
             if (!TryCraft(recipe)) return;
 
-
             foreach (var item in recipe.InputItem)
             {
-                for (int i = 0; i < item.amount; i++)
-                {
-                    InventoryController.Instance.RemoveItem(item.ItemRequirements, false, null);
-                }
-                
+                //quitamos los items del inventario
+                InventoryController.Instance.RemoveItem(item.ItemRequirements, false, null, item.amount);
             }
-            for (int i = 0; i < recipe.OutputItem.amount; i++)
-            {
-                InventoryController.Instance.AddItem(recipe.OutputItem.OutputItem, null);
-            }
+            //gastamos shards
+            GameManager._instance.SpendShards(recipe.RequiredShards);
+            //añadimos el item crafteado al inventario
+            InventoryController.Instance.AddItem(recipe.OutputItem.OutputItem, null, recipe.OutputItem.amount);
         }
     }
 }

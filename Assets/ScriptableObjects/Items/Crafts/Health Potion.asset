@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5cff15a04e862a48b17ed5501cd5e4e, type: 3}
-  m_Name: Crafts
+  m_Name: Health Potion
   m_EditorClassIdentifier: 
   input:
-  - itemRequirements: {fileID: 11400000, guid: 1f453d63428ac6b43822cb1162ba6805, type: 2}
+  - itemRequirements: {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
     amount: 1
   - itemRequirements: {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
     amount: 1
