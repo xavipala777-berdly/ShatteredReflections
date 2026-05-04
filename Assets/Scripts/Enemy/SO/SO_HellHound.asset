@@ -17,7 +17,7 @@ MonoBehaviour:
   _jumpForce: 7
   _health: 20
   _damage: 6
-  _visionRange: 11
+  _visionRange: 7.2
   _attackRange: 0.88
   _wallDetectionDistance: 0.37
   _groundDetectionDistance: 1

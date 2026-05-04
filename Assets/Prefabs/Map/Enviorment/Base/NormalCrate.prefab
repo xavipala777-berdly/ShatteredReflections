@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1165143646419357856}
   - component: {fileID: 996047418593835500}
   - component: {fileID: 6882973721998168929}
-  m_Layer: 7
+  m_Layer: 18
   m_Name: NormalCrate
   m_TagString: Untagged
   m_Icon: {fileID: 0}

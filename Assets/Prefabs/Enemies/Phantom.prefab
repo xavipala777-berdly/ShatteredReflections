@@ -138,7 +138,7 @@ MonoBehaviour:
     m_Bits: 128
   detectionLayer:
     serializedVersion: 2
-    m_Bits: 192
+    m_Bits: 262336
   playerLayer:
     serializedVersion: 2
     m_Bits: 72

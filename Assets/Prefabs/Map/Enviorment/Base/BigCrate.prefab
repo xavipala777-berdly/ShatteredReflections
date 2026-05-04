@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4093910282097427098}
   - component: {fileID: 568204585166571108}
   - component: {fileID: 8186698927217183671}
-  m_Layer: 7
+  m_Layer: 18
   m_Name: BigCrate
   m_TagString: Untagged
   m_Icon: {fileID: 0}

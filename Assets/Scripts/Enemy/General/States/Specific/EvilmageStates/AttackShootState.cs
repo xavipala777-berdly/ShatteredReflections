@@ -57,13 +57,17 @@ namespace SR_MXM
 
         private void PerformShoot()
         {
-    
 
-            _enemy.SetAnimTrigger("attack");
+            if (!_enemy.hasDied())
+            {
 
-            evilProjectile s = _poolEvil.Get().GetComponent<evilProjectile>();
-            s.Init();
-            s.Shoot(_enemyPos.position, _playerPos.position);
+                _enemy.SetAnimTrigger("attack");
+
+                evilProjectile s = _poolEvil.Get().GetComponent<evilProjectile>();
+                s.Init();
+                s.Shoot(_enemyPos.position, _playerPos.position);
+            }
+          
 
           
             _lastShootTime = Time.time;
