@@ -24,6 +24,8 @@ namespace SR_MXM
         private Animator _animator;
         private Sprite _initialSprite;
         private Collider2D _collider;
+        private PlayerMovement _pjMove;
+        [SerializeField] private LayerMask _layerMap;
 
         void Awake()
         {
@@ -48,8 +50,9 @@ namespace SR_MXM
             HandleAutoReturn();
         }
 
-        public int Shoot(Vector3 playerPos, Vector3 handPos, float mana)
+        public int Shoot(Vector3 playerPos, Vector3 handPos, float mana, PlayerMovement pj)
         {
+            _pjMove = pj;
             if (mana < 0 || mana < _manaCost)
             {
                 Debug.Log("no tens mana sufiecient");
@@ -99,6 +102,17 @@ namespace SR_MXM
 
             Vector2 direction = (mousePos - playerPos).normalized;// Encontramos la direccion desde el player al raton
 
+
+            if (_elements[0].elements == EElement.Projection) //caso mas especifico
+            {
+                //Desactivamos el sprite del hechizo porque el "proyectil" es el jugador
+                _spriteRenderer.enabled = false;
+                _collider.enabled = false;
+
+                StartProjectionDash(mousePos);
+                return (int)Mathf.Abs(_manaCost * _elements[0].ManaUsageMultiplier);
+            }
+
             //Este switch es omitible, pero puede servir para si en el futuro decidimos añadir que se dispare de una forma especifica
             switch (_shape)
             {
@@ -115,7 +129,7 @@ namespace SR_MXM
                     _body.linearVelocity = direction * _speed;//disparamos en la direccion del raton
                     break;
             }
-            return _manaCost;
+            return (int)Mathf.Abs(_manaCost * _elements[0].ManaUsageMultiplier);
         }
 
         public void AssignElements(Element_SO element)
@@ -234,6 +248,82 @@ namespace SR_MXM
             if (!_isReturned)
             {
                 _pool.Return(this);
+            }
+        }
+
+
+        //Aqui entramos a los elementos más especificos por asi decirlo
+
+        public void StartProjectionDash(Vector3 targpos)
+        {
+            StartCoroutine(ProjectionCoroutine(targpos));
+        }
+
+        private IEnumerator ProjectionCoroutine(Vector3 targpos)
+        {
+            Vector3 strt = _pjMove.transform.position;
+            Vector3 dir = (targpos - strt).normalized;
+
+
+
+            Time.timeScale = 0.1f;
+            _pjMove.ToggleMovement(true);
+            yield return new WaitForSecondsRealtime(0.3f);
+            Time.timeScale = 1f;
+
+            bool alreadyhit = false;
+            int frames = 12;//ya no es buffreferencia sino seria 24
+            for (int i = 0; i < frames; i++)
+            {
+                RaycastHit2D hit = Physics2D.Raycast(_pjMove.transform.position, dir, 1.50f, _layerMap);
+                if (hit) Debug.DrawLine(_pjMove.transform.position, hit.point, Color.yellow, 2f);
+                else Debug.DrawLine(_pjMove.transform.position, _pjMove.transform.position + dir * 10, Color.cyan, 2f);
+
+                if (!hit)
+                {
+                    alreadyhit = true;
+                    _pjMove.transform.position = Vector3.Lerp(strt, targpos, (float)i / frames);
+                    if (alreadyhit)
+                    {
+                        CheckHitboxDuringDash(_pjMove.transform.position, alreadyhit);
+                    }
+                    yield return new WaitForSeconds(0.01f);
+                }
+            }
+            _pjMove.ToggleMovement(false);
+
+            _spriteRenderer.enabled = true;//volvemos las cosas a la normalidad
+            _collider.enabled = true;
+            _pool.Return(this);
+        }
+
+        private void CheckHitboxDuringDash(Vector3 position, bool alreadyhit)
+        {
+            Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(position, 1.2f);
+
+            foreach (Collider2D enemy in hitEnemies)
+            {
+                if (enemy.TryGetComponent<IAttackable>(out IAttackable target))
+                {
+                    //Solo hacemos daño 1 vez por enemigo
+                    
+                    target.TakeDMG((int)_dmg);
+                    ApplyEffectsToTarget(target);
+
+                }
+            }
+        }
+
+
+        //Usamos esta funcion especialmente para este tipo de elemento
+        private void ApplyEffectsToTarget(IAttackable target)
+        {
+            for (int i = 0; i < _elements.Count; i++)
+            {
+                for (int j = 0; j < _elements[i].effect.Effects.Count; j++)
+                {
+                    _elements[i].effect.Effects[j].Apply(target);
+                }
             }
         }
     }

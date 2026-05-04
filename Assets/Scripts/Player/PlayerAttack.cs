@@ -36,7 +36,7 @@ namespace SR_MXM
 
         [SerializeField] private List<Element_SO> _unlockedElements;
 
-
+        private PlayerMovement pjMove;
 
         private int _element1Index;
         private int _element2Index;
@@ -70,6 +70,7 @@ namespace SR_MXM
             _waitForCooldown = spellShapeSO.Cooldown;
             _manaRecoverySpeed = 0.05f;
             _manaRecoveryCoroutine = null;
+            pjMove = gameObject.GetComponent<PlayerMovement>();
         }
 
         private Pool GetPool(GameObject prefab)
@@ -159,7 +160,7 @@ namespace SR_MXM
                 s.Init(spellShapeSO, _playerStats);
                 s.AssignElements(elementToUse);
 
-                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana));
+                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana, pjMove));
 
                 _shootCooldown = true;
                 StartCoroutine(CooldownShoot());

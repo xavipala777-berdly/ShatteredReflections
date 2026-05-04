@@ -30,6 +30,7 @@ namespace SR_MXM
 
         public void Craft(Crafts recipe)
         {
+            
             if (!TryCraft(recipe)) return;
 
             foreach (var item in recipe.InputItem)

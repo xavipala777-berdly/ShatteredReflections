@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace SR_MXM
@@ -37,7 +34,7 @@ namespace SR_MXM
         private float _timePassedOnKnockback;
 
         [Header("Values")]
-        public float _speed = 4f; 
+        public float _speed = 4f;
         public float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
         public float _gravity = 20f;//La real es 9.8
@@ -46,6 +43,8 @@ namespace SR_MXM
         [SerializeField] private float jumpCancelRate = 0.5f;
         [SerializeField] private float coyoteTime = 0.13f;
         [SerializeField] private float knockbackTime = 0.5f;
+
+        private bool stopMovement;
 
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
@@ -62,18 +61,7 @@ namespace SR_MXM
         {
             movementParticles.Play();
         }
-        /// <summary>
-        /// TEMPORAL
-        /// </summary>
-        /// <param name="context"></param>
-        /// 
-        public void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.Z))///TESTING
-            {
-                KnockBack(Vector2.up, 7);
-            }
-        }//////////////////////
+
 
         private void Jump(InputAction.CallbackContext context)
         {
@@ -127,40 +115,51 @@ namespace SR_MXM
             hit = RayCastCornerCorrector();
 
 
-            float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
+            if (!stopMovement)
+            {
+                float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
 
-            if (inputX < 0 && _lookingRight)
-            {
-                Flip();
-            }
-            else if(inputX > 0 && !_lookingRight)
-            {
-                Flip();
-            }
+                if (inputX < 0 && _lookingRight)
+                {
+                    Flip();
+                }
+                else if (inputX > 0 && !_lookingRight)
+                {
+                    Flip();
+                }
 
-            if (!_activeKnockback)
-            {
-                _spdX = inputX * _speed;
-            }
-            else
-            {
-                inputX = 0;
+                if (!_activeKnockback)
+                {
+                    _spdX = inputX * _speed;
+                }
+                else
+                {
+                    inputX = 0;
+                }
             }
 
             float currentGravity = _gravity;
 
-            if (_activeKnockback)
+            if (!stopMovement)
             {
-                currentGravity = _knockbackGravity;
-            }
-            if (_spdY < 8)
-            {
-                currentGravity *= 2.5f;
+                if (_activeKnockback)
+                {
+                    currentGravity = _knockbackGravity;
+                }
+                if (_spdY < 8)
+                {
+                    currentGravity *= 2.5f;
+                }
+                else
+                {
+                    currentGravity *= 1.0f;
+                }
             }
             else
             {
-                currentGravity *= 1.0f;
+                currentGravity = 0;
             }
+
 
             //aplicamos la gravedad calculada
             _spdY -= currentGravity * Time.fixedDeltaTime;
@@ -204,7 +203,7 @@ namespace SR_MXM
                 }
 
             }
-          
+
             if (_activeKnockback)
             {
                 _spdX *= 0.9f;
@@ -221,7 +220,7 @@ namespace SR_MXM
 
         private void UpdateKnockback()
         {
-            if(_timePassedOnKnockback < knockbackTime)
+            if (_timePassedOnKnockback < knockbackTime)
             {
                 _timePassedOnKnockback += Time.fixedDeltaTime;
                 _spdX = _knockbackDirection.x * _knockbackPower;
@@ -410,9 +409,15 @@ namespace SR_MXM
         {
             _lookingRight = !_lookingRight;
             transform.eulerAngles = new Vector3(0, transform.eulerAngles.y + 180, 0);
-            if (IsGrounded()) {
+            if (IsGrounded())
+            {
                 movementParticles.Play();
             }
+        }
+
+        public void ToggleMovement(bool toggle)
+        {
+            stopMovement = toggle;
         }
 
         private void OnDestroy()
