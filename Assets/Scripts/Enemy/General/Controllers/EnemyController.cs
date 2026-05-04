@@ -42,10 +42,10 @@ namespace SR_MXM
         private SpriteRenderer spriteRenderer;
 
         [SerializeField]
-        private LayerMask mapLayer;
+        private LayerMask groundLayer;
 
         [SerializeField]
-        private LayerMask detectionLayer;
+        private LayerMask wallLayer;
 
         [SerializeField]
         private LayerMask playerLayer;
@@ -275,7 +275,7 @@ namespace SR_MXM
             _fsm.Update();
 
             // Suelo sueloso?
-            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, mapLayer);
+            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer);
             if (hitSuelo.collider != null)
             {
                 isGrounded = true;
@@ -373,7 +373,7 @@ namespace SR_MXM
                     if (enemyType == EnemyType.PHANTOM)
                     {
 
-                        RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, mapLayer);
+                        RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, groundLayer);
 
                         Debug.DrawLine(transform.position, hit.point);
 
@@ -393,7 +393,7 @@ namespace SR_MXM
                     if (estaDelante)
                     {
 
-                        RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, mapLayer);
+                        RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, groundLayer);
 
 
                         if (hit.collider == null)
@@ -437,7 +437,7 @@ namespace SR_MXM
             Vector2 direction = Vector2.right * facingDirection;
 
             
-            RaycastHit2D hit = Physics2D.BoxCast(wallCheck.position, wallCheckSize, 0f, direction,enemy_attributes.wallDetectionDistance, mapLayer);
+            RaycastHit2D hit = Physics2D.BoxCast(wallCheck.position, wallCheckSize, 0f, direction,enemy_attributes.wallDetectionDistance, wallLayer);
 
             if (hit.collider != null)
             {
@@ -451,7 +451,7 @@ namespace SR_MXM
 
         public bool IsGroundAhead()
         {
-            if (Physics2D.Raycast(groundCheck.position, Vector2.down, enemy_attributes.groundDetectionDistance, mapLayer)){
+            if (Physics2D.Raycast(groundCheck.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer)){
                 return true;
             }
             else

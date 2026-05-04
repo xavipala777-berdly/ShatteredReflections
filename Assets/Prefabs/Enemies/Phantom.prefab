@@ -133,12 +133,12 @@ MonoBehaviour:
   hitboxHijo: {fileID: 8595640256624873006}
   enemyType: 4
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
-  mapLayer:
+  groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  detectionLayer:
+  wallLayer:
     serializedVersion: 2
-    m_Bits: 262336
+    m_Bits: 262272
   playerLayer:
     serializedVersion: 2
     m_Bits: 72
