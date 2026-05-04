@@ -46,6 +46,10 @@ MonoBehaviour:
   - {fileID: 431378321566520198, guid: d37c5619905fbf94d9d826b11469b548, type: 3}
   PossibleCheckpointPrefabs:
   - {fileID: 2190954674371135815, guid: 279d7dab599ec0c469c52352a6895cf1, type: 3}
+  PossibleItems: []
+  noRoomRuletile: {fileID: 11400000, guid: a4b5022d5cd13004bb1c07f225d848d7, type: 2}
+  roomDecorationRuletile: {fileID: 11400000, guid: 613f31b6d702902448028a450e2f692e, type: 2}
+  mapBorderRuletile: {fileID: 11400000, guid: 613f31b6d702902448028a450e2f692e, type: 2}
   MaxHostileRooms: 0
   MaxHostileRoomsStreak: 0
   roomsBetweenCheckpoints: 7
