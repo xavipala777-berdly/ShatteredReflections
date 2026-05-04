@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2041062056814534046}
   - component: {fileID: 8521869468048992511}
   - component: {fileID: 4358990890811740410}
+  - component: {fileID: 1716684355218998729}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -52,7 +53,7 @@ MonoBehaviour:
   Musicvol: 0
   gameData: {fileID: 11400000, guid: 91766b08cad08054b95975af49876d6a, type: 2}
   shardPrefab: {fileID: 8556764045000196647, guid: 8f2ca0382b6fffa4a95707107a36eb14, type: 3}
-  pause: {fileID: 0}
+  pause: {fileID: -8452352506239034006, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &2041062056814534046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,3 +148,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62c37b67666079c4c80e6e8e46f580fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1716684355218998729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7625237764591846866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd621a0ca92015c488a77901914fae30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  elements:
+  - {fileID: 0}
+  - {fileID: 0}
+  availableElements:
+  - {fileID: 11400000, guid: c77f34374f97e7f4ab2a716d914b196b, type: 2}
+  - {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
+  - {fileID: 11400000, guid: b666e75a3dd41b94398534568f23773b, type: 2}
+  - {fileID: 11400000, guid: a4f49658764123e428cf12b7168abda1, type: 2}
+  availableCombinations:
+  - {fileID: 11400000, guid: efaba9551461d054398ba09a5f4b43ca, type: 2}
+  - {fileID: 11400000, guid: 41d3ef719c163494da5fd8f7358e2c18, type: 2}

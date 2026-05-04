@@ -62,6 +62,7 @@ namespace SR_MXM
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            Debug.Log("click detected");
             Slot s = GetComponent<Slot>();
             if (s.type != SlotType.INVENTORY)
             {
