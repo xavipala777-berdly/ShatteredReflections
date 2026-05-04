@@ -105,7 +105,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _layerMap:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 262272
 --- !u!50 &-7570596477518513731
 Rigidbody2D:
   serializedVersion: 5
