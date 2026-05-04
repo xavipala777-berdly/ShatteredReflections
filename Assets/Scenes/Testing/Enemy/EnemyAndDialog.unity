@@ -841,17 +841,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc8349143ed95e441886d804e3d7bca0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &475309792 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3789220270117172265, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-  m_PrefabInstance: {fileID: 8838620338556842602}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8326ce19c8a98e49a29269b45098ded, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &510897924
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4058,6 +4047,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   consume: {fileID: -6287125528825848727, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   openCloseInventory: {fileID: -8744362388933251968, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  openCloseCrafting: {fileID: 0}
 --- !u!1 &2091144404 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3339611675355213046, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
@@ -4388,50 +4378,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 416023095780987869, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1249505151561851025, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1656302331944520759, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: shopManager
-      value: 
-      objectReference: {fileID: 475309792}
-    - target: {fileID: 3611255140605593677, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_Type
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3611255140605593677, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: c8a1208306eae94499377f8f77f19235, type: 3}
-    - target: {fileID: 3611255140605593677, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_Color.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4155977797442799163, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -446
-      objectReference: {fileID: 0}
-    - target: {fileID: 4155977797442799163, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 104
-      objectReference: {fileID: 0}
-    - target: {fileID: 4251047641510379588, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 1671.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4251047641510379588, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 843
-      objectReference: {fileID: 0}
-    - target: {fileID: 4441937919610742608, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 577.9
-      objectReference: {fileID: 0}
     - target: {fileID: 5943205955212230676, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -4512,29 +4458,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6817206758292074365, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 6817206758292074365, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -378
-      objectReference: {fileID: 0}
-    - target: {fileID: 8320369559748005244, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 8862045366956286961, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
       propertyPath: m_Name
       value: UIDIalogManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 8862045366956286961, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9040865610349829441, guid: 5098fb90070d2b243837f9519eb6bf59, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

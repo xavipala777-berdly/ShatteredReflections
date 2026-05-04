@@ -20,10 +20,14 @@ namespace SR_MXM
 
         public void OnEnter()
         {
-            _enemy.ChangeSpeed(_chargeSpeedMultiplier);
-        //aqui habria que añadir la multiplicacion de daño si se quiere poner
+            if (!_enemy.hasDied())
+            {
+                _enemy.ChangeSpeed(_chargeSpeedMultiplier);
+                //aqui habria que añadir la multiplicacion de daño si se quiere poner
 
-            _enemy.SetAnimBool("IsWalking", true); 
+                _enemy.SetAnimBool("IsWalking", true);
+            }
+         
 
 
             _currentChargeTime = 0f;
