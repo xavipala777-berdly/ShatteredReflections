@@ -199,7 +199,7 @@ namespace SR_MXM
         {
             if (item.Prefab != null)
             {
-                ItemGenerator.Instance.SpawnItem(item, pj.transform);
+                ItemGenerator.Instance.SpawnItem(item, pj.transform.position);
             }
         }
 

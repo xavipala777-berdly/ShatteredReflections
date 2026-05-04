@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
+using Random= UnityEngine.Random;
 
 namespace SR_MXM
 {
@@ -51,10 +52,19 @@ namespace SR_MXM
         private void OpenChest()
         {
             spriteRenderer.sprite = openedSprite;
+            foreach (ItemData item in itemData)
+            {
+                ItemGenerator.Instance.SpawnItem(item, transform.position + new Vector3(Random.value-0.5f, 1, 0));
+            }
         }
 
         public void ApplyEffect(ElementEffect effect) { }
         public void Die() { }
+
+        public void addLoot(ItemData item)
+        {
+            itemData.Add(item);
+        }
 
         public bool getCulled()
         {

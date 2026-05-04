@@ -139,5 +139,11 @@ namespace SR_MXM
             //Aqui podria haber alguna animacion o algo?
             this.gameObject.SetActive(false);
         }
+
+        public void RecoverMaxHealth()
+        {
+            _hp = stats.MaxHP;
+            OnHealthChanged(_hp, stats.MaxHP);
+        }
     }
 }
