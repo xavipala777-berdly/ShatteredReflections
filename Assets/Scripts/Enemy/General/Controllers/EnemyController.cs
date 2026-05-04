@@ -358,34 +358,57 @@ namespace SR_MXM
         {
             Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, enemy_attributes.visionRange, playerLayer);
 
+            
             if (col.Length <= 0)
             {
                 return false;
             }
+            Debug.Log(col[0]);
 
-            if (col[0] != null && col[0].TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
+            foreach (Collider2D colo in col)
             {
-                float playerX = col[0].transform.position.x;
-                float enemyX = transform.position.x;
 
-                bool estaDelante = (facingDirection == 1 && playerX > enemyX) ||
-                                   (facingDirection == -1 && playerX < enemyX);
-
-                if (estaDelante)
+                if (colo != null && colo.TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
                 {
-                    
-                    RaycastHit2D hit = Physics2D.Linecast(transform.position, col[0].transform.position, mapLayer);
-
-                  
-                    if (hit.collider == null)
+                    if (enemyType == EnemyType.PHANTOM)
                     {
-                        player = col[0].transform;
-                        return true;
+
+                        RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, mapLayer);
+
+                        Debug.DrawLine(transform.position, hit.point);
+
+                        if (hit.collider == null)
+                        {
+
+                            player = colo.transform;
+                            return true;
+                        }
+                    }
+                    float playerX = colo.transform.position.x;
+                    float enemyX = transform.position.x;
+
+                    bool estaDelante = (facingDirection == 1 && playerX > enemyX) ||
+                                       (facingDirection == -1 && playerX < enemyX);
+
+                    if (estaDelante)
+                    {
+
+                        RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, mapLayer);
+
+
+                        if (hit.collider == null)
+                        {
+                            player = colo.transform;
+                            return true;
+                        }
                     }
                 }
+
+
+
             }
 
-            
+
             player = null;
             return false;
         }
