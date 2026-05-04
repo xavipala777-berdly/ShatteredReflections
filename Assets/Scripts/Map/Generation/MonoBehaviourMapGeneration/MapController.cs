@@ -23,9 +23,6 @@ namespace SR_MXM
         private GameObject mapRoomsParent;
         private GameObject mapEnviormentParent;
 
-        [SerializeField] private RuleTile noRoomRuletile;
-        [SerializeField] private RuleTile roomDecorationRuletile;
-        [SerializeField] private RuleTile mapBorderRuletile;
         [SerializeField] private Tilemap noRoomTilemap;
         [SerializeField] private Tilemap inRoomDecorationTilemap;
 
@@ -50,9 +47,6 @@ namespace SR_MXM
         }
         private void Start()
         {
-            if (noRoomTilemap == null) Debug.LogError("noRoomsTilemap is NULL");
-            if (noRoomRuletile == null) Debug.LogError("RoomRuletile is NULL");
-            
             if (generateInStart) GenMap();
         }
 
@@ -162,14 +156,14 @@ namespace SR_MXM
             {
                 for (int i = 0; i < tilesPerUnit; i++)
                 {
-                    noRoomTilemap.SetTile(new Vector3Int(originX, originY - i, 0), mapBorderRuletile);
+                    noRoomTilemap.SetTile(new Vector3Int(originX, originY - i, 0), mapInfo.mapBorderRuletile);
                 }
             }
             else
             {
                 for (int i = 0; i < tilesPerUnit; i++)
                 {
-                    noRoomTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit, 0), mapBorderRuletile);
+                    noRoomTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit, 0), mapInfo.mapBorderRuletile);
                 }
             }
         }
@@ -180,7 +174,7 @@ namespace SR_MXM
             {
                 for (int ly = y * tilesPerUnit; ly < (y * tilesPerUnit) + tilesPerUnit; ly++)
                 {
-                    noRoomTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), noRoomRuletile);
+                    noRoomTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), mapInfo.noRoomRuletile);
                 }
             }
         }
@@ -192,7 +186,7 @@ namespace SR_MXM
                 {
                     if (decorationPerlinNoise.GetNoise(lx, ly) < 0.5f)
                     {
-                        inRoomDecorationTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), roomDecorationRuletile);
+                        inRoomDecorationTilemap.SetTile(new Vector3Int(lx, -ly - 1, 0), mapInfo.roomDecorationRuletile);
                     }
                 }
             }

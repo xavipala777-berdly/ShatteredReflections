@@ -9,6 +9,7 @@ namespace SR_MXM
     {
         [SerializeField] public static List<RoomInstance> roomsWithPlayer = new();
         [SerializeField] public static List<RoomInstance> currentLoaded = new();
+        private static bool verbose = false;
 
         [Header("Culling")]
         private Vector2Int roomSize;
@@ -33,6 +34,8 @@ namespace SR_MXM
         public Transform ChestSpawnpoint => chestSpawnpoint;
         [SerializeField] private Transform checkPointSpawnpoint;
         public Transform CheckPointSpawnpoint => checkPointSpawnpoint;
+
+        private Chest chest;
         
         [Header("Generate Room")]
         [SerializeField] private Vector2Int roomSizeGeneration;
@@ -53,14 +56,14 @@ namespace SR_MXM
 
         private void OnPlayerEnterInRoom()
         {
-            print($"Entra en: {this.gameObject.name}");
+            if (verbose) print($"Entra en: {this.gameObject.name}");
             roomsWithPlayer.Add(this);
             CheckActiveRinjin();
         }
 
         private void OnPlayerExitTheRoom()
         {
-            print($"Sale de: {this.gameObject.name}");
+            if (verbose) print($"Sale de: {this.gameObject.name}");
 
             roomsWithPlayer.Remove(this);
             CheckActiveRinjin();
@@ -96,7 +99,7 @@ namespace SR_MXM
             foreach (GameObject obj in gameObjectsInRoom)
             {
                 if (obj == null) {
-                    Debug.Log("Ojo cuidao Load -> "+ this.name);
+                    if (verbose) Debug.Log("Ojo cuidao Load -> "+ this.name);
                     continue;
                 }
                 if (!state && obj.TryGetComponent(out ICulleable c))
@@ -129,7 +132,7 @@ namespace SR_MXM
         {
             if (obj == null) 
             {
-                Debug.Log("Ojo cuidao Delete -> "+this.name);
+                if (verbose) Debug.Log("Ojo cuidao Delete -> "+this.name);
                 return;
             }
             if (!gameObjectsInRoom.Contains(obj.gameObject)) return;
@@ -246,6 +249,7 @@ namespace SR_MXM
             {
                 GameObject e = Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
                 gameObjectsInRoom.Add(e);
+                Chest chest = e.GetComponent<Chest>();
             }
         }
 

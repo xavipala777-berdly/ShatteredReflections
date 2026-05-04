@@ -34,6 +34,12 @@ namespace SR_MXM
         public GameObject[] PossibleChestPrefabs;
         public GameObject[] PossibleCheckpointPrefabs;
 
+        public ItemData[] PossibleItems;
+
+        public RuleTile noRoomRuletile;
+        public RuleTile roomDecorationRuletile;
+        public RuleTile mapBorderRuletile;
+
         //Número máximo de salas hostiles que se pueden colocar en el mapa, sin incluir la sala de inicio y la sala de fin, y el número máximo de salas hostiles que se pueden colocar seguidas
         public int MaxHostileRooms;
         public int MaxHostileRoomsStreak;
