@@ -45,8 +45,8 @@ namespace SR_MXM
 
             for (int i = 0; i < parallaxSpritesrenderers.Count; i++)
             {
-                SpriteRenderer juan = parallaxSpritesrenderers[i];
-                juan.SetPropertyBlock(msb[i]);
+                SpriteRenderer sr = parallaxSpritesrenderers[i];
+                sr.SetPropertyBlock(msb[i]);
             }
         }
 
@@ -63,7 +63,7 @@ namespace SR_MXM
             
             for (int i = 0; i < parallaxSpritesrenderers.Count; i++) 
             {
-                parallaxTransforms[i].localPosition = new Vector2(0, -mapVerticalSize+(i*-cameraPos.y-mapVerticalSize));
+                parallaxTransforms[i].localPosition = new Vector2(0, -cameraPos.y / parallaxTransforms.Count*i);
                 msb[i].SetFloat(SpeedShader, 0.2f*i*i);
                 msb[i].SetFloat(PositionShader,cameraPos.x/mapHorizontalSize);
             }

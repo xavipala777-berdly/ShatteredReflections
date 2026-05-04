@@ -9,6 +9,7 @@ namespace SR_MXM
         private bool culled;
         public void Use(InputAction.CallbackContext context)
         {
+            PlayerMegaSingleton.Instance.PlayerStats.RecoverMaxHealth();
             GameManager._instance.SaveGameData();
         }
         private void OnTriggerEnter2D(Collider2D collision)

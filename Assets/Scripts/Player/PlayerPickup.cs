@@ -25,7 +25,7 @@ namespace SR_MXM
         {
             if (Keyboard.current.tKey.wasPressedThisFrame)
             { //////////////////////////////////////TESTING
-                ItemGenerator.Instance.SpawnItem(spawnShapeData, transform);
+                ItemGenerator.Instance.SpawnItem(spawnShapeData, transform.position);
             }
         }
         private bool InventoryIsFull()
@@ -44,7 +44,7 @@ namespace SR_MXM
                     {
                         if (currentShapeData != null)
                         {
-                            ItemGenerator.Instance.SpawnItem(currentShapeData, transform);
+                            ItemGenerator.Instance.SpawnItem(currentShapeData, transform.position);
                         }
                         currentShapeData = itemFirst.data;
                         OnPickShape?.Invoke(itemFirst.data.Shape);

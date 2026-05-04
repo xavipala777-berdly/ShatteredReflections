@@ -28,12 +28,12 @@ namespace SR_MXM
 
         }
 
-        public void SpawnItem(ItemData it, Transform pos)
+        public void SpawnItem(ItemData it, Vector3 pos)
         {
             Debug.Log("Drop:" + it.Name);
             Item i = _poolItems.Get().GetComponentInChildren<Item>();
             if (i == null) return;
-            i.transform.position = pos.position;
+            i.transform.position = pos;
             if(it == null)
             {
                 i.Init(_avaiableItems[Random.Range(0, _avaiableItems.Count)]);
