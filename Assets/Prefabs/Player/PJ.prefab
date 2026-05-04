@@ -4959,6 +4959,7 @@ GameObject:
   - component: {fileID: 6952585938678876981}
   - component: {fileID: 4846579858387622829}
   - component: {fileID: 8192697509723697547}
+  - component: {fileID: 5850038395658373008}
   m_Layer: 6
   m_Name: PJ
   m_TagString: Untagged
@@ -5181,6 +5182,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c77f34374f97e7f4ab2a716d914b196b, type: 2}
   - {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
   - {fileID: 11400000, guid: b666e75a3dd41b94398534568f23773b, type: 2}
+  - {fileID: 11400000, guid: a4f49658764123e428cf12b7168abda1, type: 2}
 --- !u!114 &4846579858387622829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5213,7 +5215,22 @@ MonoBehaviour:
   pickupRange: 0.5
   pickUp: {fileID: 7589876120857346416, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   initialShapeData: {fileID: 11400000, guid: b2defb93b654b2c41b87bc4af26c19db, type: 2}
-  spawnShapeData: {fileID: 11400000, guid: b294d61b97c5fa840b9a63da8e85fc80, type: 2}
+  spawnShapeData: {fileID: 11400000, guid: 95e5c6632e5aee24db795e03f1ce577a, type: 2}
+--- !u!114 &5850038395658373008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4377328436758035556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0cbc325d7dceb64bb41422f51f36808, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  consume: {fileID: -6287125528825848727, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  openCloseInventory: {fileID: -8744362388933251968, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  openCloseCrafting: {fileID: 6424351064002102796, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &4791166988582404136
 GameObject:
   m_ObjectHideFlags: 0
