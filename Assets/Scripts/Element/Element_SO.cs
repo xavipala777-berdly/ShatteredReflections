@@ -20,14 +20,16 @@ namespace SR_MXM
 
         [SerializeField] private EElement _elements;
         public EElement elements => _elements;
-        
+
         [SerializeField] private EffectDefinition _effect;
         public EffectDefinition effect => _effect;
 
         [SerializeField] private float _manaUsageMultiplier;
         public float ManaUsageMultiplier => _manaUsageMultiplier;
 
-        
+        //Con esto podemos cambiar el comportamniento de alguinos elementos algo mas complejos
+        public virtual void OnSpellCast(Spell spell, PlayerStats ps, Vector3 targetPos)
+        {}
     }
     [Flags]
     public enum EElement
@@ -36,6 +38,7 @@ namespace SR_MXM
         Thunder = 1 << 0, //1
         Fire = 1 << 1, //10
         Water = 1 << 2, //100
+        Projection = 1 << 3, //1000
 
         Storm = Water | Thunder, //Aigua y Raig
     }
