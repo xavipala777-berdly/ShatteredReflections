@@ -10,7 +10,6 @@ namespace SR_MXM
     {
         [Header("Main config")]
         [SerializeField] private float freezeDuration = 1.0f;
-        [SerializeField] private float paperThinScale = 0.3f;
 
         public override async Task Apply(IAttackable target)
         {
@@ -32,12 +31,22 @@ namespace SR_MXM
                 enemy.ChangeSpeed(0); 
             }
 
-
+            bool wasKinematic = false;
             //le ponempos para que visualmente se vea como más un papel o similar
-            b.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            if(b.GetComponent<Rigidbody2D>().bodyType != RigidbodyType2D.Kinematic)
+            {                
+                b.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            }
+            else
+            {
+                wasKinematic = true;
+            }
             enemy.ChangeColor(new Color(0.7f, 0.8f, 1f, 0.8f));
             await Awaitable.WaitForSecondsAsync(freezeDuration);
-            b.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            if (!wasKinematic)
+            {
+                b.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+            }
             animator.speed = originalAnimSpeed;
 
             if (b == null) return; //por si acaso el enemigo ha muerto

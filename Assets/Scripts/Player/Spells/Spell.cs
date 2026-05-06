@@ -254,6 +254,8 @@ namespace SR_MXM
 
         //Aqui entramos a los elementos más especificos por asi decirlo
 
+        private List<IAttackable> _alreadyAtacked = new List<IAttackable>();
+
         public void StartProjectionDash(Vector3 targpos)
         {
             StartCoroutine(ProjectionCoroutine(targpos));
@@ -261,35 +263,35 @@ namespace SR_MXM
 
         private IEnumerator ProjectionCoroutine(Vector3 targpos)
         {
+            _alreadyAtacked.Clear();
+
             Vector3 strt = _pjMove.transform.position;
             Vector3 dir = (targpos - strt).normalized;
-
-
-
+            //float a = Mathf.Clamp(targpos, 0, 3f);
+            //float totalDist = Vector3.Distance(strt, targpos);
+            float totalDist = Mathf.Clamp(Vector3.Distance(strt, targpos), 0, 5f);
+            Vector2 playerSize = new Vector2(0.9f, 0.9f);
+            RaycastHit2D hit = Physics2D.BoxCast(strt, playerSize, 0f, dir, totalDist, _layerMap);
+            Vector3 finalDestination = strt + (dir * totalDist);
+            if (hit.collider != null)
+            {
+                float godDis = hit.distance - 0.05f;
+                finalDestination = strt + dir * Mathf.Max(0, godDis);
+            }
             Time.timeScale = 0.1f;
             _pjMove.ToggleMovement(true);
             yield return new WaitForSecondsRealtime(0.3f);
             Time.timeScale = 1f;
 
-            bool alreadyhit = false;
             int frames = 12;//ya no es buffreferencia sino seria 24
-            for (int i = 0; i < frames; i++)
+            for (int i = 0; i <= frames; i++)
             {
-                RaycastHit2D hit = Physics2D.Raycast(_pjMove.transform.position, dir, 1.50f, _layerMap);
-                if (hit) Debug.DrawLine(_pjMove.transform.position, hit.point, Color.yellow, 2f);
-                else Debug.DrawLine(_pjMove.transform.position, _pjMove.transform.position + dir * 10, Color.cyan, 2f);
+                _pjMove.transform.position = Vector3.Lerp(strt, finalDestination, (float)i / frames);
 
-                if (!hit)
-                {
-                    alreadyhit = true;
-                    _pjMove.transform.position = Vector3.Lerp(strt, targpos, (float)i / frames);
-                    if (alreadyhit)
-                    {
-                        CheckHitboxDuringDash(_pjMove.transform.position, alreadyhit);
-                    }
-                    yield return new WaitForSeconds(0.01f);
-                }
+                CheckHitboxDuringDash(_pjMove.transform.position, true);
+                yield return new WaitForSeconds(0.00001f);
             }
+
             _pjMove.ToggleMovement(false);
 
             _spriteRenderer.enabled = true;//volvemos las cosas a la normalidad
@@ -305,10 +307,15 @@ namespace SR_MXM
             {
                 if (enemy.TryGetComponent<IAttackable>(out IAttackable target))
                 {
-                    //Solo hacemos daño 1 vez por enemigo
-                    
-                    target.TakeDMG((int)_dmg);
-                    ApplyEffectsToTarget(target);
+                    //Solo aplicamos 1 vez por enemigo
+                    if (!_alreadyAtacked.Contains(target))
+                    {
+
+                        //target.TakeDMG((int)_dmg); mejor que no haga daño, esta muy fuerte y puede generar algun bug
+
+                        ApplyEffectsToTarget(target);
+                        _alreadyAtacked.Add(target);
+                    }
 
                 }
             }

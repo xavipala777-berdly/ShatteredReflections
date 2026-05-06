@@ -259,11 +259,9 @@ namespace SR_MXM
                 //si ya había algo equipado, lo devolvemos
                 if (targ.isUsed)
                 {
-                    AddItem(targ.itemData, targ);
+                    UnEquip(targ.itemData, targ);
                     //destruimos el objeto visual anterior (de la armor(
-                    targ.icon.sprite = null;
-                    targ.isUsed = false;
-                    targ.itemData = null;
+                    
                 }
 
 

@@ -15,9 +15,9 @@ MonoBehaviour:
   input:
   - itemRequirements: {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
     amount: 1
-  - itemRequirements: {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
+  - itemRequirements: {fileID: 11400000, guid: 1f453d63428ac6b43822cb1162ba6805, type: 2}
     amount: 1
-  requiredShards: 20
+  requiredShards: 10
   output:
     outputItem: {fileID: 11400000, guid: ac8578895b86b6f48a991538d8a8dd3e, type: 2}
     amount: 1
