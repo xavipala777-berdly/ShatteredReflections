@@ -63,7 +63,7 @@ namespace SR_MXM
             float bottomY = _enemy.GetMinY();
             while (_enemy.transform.position.y > bottomY + 0.2f)
             {
-                _rb.position += Vector2.down * 20f * Time.deltaTime;
+                _rb.position += Vector2.down * 30f * Time.deltaTime;
                 yield return null;
             }
 

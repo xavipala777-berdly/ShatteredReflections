@@ -308,8 +308,8 @@ namespace SR_MXM
             {
                 habilityCooldownTimer -= Time.deltaTime;
             }
+           
 
-        
             RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer);
             isGrounded = hitSuelo.collider != null;
 
@@ -321,10 +321,10 @@ namespace SR_MXM
 
             if (enemyType == EnemyType.BOSS)
             {
-               
-                if (!canUseAbilityCached && habilityCooldownTimer <= 0f && player != null && !isPerformingAttack)
+             
+                if (!canUseAbilityCached && habilityCooldownTimer <= 0f && player != null)
                 {
-                    Debug.Log("VOVOVOVO");
+                  
                     canUseAbilityCached = true;
                     currentAttack = ChooseBossAttack();
                 }
@@ -396,10 +396,10 @@ namespace SR_MXM
         private BossAttackType ChooseBossAttack()
         {
             int roll = Random.Range(0, 100);
-            Debug.Log("ROLLINGG");
+        
 
             if (roll < 60)
-                return BossAttackType.Laser;
+                return BossAttackType.Slam;
             else
                 return BossAttackType.Slam;
         }
@@ -423,7 +423,11 @@ namespace SR_MXM
 
         public void ResetHabilityTimer()
         {
-            habilityCooldownTimer = enemy_attributes.abilityDelay;
+            if (habilityCooldownTimer <= 0)
+            {
+                habilityCooldownTimer = enemy_attributes.abilityDelay;
+            }
+           
         }
 
         public void JumpTowardsPlayer()
