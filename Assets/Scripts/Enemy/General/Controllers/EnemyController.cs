@@ -2,6 +2,7 @@
 using Unity.VisualScripting;
 using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace SR_MXM
 {
@@ -56,8 +57,20 @@ namespace SR_MXM
         [SerializeField]
         private Transform groundCheck;
 
+        [SerializeField]
+        private Transform wallCheck;
+
+        private bool isPerformingAttack = false;
+
+        [Header("Boss Settings")]
+        public Vector2 bossAreaCenter;
+        public Vector2 bossAreaSize = new Vector2(20f, 10f);
+        [SerializeField] private GameObject portalPrefab;
+        [SerializeField] private GameObject laserPrefab;
+
+
+        private bool doubleDmg = false;
        
-        public Transform wallCheck;
 
 
         private Rigidbody2D rb;
@@ -76,10 +89,11 @@ namespace SR_MXM
 
         private bool isCulled;
 
-        
+        private bool canUseAbilityCached = false;
 
+        private BossAttackType currentAttack;
 
-
+        ///PREGUNTAR AL LUCAS OCULTAR COSAS INSPECTOR
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -195,7 +209,7 @@ namespace SR_MXM
              */
 
 
-            if (enemyType != EnemyType.PHANTOM)
+            if (enemyType != EnemyType.PHANTOM && enemyType != EnemyType.BOSS)
             {
 
                 PatrolState patrol = new PatrolState(this, enemy_attributes);
@@ -256,7 +270,7 @@ namespace SR_MXM
 
                 _fsm.SetState(patrol);
             }
-            else
+            else if (enemyType == EnemyType.PHANTOM) 
             {
                 IdleState idle = new IdleState(this);
                 HauntingState haunt = new HauntingState(this, enemy_attributes);
@@ -267,27 +281,53 @@ namespace SR_MXM
                 
                 _fsm.SetState(idle);
             }
-            
+            else 
+            {
+                BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
+                BossSlamAttackState slam = new BossSlamAttackState(this);
+
+             
+                _fsm.AddTransitionWithCondition(fly, slam, () =>
+                    canUseAbilityCached && currentAttack == BossAttackType.Slam && !isPerformingAttack);
+
+             
+                _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
+                // -------------------------------------
+
+                _fsm.SetState(fly);
+            }
+
         }
 
         private void Update()
         {
             _fsm.Update();
 
-            // Suelo sueloso?
-            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer);
-            if (hitSuelo.collider != null)
-            {
-                isGrounded = true;
-            }
-            else
-            {
-                isGrounded = false;
-            }
-
-            if (enemyType == EnemyType.CAVEBENT && habilityCooldownTimer > 0)
+          
+            if (habilityCooldownTimer > 0)
             {
                 habilityCooldownTimer -= Time.deltaTime;
+            }
+
+        
+            RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer);
+            isGrounded = hitSuelo.collider != null;
+
+          
+            if (enemyType == EnemyType.BOSS && player == null)
+            {
+                CanSeePlayer(); 
+            }
+
+            if (enemyType == EnemyType.BOSS)
+            {
+               
+                if (!canUseAbilityCached && habilityCooldownTimer <= 0f && player != null && !isPerformingAttack)
+                {
+                    Debug.Log("VOVOVOVO");
+                    canUseAbilityCached = true;
+                    currentAttack = ChooseBossAttack();
+                }
             }
 
         }
@@ -299,18 +339,91 @@ namespace SR_MXM
 
         public bool CanUseHability()
         {
-           
-            if (habilityCooldownTimer <= 0f && isGrounded && player != null)
-            {
+            if (habilityCooldownTimer > 0f)
+                return false;
+
             
-                habilityCooldownTimer = UnityEngine.Random.Range(4f, 7f);
+            if (enemyType == EnemyType.BOSS)
+            {
+                if (player == null)
+                    return false;
 
-             
-                bool decideAtacar = UnityEngine.Random.Range(0, 100) < 37;
+                float random = Random.Range(0, 100);
+                ResetHabilityTimer();
 
-                return decideAtacar;
+                if (random < enemy_attributes.attackProb)
+                    return true;
+
+                return false;
+            }
+
+        
+            if (player == null)
+                return false;
+
+            if (!isGrounded)
+                return false;
+
+            float randomNormal = Random.Range(0, 100);
+
+            ResetHabilityTimer();
+
+            if (randomNormal < enemy_attributes.attackProb)
+                return true;
+
+            return false;
+        }
+
+
+        private bool TryExecuteBossAttack(BossAttackType attackType)
+        {
+            if (!isPerformingAttack && canUseAbilityCached && currentAttack == attackType)
+            {
+                canUseAbilityCached = false;
+                isPerformingAttack = true; 
+                return true;
             }
             return false;
+        }
+
+        public void ConsumeAbility()
+        {
+            canUseAbilityCached = false;
+        }
+
+
+
+        private BossAttackType ChooseBossAttack()
+        {
+            int roll = Random.Range(0, 100);
+            Debug.Log("ROLLINGG");
+
+            if (roll < 60)
+                return BossAttackType.Laser;
+            else
+                return BossAttackType.Slam;
+        }
+
+        public void SetPerformingAttack(bool value)
+        {
+            isPerformingAttack = value;
+        }
+
+        public bool IsPerformingAttack()
+        {
+            return isPerformingAttack;
+        }
+
+        public void ForceNextAttack()
+        {
+            currentAttack = ChooseBossAttack();
+            canUseAbilityCached = true;
+        }
+
+
+        public void ResetHabilityTimer()
+        {
+            habilityCooldownTimer = enemy_attributes.abilityDelay;
         }
 
         public void JumpTowardsPlayer()
@@ -336,7 +449,7 @@ namespace SR_MXM
             rb.gravityScale = defaultGravity;
         }
 
-        //facilidad pq si no el animator tendria que ser publico y cada estado acceder a él
+        
         public void SetAnimBool(string name, bool value)
         {
             if (_anim != null)
@@ -356,45 +469,61 @@ namespace SR_MXM
 
         public bool CanSeePlayer()
         {
-            Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, enemy_attributes.visionRange, playerLayer);
-
             
-            if (col.Length <= 0)
+            if (enemyType == EnemyType.BOSS) //con que estés en el area ya se activa
+            {
+                Collider2D[] col = Physics2D.OverlapCircleAll(transform.position, enemy_attributes.visionRange, playerLayer);
+
+                if (col.Length > 0)
+                {
+                    player = col[0].transform;
+                    return true;
+                }
+
+                player = null;
+                return false;
+            }
+
+         
+            Collider2D[] colNormal = Physics2D.OverlapCircleAll(transform.position, enemy_attributes.visionRange, playerLayer);
+
+            if (colNormal.Length <= 0)
             {
                 return false;
             }
-            Debug.Log(col[0]);
 
-            foreach (Collider2D colo in col)
+            foreach (Collider2D colo in colNormal)
             {
-
                 if (colo != null && colo.TryGetComponent<PlayerMovement>(out PlayerMovement playerFound))
                 {
-                    if (enemyType == EnemyType.PHANTOM)
+                    if (enemyType == EnemyType.PHANTOM) //con el phantom no hace falta que estés delante
                     {
-
                         RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, groundLayer);
-
-                        Debug.DrawLine(transform.position, hit.point);
 
                         if (hit.collider == null)
                         {
-
                             player = colo.transform;
                             return true;
                         }
                     }
+
                     float playerX = colo.transform.position.x;
                     float enemyX = transform.position.x;
 
-                    bool estaDelante = (facingDirection == 1 && playerX > enemyX) ||
-                                       (facingDirection == -1 && playerX < enemyX);
+                    bool estaDelante = false;
+
+                    if (facingDirection == 1 && playerX > enemyX)
+                    {
+                        estaDelante = true;
+                    }
+                    else if (facingDirection == -1 && playerX < enemyX)
+                    {
+                        estaDelante = true;
+                    }
 
                     if (estaDelante)
                     {
-
                         RaycastHit2D hit = Physics2D.Linecast(transform.position, colo.transform.position, groundLayer);
-
 
                         if (hit.collider == null)
                         {
@@ -403,11 +532,7 @@ namespace SR_MXM
                         }
                     }
                 }
-
-
-
             }
-
 
             player = null;
             return false;
@@ -508,6 +633,12 @@ namespace SR_MXM
             }
         }
 
+        //mandanga que deberia pasar por parametros mejor
+        public float GetMinX() => bossAreaCenter.x - bossAreaSize.x / 2;
+        public float GetMaxX() => bossAreaCenter.x + bossAreaSize.x / 2;
+        public float GetMinY() => bossAreaCenter.y - bossAreaSize.y / 2;
+        public float GetMaxY() => bossAreaCenter.y + bossAreaSize.y / 2;
+
         public void Flip()
         {
             facingDirection = facingDirection * -1;
@@ -535,28 +666,37 @@ namespace SR_MXM
 
         private void OnDrawGizmos()
         {
-            if (wallCheck == null || groundCheck == null)
+           
+            if (enemyType == EnemyType.BOSS)
             {
-                return;
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireCube(bossAreaCenter, bossAreaSize);
             }
 
-          
-            Gizmos.color = Color.red;
-            Vector3 wallEndPos = wallCheck.position + (Vector3.right * facingDirection * enemy_attributes.wallDetectionDistance);
+           
+            if (wallCheck != null && enemy_attributes != null)
+            {
+                Gizmos.color = Color.red;
+                Vector3 wallEndPos = wallCheck.position + (Vector3.right * facingDirection * enemy_attributes.wallDetectionDistance);
+                Gizmos.DrawWireCube(wallEndPos, wallCheckSize);
+            }
 
-        
-            
-            Gizmos.DrawWireCube(wallEndPos, wallCheckSize); 
-            
-
-            
-            Gizmos.color = Color.blue;
-            Gizmos.DrawRay(groundCheck.position, Vector2.down * enemy_attributes.groundDetectionDistance);
+            if (groundCheck != null && enemy_attributes != null)
+            {
+                Gizmos.color = Color.blue;
+                Gizmos.DrawRay(groundCheck.position, Vector2.down * enemy_attributes.groundDetectionDistance);
+            }
         }
 
         public void TakeDMG(int dmg)
         {
             if (dead) return;
+
+            if (doubleDmg)
+            {
+                dmg = dmg * 2;
+                doubleDmg = false;
+            }
 
             this.health -= dmg;
             
@@ -564,6 +704,10 @@ namespace SR_MXM
             checkIsDead();
         }
 
+        public void DoubleDMG(bool toggle)
+        {
+            doubleDmg = toggle;
+        }
         public void Die()
         {
             if (dead)
@@ -585,7 +729,7 @@ namespace SR_MXM
 
         private void DropShards()
         {
-            int shards = (int)UnityEngine.Random.Range(enemy_attributes.minShardsToDrop, enemy_attributes.maxShardsToDrop);
+            int shards = (int)Random.Range(enemy_attributes.minShardsToDrop, enemy_attributes.maxShardsToDrop);
 
             for (int i = 0; i < shards; i++)
             {
@@ -601,8 +745,8 @@ namespace SR_MXM
                 }
 
               
-                float randomX = UnityEngine.Random.Range(-4f, 4f);
-                float randomY = UnityEngine.Random.Range(5f, 9f);
+                float randomX = Random.Range(-4f, 4f);
+                float randomY = Random.Range(5f, 9f);
 
                 Rigidbody2D shardRb = shardObj.GetComponentInChildren<Rigidbody2D>();
                 if (shardRb != null)
@@ -644,9 +788,18 @@ namespace SR_MXM
             CAVEBENT,
             EVILMAGE,
             HELLHOUND,
-            PHANTOM
+            PHANTOM,
+            BOSS
         }
 
-   
+    public enum BossAttackType
+    {
+        Laser,
+        Slam
+    }
+
+
+
+
 }
    

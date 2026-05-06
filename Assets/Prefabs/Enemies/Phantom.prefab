@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a3489f2a8f44246bfdbc6917dbce00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy_attributes: {fileID: 11400000, guid: 4005effc18da8504aa987cc82b16ed1b, type: 2}
+  enemy_attributes: {fileID: 11400000, guid: 27c86101bac27144fa0de814515deb6f, type: 2}
   _attackHitbox: {fileID: 3600796679435835722}
   wallCheckSize: {x: 0.2, y: 1.24}
   hitboxHijo: {fileID: 8595640256624873006}
@@ -143,6 +143,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 72
   groundCheck: {fileID: 0}
+  portalPrefab: {fileID: 0}
+  laserPrefab: {fileID: 0}
   wallCheck: {fileID: 0}
 --- !u!50 &6127572459309905465
 Rigidbody2D:
