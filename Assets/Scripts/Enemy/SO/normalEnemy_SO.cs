@@ -42,11 +42,16 @@ namespace SR_MXM
         [SerializeField] private float _minShardsToDrop;
         public float minShardsToDrop => _minShardsToDrop;
 
-        [SerializeField] private float _abilityDelay;
-        public float abilityDelay => _abilityDelay;
+        [SerializeField] private float _abilityDelayMin;
+        public float abilityDelayMin => _abilityDelayMin;
+
+        [SerializeField] private float _abilityDelayMax;
+        public float abilityDelayMax => _abilityDelayMax;
 
         [SerializeField] private float _attackProb;
         public float attackProb => _attackProb;
+
+
 
 
 
