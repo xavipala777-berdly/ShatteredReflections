@@ -40,8 +40,9 @@ namespace SR_MXM
 
         public void OnExit()
         {
-            
             _enemy.ResetGravity();
+      
+            _enemy.ResetHabilityTimer();
         }
 
         public bool IsFinished()

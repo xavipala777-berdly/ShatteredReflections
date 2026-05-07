@@ -24,5 +24,6 @@ MonoBehaviour:
   _deathAnimDelay: 1.3
   _maxShardsToDrop: 8
   _minShardsToDrop: 4
-  _abilityDelay: 7
+  _abilityDelayMin: 7
+  _abilityDelayMax: 16
   _attackProb: 34
