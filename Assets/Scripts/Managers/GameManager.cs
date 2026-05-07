@@ -211,6 +211,10 @@ namespace SR_MXM {
         {
             SceneManager.LoadScene(sceneName);
         }
+        public void LoadAdditiveScene(string sceneName)
+        {
+            SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
+        }
 
         public void Pause(InputAction.CallbackContext context)
         {

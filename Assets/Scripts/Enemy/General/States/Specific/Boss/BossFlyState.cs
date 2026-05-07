@@ -1,3 +1,4 @@
+using PrimeTween;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -17,10 +18,10 @@ namespace SR_MXM
         private Vector2 _currentVelocity; 
         private float _smoothTime = 1f;
 
-        private float attackTimer;
-        private float attackCooldown = 3f;
 
-   
+        private float laserTimer;
+        private float laserCooldown = 3f;
+
         private GameObject _portal1;
         private GameObject _portal2;
         private GameObject _laser;
@@ -39,30 +40,46 @@ namespace SR_MXM
         public void OnEnter()
         {
             _rb.gravityScale = 0;
+            laserTimer = 1f;
             _rb.linearVelocity = Vector2.zero;
             SetNewRandomTarget();
+
         }
 
         public void Update()
         {
+            laserTimer -= Time.deltaTime;
             _changeTargetTimer -= Time.deltaTime;
-            attackTimer -= Time.deltaTime;
+       
 
-            if (Vector2.Distance(_enemy.transform.position, _targetPos) < 0.5f || _changeTargetTimer <= 0)
+           
+            if (Vector2.Distance(_enemy.transform.position, _targetPos) < 1f || _changeTargetTimer <= 0)
             {
                 SetNewRandomTarget();
             }
 
-            if (attackTimer <= 0f && !_enemy.IsPerformingAttack())
-                {
-                _enemy.StartCoroutine(LaserWhileFlying());
-                attackTimer = attackCooldown + Random.Range(0f, 0.5f);
+            if (_enemy.IsPerformingAttack())
+                return;
+
+       
+            if (_enemy.getCanUseAbilityCached() &&
+                _enemy.GetCurrentAttack() == BossAttackType.Slam)
+            {
+                return;
             }
+
+         
+            if (laserTimer <= 0f)
+            {
+                _enemy.StartCoroutine(LaserWhileFlying());
+                laserTimer = laserCooldown;
+            }
+
         }
 
         public void FixedUpdate()
         {
-          
+           
             _rb.position = Vector2.SmoothDamp(
                 _rb.position,
                 _targetPos,
@@ -75,154 +92,103 @@ namespace SR_MXM
 
         private IEnumerator LaserWhileFlying()
         {
-            /////////////////////////////////POSICIONES POSICIOSAS
+            _enemy.SetPerformingAttack(true);
+    
+            Transform player = _enemy.GetPlayerTransform();
+
+            if (player == null)
+            {
+                _enemy.SetPerformingAttack(false);
+                yield break;
+            }
+
+            // --- Lógica de posicionamiento de Portales (Mantenida) ---
             float minX = _enemy.GetMinX();
             float maxX = _enemy.GetMaxX();
             float minY = _enemy.GetMinY();
             float maxY = _enemy.GetMaxY();
 
-            Transform player = _enemy.GetPlayerTransform();
-
-            if (player == null)
-            {
-                yield break;
-            }
-
-
             Vector2 pos1 = GetRandomPointOnRectEdge(minX, maxX, minY, maxY);
-
-
             Vector2 pos2 = Vector2.zero;
 
             float playerX = player.position.x;
             float playerY = player.position.y;
 
-
-            float randomOrient = Random.Range(0f, 1f);
-
-            if (randomOrient > 0.5f)
+            if (Random.value > 0.5f) // Simplificado el Random
             {
-                //VERT-IGUAL Y PLAYER (no se me ocurre otra forma lol)
-
-                float centerX = (minX + maxX) / 2f;
-
-                if (pos1.x < centerX)
-                {
-                    pos2.x = maxX;
-                }
-                else
-                {
-                    pos2.x = minX;
-                }
-
+                pos2.x = (pos1.x < (minX + maxX) / 2f) ? maxX : minX;
                 pos2.y = playerY;
             }
             else
             {
-                //VERT-IGUAL X PLAYER
-
-                float centerY = (minY + maxY) / 2f;
-
-                if (pos1.y < centerY)
-                {
-                    pos2.y = maxY;
-                }
-                else
-                {
-                    pos2.y = minY;
-                }
-
+                pos2.y = (pos1.y < (minY + maxY) / 2f) ? maxY : minY;
                 pos2.x = playerX;
             }
 
+            GameObject p1 = Object.Instantiate(_portalPrefab, pos1, Quaternion.identity);
+            GameObject p2 = Object.Instantiate(_portalPrefab, pos2, Quaternion.identity);
 
-            _portal1 = Object.Instantiate(_portalPrefab, pos1, Quaternion.identity);
-            _portal2 = Object.Instantiate(_portalPrefab, pos2, Quaternion.identity);
+            Vector2 dir = (pos2 - pos1).normalized;
+            p1.transform.right = dir;
+            p2.transform.right = -dir;
 
+            yield return new WaitForSeconds(0.6f); // Tiempo de aviso/carga
 
-
-            ///////////////////////DIRECCION DIRECCIOSA
-            Vector2 dir = pos2 - pos1;
-            dir = dir.normalized;
-
-            _portal1.transform.right = dir;
-            _portal2.transform.right = -dir;
-            yield return new WaitForSeconds(1.5f);
-
-
-            _laser = Object.Instantiate(_laserPrefab, pos1, Quaternion.identity);
-            _laser.transform.right = dir;
-
-            ////////////////////ESCALAAYUDAPORFAVOR
+            // --- Lógica del Láser ---
+            GameObject laser = Object.Instantiate(_laserPrefab, pos1, Quaternion.identity);
+            laser.transform.right = dir;
 
             float distance = Vector2.Distance(pos1, pos2);
-
-            SpriteRenderer sr = _laser.GetComponent<SpriteRenderer>();
+            SpriteRenderer sr = laser.GetComponentInChildren<SpriteRenderer>();
             float spriteWidth = sr.sprite.bounds.size.x;
-            float scaleX = distance / spriteWidth;
+            float targetScaleX = distance / spriteWidth;
 
-            _laser.transform.localScale = new Vector3(scaleX, 1.4f, 1f);
+            // Animación de escala con PrimeTween
+            laser.transform.localScale = new Vector3(0, 1, 1);
+            Tween.ScaleX(laser.transform, targetScaleX, 0.2f);
 
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2.5f); // Duración del láser
 
-            Object.Destroy(_portal1);
-            Object.Destroy(_portal2);
-            Object.Destroy(_laser);
+            // Limpieza
+            Object.Destroy(p1);
+            Object.Destroy(p2);
+            Object.Destroy(laser);
 
+
+            _enemy.ConsumeAbility();
             _enemy.ResetHabilityTimer();
             _enemy.SetPerformingAttack(false);
-          
-
         }
 
         private Vector2 GetRandomPointOnRectEdge(float minX, float maxX, float minY, float maxY)
         {
             int edge = Random.Range(0, 4);
-
-            if (edge == 0)
+            return edge switch
             {
-                float y = Random.Range(minY, maxY);
-                return new Vector2(minX, y);
-            }
-            else if (edge == 1)
-            {
-                float y = Random.Range(minY, maxY);
-                return new Vector2(maxX, y);
-            }
-            else if (edge == 2)
-            {
-                float x = Random.Range(minX, maxX);
-                return new Vector2(x, maxY);
-            }
-            else
-            {
-                float x = Random.Range(minX, maxX);
-                return new Vector2(x, minY);
-            }
+                0 => new Vector2(minX, Random.Range(minY, maxY)),
+                1 => new Vector2(maxX, Random.Range(minY, maxY)),
+                2 => new Vector2(Random.Range(minX, maxX), maxY),
+                _ => new Vector2(Random.Range(minX, maxX), minY),
+            };
         }
 
         private void SetNewRandomTarget()
         {
-            float minX = _enemy.GetMinX();
-            float maxX = _enemy.GetMaxX();
-            float minY = _enemy.GetMinY();
-            float maxY = _enemy.GetMaxY();
+            _targetPos = new Vector2(
+                Random.Range(_enemy.GetMinX(), _enemy.GetMaxX()),
+                Random.Range(_enemy.GetMinY(), _enemy.GetMaxY())
+            );
 
-            Vector2 newPos = new Vector2(Random.Range(minX, maxX), Random.Range(minY, maxY));
-
-           
-            if (Vector2.Distance(_enemy.transform.position, newPos) < 3f)
+            // Asegurar que el nuevo target no esté pegado al actual para que se mueva de verdad
+            if (Vector2.Distance(_rb.position, _targetPos) < 4f)
             {
-                newPos += new Vector2(2f, 2f);
+                SetNewRandomTarget();
+                return;
             }
-
-            _targetPos = newPos;
 
             _changeTargetTimer = Random.Range(2f, 4f);
         }
 
         public void OnExit() { }
     }
-
 }
-

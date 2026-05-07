@@ -42,7 +42,7 @@ namespace SR_MXM
         public void PlayGame()
         {
             GameManager._instance.setInGame(true);
-            SceneManager.LoadScene("EnemyAndDialog");
+            SceneManager.LoadScene("testingtmp");
         }
 
         public void Resume()

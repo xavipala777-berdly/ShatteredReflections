@@ -21,6 +21,10 @@ namespace SR_MXM
         public void OnEnter()
         {
             _isFinished = false;
+
+            _enemy.ConsumeAbility();
+            _enemy.SetPerformingAttack(true);
+
             _enemy.StartCoroutine(SlamSequence());
         }
 
@@ -32,7 +36,7 @@ namespace SR_MXM
                 _isFinished = true;
                 yield break;
             }
-
+            
             float topY = _enemy.GetMaxY();
             Vector2 targetTop = new Vector2(_enemy.transform.position.x, topY);
 
@@ -63,7 +67,7 @@ namespace SR_MXM
             float bottomY = _enemy.GetMinY();
             while (_enemy.transform.position.y > bottomY + 0.2f)
             {
-                _rb.position += Vector2.down * 20f * Time.deltaTime;
+                _rb.position += Vector2.down * 30f * Time.deltaTime;
                 yield return null;
             }
 
@@ -85,7 +89,7 @@ namespace SR_MXM
 
             _enemy.ResetHabilityTimer();
             _enemy.SetPerformingAttack(false);
-            _enemy.ConsumeAbility(); 
+          
 
             _rb.gravityScale = 0;
             _rb.linearVelocity = Vector2.zero;
@@ -94,11 +98,17 @@ namespace SR_MXM
 
         public bool IsFinished()
         {
+
             return _isFinished;
         }
 
         public void Update() { }
         public void FixedUpdate() { }
-        public void OnExit() { }
+        public void OnExit() {
+
+            _enemy.SetPerformingAttack(false);
+          
+            _enemy.ResetHabilityTimer();
+        }
     }
 }

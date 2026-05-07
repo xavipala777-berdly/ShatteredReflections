@@ -11,6 +11,7 @@ namespace SR_MXM
 
         public static event Action<int, int> OnHealthChanged;
         public static event Action<float, float> OnManaChanged;
+        public static event Action OnPLayerDead;
 
         [Header("Base Settings")]
         [SerializeField] private BaseStats _baseStats;
@@ -137,7 +138,9 @@ namespace SR_MXM
         private void Die()
         {
             //Aqui podria haber alguna animacion o algo?
+            OnPLayerDead?.Invoke();
             this.gameObject.SetActive(false);
+            GameManager._instance.LoadAdditiveScene("GameOver");
         }
 
         public void RecoverMaxHealth()

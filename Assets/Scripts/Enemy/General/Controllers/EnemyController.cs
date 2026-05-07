@@ -93,6 +93,9 @@ namespace SR_MXM
 
         private BossAttackType currentAttack;
 
+        
+        public static event Action<float, int> updateBossHp;
+
         ///PREGUNTAR AL LUCAS OCULTAR COSAS INSPECTOR
         private void Awake()
         {
@@ -125,6 +128,16 @@ namespace SR_MXM
         public float getSightRange()
         {
             return enemy_attributes.visionRange;
+        }
+
+        public BossAttackType GetCurrentAttack()
+        {
+            return currentAttack;
+        }
+
+        public bool getCanUseAbilityCached()
+        {
+            return canUseAbilityCached;
         }
 
         public bool hasDied()
@@ -286,13 +299,13 @@ namespace SR_MXM
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
 
-             
-                _fsm.AddTransitionWithCondition(fly, slam, () =>
-                    canUseAbilityCached && currentAttack == BossAttackType.Slam && !isPerformingAttack);
 
-             
+                _fsm.AddTransitionWithCondition(fly, slam, () =>
+                    canUseAbilityCached && currentAttack == BossAttackType.Slam);
+
+
                 _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
-                // -------------------------------------
+            
 
                 _fsm.SetState(fly);
             }
@@ -309,7 +322,7 @@ namespace SR_MXM
                 habilityCooldownTimer -= Time.deltaTime;
             }
 
-        
+
             RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer);
             isGrounded = hitSuelo.collider != null;
 
@@ -319,14 +332,14 @@ namespace SR_MXM
                 CanSeePlayer(); 
             }
 
-            if (enemyType == EnemyType.BOSS)
+            if (enemyType == EnemyType.BOSS && player != null)
             {
-               
-                if (!canUseAbilityCached && habilityCooldownTimer <= 0f && player != null && !isPerformingAttack)
+             
+                if (habilityCooldownTimer <= 0f && !canUseAbilityCached)
                 {
-                    Debug.Log("VOVOVOVO");
-                    canUseAbilityCached = true;
                     currentAttack = ChooseBossAttack();
+                    canUseAbilityCached = true;
+                  
                 }
             }
 
@@ -339,37 +352,24 @@ namespace SR_MXM
 
         public bool CanUseHability()
         {
-            if (habilityCooldownTimer > 0f)
-                return false;
+           
+            if (habilityCooldownTimer > 0f) return false;
 
-            
-            if (enemyType == EnemyType.BOSS)
-            {
-                if (player == null)
-                    return false;
-
-                float random = Random.Range(0, 100);
-                ResetHabilityTimer();
-
-                if (random < enemy_attributes.attackProb)
-                    return true;
-
-                return false;
-            }
+            if (player == null) return false;
 
         
-            if (player == null)
-                return false;
+            float probability = enemy_attributes.attackProb;
 
-            if (!isGrounded)
-                return false;
+            if (enemyType != EnemyType.BOSS && !isGrounded) return false;
 
-            float randomNormal = Random.Range(0, 100);
+            float roll = Random.Range(0, 100);
 
-            ResetHabilityTimer();
-
-            if (randomNormal < enemy_attributes.attackProb)
+            if (roll < probability)
+            {
+            
+                ResetHabilityTimer();
                 return true;
+            }
 
             return false;
         }
@@ -396,12 +396,20 @@ namespace SR_MXM
         private BossAttackType ChooseBossAttack()
         {
             int roll = Random.Range(0, 100);
-            Debug.Log("ROLLINGG");
 
-            if (roll < 60)
+          
+            if (roll < 50)
+            {
+                Debug.Log("LASER");
                 return BossAttackType.Laser;
+            }
             else
+            {
+                Debug.Log("SLAM");
                 return BossAttackType.Slam;
+            }
+
+
         }
 
         public void SetPerformingAttack(bool value)
@@ -423,7 +431,10 @@ namespace SR_MXM
 
         public void ResetHabilityTimer()
         {
-            habilityCooldownTimer = enemy_attributes.abilityDelay;
+            if (habilityCooldownTimer <= 0)
+            {
+                habilityCooldownTimer = Random.Range(enemy_attributes.abilityDelayMin, enemy_attributes.abilityDelayMax);
+            }
         }
 
         public void JumpTowardsPlayer()
@@ -700,6 +711,11 @@ namespace SR_MXM
 
             this.health -= dmg;
             
+            if (enemyType == EnemyType.BOSS)
+            {
+                updateBossHp?.Invoke(this.health, enemy_attributes.health);
+            }
+
             SetAnimTrigger("hurt");
             checkIsDead();
         }
