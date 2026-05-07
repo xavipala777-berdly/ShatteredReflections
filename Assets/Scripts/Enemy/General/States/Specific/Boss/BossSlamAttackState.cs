@@ -1,6 +1,8 @@
-using UnityEngine;
-
+using PrimeTween;
 using System.Collections;
+using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
+using Transform = UnityEngine.Transform;
 
 
 namespace SR_MXM
@@ -30,6 +32,7 @@ namespace SR_MXM
 
         private IEnumerator SlamSequence()
         {
+           
             Transform player = _enemy.GetPlayerTransform();
             if (player == null)
             {
@@ -70,11 +73,14 @@ namespace SR_MXM
                 _rb.position += Vector2.down * 30f * Time.deltaTime;
                 yield return null;
             }
-
           
+            _enemy.SetAnimTrigger("Slam");
+          //  Tween.ScaleY(_enemy.transform, 0.7f, 1f);
+            Tween.ScaleY(_enemy.transform, endValue: 0.8f, duration: 0.4f, cycles: 4, cycleMode: CycleMode.Yoyo);
             yield return new WaitForSeconds(0.5f);
+          //  Tween.ScaleY(_enemy.transform, 1f, 1f);
+            
 
-        
             float returnY = (topY + bottomY) / 1.5f; 
             Vector2 recoveryPos = new Vector2(_enemy.transform.position.x, returnY);
 

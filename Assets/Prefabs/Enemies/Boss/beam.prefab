@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1327083378434288889}
   - component: {fileID: 631616561581983599}
   - component: {fileID: 7428773201452893202}
+  - component: {fileID: 8805113217246359943}
   m_Layer: 0
   m_Name: beam
   m_TagString: Untagged
@@ -28,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 11.147226, y: 5.067159, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 0.02, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2968965579679773781}
@@ -94,6 +95,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attackDMG: 5
   knockback: 2
+--- !u!95 &8805113217246359943
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797979413836646377}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8441d57d2aef39545b47ebdf96db75ea, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4620831968195491922
 GameObject:
   m_ObjectHideFlags: 0
@@ -103,7 +126,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2968965579679773781}
-  - component: {fileID: 2647711374457798298}
   - component: {fileID: 3478780522552596533}
   m_Layer: 0
   m_Name: beamVisual
@@ -127,28 +149,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1327083378434288889}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &2647711374457798298
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4620831968195491922}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8441d57d2aef39545b47ebdf96db75ea, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &3478780522552596533
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -193,7 +193,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: e11ed85c12f88434db8badef5970e277, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ea6a6a86f652ce241a9cda2dfff0b011, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

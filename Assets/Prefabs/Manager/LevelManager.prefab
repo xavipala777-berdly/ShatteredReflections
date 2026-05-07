@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &87882041382811018
+--- !u!1 &1119032589000206767
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,13 +8,13 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8426863104294829508}
-  - component: {fileID: 5687041885195041860}
-  - component: {fileID: 8691028491809818135}
-  - component: {fileID: 7939247856123690241}
-  - component: {fileID: 7308101986278933901}
-  - component: {fileID: 6532579155110083776}
-  - component: {fileID: 6838518087041874507}
+  - component: {fileID: 7395959002143012695}
+  - component: {fileID: 6625725591552485522}
+  - component: {fileID: 6640428369992397367}
+  - component: {fileID: 4941289926090685177}
+  - component: {fileID: 1751129888374262127}
+  - component: {fileID: 6608900069063041061}
+  - component: {fileID: 2209984786897192639}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -22,13 +22,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8426863104294829508
+--- !u!4 &7395959002143012695
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
+  m_GameObject: {fileID: 1119032589000206767}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 262.92316, y: -250.54456, z: -0.42833418}
@@ -37,38 +37,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5687041885195041860
+--- !u!114 &6625725591552485522
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
+  m_GameObject: {fileID: 1119032589000206767}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f2f4f1950952e994a83879b9d39553de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8691028491809818135
+--- !u!114 &6640428369992397367
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
+  m_GameObject: {fileID: 1119032589000206767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f921be4b76ea984fba16e7ce7781eff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventory: []
+  panelInventory: {fileID: 0}
+  panelCraft: {fileID: 0}
+  slots:
+  - {fileID: 0}
+  - {fileID: 0}
+  _slotHat: {fileID: 0}
+  _slotChest: {fileID: 0}
+  _slotLegs: {fileID: 0}
+  _slotBoots: {fileID: 0}
+  _slotGloves: {fileID: 0}
+  _slotHotConsumable: {fileID: 0}
+  pj: {fileID: 0}
+--- !u!114 &4941289926090685177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119032589000206767}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76b87aa05a9234f4683cd8aa68d55976, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
---- !u!114 &7939247856123690241
+--- !u!114 &1751129888374262127
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
+  m_GameObject: {fileID: 1119032589000206767}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd621a0ca92015c488a77901914fae30, type: 3}
@@ -85,25 +110,25 @@ MonoBehaviour:
   availableCombinations:
   - {fileID: 11400000, guid: efaba9551461d054398ba09a5f4b43ca, type: 2}
   - {fileID: 11400000, guid: 41d3ef719c163494da5fd8f7358e2c18, type: 2}
---- !u!114 &7308101986278933901
+--- !u!114 &6608900069063041061
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
+  m_GameObject: {fileID: 1119032589000206767}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62c37b67666079c4c80e6e8e46f580fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6532579155110083776
+--- !u!114 &2209984786897192639
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
+  m_GameObject: {fileID: 1119032589000206767}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a2da51137aa91a45a4289e5ea47efbe, type: 3}
@@ -124,58 +149,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b294d61b97c5fa840b9a63da8e85fc80, type: 2}
   - {fileID: 11400000, guid: 0e5e03be6c2fc5b47861fe38d5c5dc26, type: 2}
   - {fileID: 11400000, guid: 193824913556a604fafea84da10c764f, type: 2}
---- !u!114 &6838518087041874507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87882041382811018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f921be4b76ea984fba16e7ce7781eff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  inventory: []
-  panelInventory: {fileID: 0}
-  panelCraft: {fileID: 0}
-  slots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _slotHat: {fileID: 0}
-  _slotChest: {fileID: 0}
-  _slotLegs: {fileID: 0}
-  _slotBoots: {fileID: 0}
-  _slotGloves: {fileID: 0}
-  _slotHotConsumable: {fileID: 0}
-  pj: {fileID: 0}

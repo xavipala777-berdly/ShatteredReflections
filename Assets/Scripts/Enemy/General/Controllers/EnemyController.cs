@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using PrimeTween;
 
 namespace SR_MXM
 {
@@ -93,6 +94,7 @@ namespace SR_MXM
 
         private BossAttackType currentAttack;
 
+        public Transform PoolShards;
         
         public static event Action<float, int> updateBossHp;
 
@@ -296,21 +298,34 @@ namespace SR_MXM
             }
             else 
             {
+                //(un evento debe activar el comportamiento del boss, pudiendo ir a fly o slam)
+               // _fsm.SetState(noop);
+
+              //  _fsm.AddAnyTransition(IdleState, () => enemyIsActive);
+
+                //boss fase 1
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
+               // _fsm.AddTransitionWithCondition(bossfase1, fly, () =>);
+              //  _fsm.AddTransitionWithCondition(bossfase1, slam, () =>);
 
 
-                _fsm.AddTransitionWithCondition(fly, slam, () =>
-                    canUseAbilityCached && currentAttack == BossAttackType.Slam);
-
-
+                _fsm.AddTransitionWithCondition(fly, slam, () => canUseAbilityCached && currentAttack == BossAttackType.Slam);
                 _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
+
+                //una vez llega a la mitad de la vida
+               // _fsm.AddAnyTransition(bossfase2, () => health / enemy_attributes.health < .5f);
+
             
 
                 _fsm.SetState(fly);
             }
+      
 
         }
+
+        private bool active;
+        public bool enemyIsActive => active;
 
         private void Update()
         {
@@ -375,16 +390,7 @@ namespace SR_MXM
         }
 
 
-        private bool TryExecuteBossAttack(BossAttackType attackType)
-        {
-            if (!isPerformingAttack && canUseAbilityCached && currentAttack == attackType)
-            {
-                canUseAbilityCached = false;
-                isPerformingAttack = true; 
-                return true;
-            }
-            return false;
-        }
+     
 
         public void ConsumeAbility()
         {
@@ -699,6 +705,8 @@ namespace SR_MXM
             }
         }
 
+        [ColorUsage(true, true)]
+        public Color juan;
         public void TakeDMG(int dmg)
         {
             if (dead) return;
@@ -714,8 +722,13 @@ namespace SR_MXM
             if (enemyType == EnemyType.BOSS)
             {
                 updateBossHp?.Invoke(this.health, enemy_attributes.health);
+                Tween.Color(this.spriteRenderer, startValue: juan, endValue: Color.white, 1f);
+               
             }
 
+            Tween.ScaleY(transform, endValue: 0.7f, duration: 0.4f, cycles: 1, cycleMode: CycleMode.Yoyo);
+            ////////////////////////
+            Tween.ScaleY(transform, endValue: 1f, duration: 0.4f, cycles: 1, cycleMode: CycleMode.Yoyo);
             SetAnimTrigger("hurt");
             checkIsDead();
         }

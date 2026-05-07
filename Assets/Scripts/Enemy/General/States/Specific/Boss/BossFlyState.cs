@@ -3,7 +3,9 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using static UnityEditor.Experimental.GraphView.GraphView;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 using Random = UnityEngine.Random;
+using Transform = UnityEngine.Transform;
 
 namespace SR_MXM
 {
@@ -102,7 +104,7 @@ namespace SR_MXM
                 yield break;
             }
 
-            // --- Lógica de posicionamiento de Portales (Mantenida) ---
+        
             float minX = _enemy.GetMinX();
             float maxX = _enemy.GetMaxX();
             float minY = _enemy.GetMinY();
@@ -114,7 +116,7 @@ namespace SR_MXM
             float playerX = player.position.x;
             float playerY = player.position.y;
 
-            if (Random.value > 0.5f) // Simplificado el Random
+            if (Random.value > 0.5f) 
             {
                 pos2.x = (pos1.x < (minX + maxX) / 2f) ? maxX : minX;
                 pos2.y = playerY;
@@ -132,9 +134,12 @@ namespace SR_MXM
             p1.transform.right = dir;
             p2.transform.right = -dir;
 
-            yield return new WaitForSeconds(0.6f); // Tiempo de aviso/carga
+            Tween.ScaleY(p1.transform, 1, 0.6f);
+            Tween.ScaleY(p2.transform, 1, 0.6f);
 
-            // --- Lógica del Láser ---
+            yield return new WaitForSeconds(0.6f);
+
+          
             GameObject laser = Object.Instantiate(_laserPrefab, pos1, Quaternion.identity);
             laser.transform.right = dir;
 
@@ -143,13 +148,21 @@ namespace SR_MXM
             float spriteWidth = sr.sprite.bounds.size.x;
             float targetScaleX = distance / spriteWidth;
 
-            // Animación de escala con PrimeTween
+        
             laser.transform.localScale = new Vector3(0, 1, 1);
-            Tween.ScaleX(laser.transform, targetScaleX, 0.2f);
+           Tween.ScaleX(laser.transform, targetScaleX, 0.2f);
+          
+            yield return new WaitForSeconds(1.15f);
+            Tween.ShakeLocalPosition(laser.transform, strength: new Vector3(0, 0.1f), duration: 2.5f, frequency: 30);
+           
+            yield return new WaitForSeconds(1f); 
+            Tween.ScaleY(laser.transform, 0, 1f);
+     
+            yield return new WaitForSeconds(1f);
+            Tween.ScaleY(p1.transform, 0.01f, 0.6f);
+            Tween.ScaleY(p2.transform, 0.01f, 0.6f);
+            yield return new WaitForSeconds(0.6f);
 
-            yield return new WaitForSeconds(2.5f); // Duración del láser
-
-            // Limpieza
             Object.Destroy(p1);
             Object.Destroy(p2);
             Object.Destroy(laser);
@@ -179,7 +192,7 @@ namespace SR_MXM
                 Random.Range(_enemy.GetMinY(), _enemy.GetMaxY())
             );
 
-            // Asegurar que el nuevo target no esté pegado al actual para que se mueva de verdad
+           
             if (Vector2.Distance(_rb.position, _targetPos) < 4f)
             {
                 SetNewRandomTarget();
