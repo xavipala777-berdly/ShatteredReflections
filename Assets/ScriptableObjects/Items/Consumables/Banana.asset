@@ -21,7 +21,9 @@ MonoBehaviour:
   _attack: 0
   _extraMaxHP: 0
   _extraMaxMP: 0
-  _hpRegen: 20
+  _hpRegen: 5
   _mpRegen: 0
   _type: 5
+  _shape: {fileID: 0}
   _isStackeable: 1
+  _price: 10

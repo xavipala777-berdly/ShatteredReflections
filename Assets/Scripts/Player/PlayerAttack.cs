@@ -71,6 +71,7 @@ namespace SR_MXM
             _manaRecoverySpeed = 0.05f;
             _manaRecoveryCoroutine = null;
             pjMove = gameObject.GetComponent<PlayerMovement>();
+
         }
 
         private Pool GetPool(GameObject prefab)
@@ -153,23 +154,30 @@ namespace SR_MXM
 
             //coste de mana
             float estimatedCost = spellShapeSO.ManaUsage * elementToUse.ManaUsageMultiplier;
-
+            int shootResult = 0;
             if (_playerStats._mana >= estimatedCost)
             {
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO, _playerStats);
                 s.AssignElements(elementToUse);
-
-                _playerStats.ReduceMana(s.Shoot(transform.position, hand.transform.position, _playerStats._mana, pjMove));
+                shootResult = s.Shoot(transform.position, hand.transform.position, _playerStats._mana, pjMove);
+                _playerStats.ReduceMana(shootResult);
 
                 _shootCooldown = true;
                 StartCoroutine(CooldownShoot());
             }
 
             ClearSpellElements();
-            if (_playerStats._mana < estimatedCost) return;//Esto es para que se recarge el mana si no tienes suficiente y sigues spameando para disparar
-            if (_manaRecoveryCoroutine != null) StopCoroutine(_manaRecoveryCoroutine);
-            _manaRecoveryCoroutine = StartCoroutine(ManaRecovery());
+            if (shootResult != 0)
+            {
+                if (_manaRecoveryCoroutine != null) StopCoroutine(_manaRecoveryCoroutine);
+                _manaRecoveryCoroutine = null;
+
+                _manaRecoveryCoroutine = StartCoroutine(ManaRecovery());
+            }
+
+
+
         }
 
 
@@ -182,12 +190,16 @@ namespace SR_MXM
 
         public IEnumerator ManaRecovery()
         {
-            yield return new WaitForSeconds(1);
+            
+            yield return new WaitForSeconds(2);
+
             while (_playerStats._mana < _playerStats.stats.MaxMp)
             {
                 yield return new WaitForSeconds(_manaRecoverySpeed);
                 _playerStats.RecoverMana(1);
             }
+
+
             _manaRecoveryCoroutine = null;
         }
 

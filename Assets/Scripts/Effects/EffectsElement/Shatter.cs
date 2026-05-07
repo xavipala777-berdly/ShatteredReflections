@@ -16,10 +16,11 @@ namespace SR_MXM
             if (target is not MonoBehaviour b) return;
 
 
-            var enemy = b.GetComponent<EnemyController>();
+            EnemyController enemy = b.GetComponent<EnemyController>();
 
-
+            enemy.DoubleDMG(true);
             await Awaitable.WaitForSecondsAsync(dmgDoubledDuration);
+            enemy.DoubleDMG(false);
 
         }
     }
