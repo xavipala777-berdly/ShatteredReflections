@@ -43,7 +43,8 @@ namespace SR_MXM
 
         private GameObject CreateNew()
         {
-            GameObject obj = UnityEngine.Object.Instantiate(_prefab, _parent);
+            GameObject obj = UnityEngine.Object.Instantiate(_prefab);
+            if (_parent) obj.transform.SetParent(_parent, false);
             obj.gameObject.SetActive(false);
             obj.GetComponent<IPooledObject>().SetPoolReference(this);
             return obj;

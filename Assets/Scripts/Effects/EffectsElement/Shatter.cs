@@ -17,9 +17,11 @@ namespace SR_MXM
 
 
             EnemyController enemy = b.GetComponent<EnemyController>();
+            enemy.ChangeColor(new Color(0.7f, 0.8f, 1f));
 
             enemy.DoubleDMG(true);
             await Awaitable.WaitForSecondsAsync(dmgDoubledDuration);
+            enemy.ReturnColor();
             enemy.DoubleDMG(false);
 
         }
