@@ -269,7 +269,7 @@ namespace SR_MXM
             Vector3 dir = (targpos - strt).normalized;
             //float a = Mathf.Clamp(targpos, 0, 3f);
             //float totalDist = Vector3.Distance(strt, targpos);
-            float totalDist = Mathf.Clamp(Vector3.Distance(strt, targpos), 0, 5f);
+            float totalDist = Mathf.Clamp(Vector3.Distance(strt, targpos), 0, 6f);
             Vector2 playerSize = new Vector2(0.9f, 0.9f);
             RaycastHit2D hit = Physics2D.BoxCast(strt, playerSize, 0f, dir, totalDist, _layerMap);
             Vector3 finalDestination = strt + (dir * totalDist);
@@ -288,7 +288,7 @@ namespace SR_MXM
             {
                 _pjMove.transform.position = Vector3.Lerp(strt, finalDestination, (float)i / frames);
 
-                CheckHitboxDuringDash(_pjMove.transform.position, true);
+                CheckHitboxDuringDash(_pjMove.transform.position);
                 yield return new WaitForSeconds(0.00001f);
             }
 
@@ -299,7 +299,7 @@ namespace SR_MXM
             _pool.Return(this);
         }
 
-        private void CheckHitboxDuringDash(Vector3 position, bool alreadyhit)
+        private void CheckHitboxDuringDash(Vector3 position)
         {
             Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(position, 1.2f);
 
