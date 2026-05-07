@@ -18,9 +18,9 @@ namespace SR_MXM {
 
         [Header("Save Data")]
         [SerializeField]
-        private SaveGame gameData; 
+        private SaveGame gameData;
 
-     
+        public Transform shardPool;
 
         private string saveFilePath;
 
@@ -79,7 +79,7 @@ namespace SR_MXM {
             Debug.Log("GAMEMANAGER CREAT");
            // Debug.Log(saveFilePath);
 
-            _globalShardPool = new Pool(shardPrefab, 50, expandable: true, this.transform);
+            _globalShardPool = new Pool(shardPrefab, 50, expandable: true, shardPool);
             pause.action.performed += Pause;
         }
 

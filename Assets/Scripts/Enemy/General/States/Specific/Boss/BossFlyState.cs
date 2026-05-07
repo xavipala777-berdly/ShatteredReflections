@@ -104,7 +104,7 @@ namespace SR_MXM
                 yield break;
             }
 
-            // --- Lógica de posicionamiento de Portales (Mantenida) ---
+        
             float minX = _enemy.GetMinX();
             float maxX = _enemy.GetMaxX();
             float minY = _enemy.GetMinY();
@@ -116,7 +116,7 @@ namespace SR_MXM
             float playerX = player.position.x;
             float playerY = player.position.y;
 
-            if (Random.value > 0.5f) // Simplificado el Random
+            if (Random.value > 0.5f) 
             {
                 pos2.x = (pos1.x < (minX + maxX) / 2f) ? maxX : minX;
                 pos2.y = playerY;
@@ -192,7 +192,7 @@ namespace SR_MXM
                 Random.Range(_enemy.GetMinY(), _enemy.GetMaxY())
             );
 
-            // Asegurar que el nuevo target no esté pegado al actual para que se mueva de verdad
+           
             if (Vector2.Distance(_rb.position, _targetPos) < 4f)
             {
                 SetNewRandomTarget();
