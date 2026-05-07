@@ -25,7 +25,7 @@ namespace SR_MXM
             this.cols = cols*10;
         }
 
-        public void StartGeneration(float seed)
+        public void GenerateNoise(float seed)
         {
             perlinDiff = new float[rows, cols];
             this.seed = seed;

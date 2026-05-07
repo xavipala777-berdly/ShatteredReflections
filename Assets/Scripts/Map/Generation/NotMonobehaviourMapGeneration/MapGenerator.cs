@@ -44,7 +44,7 @@ namespace SR_MXM
             }
             rng = new System.Random(Seed);
             difficultyPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
-            difficultyPerlinNoise.StartGeneration(Seed);
+            difficultyPerlinNoise.GenerateNoise(Seed);
             MapMatrix = new RoomNode[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
             CurrentRooms = 0;
             CurrentPlacedChests = 0;

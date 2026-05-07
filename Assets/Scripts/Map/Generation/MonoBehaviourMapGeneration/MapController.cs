@@ -11,8 +11,10 @@ namespace SR_MXM
 {
     public class MapController : MonoBehaviour
     {
+        public static MapController Instance { get; private set; }
+
         [SerializeField] private bool isVerbose;
-        [SerializeField] private bool generateInStart;
+        [SerializeField] private bool generateInStart = false;
 
         [SerializeField] private int seed = 0;
 
@@ -30,18 +32,21 @@ namespace SR_MXM
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
-        [SerializeField] private InputActionReference _generateMapRandom;
-        [SerializeField] private InputActionReference _generateMapSeed;
-
         private void Awake()
         {
-            _generateMapRandom.action.performed += GenerateMapInputRandom;
-            _generateMapSeed.action.performed += GenerateMapInputSeed;
-
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(this);
+            }
+            else
+            {
+                Destroy(this);
+            }
             seed = (int)DateTime.Now.Ticks;
             mapGenerator = new MapGenerator(mapInfo, seed);
             decorationPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
-            decorationPerlinNoise.StartGeneration(seed/100);
+            decorationPerlinNoise.GenerateNoise(seed/100);
             if (isVerbose) Debug.Log("Seed: " + seed);
 
         }
@@ -143,7 +148,6 @@ namespace SR_MXM
                 }
             }
         }
-
         private void PlaceMapBorder(int x, int y, Direction direction)
         {
             int originX = (x * 10);
@@ -167,7 +171,6 @@ namespace SR_MXM
                 }
             }
         }
-
         private void PlaceNoRoomBlock(int x, int y)
         {
             for (int lx = x * tilesPerUnit; lx < (x * tilesPerUnit) + tilesPerUnit; lx++)
@@ -281,7 +284,7 @@ namespace SR_MXM
             }
             Debug.Log("Rooms: " + mapGenerator.CurrentRooms);
         }
-        private void GenMap()
+        public void GenMap()
         {
             mapGenerator.Seed = seed;
             mapGenerator.GenerateMap();
@@ -295,20 +298,6 @@ namespace SR_MXM
             RoomInstance.currentLoaded.AddRange(roomsInstances);
             //RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
 
-        }
-        private void GenerateMapInputRandom(InputAction.CallbackContext context)
-        {
-            seed = (int)DateTime.Now.Ticks;
-            GenMap();
-        }
-        private void GenerateMapInputSeed(InputAction.CallbackContext context)
-        {
-            GenMap();
-        }
-        private void OnDestroy()
-        {
-            _generateMapRandom.action.performed -= GenerateMapInputRandom;
-            _generateMapSeed.action.performed -= GenerateMapInputSeed;
         }
     }
 }
