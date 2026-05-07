@@ -530,6 +530,10 @@ PrefabInstance:
       propertyPath: pause
       value: 
       objectReference: {fileID: -8452352506239034006, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    - target: {fileID: 5253554219243051488, guid: 87c26b00421df8442a69834d27e21187, type: 3}
+      propertyPath: aMixer
+      value: 
+      objectReference: {fileID: 24100000, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     - target: {fileID: 7625237764591846866, guid: 87c26b00421df8442a69834d27e21187, type: 3}
       propertyPath: m_Name
       value: GameManager
