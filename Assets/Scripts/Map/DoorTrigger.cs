@@ -7,6 +7,7 @@ namespace SR_MXM
     public class DoorTrigger : MonoBehaviour
     {
         public event Action OnPlayerEnterInRoom;
+        public bool alreadyEnter = false;
         private BoxCollider2D closeTrigger;
         private void Awake()
         {
@@ -15,8 +16,9 @@ namespace SR_MXM
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.transform.parent.TryGetComponent<PlayerMovement>(out PlayerMovement p))
+            if (!alreadyEnter && collision.transform.parent.TryGetComponent<PlayerMovement>(out PlayerMovement p))
             {
+                alreadyEnter = true;
                 OnPlayerEnterInRoom?.Invoke();
             }
         }

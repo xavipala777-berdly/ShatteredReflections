@@ -32,6 +32,9 @@ namespace SR_MXM
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
+        [SerializeField] private Vector2 spawnPosition;
+        public Vector2 SpawnPosition => spawnPosition;
+
         private void Awake()
         {
             if (Instance == null)
