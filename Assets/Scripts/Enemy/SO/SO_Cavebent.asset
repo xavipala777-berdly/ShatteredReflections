@@ -15,7 +15,7 @@ MonoBehaviour:
   _patrolSpeed: 0.99
   _chaseSpeed: 3.59
   _jumpForce: 7
-  _health: 60
+  _health: 39
   _damage: 6
   _visionRange: 10
   _attackRange: 2.09

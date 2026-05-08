@@ -184,12 +184,12 @@ MonoBehaviour:
     m_Bits: 72
   groundCheck: {fileID: 0}
   wallCheck: {fileID: 0}
-  bossAreaCenter: {x: 19.2, y: 7.14}
+  bossAreaCenter: {x: 0, y: 0}
   bossAreaSize: {x: 23.6, y: 12.8}
   portalPrefab: {fileID: 8121369783858723559, guid: 3b19b538f5192a1488d6218e76fefd3d, type: 3}
   laserPrefab: {fileID: 797979413836646377, guid: cf399b980fad152488fb91af0b1d3b7c, type: 3}
   PoolShards: {fileID: 0}
-  juan: {r: 1, g: 0, b: 0, a: 1}
+  hitColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!95 &8040642380019935054
 Animator:
   serializedVersion: 7

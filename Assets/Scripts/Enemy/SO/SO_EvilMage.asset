@@ -15,7 +15,7 @@ MonoBehaviour:
   _patrolSpeed: 1.52
   _chaseSpeed: 3
   _jumpForce: 7
-  _health: 45
+  _health: 17
   _damage: 4
   _visionRange: 11
   _attackRange: 5.45
@@ -24,3 +24,6 @@ MonoBehaviour:
   _deathAnimDelay: 1.5
   _maxShardsToDrop: 5
   _minShardsToDrop: 2
+  _abilityDelayMin: 0
+  _abilityDelayMax: 0
+  _attackProb: 0

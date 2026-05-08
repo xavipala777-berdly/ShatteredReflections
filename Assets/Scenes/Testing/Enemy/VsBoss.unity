@@ -2256,7 +2256,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7068700363723283801, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2439,6 +2439,11 @@ Transform:
   - {fileID: 2736662}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &819162818 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1764365662289768047, guid: 87c26b00421df8442a69834d27e21187, type: 3}
+  m_PrefabInstance: {fileID: 169800756}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1000504081
 GameObject:
   m_ObjectHideFlags: 0
@@ -2791,7 +2796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2105286754837900174, guid: b9686d42f1ff2f1449386840f092f53b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3219,6 +3224,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2213902421225615103, guid: e8ef23ae81df15440b620b8b52b014f0, type: 3}
+      propertyPath: attackDMG
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 7593778166622206843, guid: e8ef23ae81df15440b620b8b52b014f0, type: 3}
       propertyPath: m_Name
       value: Cavebent
@@ -3542,6 +3551,10 @@ PrefabInstance:
       value: FinalBoss
       objectReference: {fileID: 0}
     - target: {fileID: 2341868183222599010, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
+      propertyPath: PoolShards
+      value: 
+      objectReference: {fileID: 819162818}
+    - target: {fileID: 2341868183222599010, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
       propertyPath: hitboxHijo
       value: 
       objectReference: {fileID: 1185770918}
@@ -3549,6 +3562,14 @@ PrefabInstance:
       propertyPath: _attackHitbox
       value: 
       objectReference: {fileID: 1185770919}
+    - target: {fileID: 2341868183222599010, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
+      propertyPath: bossAreaCenter.x
+      value: 19.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2341868183222599010, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
+      propertyPath: bossAreaCenter.y
+      value: 7.14
+      objectReference: {fileID: 0}
     - target: {fileID: 4364721680562035655, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.302671
