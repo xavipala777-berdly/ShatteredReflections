@@ -71,8 +71,10 @@ namespace SR_MXM
 
 
         private bool doubleDmg = false;
-       
 
+        private bool _bossStarted = false; // primer Trigger/fase
+        private bool _phase2Activated = false; // segundo Trigger/fase 
+        private bool _hasReachedHalfHealth = false;
 
         private Rigidbody2D rb;
         private FiniteStateMachine _fsm;
@@ -298,7 +300,7 @@ namespace SR_MXM
             }
             else 
             {
-                //(un evento debe activar el comportamiento del boss, pudiendo ir a fly o slam)
+               
                // _fsm.SetState(noop);
 
               //  _fsm.AddAnyTransition(IdleState, () => enemyIsActive);
@@ -314,9 +316,14 @@ namespace SR_MXM
                 _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
 
                 //una vez llega a la mitad de la vida
-               // _fsm.AddAnyTransition(bossfase2, () => health / enemy_attributes.health < .5f);
+                // _fsm.AddAnyTransition(bossfase2, () => health / enemy_attributes.health < .5f);
 
-            
+                
+               // _fsm.AddTransitionWithCondition(idle, rotateBeam, () => _phase2Activated);
+
+                
+               // _fsm.AddTransitionWithCondition(rotateBeam, giantBeam, rotateBeam.IsFinished);
+              //  _fsm.AddTransitionWithCondition(giantBeam, rotateBeam, giantBeam.IsFinished);
 
                 _fsm.SetState(fly);
             }
@@ -567,7 +574,14 @@ namespace SR_MXM
             player = null;
         }
 
-
+        public void StartBoss()
+        {
+            _bossStarted = true;
+        } 
+        public void TriggerPhase2() 
+        {
+            _phase2Activated = true;
+        } 
 
         public bool IsObstacleAhead()
         {
