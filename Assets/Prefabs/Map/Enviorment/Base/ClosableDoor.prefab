@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1976043381024319008}
   - component: {fileID: 3802993331218093854}
   - component: {fileID: 5529178835093566973}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6722941235048945663}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: 0.2588186, w: 0.965926}
+  m_LocalPosition: {x: 2.5, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3869286950865774999}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 30}
 --- !u!61 &3802993331218093854
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -77,7 +77,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 4}
+  m_Size: {x: 1, y: 6}
   m_EdgeRadius: 0
 --- !u!114 &5529178835093566973
 MonoBehaviour:
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 354635285872423991}
   - component: {fileID: 3123068925638067840}
   - component: {fileID: 3839297716457569801}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: ClosableDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +218,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: -1399038269, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 2}
@@ -240,4 +240,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteClosed: {fileID: -323593265, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
-  doorTrigger: {fileID: 0}
+  doorTrigger: {fileID: 5529178835093566973}

@@ -11,6 +11,7 @@ namespace SR_MXM
         private void Awake()
         {
             closeTrigger = GetComponent<BoxCollider2D>();
+            closeTrigger.isTrigger = true;
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
