@@ -232,7 +232,7 @@ Transform:
   m_GameObject: {fileID: 7564632370580750206}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.86, y: -1.27, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -348,6 +348,12 @@ MonoBehaviour:
     m_Bits: 64
   groundCheck: {fileID: 3331665317564515052}
   wallCheck: {fileID: 2678420478949012503}
+  bossAreaCenter: {x: 0, y: 0}
+  bossAreaSize: {x: 20, y: 10}
+  portalPrefab: {fileID: 0}
+  laserPrefab: {fileID: 0}
+  PoolShards: {fileID: 0}
+  juan: {r: 0, g: 0, b: 0, a: 0}
 --- !u!50 &4518216904327564021
 Rigidbody2D:
   serializedVersion: 5
