@@ -39,7 +39,7 @@ namespace SR_MXM
             }
         }
 
-        void Start()
+        /*void Start()
         {
             //var yOrigin = _letters[0].transform.position.y;
 
@@ -64,6 +64,6 @@ namespace SR_MXM
             Sequence seq = Sequence.Create(cycles: -1, cycleMode: Sequence.SequenceCycleMode.Yoyo)
                 .Chain(Tween.UIAnchoredPositionY(rect.rectT, duration: time, startValue: distance, endValue: 0, ease: easing, useUnscaledTime: true))
                 .Chain(Tween.UIAnchoredPositionY(rect.rectT, duration: time, startValue: 0, endValue: distance, ease: easing, useUnscaledTime: true));
-        }
+        }*/
     }
 }

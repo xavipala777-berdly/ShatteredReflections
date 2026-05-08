@@ -3207,6 +3207,7 @@ GameObject:
   - component: {fileID: 1821406637}
   - component: {fileID: 1821406636}
   - component: {fileID: 1821406639}
+  - component: {fileID: 1821406640}
   m_Layer: 5
   m_Name: GameTitle
   m_TagString: Untagged
@@ -3297,6 +3298,23 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1821406640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821406634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 847128eed4611104d9da45891690d00b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  title: Eloi apruebanos
+  distance: 0
+  time: 0
+  easing: 0
+  letterPrefab: {fileID: 1242681942548203375, guid: 02289737c96f3dc4f911e9a7aeaac066, type: 3}
 --- !u!1 &1898852458
 GameObject:
   m_ObjectHideFlags: 0
