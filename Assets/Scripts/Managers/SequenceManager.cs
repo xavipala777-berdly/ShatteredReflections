@@ -23,6 +23,7 @@ namespace SR_MXM {
         {
             MapController.Instance.GenMap();
             yield return new WaitForNextFrameUnit();
+            player.transform.position = MapController.Instance.SpawnPosition;
             player.SetActive(true);
             yield return new WaitForEndOfFrameUnit();
         }
