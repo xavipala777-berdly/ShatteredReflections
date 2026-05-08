@@ -50,7 +50,7 @@ namespace SR_MXM
                 Destroy(gameObject);
                 return;
             }
-            DontDestroyOnLoad(gameObject);//Aun que no haria falta al 100% ya que a penas hay cambios de escena
+            //DontDestroyOnLoad(gameObject);//Aun que no haria falta al 100% ya que a penas hay cambios de escena
             Instance = this;
         }
 

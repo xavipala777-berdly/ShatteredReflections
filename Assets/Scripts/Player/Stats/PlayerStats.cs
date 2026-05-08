@@ -139,8 +139,8 @@ namespace SR_MXM
         {
             //Aqui podria haber alguna animacion o algo?
             OnPLayerDead?.Invoke();
-            this.gameObject.SetActive(false);
-            GameManager._instance.LoadAdditiveScene("GameOver");
+            //this.gameObject.SetActive(false);
+            GameManager._instance.LoadScene("GameOver");
         }
 
         public void RecoverMaxHealth()
