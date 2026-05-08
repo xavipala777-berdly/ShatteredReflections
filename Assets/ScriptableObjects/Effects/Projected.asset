@@ -13,18 +13,12 @@ MonoBehaviour:
   m_Name: Projected
   m_EditorClassIdentifier: 
   Effects:
-  - rid: 3251235073974599751
-  - rid: 6706612060533555272
+  - rid: 6706612082260312138
   Cooldown: 1
   references:
     version: 2
     RefIds:
-    - rid: 3251235073974599751
-      type: {class: Projected, ns: SR_MXM, asm: Assembly-CSharp}
-      data:
-        Delay: 0
-        freezeDuration: 1
-    - rid: 6706612060533555272
+    - rid: 6706612082260312138
       type: {class: Shatter, ns: SR_MXM, asm: Assembly-CSharp}
       data:
         Delay: 0

@@ -57,6 +57,7 @@ namespace SR_MXM
             PlayerPickup.OnPickShape += ChangeShape;
         }
 
+        public Transform poolSpellsLocation;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -66,7 +67,7 @@ namespace SR_MXM
 
             OnElChanged?.Invoke(_unlockedElements[_element1Index].sprite, 0);
             OnElChanged?.Invoke(_unlockedElements[_element2Index].sprite, 1);
-            _poolSpells = new Pool(spellShapeSO.Prefab, 15, expandable: true);
+            _poolSpells = new Pool(spellShapeSO.Prefab, 15, expandable: true, poolSpellsLocation);
             _waitForCooldown = spellShapeSO.Cooldown;
             _manaRecoverySpeed = 0.05f;
             _manaRecoveryCoroutine = null;
@@ -77,7 +78,7 @@ namespace SR_MXM
         private Pool GetPool(GameObject prefab)
         {
             if (!_poolsCache.ContainsKey(prefab))
-                _poolsCache[prefab] = new Pool(prefab, 10, expandable: true);
+                _poolsCache[prefab] = new Pool(prefab, 10, expandable: true, poolSpellsLocation);
             return _poolsCache[prefab];
         }
 

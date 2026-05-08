@@ -21,7 +21,7 @@ namespace SR_MXM
                 return;
             }
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+            //DontDestroyOnLoad(gameObject);
             //Metemos todos los elementos disponibles dentro de un diccionario
             _elementDict = new();
             foreach (Element_SO element in availableElements)

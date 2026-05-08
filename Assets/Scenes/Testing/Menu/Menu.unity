@@ -3206,7 +3206,6 @@ GameObject:
   - component: {fileID: 1821406635}
   - component: {fileID: 1821406637}
   - component: {fileID: 1821406636}
-  - component: {fileID: 1821406638}
   - component: {fileID: 1821406639}
   m_Layer: 5
   m_Name: GameTitle
@@ -3272,20 +3271,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1821406634}
   m_CullTransparentMesh: 1
---- !u!114 &1821406638
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1821406634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847128eed4611104d9da45891690d00b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  title: Shattered Reflections
-  letterPrefab: {fileID: 1242681942548203375, guid: 02289737c96f3dc4f911e9a7aeaac066, type: 3}
 --- !u!114 &1821406639
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -154,6 +154,11 @@ namespace SR_MXM
                 {
                     currentGravity *= 1.0f;
                 }
+
+                if(_spdY >= 50)
+                {
+                    _spdY = 50;
+                }
             }
             else
             {
