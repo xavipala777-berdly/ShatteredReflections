@@ -69,6 +69,11 @@ namespace SR_MXM
         [SerializeField] private GameObject portalPrefab;
         [SerializeField] private GameObject laserPrefab;
 
+        [SerializeField] private DoorTrigger dTrigger;
+
+   
+
+        
 
         private bool doubleDmg = false;
 
@@ -211,7 +216,14 @@ namespace SR_MXM
             health = enemy_attributes.health;
             defaultGravity = rb.gravityScale;
 
+            dTrigger.OnPlayerEnterInRoom += StartPhase1;
 
+
+        }
+
+        private void StartPhase1()
+        {
+            _bossStarted = true;
         }
 
         private void SetupFSM()
@@ -303,32 +315,39 @@ namespace SR_MXM
             }
             else 
             {
-               
-               // _fsm.SetState(noop);
 
-              //  _fsm.AddAnyTransition(IdleState, () => enemyIsActive);
+                // _fsm.SetState(noop);
 
-                //boss fase 1
+                //  _fsm.AddAnyTransition(IdleState, () => enemyIsActive);
+
+                //FASE 1
+                BossIdleState idle = new BossIdleState(this);
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
-               // _fsm.AddTransitionWithCondition(bossfase1, fly, () =>);
-              //  _fsm.AddTransitionWithCondition(bossfase1, slam, () =>);
 
+                //FASE 2
+                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, laserPrefab);
+                BossGiantBeamState giantBeam = new BossGiantBeamState(this, laserPrefab);
+                // _fsm.AddTransitionWithCondition(bossfase1, fly, () =>);
+                //  _fsm.AddTransitionWithCondition(bossfase1, slam, () =>);
+                _fsm.AddTransitionWithCondition(idle, fly, () => _bossStarted && !_hasReachedHalfHealth);
 
-                _fsm.AddTransitionWithCondition(fly, slam, () => canUseAbilityCached && currentAttack == BossAttackType.Slam);
-                _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
+                _fsm.AddTransitionWithCondition(fly, slam, () => canUseAbilityCached && currentAttack == BossAttackType.Slam && !_hasReachedHalfHealth);
+                _fsm.AddTransitionWithCondition(slam, fly, () => slam.IsFinished() && !_hasReachedHalfHealth);
 
-                //una vez llega a la mitad de la vida
-                // _fsm.AddAnyTransition(bossfase2, () => health / enemy_attributes.health < .5f);
+             //   _fsm.AddAnyTransition(idle, () => (health <= enemy_attributes.health * 0.5f) && !_hasReachedHalfHealth);
 
-                
-               // _fsm.AddTransitionWithCondition(idle, rotateBeam, () => _phase2Activated);
+             //  idle.OnEnterAction += () => {
+             //      if (health <= enemy_attributes.health * 0.5f) _hasReachedHalfHealth = true;
+             //  };
+                _fsm.AddTransitionWithCondition(idle, rotateBeam, () => _phase2Activated);
 
-                
-               // _fsm.AddTransitionWithCondition(rotateBeam, giantBeam, rotateBeam.IsFinished);
-              //  _fsm.AddTransitionWithCondition(giantBeam, rotateBeam, giantBeam.IsFinished);
+                // Ciclo Fase 2: Alternar entre Rayo 360 y Rayo Gigante
+                _fsm.AddTransitionWithCondition(rotateBeam, giantBeam, rotateBeam.IsFinished);
+                _fsm.AddTransitionWithCondition(giantBeam, rotateBeam, giantBeam.IsFinished);
 
-                _fsm.SetState(fly);
+                _fsm.SetState(idle);
+
             }
       
 
@@ -577,10 +596,7 @@ namespace SR_MXM
             player = null;
         }
 
-        public void StartBoss()
-        {
-            _bossStarted = true;
-        } 
+       
         public void TriggerPhase2() 
         {
             _phase2Activated = true;
