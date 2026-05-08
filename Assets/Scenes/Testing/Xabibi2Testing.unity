@@ -250,6 +250,14 @@ PrefabInstance:
       propertyPath: generateInStart
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7913229336002894341, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
+      propertyPath: spawnPosition.x
+      value: 245
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913229336002894341, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
+      propertyPath: spawnPosition.y
+      value: -258
+      objectReference: {fileID: 0}
     - target: {fileID: 8924449444303442650, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
       propertyPath: m_Name
       value: Level1MapPrefab

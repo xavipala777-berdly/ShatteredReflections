@@ -9,6 +9,7 @@ namespace SR_MXM
     {
         [SerializeField] public static List<RoomInstance> roomsWithPlayer = new();
         [SerializeField] public static List<RoomInstance> currentLoaded = new();
+        [SerializeField] public static RoomInstance roomWithLateExit = null;
         private static bool verbose = false;
 
         [Header("Culling")]
@@ -65,12 +66,26 @@ namespace SR_MXM
         {
             if (verbose) print($"Sale de: {this.gameObject.name}");
 
-            roomsWithPlayer.Remove(this);
+            if (roomsWithPlayer.Count > 1)
+            {
+                roomsWithPlayer.Remove(this);
+            }
+            else
+            {
+                roomWithLateExit = this;
+            }
             CheckActiveRinjin();
         }
-
+        private void CheckLateExit()
+        {
+            if (roomWithLateExit != null && roomsWithPlayer.Count > 1)
+            {
+                roomsWithPlayer.Remove(roomWithLateExit);
+            }
+        }
         private void CheckActiveRinjin()
         {
+            CheckLateExit();
             List<RoomInstance> roomsToLoad = new(roomsWithPlayer);
 
             foreach (RoomInstance room in roomsWithPlayer) {

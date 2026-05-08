@@ -15,7 +15,7 @@ namespace SR_MXM
         private BoxCollider2D boxCollider;
         private CircleCollider2D openTrigger;
         private SpriteRenderer spriteRenderer;
-        private List<ItemData> itemData;
+        private List<ItemData> itemData = new();
         [SerializeField] private InputActionReference pickupInput;
         private bool culled;
         private void Awake()
