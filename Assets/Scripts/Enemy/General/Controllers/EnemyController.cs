@@ -100,6 +100,9 @@ namespace SR_MXM
         
         public static event Action<float, int> updateBossHp;
 
+        [ColorUsage(true, true)]
+        public Color hitColor;
+
         ///PREGUNTAR AL LUCAS OCULTAR COSAS INSPECTOR
         private void Awake()
         {
@@ -702,6 +705,7 @@ namespace SR_MXM
             {
                 Gizmos.color = Color.yellow;
                 Gizmos.DrawWireCube(bossAreaCenter, bossAreaSize);
+                Gizmos.DrawWireSphere(transform.position, enemy_attributes.visionRange);
             }
 
            
@@ -719,8 +723,7 @@ namespace SR_MXM
             }
         }
 
-        [ColorUsage(true, true)]
-        public Color juan;
+     
         public void TakeDMG(int dmg)
         {
             if (dead) return;
@@ -736,7 +739,7 @@ namespace SR_MXM
             if (enemyType == EnemyType.BOSS)
             {
                 updateBossHp?.Invoke(this.health, enemy_attributes.health);
-                Tween.Color(this.spriteRenderer, startValue: juan, endValue: Color.white, 1f);
+                Tween.Color(this.spriteRenderer, startValue: hitColor, endValue: Color.white, 1f);
                
             }
 
