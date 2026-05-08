@@ -45,6 +45,7 @@ namespace SR_MXM
         private bool firstWasPressed = false;
         private bool secondWasPressed = false;
 
+
         private void Awake()
         {
             _playerStats = GetComponent<PlayerStats>();
@@ -192,7 +193,7 @@ namespace SR_MXM
         public IEnumerator ManaRecovery()
         {
             
-            yield return new WaitForSeconds(2);
+            yield return new WaitForSeconds(1);
 
             while (_playerStats._mana < _playerStats.stats.MaxMp)
             {
@@ -209,7 +210,7 @@ namespace SR_MXM
             SpellElements.Instance.ClearList();
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
             _shootPrimary.action.started -= AddFirst;
             _shootSecondary.action.started -= AddSecond;
