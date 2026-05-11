@@ -155,17 +155,17 @@ namespace SR_MXM
                     currentGravity *= 1.0f;
                 }
 
-                if(_spdY >= 50)
-                {
-                    _spdY = 50;
-                }
+                
             }
             else
             {
                 currentGravity = 0;
             }
 
-
+            if (_spdY <= -50)
+            {
+                _spdY = -50;
+            }
             //aplicamos la gravedad calculada
             _spdY -= currentGravity * Time.fixedDeltaTime;
             Vector2 move = new Vector2(_spdX, _spdY); //movimiento a aplicar 

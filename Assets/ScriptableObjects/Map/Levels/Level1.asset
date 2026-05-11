@@ -46,7 +46,13 @@ MonoBehaviour:
   - {fileID: 431378321566520198, guid: d37c5619905fbf94d9d826b11469b548, type: 3}
   PossibleCheckpointPrefabs:
   - {fileID: 2190954674371135815, guid: 279d7dab599ec0c469c52352a6895cf1, type: 3}
-  PossibleItems: []
+  PossibleItems:
+  - {fileID: 11400000, guid: 1f453d63428ac6b43822cb1162ba6805, type: 2}
+  - {fileID: 11400000, guid: b294d61b97c5fa840b9a63da8e85fc80, type: 2}
+  - {fileID: 11400000, guid: b2defb93b654b2c41b87bc4af26c19db, type: 2}
+  - {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
+  - {fileID: 11400000, guid: 6a6f8ca410a39a646b962fd8fe260eac, type: 2}
+  - {fileID: 11400000, guid: 5cd297afc943163408a1319b92fc3112, type: 2}
   noRoomRuletile: {fileID: 11400000, guid: a4b5022d5cd13004bb1c07f225d848d7, type: 2}
   roomDecorationRuletile: {fileID: 11400000, guid: 613f31b6d702902448028a450e2f692e, type: 2}
   mapBorderRuletile: {fileID: 11400000, guid: 613f31b6d702902448028a450e2f692e, type: 2}
