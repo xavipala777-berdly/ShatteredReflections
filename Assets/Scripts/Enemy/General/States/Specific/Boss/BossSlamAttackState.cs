@@ -32,25 +32,22 @@ namespace SR_MXM
 
         private IEnumerator SlamSequence()
         {
-           
             Transform player = _enemy.GetPlayerTransform();
-            if (player == null)
-            {
-                _isFinished = true;
-                yield break;
-            }
-            
+            if (player == null) { _isFinished = true; yield break; }
+
+       
             float topY = _enemy.GetMaxY();
+            float bottomY = _enemy.GetMinY(); 
             Vector2 targetTop = new Vector2(_enemy.transform.position.x, topY);
 
-
+        
             while (Vector2.Distance(_enemy.transform.position, targetTop) > 0.2f)
             {
                 _rb.position = Vector2.MoveTowards(_rb.position, targetTop, 8f * Time.deltaTime);
                 yield return null;
             }
 
-   
+     
             float trackTime = Random.Range(1f, 2.5f);
             float timer = 0f;
             while (timer < trackTime)
@@ -66,39 +63,44 @@ namespace SR_MXM
 
             yield return new WaitForSeconds(0.3f);
 
+         
+            float failSafeTimer = 2f;
+            _rb.gravityScale = 0;
 
-            float bottomY = _enemy.GetMinY();
-            while (_enemy.transform.position.y > bottomY + 0.2f)
+         
+            while (_enemy.transform.position.y > bottomY && failSafeTimer > 0)
             {
-                _rb.position += Vector2.down * 30f * Time.deltaTime;
+                _rb.linearVelocity = Vector2.down * 35f;
+                failSafeTimer -= Time.deltaTime;
                 yield return null;
             }
-          
-            _enemy.SetAnimTrigger("Slam");
-          //  Tween.ScaleY(_enemy.transform, 0.7f, 1f);
-            Tween.ScaleY(_enemy.transform, endValue: 0.8f, duration: 0.4f, cycles: 4, cycleMode: CycleMode.Yoyo);
-            yield return new WaitForSeconds(0.5f);
-          //  Tween.ScaleY(_enemy.transform, 1f, 1f);
-            
 
-            float returnY = (topY + bottomY) / 1.5f; 
+       
+            _rb.linearVelocity = Vector2.zero;
+            _rb.position = new Vector2(_rb.position.x, bottomY);
+
+      
+            _enemy.SetAnimTrigger("Slam");
+
+       
+            Tween.ScaleY(_enemy.transform, endValue: 0.8f, duration: 0.2f, cycles: 2, cycleMode: CycleMode.Yoyo);
+
+            yield return new WaitForSeconds(0.6f);
+
+         
+            float returnY = _enemy.transform.position.y + 2f;
             Vector2 recoveryPos = new Vector2(_enemy.transform.position.x, returnY);
 
-            while (Vector2.Distance(_enemy.transform.position, recoveryPos) > 0.2f)
+            while (Vector2.Distance(_enemy.transform.position, recoveryPos) > 0.1f)
             {
-              
-                _rb.position = Vector2.MoveTowards(_rb.position, recoveryPos, 5f * Time.deltaTime);
+                _rb.position = Vector2.MoveTowards(_rb.position, recoveryPos, 4f * Time.deltaTime);
                 yield return null;
             }
 
-
-
+    
+            _rb.linearVelocity = Vector2.zero;
             _enemy.ResetHabilityTimer();
             _enemy.SetPerformingAttack(false);
-          
-
-            _rb.gravityScale = 0;
-            _rb.linearVelocity = Vector2.zero;
             _isFinished = true;
         }
 

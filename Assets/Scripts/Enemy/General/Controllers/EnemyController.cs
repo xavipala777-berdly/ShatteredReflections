@@ -68,12 +68,15 @@ namespace SR_MXM
         public Vector2 bossAreaSize = new Vector2(20f, 10f);
         [SerializeField] private GameObject portalPrefab;
         [SerializeField] private GameObject laserPrefab;
+        [SerializeField] private GameObject rotationLaserPrefab;
+        [SerializeField] private GameObject giantLaserPrefab;
 
         [SerializeField] private DoorTrigger dTrigger;
 
-   
 
-        
+        [Header("Debug Controls")]
+        [SerializeField] private bool debugTriggerPhase2;
+
 
         private bool doubleDmg = false;
 
@@ -105,6 +108,10 @@ namespace SR_MXM
         
         public static event Action<float, int> updateBossHp;
 
+        private bool _halfHealthResetDone = false;
+
+        [SerializeField] private ParticleSystem _particlesShattered;
+
         [ColorUsage(true, true)]
         public Color hitColor;
 
@@ -121,7 +128,12 @@ namespace SR_MXM
                 _projectilePool = new Pool(evilProjectilePrefab, 15, expandable: true, this.transform);
             }
 
-   
+            if (enemyType == EnemyType.BOSS)
+            {
+                bossAreaCenter = transform.position; 
+            }
+
+
 
             SetupFSM();
         }
@@ -216,13 +228,19 @@ namespace SR_MXM
             health = enemy_attributes.health;
             defaultGravity = rb.gravityScale;
 
-            dTrigger.OnPlayerEnterInRoom += StartPhase1;
+            if (enemyType == EnemyType.BOSS)
+            {
+                dTrigger.OnPlayerEnterInRoom += StartPhase1;
+            }
+            
 
 
         }
 
         private void StartPhase1()
         {
+            Debug.Log("¡Evento recibido! Iniciando fase 1 del Boss.");
+            
             _bossStarted = true;
         }
 
@@ -316,33 +334,24 @@ namespace SR_MXM
             else 
             {
 
-                // _fsm.SetState(noop);
 
-                //  _fsm.AddAnyTransition(IdleState, () => enemyIsActive);
 
-                //FASE 1
-                BossIdleState idle = new BossIdleState(this);
+                BossIdleState idle = new BossIdleState(this, portalPrefab);
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
+                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer);
+                BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab);
 
-                //FASE 2
-                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, laserPrefab);
-                BossGiantBeamState giantBeam = new BossGiantBeamState(this, laserPrefab);
-                // _fsm.AddTransitionWithCondition(bossfase1, fly, () =>);
-                //  _fsm.AddTransitionWithCondition(bossfase1, slam, () =>);
-                _fsm.AddTransitionWithCondition(idle, fly, () => _bossStarted && !_hasReachedHalfHealth);
 
-                _fsm.AddTransitionWithCondition(fly, slam, () => canUseAbilityCached && currentAttack == BossAttackType.Slam && !_hasReachedHalfHealth);
-                _fsm.AddTransitionWithCondition(slam, fly, () => slam.IsFinished() && !_hasReachedHalfHealth);
+                _fsm.AddTransitionWithCondition(idle, fly, IsPhase1Active);
+                _fsm.AddTransitionWithCondition(fly, slam, CanDoSlamAttack);
+                _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
 
-             //   _fsm.AddAnyTransition(idle, () => (health <= enemy_attributes.health * 0.5f) && !_hasReachedHalfHealth);
+                
+                _fsm.AddAnyTransition(idle, (Func<bool>)ShouldEnterHalfHealthPhase);
 
-             //  idle.OnEnterAction += () => {
-             //      if (health <= enemy_attributes.health * 0.5f) _hasReachedHalfHealth = true;
-             //  };
+
                 _fsm.AddTransitionWithCondition(idle, rotateBeam, () => _phase2Activated);
-
-                // Ciclo Fase 2: Alternar entre Rayo 360 y Rayo Gigante
                 _fsm.AddTransitionWithCondition(rotateBeam, giantBeam, rotateBeam.IsFinished);
                 _fsm.AddTransitionWithCondition(giantBeam, rotateBeam, giantBeam.IsFinished);
 
@@ -447,6 +456,60 @@ namespace SR_MXM
 
         }
 
+        [ContextMenu("Forzar Fase 2")] 
+        public void TriggerPhase2()
+        {
+            Debug.Log("Fase 2 manualmente");
+            _phase2Activated = true;
+
+          
+            spriteRenderer.enabled = true;
+            hurtbox.enabled = true;
+        }
+        private void OnValidate()
+        {
+            if (debugTriggerPhase2)
+            {
+                debugTriggerPhase2 = false; 
+                TriggerPhase2();
+            }
+        }
+
+        private bool ShouldEnterHalfHealthPhase()
+        {
+           
+            if (_hasReachedHalfHealth && !_halfHealthResetDone)
+            {
+             
+                if (!(_fsm.CurrentState is BossIdleState))
+                {
+                    _halfHealthResetDone = true; 
+
+                   
+
+                    return true;
+                }
+            }
+            return false;
+        }
+
+
+        private bool IsPhase2Active()
+        {
+            return _phase2Activated;
+        }
+
+       
+        private bool IsPhase1Active()
+        {
+            return _bossStarted && !_hasReachedHalfHealth;
+        }
+
+        private bool CanDoSlamAttack()
+        {
+            return canUseAbilityCached && currentAttack == BossAttackType.Slam && !_hasReachedHalfHealth;
+        }
+
         public void SetPerformingAttack(bool value)
         {
             isPerformingAttack = value;
@@ -456,6 +519,12 @@ namespace SR_MXM
         {
             return isPerformingAttack;
         }
+
+        public bool IsOnSecondPhase()
+        {
+            return _hasReachedHalfHealth;
+        }
+
 
         public void ForceNextAttack()
         {
@@ -471,6 +540,8 @@ namespace SR_MXM
                 habilityCooldownTimer = Random.Range(enemy_attributes.abilityDelayMin, enemy_attributes.abilityDelayMax);
             }
         }
+
+
 
         public void JumpTowardsPlayer()
         {
@@ -597,10 +668,10 @@ namespace SR_MXM
         }
 
        
-        public void TriggerPhase2() 
-        {
-            _phase2Activated = true;
-        } 
+        //public void TriggerPhase2() 
+        //{
+        //    _phase2Activated = true;
+        //} 
 
         public bool IsObstacleAhead()
         {
@@ -716,15 +787,19 @@ namespace SR_MXM
 
         private void OnDrawGizmos()
         {
-           
+
             if (enemyType == EnemyType.BOSS)
             {
                 Gizmos.color = Color.yellow;
-                Gizmos.DrawWireCube(bossAreaCenter, bossAreaSize);
+
+              
+                Vector2 center = Application.isPlaying ? bossAreaCenter : (Vector2)transform.position;
+
+                Gizmos.DrawWireCube(center, bossAreaSize);
                 Gizmos.DrawWireSphere(transform.position, enemy_attributes.visionRange);
             }
 
-           
+
             if (wallCheck != null && enemy_attributes != null)
             {
                 Gizmos.color = Color.red;
@@ -746,6 +821,7 @@ namespace SR_MXM
 
             if (doubleDmg)
             {
+                _particlesShattered.Play();
                 dmg = dmg * 2;
                 doubleDmg = false;
             }
@@ -758,10 +834,16 @@ namespace SR_MXM
                 Tween.Color(this.spriteRenderer, startValue: hitColor, endValue: Color.white, 1f);
                
             }
+            if (enemyType == EnemyType.BOSS && !_hasReachedHalfHealth)
+            {
+                if (health <= enemy_attributes.health * 0.5f)
+                {
+                    _hasReachedHalfHealth = true;
+                    
+                }
+            }
 
-            Tween.ScaleY(transform, endValue: 0.7f, duration: 0.4f, cycles: 1, cycleMode: CycleMode.Yoyo);
-            ////////////////////////
-            Tween.ScaleY(transform, endValue: 1f, duration: 0.4f, cycles: 1, cycleMode: CycleMode.Yoyo);
+            Tween.ScaleY(transform, endValue: 0.7f, duration: 0.2f, cycles: 2, cycleMode: CycleMode.Yoyo);
             SetAnimTrigger("hurt");
             checkIsDead();
         }
