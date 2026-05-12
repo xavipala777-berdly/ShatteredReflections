@@ -1,8 +1,10 @@
 using PrimeTween;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Unity.Burst.Intrinsics.X86.Avx;
 
 namespace SR_MXM
 {
@@ -23,8 +25,13 @@ namespace SR_MXM
         [SerializeField] private float fadeDuration = 1f;
         [SerializeField] private float fadeStagger = 0.05f;
 
-        private readonly List<RectTransform> _letters = new();
-
+        private readonly List<Letter> _letters = new();
+        //private Sequence sequence;
+        public struct Letter
+        {
+            public RectTransform rect;
+            public TextMeshProUGUI tmp;
+        }
         private void Awake()
         {
             for (int i = 0; i < title.Length; i++)
@@ -36,18 +43,23 @@ namespace SR_MXM
                 tmp.text = title[i].ToString();
                 tmp.alpha = 0f;
 
-                _letters.Add(rect);
-
-                Tween.Alpha(tmp, endValue: 1f, duration: fadeDuration, startDelay: fadeStagger * i);
+                _letters.Add(new Letter
+                {
+                    rect = rect,
+                    tmp = tmp
+                });               
             }
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
+            //Canvas.ForceUpdateCanvases();
+            //LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform) transform);
+            yield return null;
             for (int i = 0; i < _letters.Count; i++)
             {
-                RectTransform rect = _letters[i];
-
+                RectTransform rect = _letters[i].rect;
+                int putaLamda = i;
                 Tween.UIAnchoredPositionY(
                         target: rect,
                         startValue: amplitude,
@@ -57,12 +69,14 @@ namespace SR_MXM
                         startDelay: letterDelay * i,
                         useUnscaledTime: true
                     )
-                    .OnComplete(() => StartWaveLoop(rect));
+                    .OnComplete(() => StartWaveLoop(putaLamda));
             }
         }
 
-        private void StartWaveLoop(RectTransform rect)
+        private void StartWaveLoop(int index)
         {
+            RectTransform rect = _letters[index].rect;
+            TextMeshProUGUI tmp =_letters[index].tmp;
             Tween.UIAnchoredPositionY(
                 target: rect,
                 startValue: -amplitude,
@@ -73,6 +87,7 @@ namespace SR_MXM
                 cycleMode: CycleMode.Yoyo,
                 useUnscaledTime: true
             );
+            Tween.Alpha(tmp, endValue: 1f, duration: fadeDuration, startDelay: fadeStagger * index);
         }
     }
 }

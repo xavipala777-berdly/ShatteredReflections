@@ -1,9 +1,13 @@
+using PrimeTween;
 using System;
+using System.Collections;
 using System.IO;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace SR_MXM {
 
@@ -15,6 +19,7 @@ namespace SR_MXM {
 
         [SerializeField] private float SFXvol;
         [SerializeField] private float Musicvol;
+        [SerializeField] CanvasGroup loadingCanvas;
 
         [Header("Save Data")]
         [SerializeField]
@@ -210,6 +215,26 @@ namespace SR_MXM {
         public void LoadScene(string sceneName)
         {
             SceneManager.LoadScene(sceneName);
+        }
+        public void LoadSceneWithLoadingScreen(string sceneName)
+        {
+            
+            StartCoroutine(SceneAsyncLoading(sceneName));
+        }
+        private IEnumerator SceneAsyncLoading(string sceneName)
+        {
+            loadingCanvas.blocksRaycasts = true;
+            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
+            asyncLoad.allowSceneActivation = false;
+            yield return Tween.Alpha(loadingCanvas, duration: 0.5f, startValue: 0, endValue: 1).ToYieldInstruction();
+            while (asyncLoad.progress < 0.9f)
+            {
+                yield return null;
+            }
+            asyncLoad.allowSceneActivation = true;
+            yield return new WaitForSeconds(0.5f);
+            Tween.Alpha(loadingCanvas, duration: 1f, startValue: 1, endValue: 0);
+            loadingCanvas.blocksRaycasts = false;
         }
         public void LoadAdditiveScene(string sceneName)
         {

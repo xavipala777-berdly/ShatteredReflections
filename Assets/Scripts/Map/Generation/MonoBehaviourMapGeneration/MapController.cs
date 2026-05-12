@@ -119,6 +119,7 @@ namespace SR_MXM
         }
         private void CreateMapBorders()
         {
+            int bottomRoomIndex = GetBottomRoomIndex();
             for (int x = -1; x <= mapInfo.MatrixMapSizeX; x++)
             {
                 List<Direction> directions = new();

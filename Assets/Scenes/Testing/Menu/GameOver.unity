@@ -794,7 +794,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Main Manu
+  m_text: Main Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
   m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
@@ -931,11 +931,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 847128eed4611104d9da45891690d00b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: Hola Eloi :)
-  distance: 15
-  time: 0.1
-  easing: 31
+  title: Game Over
   letterPrefab: {fileID: 7594012616061772469, guid: 277a96d8a76230c419d9e83696b29742, type: 3}
+  amplitude: 15
+  duration: 0.1
+  letterDelay: 0.15
+  easing: 31
+  fadeDuration: 1
+  fadeStagger: 0.05
 --- !u!114 &933759029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -954,7 +957,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 0
+  m_Spacing: 30
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0

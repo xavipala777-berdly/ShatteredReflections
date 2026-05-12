@@ -23,7 +23,6 @@ namespace SR_MXM
             rb = GetComponent<Rigidbody2D>();
             spriteRenderer = GetComponent<SpriteRenderer>();
             health = maxHealth;
-            ChangeCrateSprite();
         }
 
         private void ChangeCrateSprite()

@@ -54,7 +54,7 @@ namespace SR_MXM
             }
             if (go != null)
             {
-                if (go.GetComponent<MonoBehaviour>() == null) Debug.Log("Ojo Cuidao Trigger"+go.name);
+                //if (go.GetComponent<MonoBehaviour>() == null) Debug.Log("Ojo Cuidao Trigger"+go.name);
                 OnGameObjectExit?.Invoke(go.GetComponent<MonoBehaviour>());
             }
         }

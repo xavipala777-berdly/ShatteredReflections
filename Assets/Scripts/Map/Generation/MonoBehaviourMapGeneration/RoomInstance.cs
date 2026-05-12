@@ -43,8 +43,8 @@ namespace SR_MXM
 
         private void Awake()
         { 
-            if (RoomWallsTilemap == null) Debug.LogError("RoomWallsTilemap is NULL");
-            if (RoomRuleTile == null) Debug.LogError("RoomRuleTile is NULL");
+            //if (RoomWallsTilemap == null) Debug.LogError("RoomWallsTilemap is NULL");
+            //if (RoomRuleTile == null) Debug.LogError("RoomRuleTile is NULL");
             roomTrigger = GetComponentInChildren<RoomTrigger>();
         }
         private void Start()
