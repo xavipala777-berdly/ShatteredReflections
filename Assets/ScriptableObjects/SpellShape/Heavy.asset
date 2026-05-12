@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cee098df4a0761c4488b531d544bd979, type: 3}
   m_Name: Heavy
   m_EditorClassIdentifier: 
+  _icon: {fileID: 21300000, guid: f06b70d2ec4fb4d45a3d156651bd3aaf, type: 3}
   _spellShape: 1
   _prefab: {fileID: 126472088000312326, guid: 63f53854097499a48976895cdb1f4998, type: 3}
   _speed: 6

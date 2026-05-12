@@ -73,6 +73,8 @@ namespace SR_MXM
             _manaRecoverySpeed = 0.05f;
             _manaRecoveryCoroutine = null;
             pjMove = gameObject.GetComponent<PlayerMovement>();
+            OnPreviousShape?.Invoke(spellShapeSO);
+
 
         }
 

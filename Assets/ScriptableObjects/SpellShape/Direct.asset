@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cee098df4a0761c4488b531d544bd979, type: 3}
   m_Name: Direct
   m_EditorClassIdentifier: 
+  _icon: {fileID: 21300000, guid: 0befea0b1e74c3f44b5ee38098e59ed1, type: 3}
   _spellShape: 0
   _prefab: {fileID: 7425167174950334388, guid: aa1fcff0727fb6a48b55fe4e379734b9, type: 3}
   _speed: 8

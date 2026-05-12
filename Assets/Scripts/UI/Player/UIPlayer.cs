@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,7 @@ namespace SR_MXM
         [SerializeField] private Image _facePJ;
         [SerializeField] private Image _primaryElement;
         [SerializeField] private Image _secondaryElement;
+        [SerializeField] private Image _shape;
         [SerializeField] private TextMeshProUGUI _textHP;
         [SerializeField] private TextMeshProUGUI _textMP;
         [SerializeField] private TextMeshProUGUI _textShards;
@@ -28,6 +30,8 @@ namespace SR_MXM
 
             PlayerAttack.OnElChanged += ChangeElementSprite;
 
+            PlayerAttack.OnPreviousShape += ChangeShape;
+
             Item.OnEnterItem += InsideItem;
             if (GameManager._instance != null)
             {
@@ -46,6 +50,8 @@ namespace SR_MXM
 
             Item.OnEnterItem -= InsideItem;
 
+            PlayerAttack.OnPreviousShape -= ChangeShape;
+
             GameManager._instance.updateShards -= ChangeVisualElementalFragments;
         }
 
@@ -56,6 +62,11 @@ namespace SR_MXM
             GameManager._instance.updateShards += ChangeVisualElementalFragments;
             ChangeVisualElementalFragments(_gameManager.getShards());
 
+        }
+
+        public void ChangeShape(TypeSpell ts)
+        {
+            _shape.sprite = ts.Icon;
         }
 
         public void Init(Stats stats)
