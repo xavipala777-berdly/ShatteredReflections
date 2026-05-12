@@ -46,12 +46,14 @@ namespace SR_MXM
 
         private bool ableMovement;
 
+        private Animator _animator;
+
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
 
         void Awake()
         {
-
+            _animator = gameObject.GetComponent<Animator>();
             _rb = gameObject.GetComponent<Rigidbody2D>();
             jump.action.started += Jump;
             jump.action.canceled += JumpStop;
@@ -221,6 +223,25 @@ namespace SR_MXM
             {
                 jumpBuff();
             }
+
+
+            AnimatorChanger(_spdX, _spdY);
+        }
+
+        private void AnimatorChanger(float x, float y)
+        {
+            if (_animator == null) return;
+            if(x > 0.1f || x < -0.1f)
+            {
+
+                _animator.SetBool("Run", true);
+            }
+            else
+            {
+                _animator.SetBool("Run", false);
+
+            }
+            _animator.SetFloat("SpeedY", y);
         }
 
         private void UpdateKnockback()

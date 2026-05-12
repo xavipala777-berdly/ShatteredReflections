@@ -1,3 +1,4 @@
+using PrimeTween;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace SR_MXM
         private bool isInvulnerable = false;
         private SpriteRenderer spriteRenderer;
 
+        private Animator _animator;
 
         [SerializeField] private Shake shakeCam;
 
@@ -40,7 +42,7 @@ namespace SR_MXM
             stats = new Stats(_mediator, _baseStats);
             InventoryController.OnMaxHpChanged += ChangeMaxHp;
             InventoryController.OnMaxMpChanged += ChangeMaxMp;
-
+            _animator = gameObject.GetComponent<Animator>();
         }
         void Start()
         {
@@ -90,7 +92,7 @@ namespace SR_MXM
                 _hp = 0;
                 Die();
             }
-
+            _animator.SetTrigger("Hurt");
             StartCoroutine(IFrameCoroutine());
         }
 
@@ -137,8 +139,11 @@ namespace SR_MXM
 
         private void Die()
         {
+
             //Aqui podria haber alguna animacion o algo?
             OnPLayerDead?.Invoke();
+            _animator.SetBool("Die", true);
+            
             //this.gameObject.SetActive(false);
             GameManager._instance.LoadScene("GameOver");
         }

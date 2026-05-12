@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SR_MXM
 {
     [CreateAssetMenu(fileName = "TypeSpell", menuName = "Scriptable Objects/Shape/TypeSpell")]
     public class TypeSpell : ScriptableObject
     {
+        [SerializeField] private Sprite _icon;
+        public Sprite Icon => _icon;
 
         [SerializeField] private SpellShape _spellShape;
         public SpellShape SpellShape => _spellShape;
