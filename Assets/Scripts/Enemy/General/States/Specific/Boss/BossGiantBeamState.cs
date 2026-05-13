@@ -1,5 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using PrimeTween;
+
+
 
 namespace SR_MXM
 {
@@ -8,10 +11,14 @@ namespace SR_MXM
         private EnemyController _enemy;
         private GameObject _laserPrefab;
         private bool _isFinished;
+        private float _bossOutsideOffset = 7f;
+        private SpriteRenderer _spriteRenderer;
 
         public BossGiantBeamState(EnemyController enemy, GameObject laserPrefab)
         {
-            _enemy = enemy; _laserPrefab = laserPrefab;
+            _enemy = enemy;
+            _laserPrefab = laserPrefab;
+            _spriteRenderer = _enemy.GetComponent<SpriteRenderer>();
         }
 
         public void OnEnter()
@@ -22,49 +29,82 @@ namespace SR_MXM
 
         private IEnumerator GiantBeamRoutine()
         {
-            bool isVertical = UnityEngine.Random.value > 0.5f;
-            Vector2 spawnPos;
-            float angle = 0;
-            Vector3 targetScale;
+            // 1. Lógica de selección de posición (Igual que antes)
+            int attackSide = UnityEngine.Random.Range(0, 4);
+            Vector2 bossPos = Vector2.zero;
+            float rotationZ = 0f;
+            Vector3 targetScale = Vector3.one;
 
-            if (isVertical)
+            float areaMinX = _enemy.GetMinX();
+            float areaMaxX = _enemy.GetMaxX();
+            float areaMinY = _enemy.GetMinY();
+            float areaMaxY = _enemy.GetMaxY();
+
+            float halfWidth = _enemy.bossAreaSize.x / 2f;
+            float halfHeight = _enemy.bossAreaSize.y / 2f;
+            float quarterWidth = _enemy.bossAreaSize.x / 4f;
+            float quarterHeight = _enemy.bossAreaSize.y / 4f;
+
+            switch (attackSide)
             {
-                bool leftSide = UnityEngine.Random.value > 0.5f;
-               
-                float xPos = leftSide ? _enemy.GetMinX() : _enemy.bossAreaCenter.x;
-                spawnPos = new Vector2(xPos, _enemy.bossAreaCenter.y);
-                angle = 0; // Apunta a la derecha
-                targetScale = new Vector3(_enemy.bossAreaSize.x / 2f, _enemy.bossAreaSize.y, 1f);
-
-                _enemy.transform.position = new Vector2(leftSide ? _enemy.GetMaxX() - 2 : _enemy.GetMinX() + 2, _enemy.bossAreaCenter.y);
+                case 0: // MITAD IZQUIERDA
+                    bossPos = new Vector2(_enemy.bossAreaCenter.x - quarterWidth, areaMaxY + _bossOutsideOffset);
+                    rotationZ = -90f;
+                    targetScale = new Vector3(bossPos.y - areaMinY, halfWidth, 1f);
+                    break;
+                case 1: // MITAD DERECHA
+                    bossPos = new Vector2(_enemy.bossAreaCenter.x + quarterWidth, areaMaxY + _bossOutsideOffset);
+                    rotationZ = -90f;
+                    targetScale = new Vector3(bossPos.y - areaMinY, halfWidth, 1f);
+                    break;
+                case 2: // MITAD ARRIBA
+                    bossPos = new Vector2(areaMinX - _bossOutsideOffset, _enemy.bossAreaCenter.y + quarterHeight);
+                    rotationZ = 0f;
+                    targetScale = new Vector3(areaMaxX - bossPos.x, halfHeight, 1f);
+                    break;
+                case 3: // MITAD ABAJO
+                    bossPos = new Vector2(areaMinX - _bossOutsideOffset, _enemy.bossAreaCenter.y - quarterHeight);
+                    rotationZ = 0f;
+                    targetScale = new Vector3(areaMaxX - bossPos.x, halfHeight, 1f);
+                    break;
             }
-            else
-            {
-                bool topSide = UnityEngine.Random.value > 0.5f;
-                float yPos = topSide ? _enemy.GetMaxY() : _enemy.bossAreaCenter.y;
-                spawnPos = new Vector2(_enemy.bossAreaCenter.x, yPos);
-                angle = -90f; 
-                targetScale = new Vector3(_enemy.bossAreaSize.y / 2f, _enemy.bossAreaSize.x, 1f);
 
-                _enemy.transform.position = new Vector2(_enemy.bossAreaCenter.x, topSide ? _enemy.GetMinY() + 2 : _enemy.GetMaxY() - 2);
-            }
+            _enemy.transform.position = bossPos;
 
-            GameObject laser = UnityEngine.Object.Instantiate(_laserPrefab, spawnPos, Quaternion.Euler(0, 0, angle));
-            laser.transform.localScale = new Vector3(0, targetScale.y, 1); 
+          
 
-            yield return PrimeTween.Tween.ScaleX(laser.transform, targetScale.x, 0.5f).ToYieldInstruction();
+            Tween.Color(_spriteRenderer, Color.red, 1.5f);
+
+            Tween.ShakeLocalPosition(_enemy.transform, strength: new Vector3(0.3f, 0.3f, 0), duration: 1.5f);
+
+            yield return new WaitForSeconds(1.5f);
+
+
+            GameObject laser = Object.Instantiate(_laserPrefab, bossPos, Quaternion.Euler(0, 0, rotationZ));
+            laser.transform.localScale = new Vector3(0, targetScale.y, 1f);
+
+    
+            Tween.ScaleX(laser.transform, endValue: targetScale.x, duration: 0.5f, ease: Ease.OutExpo);
+
             yield return new WaitForSeconds(3f);
-            yield return PrimeTween.Tween.ScaleX(laser.transform, 0, 0.5f).ToYieldInstruction();
 
-            UnityEngine.Object.Destroy(laser);
+
+            yield return Tween.ScaleX(laser.transform, endValue: 0f, duration: 0.3f).ToYieldInstruction();
+
+            Object.Destroy(laser);
+
+            _enemy.ConsumeAbility(); 
+            _enemy.ResetHabilityTimer(); 
             _isFinished = true;
+        }
+
+        public void OnExit()
+        {
+            Tween.Color(_spriteRenderer, Color.white, 0.5f);
         }
 
         public bool IsFinished() => _isFinished;
         public void Update() { }
         public void FixedUpdate() { }
-        public void OnExit() { }
-
     }
-
 }

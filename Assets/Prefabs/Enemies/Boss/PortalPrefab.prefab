@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2652993184590703296}
   - component: {fileID: 1214430785058864355}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PortalPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}

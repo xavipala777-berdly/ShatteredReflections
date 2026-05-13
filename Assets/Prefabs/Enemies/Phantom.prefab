@@ -143,9 +143,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 72
   groundCheck: {fileID: 0}
+  wallCheck: {fileID: 0}
+  bossAreaCenter: {x: 0, y: 0}
+  bossAreaSize: {x: 20, y: 10}
   portalPrefab: {fileID: 0}
   laserPrefab: {fileID: 0}
-  wallCheck: {fileID: 0}
+  rotationLaserPrefab: {fileID: 0}
+  giantLaserPrefab: {fileID: 0}
+  dTrigger: {fileID: 0}
+  debugTriggerPhase2: 0
+  PoolShards: {fileID: 0}
+  _particlesShattered: {fileID: 4742888428864969693, guid: 59d6d03db9ed3ab44a72440d24479c4c, type: 3}
+  hitColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!50 &6127572459309905465
 Rigidbody2D:
   serializedVersion: 5

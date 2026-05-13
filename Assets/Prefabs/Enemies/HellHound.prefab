@@ -352,8 +352,13 @@ MonoBehaviour:
   bossAreaSize: {x: 20, y: 10}
   portalPrefab: {fileID: 0}
   laserPrefab: {fileID: 0}
+  rotationLaserPrefab: {fileID: 0}
+  giantLaserPrefab: {fileID: 0}
+  dTrigger: {fileID: 0}
+  debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
-  juan: {r: 0, g: 0, b: 0, a: 0}
+  _particlesShattered: {fileID: 4742888428864969693, guid: 59d6d03db9ed3ab44a72440d24479c4c, type: 3}
+  hitColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!50 &4518216904327564021
 Rigidbody2D:
   serializedVersion: 5
