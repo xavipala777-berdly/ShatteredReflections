@@ -1,9 +1,11 @@
-﻿using System;
-using Unity.VisualScripting;
+﻿using NaughtyAttributes;
+using PrimeTween;
+using System;
 using System.Collections;
+using Unity.VisualScripting;
+using UnityEditorInternal;
 using UnityEngine;
 using Random = UnityEngine.Random;
-using PrimeTween;
 
 namespace SR_MXM
 {
@@ -14,9 +16,11 @@ namespace SR_MXM
         [SerializeField]
         private normalEnemy_SO enemy_attributes;
 
+        [ShowIf("isNotBoss")]
         [SerializeField] 
         private EnemyAttackHit _attackHitbox;
 
+        [ShowIf("isNotBoss")]
         [SerializeField]
         private Vector2 wallCheckSize = new Vector2(0.2f, 1f); 
 
@@ -29,48 +33,65 @@ namespace SR_MXM
 
         private Color initialColor;
 
+        [ShowIf("isNotBoss")]
         [SerializeField] 
         private GameObject hitboxHijo;
 
         private Collider2D hurtbox;
 
+
         [SerializeField]
         private EnemyType enemyType;
 
+        [ShowIf("enemyType", EnemyType.EVILMAGE)]
         [SerializeField]
         private GameObject evilProjectilePrefab;
       
 
         private SpriteRenderer spriteRenderer;
 
+        [ShowIf("isNotBoss")]
         [SerializeField]
         private LayerMask groundLayer;
 
+        [ShowIf("isNotBoss")]
         [SerializeField]
         private LayerMask wallLayer;
+
 
         [SerializeField]
         private LayerMask playerLayer;
 
 
         private Transform player;
+        private PlayerMovement pjMove;
 
+        [ShowIf("isNotBoss")]
         [SerializeField]
         private Transform groundCheck;
 
+        [ShowIf("isNotBoss")]
         [SerializeField]
         private Transform wallCheck;
 
         private bool isPerformingAttack = false;
 
         [Header("Boss Settings")]
+        [ShowIf("isBoss")]
         public Vector2 bossAreaCenter;
+        [ShowIf("isBoss")]
         public Vector2 bossAreaSize = new Vector2(20f, 10f);
+        [ShowIf("isBoss")]
         [SerializeField] private GameObject portalPrefab;
+
+        [ShowIf("isBoss")]
         [SerializeField] private GameObject laserPrefab;
+        [ShowIf("isBoss")]
         [SerializeField] private GameObject rotationLaserPrefab;
+        [ShowIf("isBoss")]
         [SerializeField] private GameObject giantLaserPrefab;
 
+        [ShowIf("isBoss")]
         [SerializeField] private DoorTrigger dTrigger;
 
 
@@ -98,22 +119,40 @@ namespace SR_MXM
 
         private float defaultGravity;
 
+        private bool _phase2IntroDone = false;
+
         private bool isCulled;
 
         private bool canUseAbilityCached = false;
 
         private BossAttackType currentAttack;
 
+        [ShowIf("isNotBoss")]
         public Transform PoolShards;
         
+
         public static event Action<float, int> updateBossHp;
 
         private bool _halfHealthResetDone = false;
 
+        [ShowIf("isNotBoss")]
         [SerializeField] private ParticleSystem _particlesShattered;
 
         [ColorUsage(true, true)]
         public Color hitColor;
+
+
+        public event Action OnCambiarFondo; 
+
+        [Header("Background Event Settings")]
+        [SerializeField] private float backgroundChangeInterval = 20f; 
+        private float _bgChangeTimer;
+        private bool _isChangingBackground = false;
+
+        private Tween _hitColorTween;
+        private Tween _hitScaleTween;
+
+        [SerializeField] private Vector2 spawnPoint2ndPhase;
 
         ///PREGUNTAR AL LUCAS OCULTAR COSAS INSPECTOR
         private void Awake()
@@ -336,24 +375,58 @@ namespace SR_MXM
 
 
 
+           
                 BossIdleState idle = new BossIdleState(this, portalPrefab);
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
                 BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer);
                 BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab);
+                BossWaitState phase2Wait = new BossWaitState(2f);
+                BossChangeBackgroundState changeBg = new BossChangeBackgroundState(3f, () => OnCambiarFondo?.Invoke());
 
-
+                // --- 2. TRANSICIONES FASE 1 ---
                 _fsm.AddTransitionWithCondition(idle, fly, IsPhase1Active);
                 _fsm.AddTransitionWithCondition(fly, slam, CanDoSlamAttack);
                 _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
 
-                
+              
                 _fsm.AddAnyTransition(idle, (Func<bool>)ShouldEnterHalfHealthPhase);
 
+                _fsm.AddAnyTransition(phase2Wait, (Func<bool>)(() =>
+                    _phase2Activated && !_phase2IntroDone && !(_fsm.CurrentState is BossWaitState)));
 
-                _fsm.AddTransitionWithCondition(idle, rotateBeam, () => _phase2Activated);
-                _fsm.AddTransitionWithCondition(rotateBeam, giantBeam, rotateBeam.IsFinished);
-                _fsm.AddTransitionWithCondition(giantBeam, rotateBeam, giantBeam.IsFinished);
+                _fsm.AddTransitionWithCondition(phase2Wait, fly, () => {
+                    if (phase2Wait.IsFinished())
+                    {
+                        _phase2IntroDone = true;
+                        return true;
+                    }
+                    return false;
+                });
+
+          
+                _fsm.AddTransitionWithCondition(fly, rotateBeam, () =>
+                    _phase2Activated && canUseAbilityCached && currentAttack == BossAttackType.RotatingBeam);
+
+                _fsm.AddTransitionWithCondition(fly, giantBeam, () =>
+                    _phase2Activated && canUseAbilityCached && currentAttack == BossAttackType.GiantBeam);
+
+      
+                _fsm.AddTransitionWithCondition(rotateBeam, fly, rotateBeam.IsFinished);
+                _fsm.AddTransitionWithCondition(giantBeam, fly, giantBeam.IsFinished);
+
+          
+                _fsm.AddTransitionWithCondition(fly, changeBg, () => {
+                   
+                    if (_phase2Activated && _bgChangeTimer >= backgroundChangeInterval)
+                    {
+                        _bgChangeTimer = 0; 
+                        return true;
+                    }
+                    return false;
+                });
+
+                _fsm.AddTransitionWithCondition(changeBg, fly, changeBg.IsFinished);
 
                 _fsm.SetState(idle);
 
@@ -367,13 +440,24 @@ namespace SR_MXM
 
         private void Update()
         {
+            if (_fsm.CurrentState is BossIdleState idleState && idleState.IsTransitioning())
+            {
+                return;
+            }
             _fsm.Update();
 
-          
+        
             if (habilityCooldownTimer > 0)
             {
                 habilityCooldownTimer -= Time.deltaTime;
             }
+
+
+            if (_phase2Activated && !(_fsm.CurrentState is BossChangeBackgroundState))
+            {
+                _bgChangeTimer += Time.deltaTime;
+            }
+
 
 
             RaycastHit2D hitSuelo = Physics2D.Raycast(transform.position, Vector2.down, enemy_attributes.groundDetectionDistance, groundLayer);
@@ -387,12 +471,22 @@ namespace SR_MXM
 
             if (enemyType == EnemyType.BOSS && player != null)
             {
-             
+                if (_phase2Activated)
+                {
+                   // player.position = new Vector2(0, 0);
+                  //  pjMove.transform.position = new Vector2(0, 0);
+                }
+                if (_phase2Activated && !canUseAbilityCached)
+                {
+                    currentAttack = ChooseBossAttack();
+                    canUseAbilityCached = true;
+                }
+
+               
                 if (habilityCooldownTimer <= 0f && !canUseAbilityCached)
                 {
                     currentAttack = ChooseBossAttack();
                     canUseAbilityCached = true;
-                  
                 }
             }
 
@@ -441,30 +535,39 @@ namespace SR_MXM
         {
             int roll = Random.Range(0, 100);
 
-          
-            if (roll < 50)
+           
+            if (!_phase2Activated)
             {
-                Debug.Log("LASER");
-                return BossAttackType.Laser;
+                if (roll < 50) return BossAttackType.Laser;
+                else return BossAttackType.Slam;
             }
-            else
+            else 
             {
-                Debug.Log("SLAM");
-                return BossAttackType.Slam;
+                if (roll < 50) return BossAttackType.RotatingBeam;
+                else return BossAttackType.GiantBeam;
             }
-
-
         }
 
-        [ContextMenu("Forzar Fase 2")] 
+        [ContextMenu("Forzar Fase 2")]
         public void TriggerPhase2()
         {
-            Debug.Log("Fase 2 manualmente");
             _phase2Activated = true;
+            _hasReachedHalfHealth = true; 
 
-          
-            spriteRenderer.enabled = true;
-            hurtbox.enabled = true;
+            habilityCooldownTimer = 0f; 
+            canUseAbilityCached = false;
+
+
+           
+          bossAreaCenter = new Vector2(0,0);
+            transform.position = bossAreaCenter;
+           player.position = new Vector2(0,0);
+            pjMove.transform.position = new Vector2(0, 0);
+
+            Debug.Log(player.position);
+            Debug.Log(pjMove.transform.position);
+
+            Debug.Log("FSM redirigida a Fase 2");
         }
         private void OnValidate()
         {
@@ -525,6 +628,7 @@ namespace SR_MXM
             return _hasReachedHalfHealth;
         }
 
+        
 
         public void ForceNextAttack()
         {
@@ -593,7 +697,21 @@ namespace SR_MXM
 
                 if (col.Length > 0)
                 {
-                    player = col[0].transform;
+                    
+                    foreach (var item in col)
+                    {
+                        if (item.TryGetComponent<PlayerMovement>(out PlayerMovement pj))
+                        {
+                            Debug.Log("EsPlayerMovement");
+                            pjMove = pj;
+                            pjMove.transform.position = item.transform.position;
+
+                        }
+
+                    }
+                   
+
+                        player = col[0].transform;
                     return true;
                 }
 
@@ -831,21 +949,40 @@ namespace SR_MXM
             if (enemyType == EnemyType.BOSS)
             {
                 updateBossHp?.Invoke(this.health, enemy_attributes.health);
-                Tween.Color(this.spriteRenderer, startValue: hitColor, endValue: Color.white, 1f);
-               
+                _hitColorTween.Stop();
+                _hitColorTween = Tween.Color(this.spriteRenderer, startValue: hitColor, endValue: Color.white, 0.5f);
+
             }
+        
             if (enemyType == EnemyType.BOSS && !_hasReachedHalfHealth)
             {
                 if (health <= enemy_attributes.health * 0.5f)
                 {
                     _hasReachedHalfHealth = true;
-                    
+                    _phase2Activated = true; 
+                    Debug.Log("Boss: Mitad de vida alcanzada. Entrando en Fase 2.");
+                    player.position = new Vector2(0, 0);
+                    pjMove.transform.position = new Vector2(0, 0);
                 }
             }
 
-            Tween.ScaleY(transform, endValue: 0.7f, duration: 0.2f, cycles: 2, cycleMode: CycleMode.Yoyo);
-            SetAnimTrigger("hurt");
+            _hitScaleTween.Stop();
+
+          
+            if (!isCulled && !(_fsm.CurrentState is BossIdleState idle && idle.IsTransitioning()))
+            {
+                _hitScaleTween = Tween.ScaleY(transform, endValue: 0.7f, duration: 0.2f, cycles: 2, cycleMode: CycleMode.Yoyo);
+            }
+
+            if (enemyType != EnemyType.BOSS)
+            {
+                SetAnimTrigger("hurt");
+            }
+           
             checkIsDead();
+
+
+
         }
 
         public void DoubleDMG(bool toggle)
@@ -865,8 +1002,11 @@ namespace SR_MXM
             ReturnColor();
             SetAnimTrigger("die");
             DropShards();
+            if (hitboxHijo != null && EnemyType.BOSS != enemyType)
+            {
+                hitboxHijo.SetActive(false);
+            }
             
-            hitboxHijo.SetActive(false);
             Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
         }
 
@@ -925,6 +1065,22 @@ namespace SR_MXM
         {
             return isCulled;
         }
+
+        private bool isNotBoss()
+        {
+            if (EnemyType.BOSS == enemyType)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+        private bool isBoss()
+        {
+            return !isNotBoss();
+        }
     }
     public enum EnemyType
         {
@@ -939,10 +1095,12 @@ namespace SR_MXM
     public enum BossAttackType
     {
         Laser,
-        Slam
+        Slam,
+        RotatingBeam, 
+        GiantBeam     
     }
 
-
+    
 
 
 }

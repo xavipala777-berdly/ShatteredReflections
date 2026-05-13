@@ -195,6 +195,8 @@ MonoBehaviour:
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 0}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
+  backgroundChangeInterval: 20
+  spawnPoint2ndPhase: {fileID: 8330537492436370005, guid: d2be4eb3e9c2a394299a039e5dd20c4b, type: 3}
 --- !u!95 &8040642380019935054
 Animator:
   serializedVersion: 7

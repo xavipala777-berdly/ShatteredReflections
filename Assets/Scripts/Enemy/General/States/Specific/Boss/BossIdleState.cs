@@ -3,6 +3,7 @@ using SR_MXM;
 using System;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Sequence = PrimeTween.Sequence;
 
 namespace SR_MXM
 {
@@ -10,58 +11,80 @@ namespace SR_MXM
     {
         private EnemyController _enemy;
         private Rigidbody2D _rb;
-        private GameObject _mirror;
+        private GameObject _mirrorPrefab;
         public Action OnEnterAction;
+        private Sequence seq;
+        private bool isTransitioningToPhase2 = false;
 
-
-        public BossIdleState(EnemyController enemy, GameObject _mirrorPrefab) 
-        { 
-            _enemy = enemy; _rb = enemy.GetComponent<Rigidbody2D>(); 
-            _mirror = _mirrorPrefab;
+        public BossIdleState(EnemyController enemy, GameObject mirrorPrefab)
+        {
+            _enemy = enemy;
+            _rb = enemy.GetComponent<Rigidbody2D>();
+            _mirrorPrefab = mirrorPrefab;
         }
 
         public void OnEnter()
         {
+            // Detenemos secuencia anterior si existe
+            if (seq.isAlive) seq.Stop();
+
             if (!_enemy.IsOnSecondPhase())
             {
-                Tween.StopAll(_enemy.transform);
-                Tween.Scale(_enemy.transform, 0.01f, duration: 0.5f);
+                isTransitioningToPhase2 = false;
                 _rb.linearVelocity = Vector2.zero;
-                OnEnterAction?.Invoke();
 
+                // Efecto de desaparecer (Fase 1)
+                Tween.Scale(_enemy.transform, 0.01f, duration: 0.5f);
+                OnEnterAction?.Invoke();
             }
             else
             {
-                Tween.StopAll(_enemy.transform);
-                Vector3 destination = new Vector3(_enemy.GetMaxX(), _enemy.bossAreaCenter.y,0);
-                GameObject mirror = Object.Instantiate(_mirror, new Vector2(_enemy.GetMaxX(), _enemy.bossAreaCenter.y), Quaternion.identity);
-                Tween.ScaleY(mirror.transform, 5f, 1f);
-                Tween.ScaleX(mirror.transform, 2f, 1f);
-                var seq = Sequence.Create(Tween.Position(_enemy.transform, destination, 3f));
-                seq.Chain(Tween.ScaleX(_enemy.transform, 0f, 0.7f, Ease.InBack).OnComplete(() => Sala2Position() ));
+                isTransitioningToPhase2 = true;
+                _rb.linearVelocity = Vector2.zero;
 
-                
-                Debug.Log("OOOOOOOOOOOOOOOOOOOO");
-            }
+                Vector3 destination = new Vector3(_enemy.bossAreaCenter.x, _enemy.bossAreaCenter.y, 0);
 
+          
+                GameObject mirrorInstance = Object.Instantiate(_mirrorPrefab, destination, Quaternion.identity);
+                mirrorInstance.transform.localScale = Vector3.zero;
 
+                seq = Sequence.Create()
 
-
+                    .Chain(Tween.Scale(mirrorInstance.transform, endValue: 2f, duration: 0.8f, ease: Ease.OutBack))
+   
+                    .Group(Tween.Position(_enemy.transform, destination, 1.2f, Ease.InOutQuad))
+                    .Group(Tween.Scale(_enemy.transform, 1.5f, 1.2f))
+                   
+                    .Chain(Tween.Delay(0.5f))
               
+                    .Chain(Tween.Scale(mirrorInstance.transform, 0f, 0.5f, Ease.InBack))
+                    .OnComplete(() => {
+                        isTransitioningToPhase2 = false;
+                        Object.Destroy(mirrorInstance);
+                        Sala2Position();
+                    });
+            }
         }
 
         private void Sala2Position()
         {
-
+            _enemy.bossAreaCenter = new Vector2(2, 3);
         }
+
         public void Update() { }
         public void FixedUpdate() { }
+
         public void OnExit()
         {
-            Tween.StopAll(_enemy.transform);
-            Tween.Scale(_enemy.transform, 1f, duration: 0.5f);
+            if (seq.isAlive) seq.Stop();
+
+            // Solo recuperamos la escala si no estamos a mitad del viaje al espejo
+            if (!isTransitioningToPhase2)
+            {
+                Tween.Scale(_enemy.transform, 1f, duration: 0.5f);
+            }
         }
+
+        public bool IsTransitioning() => isTransitioningToPhase2;
     }
-
-
 }

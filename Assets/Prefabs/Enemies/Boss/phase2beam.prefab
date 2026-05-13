@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 631616561581983599}
   - component: {fileID: 7428773201452893202}
   - component: {fileID: 8805113217246359943}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: phase2beam
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -127,7 +127,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2968965579679773781}
   - component: {fileID: 3478780522552596533}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: beamVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
