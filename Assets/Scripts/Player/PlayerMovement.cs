@@ -5,6 +5,8 @@ namespace SR_MXM
 {
     public class PlayerMovement : MonoBehaviour
     {
+
+        //TODO NECESITO ADAPTAR LOS RAYCAST A LA NUEVA SIZE DEL PLAYER
         public ParticleSystem movementParticles;
 
         private Rigidbody2D _rb;
@@ -246,7 +248,7 @@ namespace SR_MXM
 
         private void UpdateKnockback()
         {
-            if (_timePassedOnKnockback < knockbackTime)
+            if (_timePassedOnKnockback < knockbackTime && _knockbackPower != 0)
             {
                 _timePassedOnKnockback += Time.fixedDeltaTime;
                 _spdX = _knockbackDirection.x * _knockbackPower;
@@ -269,7 +271,7 @@ namespace SR_MXM
             float skin = 0.045f;
 
             //Tamaño del sprite/collider (aprox)
-            Vector2 playerSize = new Vector2(0.9f, 0.9f);
+            Vector2 playerSize = new Vector2(0.4f, 0.88f);
 
             //para paredes
             if (desiredMovement.x != 0)
@@ -361,20 +363,23 @@ namespace SR_MXM
         //Raycast para saber si el player se chocará con alguna esquina o no
         private RaycastHit2D RayCastCornerCorrector()
         {
+
             Vector2 pos = transform.position;
 
-            _rayTopOuterLeft = Physics2D.Raycast(pos + new Vector2(-0.45f, 0.50f), Vector2.up, 0.10f, _groundLayer);
-            _rayTopInnerLeft = Physics2D.Raycast(pos + new Vector2(-0.2f, 0.50f), Vector2.up, 0.10f, _groundLayer);
-            _rayTopInnerRight = Physics2D.Raycast(pos + new Vector2(0.2f, 0.50f), Vector2.up, 0.10f, _groundLayer);
-            _rayTopOuterRight = Physics2D.Raycast(pos + new Vector2(0.45f, 0.50f), Vector2.up, 0.10f, _groundLayer);
+            float topY = 0.40f;
+            float outerX = 0.22f;
+            float innerX = 0.08f;
 
+            _rayTopOuterLeft = Physics2D.Raycast(pos + new Vector2(-outerX, topY), Vector2.up, 0.10f, _groundLayer);
+            _rayTopInnerLeft = Physics2D.Raycast(pos + new Vector2(-innerX, topY), Vector2.up, 0.10f, _groundLayer);
+            _rayTopInnerRight = Physics2D.Raycast(pos + new Vector2(innerX, topY), Vector2.up, 0.10f, _groundLayer);
+            _rayTopOuterRight = Physics2D.Raycast(pos + new Vector2(outerX, topY), Vector2.up, 0.10f, _groundLayer);
 
             //Testeos Raycast
-            Vector2 leftOuterOrigin = pos + new Vector2(-0.45f, 0.50f);
-            Vector2 leftInnerOrigin = pos + new Vector2(-0.2f, 0.50f);
-            Vector2 rightInnerOrigin = pos + new Vector2(0.2f, 0.50f);
-            Vector2 rightOuterOrigin = pos + new Vector2(0.45f, 0.50f);
-
+            Vector2 leftOuterOrigin = pos + new Vector2(-outerX, topY);
+            Vector2 leftInnerOrigin = pos + new Vector2(-innerX, topY);
+            Vector2 rightInnerOrigin = pos + new Vector2(innerX, topY);
+            Vector2 rightOuterOrigin = pos + new Vector2(outerX, topY);
             Vector2 rayDir = Vector2.up * 0.10f;
 
             Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);
@@ -405,16 +410,19 @@ namespace SR_MXM
             //Raycast hacia abajo para Coyote time
             Vector2 pos = transform.position;
 
-            _rayGroundLeft = Physics2D.Raycast(pos + new Vector2(-0.48f, -0.27f), Vector2.down, 0.25f, _groundLayer);
-            _rayGroundMid = Physics2D.Raycast(pos + new Vector2(0, -0.27f), Vector2.down, 0.25f, _groundLayer);
-            _rayGroundRight = Physics2D.Raycast(pos + new Vector2(0.48f, -0.27f), Vector2.down, 0.25f, _groundLayer);
+            float bottomY = -0.47f;
+            float sideX = 0.18f;
+
+            _rayGroundLeft = Physics2D.Raycast(pos + new Vector2(-sideX, bottomY), Vector2.down, 0.15f, _groundLayer);
+            _rayGroundMid = Physics2D.Raycast(pos + new Vector2(0f, bottomY), Vector2.down, 0.15f, _groundLayer);
+            _rayGroundRight = Physics2D.Raycast(pos + new Vector2(sideX, bottomY), Vector2.down, 0.15f, _groundLayer);
 
             //Testeos Raycast
-            Vector2 leftOrigin = pos + new Vector2(-0.48f, -0.27f);
-            Vector2 midOrigin = pos + new Vector2(0f, -0.27f);
-            Vector2 rightOrigin = pos + new Vector2(0.48f, -0.27f);
+            Vector2 leftOrigin = pos + new Vector2(-sideX, bottomY);
+            Vector2 midOrigin = pos + new Vector2(0f, bottomY);
+            Vector2 rightOrigin = pos + new Vector2(sideX, bottomY);
 
-            Vector2 rayDir = Vector2.down * 0.25f;
+            Vector2 rayDir = Vector2.down * 0.15f;
 
             Debug.DrawLine(leftOrigin, leftOrigin + rayDir, _rayGroundLeft ? Color.green : Color.red);
 
