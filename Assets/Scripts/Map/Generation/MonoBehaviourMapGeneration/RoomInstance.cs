@@ -54,7 +54,7 @@ namespace SR_MXM
             roomTrigger.OnPlayerEnter += OnPlayerEnterInRoom;
             roomTrigger.OnPlayerExit += OnPlayerExitTheRoom;
         }
-
+        //[ContextMenu("SetPlayerInRoom")]
         private void OnPlayerEnterInRoom()
         {
             if (verbose) print($"Entra en: {this.gameObject.name}");
@@ -76,14 +76,14 @@ namespace SR_MXM
             }
             CheckActiveRinjin();
         }
-        private void CheckLateExit()
+        private static void CheckLateExit()
         {
             if (roomWithLateExit != null && roomsWithPlayer.Count > 1)
             {
                 roomsWithPlayer.Remove(roomWithLateExit);
             }
         }
-        private void CheckActiveRinjin()
+        public static void CheckActiveRinjin()
         {
             CheckLateExit();
             List<RoomInstance> roomsToLoad = new(roomsWithPlayer);
@@ -228,7 +228,6 @@ namespace SR_MXM
                 }
             }
         }
-
         public void PlaceObjects(GameObject parent, List<Pinpan> enemies, List<Pinpan> crates, List<Pinpan> candles, GameObject Chest, GameObject Checkpoint)
         {
             roomTrigger.setTriggerSize(roomSize.x, roomSize.y);
@@ -245,6 +244,14 @@ namespace SR_MXM
                 {
                     GameObject e = Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
                     gameObjectsInRoom.Add(e);
+                    if (MapGenerator.SeededRandomInt(0,100) < 10)
+                    {
+                        print("Pinpan");
+                        Crate[] cStructure = e.GetComponentsInChildren<Crate>();
+                        Crate cToLoot = cStructure[MapGenerator.SeededRandomIndex(cStructure)];
+                        ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
+                        cToLoot.addLoot(itemData);
+                    }
                 }
             }
             foreach (Pinpan candle in candles)
@@ -264,10 +271,16 @@ namespace SR_MXM
             {
                 GameObject e = Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
                 gameObjectsInRoom.Add(e);
-                Chest chest = e.GetComponent<Chest>();
+                Chest chest = e.GetComponentInChildren<Chest>();
+                int n = MapGenerator.SeededRandomInt(1, 4);
+                for (int i = 0; i < n; i++)
+                {
+                    ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
+                    chest.addLoot(itemData);
+                }
             }
         }
-
+        
         [ContextMenu("Generate Room")]
         private void GenerateRoom()
         {

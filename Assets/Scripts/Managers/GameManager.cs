@@ -2,7 +2,9 @@ using PrimeTween;
 using System;
 using System.Collections;
 using System.IO;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
@@ -218,22 +220,32 @@ namespace SR_MXM {
         }
         public void LoadSceneWithLoadingScreen(string sceneName)
         {
-            
-            StartCoroutine(SceneAsyncLoading(sceneName));
+            SceneAsyncLoading(sceneName);
         }
-        private IEnumerator SceneAsyncLoading(string sceneName)
+        private async void SceneAsyncLoading(string sceneName)
         {
+            string currentScene = SceneManager.GetActiveScene().name;
+
             loadingCanvas.blocksRaycasts = true;
-            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
+            await Tween.Alpha(loadingCanvas, duration: 0.5f, startValue: 0, endValue: 1, useUnscaledTime: true);
+            
+            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             asyncLoad.allowSceneActivation = false;
-            yield return Tween.Alpha(loadingCanvas, duration: 0.5f, startValue: 0, endValue: 1).ToYieldInstruction();
+
             while (asyncLoad.progress < 0.9f)
             {
-                yield return null;
+                await Awaitable.EndOfFrameAsync();
             }
             asyncLoad.allowSceneActivation = true;
-            yield return new WaitForSeconds(0.5f);
-            Tween.Alpha(loadingCanvas, duration: 1f, startValue: 1, endValue: 0);
+
+            while (!asyncLoad.isDone) await Awaitable.EndOfFrameAsync();
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
+
+            print(currentScene);
+            AsyncOperation asyncUnload = SceneManager.UnloadSceneAsync(currentScene);
+            while (!asyncUnload.isDone) await Awaitable.EndOfFrameAsync();
+
+            await Tween.Alpha(loadingCanvas, duration: 1f, startValue: 1, endValue: 0, useUnscaledTime: true);
             loadingCanvas.blocksRaycasts = false;
         }
         public void LoadAdditiveScene(string sceneName)

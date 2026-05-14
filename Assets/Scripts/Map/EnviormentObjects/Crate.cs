@@ -1,3 +1,4 @@
+using NUnit.Framework.Interfaces;
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -17,7 +18,7 @@ namespace SR_MXM
         [SerializeField] private float velocityDamageMultiplier;
         
         private bool isCulled = false;
-        //public Item containingItem;
+        private ItemData containingItem;
         void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -48,7 +49,10 @@ namespace SR_MXM
                 this.TakeDMG((int)(collision.relativeVelocity.y * (velocityDamageMultiplier * .25f)));
             }
         }
-
+        public void addLoot(ItemData item)
+        {
+            containingItem = item;
+        }
         public void TakeDMG(int dmg)
         {
             health -= dmg;
@@ -61,7 +65,10 @@ namespace SR_MXM
 
         public void Die()
         {
-            //TODO: Dropear el item que contiene la caja si lo contiene
+            if (containingItem != null)
+            {
+                ItemGenerator.Instance.SpawnItem(containingItem, transform.position);
+            }
             gameObject.SetActive(false);
         }
 

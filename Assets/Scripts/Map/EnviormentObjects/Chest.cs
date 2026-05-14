@@ -15,7 +15,7 @@ namespace SR_MXM
         private BoxCollider2D boxCollider;
         private CircleCollider2D openTrigger;
         private SpriteRenderer spriteRenderer;
-        private List<ItemData> itemData = new();
+        public List<ItemData> itemsData = new();
         [SerializeField] private InputActionReference pickupInput;
         private bool culled;
         private void Awake()
@@ -52,7 +52,7 @@ namespace SR_MXM
         private void OpenChest()
         {
             spriteRenderer.sprite = openedSprite;
-            foreach (ItemData item in itemData)
+            foreach (ItemData item in itemsData)
             {
                 ItemGenerator.Instance.SpawnItem(item, transform.position + new Vector3(Random.value-0.5f, 1, 0));
             }
@@ -63,7 +63,7 @@ namespace SR_MXM
 
         public void addLoot(ItemData item)
         {
-            itemData.Add(item);
+            itemsData.Add(item);
         }
 
         public bool getCulled()

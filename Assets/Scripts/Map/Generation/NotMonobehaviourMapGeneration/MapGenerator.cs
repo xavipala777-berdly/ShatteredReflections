@@ -23,7 +23,7 @@ namespace SR_MXM
         public int CurrentPlacedChests { get; private set; }
         public RoomNode startRoom { get; private set; }
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
-        private System.Random rng;
+        private static System.Random rng;
 
         private int maxRoomPlaceTrys = 10;
         //private int recursionDepth = 0;
@@ -372,19 +372,24 @@ namespace SR_MXM
             }
         }
 
-        private SO_RoomInfo SeededRandomNormalRoom()
+        public SO_RoomInfo SeededRandomNormalRoom()
         {
             return mapInfo.PossibleNormalRooms[rng.Next(0, mapInfo.PossibleNormalRooms.Length)];
         }
-        private DoorInfo RandDoor(List<DoorInfo> doors)
+        public DoorInfo RandDoor(List<DoorInfo> doors)
         {
             if (doors.Count == 0) return null;
             return doors[rng.Next(0, doors.Count)];
         }
-        private int SeededRandomIndex<T>(IList<T> list)
+        public static int SeededRandomIndex<T>(IList<T> list)
         {
             if (list.Count == 0) return -1;
             return rng.Next(0, list.Count);
+        }
+        public static int SeededRandomInt(int n1, int n2)
+        {
+            if (n1 > n2 ) rng.Next(n2, n1);
+            return rng.Next(n1, n2);
         }
         public bool IsInsideMap(int x, int y)
         {

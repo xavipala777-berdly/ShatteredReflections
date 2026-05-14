@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -19,7 +20,7 @@ namespace SR_MXM
         [SerializeField] private int seed = 0;
 
         private MapGenerator mapGenerator;
-        [SerializeField] private SO_MapInfo mapInfo;
+        [SerializeField] public SO_MapInfo mapInfo;
         private DecorationPerlinNoise decorationPerlinNoise;
 
         private GameObject mapRoomsParent;
@@ -58,22 +59,32 @@ namespace SR_MXM
             if (generateInStart) GenMap();
         }
 
-        private void InstantiateMap()
+        private async void InstantiateMap()
         {
+
             // Destruir el mapa anterior si existe
             if (mapRoomsParent != null) Destroy(mapRoomsParent);
             if (mapEnviormentParent != null) Destroy(mapEnviormentParent);
 
             mapRoomsParent = new GameObject("Map");
+            mapRoomsParent.transform.SetParent(transform, false);
+
             mapEnviormentParent = new GameObject("Environment");
+            mapEnviormentParent.transform.SetParent(transform, false);
 
             InterpretateMap();
 
-            CreateRooms();
+            await CreateRooms();
 
-            CreateMapBorders();
+            await CreateMapBorders();
 
-            SetRinjin();
+            await SetRinjin();
+
+            transform.position = new Vector3(transform.position.x, transform.position.y+mapInfo.MatrixMapSizeY*10);
+
+            RoomInstance.roomsWithPlayer.Clear();
+            RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
+            RoomInstance.CheckActiveRinjin();
         }
 
         private void UnloadRooms()
@@ -86,7 +97,7 @@ namespace SR_MXM
             RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
         }
 
-        private void InterpretateMap()
+        private async void InterpretateMap()
         {
             // Limpiar mapa y refs
             roomsNodes = new();
@@ -117,7 +128,7 @@ namespace SR_MXM
                 }
             }
         }
-        private void CreateMapBorders()
+        private async Awaitable CreateMapBorders()
         {
             int bottomRoomIndex = GetBottomRoomIndex();
             for (int x = -1; x <= mapInfo.MatrixMapSizeX; x++)
@@ -212,7 +223,7 @@ namespace SR_MXM
             }
             return mapInfo.MatrixMapSizeY;
         }
-        private void CreateRooms()
+        private async Awaitable CreateRooms()
         {
             // Instanciar las habitaciones en el mundo
             foreach (RoomNode roomNode in roomsNodes)
@@ -221,7 +232,7 @@ namespace SR_MXM
                 {
                     //Instaciamos el prefab de la sala
                     GameObject roomGO = Instantiate(
-                        roomNode.RoomInfo.roomPrefab,
+                        roomNode.RoomInfo.roomPrefab, //TODO haz prefab RoomInstance
                         new Vector3(roomNode.GridPos.x * tilesPerUnit, roomNode.GridPos.y * -tilesPerUnit, 0),
                         Quaternion.identity,
                         mapRoomsParent.transform
@@ -238,7 +249,7 @@ namespace SR_MXM
                 }
             }
         }
-        private void SetRinjin()
+        private async Awaitable SetRinjin()
         {
             for (int x = 0; x < mapInfo.MatrixMapSizeX; x++)
             {

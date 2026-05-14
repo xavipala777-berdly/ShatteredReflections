@@ -51,11 +51,11 @@ namespace SR_MXM
             }
         }
 
-        private IEnumerator Start()
+        async void Start()
         {
             //Canvas.ForceUpdateCanvases();
             //LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform) transform);
-            yield return null;
+            await Awaitable.NextFrameAsync();
             for (int i = 0; i < _letters.Count; i++)
             {
                 RectTransform rect = _letters[i].rect;
