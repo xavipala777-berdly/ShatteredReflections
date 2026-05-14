@@ -87,7 +87,7 @@ namespace SR_MXM
 
         public void ChangeShape(TypeSpell newSpell)
         {
-            OnPreviousShape?.Invoke(spellShapeSO);
+            OnPreviousShape?.Invoke(newSpell);
             spellShapeSO = newSpell;
             _poolSpells = GetPool(spellShapeSO.Prefab);
             _waitForCooldown = spellShapeSO.Cooldown;

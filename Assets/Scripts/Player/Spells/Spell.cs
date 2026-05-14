@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.VFX;
 
 
 namespace SR_MXM
@@ -25,6 +26,7 @@ namespace SR_MXM
         private Sprite _initialSprite;
         private Collider2D _collider;
         private PlayerMovement _pjMove;
+        private VisualEffect _vfxTrail;
         [SerializeField] private LayerMask _layerMap;
 
         void Awake()
@@ -34,6 +36,7 @@ namespace SR_MXM
             _animator = GetComponent<Animator>();
             _initialSprite = _spriteRenderer.sprite;
             _collider = GetComponent<Collider2D>();
+            _vfxTrail = GetComponent<VisualEffect>();
         }
 
         public void Init(TypeSpell ts, PlayerStats ps)
@@ -139,6 +142,7 @@ namespace SR_MXM
             for (int i = 0; i < _elements.Count; i++)
             {
                 _spriteRenderer.color = _elements[i].color;
+                _vfxTrail.SetVector4("ElementColors", _elements[i].color);
             }
 
         }
