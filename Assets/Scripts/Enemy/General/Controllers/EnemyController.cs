@@ -96,6 +96,8 @@ namespace SR_MXM
         [ShowIf("isBoss")]
         [SerializeField] private DoorTrigger dTrigger;
 
+        [SerializeField] private Transform phase1SpawnPoint;
+
 
         [Header("Debug Controls")]
         [SerializeField] private bool debugTriggerPhase2;
@@ -294,7 +296,9 @@ namespace SR_MXM
         private void StartPhase1()
         {
             Debug.Log("Iniciando fase 1 del Boss.");
-            
+            this.transform.position = phase1SpawnPoint.position;
+            bossAreaCenter = phase1SpawnPoint.position;
+
             _bossStarted = true;
         }
 
@@ -534,6 +538,7 @@ namespace SR_MXM
             canUseAbilityCached = false;
         }
 
+       
         
 
 
@@ -579,9 +584,9 @@ namespace SR_MXM
         }
         public void TPPlayerToPhase2()
         {
-            if (player != null) player.position = spawnPoint2ndPhase;
-            Debug.Log(pjMove + "STOPPED THIS SHIT");
-            if (pjMove != null) pjMove.transform.position = spawnPoint2ndPhase;
+            if (player != null && pjMove != null) pjMove.TPPlayer(spawnPoint2ndPhase);
+           
+
         }
 
         public void ChangeCameraToPhase2()

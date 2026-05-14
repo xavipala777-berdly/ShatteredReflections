@@ -93,8 +93,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0438b0a95442c66488259b513246b9f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackDMG: 5
-  knockback: 2
+  attackDMG: 35
+  knockback: 6
 --- !u!95 &8805113217246359943
 Animator:
   serializedVersion: 7

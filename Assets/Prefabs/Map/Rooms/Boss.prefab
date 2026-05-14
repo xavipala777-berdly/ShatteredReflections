@@ -35,6 +35,7 @@ Transform:
   - {fileID: 608492104247339500}
   - {fileID: 8245346796036046004}
   - {fileID: 4247634439702548487}
+  - {fileID: 4797781879049941405}
   - {fileID: 2387780355530568511}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3442,6 +3443,37 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 4617609887922078523}
+--- !u!1 &6163599973716982160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4797781879049941405}
+  m_Layer: 10
+  m_Name: spawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4797781879049941405
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6163599973716982160}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 19.75235, y: -9.04, z: -0.1560234}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 677148106685091859}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6812271651362345719
 GameObject:
   m_ObjectHideFlags: 0
@@ -4008,6 +4040,10 @@ PrefabInstance:
       propertyPath: bossAreaCenter.y
       value: -9.52
       objectReference: {fileID: 0}
+    - target: {fileID: 2341868183222599010, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
+      propertyPath: phase1SpawnPoint
+      value: 
+      objectReference: {fileID: 4797781879049941405}
     - target: {fileID: 4364721680562035655, guid: 4c92da29d46e2d547b17a9fcdc9aae4d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 19.75235

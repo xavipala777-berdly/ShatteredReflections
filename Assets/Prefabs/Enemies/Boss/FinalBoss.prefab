@@ -184,13 +184,14 @@ MonoBehaviour:
     m_Bits: 72
   groundCheck: {fileID: 0}
   wallCheck: {fileID: 0}
-  bossAreaCenter: {x: 0, y: 0}
+  bossAreaCenter: {x: 246, y: 255.11}
   bossAreaSize: {x: 23.6, y: 15.4}
   portalPrefab: {fileID: 8121369783858723559, guid: 3b19b538f5192a1488d6218e76fefd3d, type: 3}
   laserPrefab: {fileID: 797979413836646377, guid: cf399b980fad152488fb91af0b1d3b7c, type: 3}
   rotationLaserPrefab: {fileID: 797979413836646377, guid: 6660ed2acb98b88448c570f32c543320, type: 3}
-  giantLaserPrefab: {fileID: 797979413836646377, guid: 6660ed2acb98b88448c570f32c543320, type: 3}
+  giantLaserPrefab: {fileID: 797979413836646377, guid: 60e0b11db7e62be4bb79c7c04f3d0513, type: 3}
   dTrigger: {fileID: 0}
+  phase1SpawnPoint: {fileID: 0}
   debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 0}

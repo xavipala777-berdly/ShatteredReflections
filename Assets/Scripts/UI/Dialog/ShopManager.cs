@@ -20,6 +20,8 @@ namespace SR_MXM
 
         private List<ShopSlotUI> _activeSlots = new List<ShopSlotUI>();
 
+        private bool alreadyRolled = false;
+
         private void Awake()
         {
             if (_closeButton != null)
@@ -41,7 +43,7 @@ namespace SR_MXM
 
         private void LoadShopItems()
         {
-     
+            if (alreadyRolled) return;
             foreach (Transform child in _slotsParent)
             {
                 Destroy(child.gameObject);
@@ -63,7 +65,7 @@ namespace SR_MXM
             {
                 if (availableItems.Count == 0) break;
 
-            
+            //cambiar random por already rolled
                 GameObject newSlotObj = Instantiate(_slotPrefab, _slotsParent);
                 ShopSlotUI slotScript = newSlotObj.GetComponent<ShopSlotUI>();
 
@@ -79,6 +81,7 @@ namespace SR_MXM
                     _activeSlots.Add(slotScript);
                 }
             }
+            alreadyRolled = true;
         }
 
         public void TryBuyItem(ItemData item)

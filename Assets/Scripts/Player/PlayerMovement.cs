@@ -53,6 +53,8 @@ namespace SR_MXM
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
 
+        [SerializeField] private
+
         void Awake()
         {
             _animator = gameObject.GetComponent<Animator>();
@@ -359,6 +361,10 @@ namespace SR_MXM
             _knockbackDirection = trans;
         }
 
+        public void TPPlayer(Vector2 dest)
+        {
+            transform.position = dest;
+        }
 
         //Raycast para saber si el player se chocará con alguna esquina o no
         private RaycastHit2D RayCastCornerCorrector()
