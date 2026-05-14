@@ -1,6 +1,8 @@
 using PrimeTween;
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace SR_MXM
@@ -9,30 +11,47 @@ namespace SR_MXM
     {
         private RectTransform _rectTransform;
         private TextMeshProUGUI _textContent;
-        
+        [SerializeField] private GameObject _breakdown;
+        [SerializeField] private InputActionReference _skip;
+        private Sequence _seq;
         private void Awake()
         {
+            _skip.action.started += Acelerar;
+
             _rectTransform = gameObject.GetComponent<RectTransform>();
             _textContent = gameObject.GetComponent<TextMeshProUGUI>();
         }
+
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        async void Start()
         {
-            //var seq = Sequence.Create();
-            //seq.Group();
-            Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 20f).OnComplete(() => SceneManager.LoadScene("Menu")));
-            //Tween.UIAnchoredPosition3DZ(_rectTransform, startValue: 0, endValue: _rectTransform.localPosition.z + 1000f, duration: 10f);
-            //Tween.LocalRotation(_rectTransform, startValue: new Vector3(0f, 0f, 0f), endValue: new Vector3(90f, 0f, 0f), duration: 7f);
-            //Tween.TextFontSize(_textContent, startValue: 54, endValue: 44f, duration: 8f);
-            //Tween.Scale(transform, startValue: 1, endValue: 0.6f, duration: 10f);
 
+            _seq = Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 60f));
+            await _seq;
+            //await Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 60f));
+
+            if (_breakdown != null)
+            {
+                _breakdown.SetActive(true);
+            }
+            await Awaitable.WaitForSecondsAsync(1f);
+            SceneManager.LoadScene("Menu");
 
         }
 
-        // Update is called once per frame
-        void Update()
-        {
 
+
+        async private void Acelerar(InputAction.CallbackContext context)
+        {
+            _seq.Stop();
+            if (_breakdown != null)
+            {
+                _breakdown.SetActive(true);
+            }
+            await Awaitable.WaitForSecondsAsync(1f);
+            SceneManager.LoadScene("Menu");
         }
+
+
     }
 }
