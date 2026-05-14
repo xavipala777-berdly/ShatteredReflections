@@ -82,7 +82,7 @@ namespace SR_MXM
 
             GameObject laser = Object.Instantiate(_laserPrefab, bossPos, Quaternion.Euler(0, 0, rotationZ));
 
-            laser.transform.localScale = new Vector3(0.02f, 1f, 1f);
+            laser.transform.localScale = new Vector3(0.02f, 0.2f, 1f);
 
             Tween.ScaleX(laser.transform, endValue: targetScale.x, duration: 0.5f);
 

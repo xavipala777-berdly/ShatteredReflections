@@ -293,7 +293,7 @@ namespace SR_MXM
 
         private void StartPhase1()
         {
-            Debug.Log("¡Evento recibido! Iniciando fase 1 del Boss.");
+            Debug.Log("Iniciando fase 1 del Boss.");
             
             _bossStarted = true;
         }
@@ -399,7 +399,7 @@ namespace SR_MXM
                 BossWaitState phase2Wait = new BossWaitState(2f);
                 BossChangeBackgroundState changeBg = new BossChangeBackgroundState(3f,_eventChangeBackground);
 
-                // --- 2. TRANSICIONES FASE 1 ---
+         
                 _fsm.AddTransitionWithCondition(idle, fly, IsPhase1Active);
                 _fsm.AddTransitionWithCondition(fly, slam, CanDoSlamAttack);
                 _fsm.AddTransitionWithCondition(slam, fly, slam.IsFinished);
@@ -541,7 +541,7 @@ namespace SR_MXM
         {
             if (_currentPhaseSO == null || _currentPhaseSO.ataquesDisponibles.Count == 0)
             {
-                Debug.LogWarning("No hay ataques configurados en el SO actual!");
+                Debug.LogWarning("No hay ataques en el SO");
                 return BossAttackType.Slam;
             }
 
@@ -580,6 +580,7 @@ namespace SR_MXM
         public void TPPlayerToPhase2()
         {
             if (player != null) player.position = spawnPoint2ndPhase;
+            Debug.Log(pjMove + "STOPPED THIS SHIT");
             if (pjMove != null) pjMove.transform.position = spawnPoint2ndPhase;
         }
 
@@ -893,7 +894,7 @@ namespace SR_MXM
             }
         }
 
-        //mandanga que deberia pasar por parametros mejor
+        
         public float GetMinX() => bossAreaCenter.x - bossAreaSize.x / 2;
         public float GetMaxX() => bossAreaCenter.x + bossAreaSize.x / 2;
         public float GetMinY() => bossAreaCenter.y - bossAreaSize.y / 2;
