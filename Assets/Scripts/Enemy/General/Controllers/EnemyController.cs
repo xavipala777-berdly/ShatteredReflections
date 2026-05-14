@@ -2,6 +2,8 @@
 using PrimeTween;
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEditorInternal;
 using UnityEngine;
@@ -141,8 +143,9 @@ namespace SR_MXM
         [ColorUsage(true, true)]
         public Color hitColor;
 
+        
 
-        public event Action OnCambiarFondo; 
+     
 
         [Header("Background Event Settings")]
         [SerializeField] private float backgroundChangeInterval = 20f; 
@@ -152,7 +155,19 @@ namespace SR_MXM
         private Tween _hitColorTween;
         private Tween _hitScaleTween;
 
+        [SerializeField] private MissatgeGlobal _eventFase2;
+        [SerializeField] private MissatgeGlobal _eventChangeBackground;
         [SerializeField] private Vector2 spawnPoint2ndPhase;
+
+        [Header("Boss Phase Data")]
+        [ShowIf("isBoss")]
+        [SerializeField] private BossPhase_SO phase1Data;
+        [ShowIf("isBoss")]
+        [SerializeField] private BossPhase_SO phase2Data;
+
+
+
+        private BossPhase_SO _currentPhaseSO;
 
         ///PREGUNTAR AL LUCAS OCULTAR COSAS INSPECTOR
         private void Awake()
@@ -263,17 +278,17 @@ namespace SR_MXM
         private void Start()
         {
             initialColor = spriteRenderer.color;
-            
             health = enemy_attributes.health;
             defaultGravity = rb.gravityScale;
 
             if (enemyType == EnemyType.BOSS)
             {
-                dTrigger.OnPlayerEnterInRoom += StartPhase1;
+                _currentPhaseSO = phase1Data;
+               
+                if (_currentPhaseSO != null) bossAreaSize = _currentPhaseSO.areaSize;
+
+                if (dTrigger != null) dTrigger.OnPlayerEnterInRoom += StartPhase1;
             }
-            
-
-
         }
 
         private void StartPhase1()
@@ -382,7 +397,7 @@ namespace SR_MXM
                 BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer);
                 BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab);
                 BossWaitState phase2Wait = new BossWaitState(2f);
-                BossChangeBackgroundState changeBg = new BossChangeBackgroundState(3f, () => OnCambiarFondo?.Invoke());
+                BossChangeBackgroundState changeBg = new BossChangeBackgroundState(3f,_eventChangeBackground);
 
                 // --- 2. TRANSICIONES FASE 1 ---
                 _fsm.AddTransitionWithCondition(idle, fly, IsPhase1Active);
@@ -471,22 +486,12 @@ namespace SR_MXM
 
             if (enemyType == EnemyType.BOSS && player != null)
             {
-                if (_phase2Activated)
-                {
-                   // player.position = new Vector2(0, 0);
-                  //  pjMove.transform.position = new Vector2(0, 0);
-                }
-                if (_phase2Activated && !canUseAbilityCached)
-                {
-                    currentAttack = ChooseBossAttack();
-                    canUseAbilityCached = true;
-                }
-
                
-                if (habilityCooldownTimer <= 0f && !canUseAbilityCached)
+                if (!canUseAbilityCached && habilityCooldownTimer <= 0f)
                 {
                     currentAttack = ChooseBossAttack();
                     canUseAbilityCached = true;
+                    
                 }
             }
 
@@ -529,46 +534,60 @@ namespace SR_MXM
             canUseAbilityCached = false;
         }
 
+        
 
 
         private BossAttackType ChooseBossAttack()
         {
-            int roll = Random.Range(0, 100);
+            if (_currentPhaseSO == null || _currentPhaseSO.ataquesDisponibles.Count == 0)
+            {
+                Debug.LogWarning("No hay ataques configurados en el SO actual!");
+                return BossAttackType.Slam;
+            }
 
-           
-            if (!_phase2Activated)
-            {
-                if (roll < 50) return BossAttackType.Laser;
-                else return BossAttackType.Slam;
-            }
-            else 
-            {
-                if (roll < 50) return BossAttackType.RotatingBeam;
-                else return BossAttackType.GiantBeam;
-            }
+            int index = Random.Range(0, _currentPhaseSO.ataquesDisponibles.Count);
+            return _currentPhaseSO.ataquesDisponibles[index];
         }
 
         [ContextMenu("Forzar Fase 2")]
         public void TriggerPhase2()
         {
+            if (_phase2Activated) return;
+
             _phase2Activated = true;
-            _hasReachedHalfHealth = true; 
+            _hasReachedHalfHealth = true;
+            _currentPhaseSO = phase2Data;
 
-            habilityCooldownTimer = 0f; 
-            canUseAbilityCached = false;
+         
+            
 
+            if (_currentPhaseSO != null)
+            {
+                bossAreaSize = _currentPhaseSO.areaSize;
+            }
 
+            
            
-          bossAreaCenter = new Vector2(0,0);
-            transform.position = bossAreaCenter;
-           player.position = new Vector2(0,0);
-            pjMove.transform.position = new Vector2(0, 0);
 
-            Debug.Log(player.position);
-            Debug.Log(pjMove.transform.position);
-
-            Debug.Log("FSM redirigida a Fase 2");
+            
         }
+
+        public void TPBossToPhase2()
+        {
+            bossAreaCenter = spawnPoint2ndPhase;
+            transform.position = spawnPoint2ndPhase;
+        }
+        public void TPPlayerToPhase2()
+        {
+            if (player != null) player.position = spawnPoint2ndPhase;
+            if (pjMove != null) pjMove.transform.position = spawnPoint2ndPhase;
+        }
+
+        public void ChangeCameraToPhase2()
+        {
+            _eventFase2?.Raise();
+        }
+
         private void OnValidate()
         {
             if (debugTriggerPhase2)
@@ -641,7 +660,9 @@ namespace SR_MXM
         {
             if (habilityCooldownTimer <= 0)
             {
-                habilityCooldownTimer = Random.Range(enemy_attributes.abilityDelayMin, enemy_attributes.abilityDelayMax);
+                float min = _currentPhaseSO != null ? _currentPhaseSO.cooldownMin : 2f;
+                float max = _currentPhaseSO != null ? _currentPhaseSO.cooldownMax : 4f;
+                habilityCooldownTimer = Random.Range(min, max);
             }
         }
 
@@ -932,7 +953,7 @@ namespace SR_MXM
             }
         }
 
-     
+
         public void TakeDMG(int dmg)
         {
             if (dead) return;
@@ -940,49 +961,40 @@ namespace SR_MXM
             if (doubleDmg)
             {
                 _particlesShattered.Play();
-                dmg = dmg * 2;
+                dmg *= 2;
                 doubleDmg = false;
             }
 
             this.health -= dmg;
-            
+
             if (enemyType == EnemyType.BOSS)
             {
                 updateBossHp?.Invoke(this.health, enemy_attributes.health);
                 _hitColorTween.Stop();
                 _hitColorTween = Tween.Color(this.spriteRenderer, startValue: hitColor, endValue: Color.white, 0.5f);
 
-            }
-        
-            if (enemyType == EnemyType.BOSS && !_hasReachedHalfHealth)
-            {
-                if (health <= enemy_attributes.health * 0.5f)
+                if (!_hasReachedHalfHealth && health <= enemy_attributes.health * 0.5f)
                 {
-                    _hasReachedHalfHealth = true;
-                    _phase2Activated = true; 
-                    Debug.Log("Boss: Mitad de vida alcanzada. Entrando en Fase 2.");
-                    player.position = new Vector2(0, 0);
-                    pjMove.transform.position = new Vector2(0, 0);
+                    TriggerPhase2();
                 }
             }
 
+      
             _hitScaleTween.Stop();
 
-          
+   
+            transform.localScale = new Vector3(transform.localScale.x, 1f, 1f);
+
             if (!isCulled && !(_fsm.CurrentState is BossIdleState idle && idle.IsTransitioning()))
             {
-                _hitScaleTween = Tween.ScaleY(transform, endValue: 0.7f, duration: 0.2f, cycles: 2, cycleMode: CycleMode.Yoyo);
+             
+                _hitScaleTween = Tween.PunchScale(transform, new Vector3(0.2f, -0.4f, 0f), 0.3f);
             }
+         
 
-            if (enemyType != EnemyType.BOSS)
-            {
-                SetAnimTrigger("hurt");
-            }
-           
+            if (enemyType != EnemyType.BOSS) SetAnimTrigger("hurt");
+
             checkIsDead();
-
-
-
         }
 
         public void DoubleDMG(bool toggle)

@@ -25,7 +25,7 @@ namespace SR_MXM
 
         public void OnEnter()
         {
-            // Detenemos secuencia anterior si existe
+           
             if (seq.isAlive) seq.Stop();
 
             if (!_enemy.IsOnSecondPhase())
@@ -33,7 +33,7 @@ namespace SR_MXM
                 isTransitioningToPhase2 = false;
                 _rb.linearVelocity = Vector2.zero;
 
-                // Efecto de desaparecer (Fase 1)
+              
                 Tween.Scale(_enemy.transform, 0.01f, duration: 0.5f);
                 OnEnterAction?.Invoke();
             }
@@ -42,7 +42,7 @@ namespace SR_MXM
                 isTransitioningToPhase2 = true;
                 _rb.linearVelocity = Vector2.zero;
 
-                Vector3 destination = new Vector3(_enemy.bossAreaCenter.x, _enemy.bossAreaCenter.y, 0);
+                Vector3 destination = new Vector3(_enemy.GetMaxX(), _enemy.bossAreaCenter.y, 0);
 
           
                 GameObject mirrorInstance = Object.Instantiate(_mirrorPrefab, destination, Quaternion.identity);
@@ -50,26 +50,25 @@ namespace SR_MXM
 
                 seq = Sequence.Create()
 
-                    .Chain(Tween.Scale(mirrorInstance.transform, endValue: 2f, duration: 0.8f, ease: Ease.OutBack))
+                    .Chain(Tween.Scale(mirrorInstance.transform, endValue: 5f, duration: 0.8f, ease: Ease.OutBack))
    
                     .Group(Tween.Position(_enemy.transform, destination, 1.2f, Ease.InOutQuad))
                     .Group(Tween.Scale(_enemy.transform, 1.5f, 1.2f))
                    
-                    .Chain(Tween.Delay(0.5f))
-              
-                    .Chain(Tween.Scale(mirrorInstance.transform, 0f, 0.5f, Ease.InBack))
+                    .Chain(Tween.Delay(1f).OnComplete(() => _enemy.TPBossToPhase2()))
+                  
+                    .Chain(Tween.Scale(mirrorInstance.transform, 0f, 1f, Ease.InBack))
                     .OnComplete(() => {
                         isTransitioningToPhase2 = false;
                         Object.Destroy(mirrorInstance);
-                        Sala2Position();
+                        Debug.Log("HE ACABAI");
+                        _enemy.ChangeCameraToPhase2();
+                        _enemy.TPPlayerToPhase2();
                     });
             }
         }
 
-        private void Sala2Position()
-        {
-            _enemy.bossAreaCenter = new Vector2(2, 3);
-        }
+       
 
         public void Update() { }
         public void FixedUpdate() { }

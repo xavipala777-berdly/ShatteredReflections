@@ -9,6 +9,7 @@ namespace SR_MXM
         public event Action OnPlayerEnterInRoom;
         public bool alreadyEnter = false;
         private BoxCollider2D closeTrigger;
+        [SerializeField] private MissatgeGlobal _eventArribarBoss;
         private void Awake()
         {
             closeTrigger = GetComponent<BoxCollider2D>();
@@ -20,6 +21,7 @@ namespace SR_MXM
             {
                 alreadyEnter = true;
                 OnPlayerEnterInRoom?.Invoke();
+                _eventArribarBoss.Raise();
             }
         }
     }

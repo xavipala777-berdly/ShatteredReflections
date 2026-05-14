@@ -9,10 +9,17 @@ namespace SR_MXM
         [SerializeField] private RectMask2D _bossHpMask;
         [SerializeField] private RectTransform _bossHpBar;
         [SerializeField] private TextMeshProUGUI _textHP;
-
+        [SerializeField] private MissatgeGlobal _eventArribarBoss;
+        [SerializeField] private GameObject HUD;
         private void OnEnable()
         {
+            _eventArribarBoss.OnEvent += UIBossShow;
             EnemyController.updateBossHp += ChangeVisualHealth;
+        }
+
+        public void UIBossShow()
+        {
+            HUD.gameObject.SetActive(true);
         }
         public void ChangeVisualHealth(float hp, int maxHealth)
         {

@@ -29,7 +29,7 @@ namespace SR_MXM
 
         private IEnumerator GiantBeamRoutine()
         {
-            // 1. Lógica de selección de posición (Igual que antes)
+          
             int attackSide = UnityEngine.Random.Range(0, 4);
             Vector2 bossPos = Vector2.zero;
             float rotationZ = 0f;
@@ -81,10 +81,14 @@ namespace SR_MXM
 
 
             GameObject laser = Object.Instantiate(_laserPrefab, bossPos, Quaternion.Euler(0, 0, rotationZ));
-            laser.transform.localScale = new Vector3(0, targetScale.y, 1f);
 
-    
-            Tween.ScaleX(laser.transform, endValue: targetScale.x, duration: 0.5f, ease: Ease.OutExpo);
+            laser.transform.localScale = new Vector3(0.02f, 1f, 1f);
+
+            Tween.ScaleX(laser.transform, endValue: targetScale.x, duration: 0.5f);
+
+            yield return new WaitForSeconds(3f);
+
+            Tween.ScaleY(laser.transform, endValue: targetScale.y, duration: 0.3f, ease: Ease.OutExpo);
 
             yield return new WaitForSeconds(3f);
 

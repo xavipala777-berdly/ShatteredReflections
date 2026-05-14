@@ -196,7 +196,11 @@ MonoBehaviour:
   _particlesShattered: {fileID: 0}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   backgroundChangeInterval: 20
-  spawnPoint2ndPhase: {fileID: 8330537492436370005, guid: d2be4eb3e9c2a394299a039e5dd20c4b, type: 3}
+  _eventFase2: {fileID: 11400000, guid: 4740102f7b3723c4984d8ec08d9d055b, type: 2}
+  _eventChangeBackground: {fileID: 11400000, guid: 171524d406b26b04891feed46c9ac22d, type: 2}
+  spawnPoint2ndPhase: {x: 0, y: 5}
+  phase1Data: {fileID: 11400000, guid: 7b0c328bfde68534bb222d4bc5a2e6b5, type: 2}
+  phase2Data: {fileID: 11400000, guid: 137980a814568bc4ebb8e93eca86fd05, type: 2}
 --- !u!95 &8040642380019935054
 Animator:
   serializedVersion: 7

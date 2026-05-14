@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa3941f05a2ec74c9590f25ef0008cd, type: 3}
+  m_Name: Desert
+  m_EditorClassIdentifier: 
+  texturasFase:
+  - {fileID: 2800000, guid: 5551c7a149b293646843d2373d7bab89, type: 3}
+  - {fileID: 2800000, guid: c9fbd3653e632214a9362db9376df74b, type: 3}
+  - {fileID: 2800000, guid: 209be31d75796c44392528a3645660d2, type: 3}
+  - {fileID: 2800000, guid: eb4f76d5e9acba14dba6ce21dba28852, type: 3}
+  - {fileID: 2800000, guid: f3669533d8bd6744d87a73f14d86826f, type: 3}
+  - {fileID: 2800000, guid: ee2cc4e7a62da8947aecd7d4a8cf4c4d, type: 3}

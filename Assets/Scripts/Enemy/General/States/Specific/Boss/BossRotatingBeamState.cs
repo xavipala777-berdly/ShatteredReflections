@@ -65,15 +65,15 @@ namespace SR_MXM
         {
             if (_isLaserActive && _instance != null)
             {
-                // Solo rotamos y seguimos al boss cuando el láser ya ha sido "lanzado"
+               
                 _instance.transform.position = _enemy.transform.position;
-                _instance.transform.Rotate(0, 0, 40f * Time.deltaTime);
+                _instance.transform.Rotate(0, 0, 120f * Time.deltaTime);
 
-                _timer -= Time.deltaTime; // Restar tiempo
+                _timer -= Time.deltaTime; 
                 if (_timer <= 0)
                 {
                     Object.Destroy(_instance);
-                    _enemy.ConsumeAbility(); // <--- AÑADE ESTO
+                    _enemy.ConsumeAbility(); 
                     _enemy.ResetHabilityTimer();
                     _isFinished = true;
                 }
@@ -84,11 +84,10 @@ namespace SR_MXM
 
         public void OnExit()
         {
-            // Limpieza al salir
             Tween.Color(_spriteRenderer, Color.white, 1f);
             if (_instance != null)
             {
-                // Efecto de desaparecer encogiéndose antes de destruir
+                
                 GameObject laserToDestroy = _instance;
                 Tween.ScaleX(laserToDestroy.transform, 0f, 0.2f).OnComplete(() => Object.Destroy(laserToDestroy));
             }

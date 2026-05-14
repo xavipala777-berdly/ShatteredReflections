@@ -91,6 +91,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d0a93133a344c843b60e9842d8504cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  alreadyEnter: 0
+  _eventArribarBoss: {fileID: 11400000, guid: f1e7c31a76b5a76438fb13606617763e, type: 2}
 --- !u!1 &7124648544549200929
 GameObject:
   m_ObjectHideFlags: 0

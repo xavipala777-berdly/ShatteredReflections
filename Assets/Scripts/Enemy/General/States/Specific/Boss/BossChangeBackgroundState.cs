@@ -2,28 +2,40 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    public class BossChangeBackgroundState : IState 
+    public class BossChangeBackgroundState : IState
     {
         private float _duration;
         private float _timer;
-        private System.Action _onBackgroundChange;
+        private MissatgeGlobal _eventCanviarFons;
 
-        public BossChangeBackgroundState(float duration, System.Action onBackgroundChange)
+        public BossChangeBackgroundState(float duration, MissatgeGlobal onBackgroundChange)
         {
             _duration = duration;
-            _onBackgroundChange = onBackgroundChange;
+            _eventCanviarFons = onBackgroundChange;
         }
 
         public void OnEnter()
         {
             _timer = 0;
-            _onBackgroundChange?.Invoke();
-            Debug.Log("SALTIMBANQUI");
-                                         
+            
+            Debug.Log("SALTIMBANQUI - Iniciando cambio de fondo");
         }
 
-        public void OnUpdate() => _timer += Time.deltaTime;
+      
+        public void Update()
+        {
+            _timer += Time.deltaTime;
+          
+        }
+
+        public void FixedUpdate() { }
+
         public bool IsFinished() => _timer >= _duration;
-        public void OnExit() { }
+
+        public void OnExit()
+        {
+            _eventCanviarFons?.Raise();
+            Debug.Log("SALTIMBANQUI - Fin del estado");
+        }
     }
 }

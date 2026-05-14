@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa3941f05a2ec74c9590f25ef0008cd, type: 3}
+  m_Name: Moon
+  m_EditorClassIdentifier: 
+  texturasFase:
+  - {fileID: 2800000, guid: 7413342c82fdca54e8062990af1b0ca7, type: 3}
+  - {fileID: 2800000, guid: aa41020e137e3c1408e1d722f064d83a, type: 3}
+  - {fileID: 2800000, guid: baea93f6844c8bf48a0a5a5109ece6a9, type: 3}
+  - {fileID: 2800000, guid: bed72c11bcbf14b45800a3ce68461bc4, type: 3}
+  - {fileID: 2800000, guid: ca8dadb7758ddb5408797df0363b4ec5, type: 3}
+  - {fileID: 2800000, guid: 8c4ae0f1c807e2d4c8fb39b15dcf934f, type: 3}

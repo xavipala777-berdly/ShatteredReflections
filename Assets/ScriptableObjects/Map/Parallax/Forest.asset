@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa3941f05a2ec74c9590f25ef0008cd, type: 3}
+  m_Name: Forest
+  m_EditorClassIdentifier: 
+  texturasFase:
+  - {fileID: 2800000, guid: 82ca0dd05fa813d47beefd392c20a1c3, type: 3}
+  - {fileID: 2800000, guid: 6051ed70c4ab06b4a8416822cc578e76, type: 3}
+  - {fileID: 2800000, guid: 532faa002a4f74647b07f6ea4f2945fd, type: 3}
+  - {fileID: 2800000, guid: c98de3b25bf87c243b9ba32b0b0ffa3e, type: 3}
+  - {fileID: 2800000, guid: be8803dd1e7c0554fad824cf0de920f9, type: 3}
+  - {fileID: 2800000, guid: 2b946963a45297e4eb7dffa765bbc181, type: 3}
