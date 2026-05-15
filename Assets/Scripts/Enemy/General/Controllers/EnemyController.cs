@@ -141,7 +141,6 @@ namespace SR_MXM
 
         private bool _halfHealthResetDone = false;
 
-        [ShowIf("isNotBoss")]
         [SerializeField] private ParticleSystem _particlesShattered;
 
         [ColorUsage(true, true)]
