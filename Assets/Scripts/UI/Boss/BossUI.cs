@@ -28,7 +28,7 @@ namespace SR_MXM
             Vector4 padding = _bossHpMask.padding;
             padding.z = newMask;
             _bossHpMask.padding = padding;
-            _textHP.text = hp + " / " + maxHealth;
+            //_textHP.text = hp + " / " + maxHealth;
         }
 
     }

@@ -96,7 +96,7 @@ namespace SR_MXM
             Tween.ScaleX(laser.transform, endValue: targetScale.x, duration: 0.5f);
 
             yield return new WaitForSeconds(3f);
-
+            Tween.ShakeLocalPosition(laser.transform, strength: new Vector3(0, 0.1f), duration: 2.5f, frequency: 30);
             Tween.ScaleY(laser.transform, endValue: targetScale.y, duration: 0.3f, ease: Ease.OutExpo);
 
             yield return new WaitForSeconds(3f);
