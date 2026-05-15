@@ -28,6 +28,7 @@ namespace SR_MXM
 
         [SerializeField] private Tilemap noRoomTilemap;
         [SerializeField] private Tilemap inRoomDecorationTilemap;
+        [SerializeField] private Tilemap borderTilemap;
 
         public readonly int tilesPerUnit = 10;
         private List<RoomNode> roomsNodes;
@@ -123,7 +124,12 @@ namespace SR_MXM
                     // si no hay sala crear una tile de relleno
                     else if (mapGenerator.MapMatrix[x, y] == null && placingStructure && y < bottomRoomIndex+3)
                     {
-                        PlaceNoRoomBlock(x, y);                       
+                        PlaceNoRoomBlock(x, y);        
+                        if (bottomRoomIndex >= mapInfo.MatrixMapSizeY - 2 && y == mapInfo.MatrixMapSizeY-1)
+                        {
+                            PlaceNoRoomBlock(x, y+1);
+                            PlaceNoRoomBlock(x, y+2);
+                        }
                     }
                 }
             }
@@ -175,14 +181,35 @@ namespace SR_MXM
             {
                 for (int i = 0; i < tilesPerUnit; i++)
                 {
-                    noRoomTilemap.SetTile(new Vector3Int(originX, originY - i, 0), mapInfo.mapBorderRuletile);
+                    borderTilemap.SetTile(new Vector3Int(originX, originY - i, 0), mapInfo.mapBorderRuletile);
+                    if (direction == Direction.Left)
+                    {
+                        borderTilemap.SetTile(new Vector3Int(originX-1, originY - i, 0), mapInfo.mapBorderRuletile);
+                    }
+                    else if (direction == Direction.Right)
+                    {
+                        borderTilemap.SetTile(new Vector3Int(originX+1, originY - i, 0), mapInfo.mapBorderRuletile);
+                    }
                 }
             }
             else
             {
                 for (int i = 0; i < tilesPerUnit; i++)
                 {
-                    noRoomTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit, 0), mapInfo.mapBorderRuletile);
+                    borderTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit, 0), mapInfo.mapBorderRuletile);
+                    if (direction == Direction.Up)
+                    {
+                        borderTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit - 1, 0), mapInfo.mapBorderRuletile);
+                        borderTilemap.SetTile(new Vector3Int(originX + i + 1, originY - tilesPerUnit, 0), mapInfo.mapBorderRuletile);
+                        borderTilemap.SetTile(new Vector3Int(originX + i + 1, originY - tilesPerUnit - 1, 0), mapInfo.mapBorderRuletile);
+                        borderTilemap.SetTile(new Vector3Int(originX + i - 1, originY - tilesPerUnit, 0), mapInfo.mapBorderRuletile);
+                        borderTilemap.SetTile(new Vector3Int(originX + i - 1, originY - tilesPerUnit - 1, 0), mapInfo.mapBorderRuletile);
+                    }
+                    else if (direction == Direction.Down)
+                    {
+                        borderTilemap.SetTile(new Vector3Int(originX + i, originY - tilesPerUnit + 1, 0), mapInfo.mapBorderRuletile);
+                        
+                    }
                 }
             }
         }

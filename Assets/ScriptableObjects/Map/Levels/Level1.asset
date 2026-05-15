@@ -54,15 +54,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6a6f8ca410a39a646b962fd8fe260eac, type: 2}
   - {fileID: 11400000, guid: 5cd297afc943163408a1319b92fc3112, type: 2}
   noRoomRuletile: {fileID: 11400000, guid: a4b5022d5cd13004bb1c07f225d848d7, type: 2}
-  roomDecorationRuletile: {fileID: 11400000, guid: 613f31b6d702902448028a450e2f692e, type: 2}
-  mapBorderRuletile: {fileID: 11400000, guid: 613f31b6d702902448028a450e2f692e, type: 2}
-  MaxHostileRooms: 0
-  MaxHostileRoomsStreak: 0
+  roomDecorationRuletile: {fileID: 11400000, guid: 7f78e44649ff8bf49ba7b9aef1ff0414, type: 2}
+  mapBorderRuletile: {fileID: 11400000, guid: 520c391672f41624c830bb146e3aacf2, type: 2}
   roomsBetweenCheckpoints: 7
   minEnemiesPerRoom: 1
   maxChest: 5
-  minChest: 0
-  maxLoot: 0
-  minLoot: 0
-  maxTraps: 0
-  minTraps: 0

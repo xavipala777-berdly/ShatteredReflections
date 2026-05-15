@@ -40,21 +40,10 @@ namespace SR_MXM
         public RuleTile roomDecorationRuletile;
         public RuleTile mapBorderRuletile;
 
-        //Número máximo de salas hostiles que se pueden colocar en el mapa, sin incluir la sala de inicio y la sala de fin, y el número máximo de salas hostiles que se pueden colocar seguidas
-        public int MaxHostileRooms;
-        public int MaxHostileRoomsStreak;
-
         public int roomsBetweenCheckpoints;
         
         public int minEnemiesPerRoom;
 
         public int maxChest;
-        public int minChest;
-
-        public int maxLoot;
-        public int minLoot;
-
-        public int maxTraps;
-        public int minTraps;
     }
 }

@@ -1,20 +1,28 @@
+using PrimeTween;
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 
 namespace SR_MXM
 {
     public class MainMenuManager : MonoBehaviour
     {
-        public GameObject optionsMenu;
-        public GameObject mainMenu;
+        public CanvasGroup optionsMenu;
+        public CanvasGroup mainMenu;
+
 
         public event Action<float> updateSFXVol;
         public event Action<float> updateMusicVol;
 
         [SerializeField] private Slider SFXSlider;
         [SerializeField] private Slider MusicSlider;
+
+        [SerializeField] private VisualEffect vfxBackGround;
+
+        [SerializeField] private Gradient mainGradient;
+        [SerializeField] private Gradient optionsGradient;
 
         private void Start()
         {
@@ -24,14 +32,28 @@ namespace SR_MXM
 
         public void showOptions()
         {
-            mainMenu.SetActive(false);
-            optionsMenu.SetActive(true);
+            mainMenu.blocksRaycasts = false;
+            mainMenu.interactable = false;
+            Tween.Alpha(mainMenu, duration: 0.5f, startValue: 1, endValue: 0f);
+            Tween.Alpha(optionsMenu, startValue:0, endValue: 1f, duration: 0.5f);
+            optionsMenu.blocksRaycasts = true;
+            optionsMenu.interactable = true;
+
+            vfxBackGround.SetGradient("Color", optionsGradient);
         }
 
         public void showMenu()
-        {
-            mainMenu.SetActive(true);
-            optionsMenu.SetActive(false);
+        {            
+            optionsMenu.blocksRaycasts = false;
+            optionsMenu.interactable = false;
+
+            Tween.Alpha(optionsMenu, duration: 0.5f, startValue: 1, endValue: 0f);
+            Tween.Alpha(mainMenu, startValue: 0, endValue: 1f, duration: 0.5f);
+
+            mainMenu.blocksRaycasts = true;
+            mainMenu.interactable = true;
+
+            vfxBackGround.SetGradient("Color", mainGradient);
         }
 
         public void QuitGame()

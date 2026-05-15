@@ -330,7 +330,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 5905681027756182028, guid: f781ace24b0f9434d87bbf302e76ba03, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -404,6 +404,12 @@ MonoBehaviour:
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 4742888428864969693, guid: 59d6d03db9ed3ab44a72440d24479c4c, type: 3}
   hitColor: {r: 0, g: 0, b: 0, a: 0}
+  backgroundChangeInterval: 20
+  _eventFase2: {fileID: 0}
+  _eventChangeBackground: {fileID: 0}
+  spawnPoint2ndPhase: {x: 0, y: 0}
+  phase1Data: {fileID: 0}
+  phase2Data: {fileID: 0}
 --- !u!50 &2412697395929544176
 Rigidbody2D:
   serializedVersion: 5
