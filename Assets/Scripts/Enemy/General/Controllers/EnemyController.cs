@@ -129,6 +129,8 @@ namespace SR_MXM
 
         private bool canUseAbilityCached = false;
 
+        private BossAttackType _lastAttack;
+
         private BossAttackType currentAttack;
 
         [ShowIf("isNotBoss")]
@@ -538,8 +540,8 @@ namespace SR_MXM
             canUseAbilityCached = false;
         }
 
-       
-        
+
+
 
 
         private BossAttackType ChooseBossAttack()
@@ -550,8 +552,28 @@ namespace SR_MXM
                 return BossAttackType.Slam;
             }
 
-            int index = Random.Range(0, _currentPhaseSO.ataquesDisponibles.Count);
-            return _currentPhaseSO.ataquesDisponibles[index];
+            var listaAtaques = _currentPhaseSO.ataquesDisponibles;
+
+       
+            if (listaAtaques.Count <= 1)
+            {
+                return listaAtaques[0];
+            }
+
+            BossAttackType selectedAttack;
+            int safetyBreak = 0; 
+
+            do
+            {
+                int index = Random.Range(0, listaAtaques.Count);
+                selectedAttack = listaAtaques[index];
+                safetyBreak++;
+            }
+            while (selectedAttack == _lastAttack && safetyBreak < 10);
+            
+
+            _lastAttack = selectedAttack; 
+            return selectedAttack;
         }
 
         [ContextMenu("Forzar Fase 2")]
@@ -988,15 +1010,15 @@ namespace SR_MXM
       
             _hitScaleTween.Stop();
 
-   
-            transform.localScale = new Vector3(transform.localScale.x, 1f, 1f);
+
+            transform.localScale = new Vector3(facingDirection, 1f, 1f);
 
             if (!isCulled && !(_fsm.CurrentState is BossIdleState idle && idle.IsTransitioning()))
             {
-             
-                _hitScaleTween = Tween.PunchScale(transform, new Vector3(0.2f, -0.4f, 0f), 0.3f);
+                
+                _hitScaleTween = Tween.PunchScale(transform, new Vector3(0.2f * facingDirection, -0.4f, 0f), 0.3f);
             }
-         
+
 
             if (enemyType != EnemyType.BOSS) SetAnimTrigger("hurt");
 

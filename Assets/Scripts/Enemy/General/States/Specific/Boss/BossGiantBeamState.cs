@@ -11,7 +11,7 @@ namespace SR_MXM
         private EnemyController _enemy;
         private GameObject _laserPrefab;
         private bool _isFinished;
-        private float _bossOutsideOffset = 7f;
+        private float _bossOutsideOffset = 4f;
         private SpriteRenderer _spriteRenderer;
 
         public BossGiantBeamState(EnemyController enemy, GameObject laserPrefab)
@@ -71,12 +71,21 @@ namespace SR_MXM
 
             _enemy.transform.position = bossPos;
 
-          
 
+
+            yield return Tween.Scale(_enemy.transform, endValue: 0f, duration: 0.2f, ease: Ease.InBack).ToYieldInstruction();
+
+       
+            _enemy.transform.position = bossPos;
+         
+
+      
+            Vector3 normalScale = new Vector3(_enemy.getFacing(), 1, 1);
+            yield return Tween.Scale(_enemy.transform, endValue: normalScale, duration: 0.2f, ease: Ease.OutBack).ToYieldInstruction();
+
+         
             Tween.Color(_spriteRenderer, Color.red, 1.5f);
-
             Tween.ShakeLocalPosition(_enemy.transform, strength: new Vector3(0.3f, 0.3f, 0), duration: 1.5f);
-
             yield return new WaitForSeconds(1.5f);
 
 

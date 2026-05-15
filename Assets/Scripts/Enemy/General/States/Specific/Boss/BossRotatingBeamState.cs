@@ -35,10 +35,25 @@ namespace SR_MXM
 
         private IEnumerator LaunchSequence()
         {
-        
+
+            Rigidbody2D rb = _enemy.GetComponent<Rigidbody2D>();
+            rb.linearVelocity = Vector2.zero;
+            
+
+            yield return Tween.Scale(_enemy.transform, endValue: 0f, duration: 0.2f, ease: Ease.InBack).ToYieldInstruction();
+
             _enemy.transform.position = _enemy.bossAreaCenter;
 
-       
+            Vector3 normalScale = new Vector3(_enemy.getFacing(), 1, 1);
+            yield return Tween.Scale(_enemy.transform, endValue: normalScale, duration: 0.2f, ease: Ease.OutBack).ToYieldInstruction();
+
+
+            Tween.Color(_spriteRenderer, Color.magenta, 1f);
+            Tween.ShakeLocalPosition(_enemy.transform, strength: new Vector3(0.1f, 0.1f, 0), duration: 1f);
+
+            yield return new WaitForSeconds(1f);
+
+
             Tween.Color(_spriteRenderer, Color.magenta, 1f);
 
        
