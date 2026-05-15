@@ -35,7 +35,7 @@ namespace SR_MXM
                 _breakdown.SetActive(true);
             }
             await Awaitable.WaitForSecondsAsync(1f);
-            SceneManager.LoadScene("Menu");
+            GameManager._instance.LoadSceneWithLoadingScreen("Menu");
 
         }
 
@@ -49,7 +49,7 @@ namespace SR_MXM
                 _breakdown.SetActive(true);
             }
             await Awaitable.WaitForSecondsAsync(1f);
-            SceneManager.LoadScene("Menu");
+            GameManager._instance.LoadSceneWithLoadingScreen("Menu");
         }
 
 

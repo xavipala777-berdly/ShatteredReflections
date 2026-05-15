@@ -22,6 +22,7 @@ namespace SR_MXM {
         [SerializeField] private float SFXvol;
         [SerializeField] private float Musicvol;
         [SerializeField] CanvasGroup loadingCanvas;
+        private bool loading = false;
 
         [Header("Save Data")]
         [SerializeField]
@@ -222,6 +223,8 @@ namespace SR_MXM {
         }
         private async void SceneAsyncLoading(string sceneName)
         {
+            if (loading) return;
+            loading = true;
             string currentScene = SceneManager.GetActiveScene().name;
 
             loadingCanvas.blocksRaycasts = true;
@@ -245,6 +248,7 @@ namespace SR_MXM {
 
             await Tween.Alpha(loadingCanvas, duration: 1f, startValue: 1, endValue: 0, useUnscaledTime: true);
             loadingCanvas.blocksRaycasts = false;
+            loading = false;
         }
         public void LoadAdditiveScene(string sceneName)
         {
