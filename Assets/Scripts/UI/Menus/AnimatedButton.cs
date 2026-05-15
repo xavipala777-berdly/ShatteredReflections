@@ -9,6 +9,10 @@ namespace SR_MXM
     public class AnimatedButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
     {
         private Image image;
+        [SerializeField] private float alpha = 0.8f;
+        [SerializeField] private float scale = 1.5f;
+        [SerializeField] private float duration = 0.2f;
+
         private void Awake()
         {
             image = GetComponent<Image>();
@@ -17,19 +21,19 @@ namespace SR_MXM
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            Tween.Scale(transform, startValue: Vector3.one, endValue: Vector3.one * 1.7f, duration: 0.2f, cycleMode: CycleMode.Yoyo, useUnscaledTime: true);
+            Tween.Scale(transform, startValue: Vector3.one, endValue: Vector3.one * scale, duration: duration, cycleMode: CycleMode.Yoyo, useUnscaledTime: true);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            Tween.Scale(transform, startValue: Vector3.one, endValue: Vector3.one * 1.5f, duration: 0.2f, useUnscaledTime: true);
-            Tween.Alpha(image, startValue: 0f, endValue: 0.8f, duration: 0.2f, useUnscaledTime: true);
+            Tween.Scale(transform, startValue: Vector3.one, endValue: Vector3.one * scale, duration: duration, useUnscaledTime: true);
+            Tween.Alpha(image, startValue: 0f, endValue: alpha, duration: duration, useUnscaledTime: true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            Tween.Scale(transform, startValue: Vector3.one * 1.5f, endValue: Vector3.one, duration: 0.2f, useUnscaledTime: true);
-            Tween.Alpha(image, startValue: 0.8f, endValue: 0f, duration: 0.2f, useUnscaledTime: true);
+            Tween.Scale(transform, startValue: Vector3.one * scale, endValue: Vector3.one, duration: duration, useUnscaledTime: true);
+            Tween.Alpha(image, startValue: alpha, endValue: 0f, duration: duration, useUnscaledTime: true);
         }
     }
 }

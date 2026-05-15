@@ -28,6 +28,15 @@ namespace SR_MXM
         {
             GameManager._instance.setSFXVol(0.001f);
             GameManager._instance.setMusicVol(0.001f);
+            GameManager._instance.onPreUnloadScene += RotateVfx;
+        }
+
+        private void RotateVfx(string scene)
+        {
+            if (gameObject.scene.name == scene)
+            {
+                Tween.Rotation(vfxBackGround.transform, endValue: new Vector3(0,0,90), duration: 0.49f);
+            }
         }
 
         public void showOptions()

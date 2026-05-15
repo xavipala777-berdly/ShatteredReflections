@@ -33,6 +33,7 @@ namespace SR_MXM {
         private string saveFilePath;
 
         public event Action<int> updateShards;
+        public event Action<string> onPreUnloadScene;
 
         [Header("Pool de Shards Global")]
         [SerializeField] private GameObject shardPrefab;
@@ -215,18 +216,20 @@ namespace SR_MXM {
 
         public void LoadScene(string sceneName)
         {
+            string currentScene = SceneManager.GetActiveScene().name;
+            onPreUnloadScene?.Invoke(currentScene);
             SceneManager.LoadScene(sceneName);
         }
         public void LoadSceneWithLoadingScreen(string sceneName)
         {
             SceneAsyncLoading(sceneName);
         }
-        private async void SceneAsyncLoading(string sceneName)
+        private async void SceneAsyncLoading(string sceneName)//, bool unloadAll = true)
         {
             if (loading) return;
             loading = true;
             string currentScene = SceneManager.GetActiveScene().name;
-
+            onPreUnloadScene?.Invoke(currentScene);
             loadingCanvas.blocksRaycasts = true;
             await Tween.Alpha(loadingCanvas, duration: 0.5f, startValue: 0, endValue: 1, useUnscaledTime: true);
             
@@ -274,7 +277,6 @@ namespace SR_MXM {
                     isPaused = false;
                 }
             }
-            
         }
 
         public void ToggleFullscreen()

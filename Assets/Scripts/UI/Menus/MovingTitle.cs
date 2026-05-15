@@ -1,8 +1,10 @@
 using PrimeTween;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using static Unity.Burst.Intrinsics.X86.Avx;
 
@@ -53,9 +55,10 @@ namespace SR_MXM
 
         async void Start()
         {
-            //Canvas.ForceUpdateCanvases();
-            //LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform) transform);
+            //GameManager._instance.onPreUnloadScene += StopSequence;
+            
             await Awaitable.NextFrameAsync();
+            //sequence = Sequence.Create();
             for (int i = 0; i < _letters.Count; i++)
             {
                 RectTransform rect = _letters[i].rect;
@@ -73,11 +76,17 @@ namespace SR_MXM
             }
         }
 
+        /*private void StopSequence(string scene)
+        {
+            if (gameObject.scene.name == scene) sequence.Stop();
+        }*/
+
         private void StartWaveLoop(int index)
         {
             RectTransform rect = _letters[index].rect;
             TextMeshProUGUI tmp =_letters[index].tmp;
-            Tween.UIAnchoredPositionY(
+            //sequence.Group(
+                Tween.UIAnchoredPositionY(
                 target: rect,
                 startValue: -amplitude,
                 endValue: amplitude,
@@ -86,7 +95,7 @@ namespace SR_MXM
                 cycles: -1,
                 cycleMode: CycleMode.Yoyo,
                 useUnscaledTime: true
-            );
+            );//);
             Tween.Alpha(tmp, endValue: 1f, duration: fadeDuration, startDelay: fadeStagger * index);
         }
     }
