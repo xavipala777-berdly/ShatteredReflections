@@ -14,7 +14,7 @@ namespace SR_MXM
         private float _timer;
         private SpriteRenderer _spriteRenderer;
 
-        private bool _isLaserActive = false; // Control para que no rote antes de tiempo
+        private bool _isLaserActive = false; 
 
         public BossRotatingBeamState(EnemyController enemy, GameObject laserPrefab, SpriteRenderer sr)
         {
@@ -27,9 +27,9 @@ namespace SR_MXM
         {
             _isFinished = false;
             _isLaserActive = false;
-            _timer = 8f; // Aumentamos el timer total (2s de carga + 6s de ataque)
+            _timer = 8f; 
 
-            // Iniciamos la secuencia
+            
             _enemy.StartCoroutine(LaunchSequence());
         }
 
