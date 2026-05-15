@@ -74,8 +74,6 @@ namespace SR_MXM {
                 return;
             }
 
-            
-
             _instance = this;
             DontDestroyOnLoad(gameObject);
 
@@ -264,12 +262,10 @@ namespace SR_MXM {
                     SceneManager.LoadScene("PauseAndOptions", LoadSceneMode.Additive);
                     Time.timeScale = 0f;
                     isPaused = true;
-                 
                 }
                 else
                 {
                     SceneManager.UnloadSceneAsync("PauseAndOptions");
-                  
                     Time.timeScale = 1f;
                     isPaused = false;
                 }

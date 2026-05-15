@@ -11,6 +11,7 @@ namespace SR_MXM
     {
         [SerializeField] private Sprite openedSprite;
         [SerializeField] private Sprite closedSprite;
+        private bool opened = false;
         private Rigidbody2D rigidbody;
         private BoxCollider2D boxCollider;
         private CircleCollider2D openTrigger;
@@ -51,6 +52,8 @@ namespace SR_MXM
 
         private void OpenChest()
         {
+            if (opened) return;
+            opened = true;
             spriteRenderer.sprite = openedSprite;
             foreach (ItemData item in itemsData)
             {

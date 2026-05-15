@@ -145,7 +145,7 @@ namespace SR_MXM
             _animator.SetBool("Die", true);
             
             //this.gameObject.SetActive(false);
-            GameManager._instance.LoadScene("GameOver");
+            GameManager._instance.LoadAdditiveScene("GameOver");
         }
 
         public void RecoverMaxHealth()
