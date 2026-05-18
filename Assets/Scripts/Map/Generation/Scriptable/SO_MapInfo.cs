@@ -45,5 +45,6 @@ namespace SR_MXM
         public int minEnemiesPerRoom;
 
         public int maxChest;
+
     }
 }

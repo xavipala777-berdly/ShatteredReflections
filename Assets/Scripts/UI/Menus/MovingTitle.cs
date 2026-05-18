@@ -34,6 +34,9 @@ namespace SR_MXM
             public RectTransform rect;
             public TextMeshProUGUI tmp;
         }
+
+
+        private Sequence sequence;
         private void Awake()
         {
             for (int i = 0; i < title.Length; i++)
@@ -52,13 +55,12 @@ namespace SR_MXM
                 });               
             }
         }
-
         async void Start()
         {
             //GameManager._instance.onPreUnloadScene += StopSequence;
             
             await Awaitable.NextFrameAsync();
-            //sequence = Sequence.Create();
+            sequence = Sequence.Create();
             for (int i = 0; i < _letters.Count; i++)
             {
                 RectTransform rect = _letters[i].rect;
@@ -85,17 +87,14 @@ namespace SR_MXM
         {
             RectTransform rect = _letters[index].rect;
             TextMeshProUGUI tmp =_letters[index].tmp;
-            //sequence.Group(
-                Tween.UIAnchoredPositionY(
+            Tween.UIAnchoredPositionY(
                 target: rect,
                 startValue: -amplitude,
                 endValue: amplitude,
                 duration: duration,
                 ease: easing,
-                cycles: -1,
-                cycleMode: CycleMode.Yoyo,
-                useUnscaledTime: true
-            );//);
+                cycles: -1, cycleMode: CycleMode.Yoyo, useUnscaledTime: true
+            );
             Tween.Alpha(tmp, endValue: 1f, duration: fadeDuration, startDelay: fadeStagger * index);
         }
     }

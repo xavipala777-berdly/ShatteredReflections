@@ -13,7 +13,9 @@ namespace SR_MXM
 {
     public class EnemyController : MonoBehaviour, IAttackable, ICulleable
     {
-        
+        public static List<int> killedIds = new ();
+        public int id;
+
 
         [SerializeField]
         private normalEnemy_SO enemy_attributes;
@@ -1045,7 +1047,7 @@ namespace SR_MXM
             {
                 hitboxHijo.SetActive(false);
             }
-            
+            killedIds.Add(this.id);
             Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
         }
 

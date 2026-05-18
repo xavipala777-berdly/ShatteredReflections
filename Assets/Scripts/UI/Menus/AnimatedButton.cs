@@ -36,4 +36,5 @@ namespace SR_MXM
             Tween.Alpha(image, startValue: alpha, endValue: 0f, duration: duration, useUnscaledTime: true);
         }
     }
+
 }

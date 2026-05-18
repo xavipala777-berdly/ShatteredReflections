@@ -1270,6 +1270,7 @@ MonoBehaviour:
   SFXSlider: {fileID: 182079342}
   MusicSlider: {fileID: 1183110417}
   vfxBackGround: {fileID: 404582000}
+  degres: 90
   mainGradient:
     serializedVersion: 2
     key0: {r: 1.8149761, g: 0.75392663, b: 7.999999, a: 0}

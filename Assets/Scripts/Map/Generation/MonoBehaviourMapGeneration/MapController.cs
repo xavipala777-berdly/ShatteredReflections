@@ -48,18 +48,34 @@ namespace SR_MXM
             {
                 Destroy(this);
             }
-            seed = (int)DateTime.Now.Ticks;
-            mapGenerator = new MapGenerator(mapInfo, seed);
-            decorationPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
-            decorationPerlinNoise.GenerateNoise(seed/100);
-            if (isVerbose) Debug.Log("Seed: " + seed);
+            
 
         }
         private void Start()
         {
-            if (generateInStart) GenMap();
+            if (generateInStart)
+            {
+                GenerateNewRandomSeed();
+                GenMap();
+            }
         }
-
+        private void GenerateFromSave(SaveGame saveGame)
+        {
+            seed = saveGame.run.seedSaved;
+            PrepareGeneration();
+        }
+        private void GenerateNewRandomSeed()
+        {
+            seed = (int)DateTime.Now.Ticks;
+            PrepareGeneration();
+        }
+        private void PrepareGeneration()
+        {
+            mapGenerator = new MapGenerator(mapInfo, seed);
+            decorationPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
+            decorationPerlinNoise.GenerateNoise(seed / 100);
+            if (isVerbose) Debug.Log("Seed: " + seed);
+        }
         private async void InstantiateMap()
         {
 

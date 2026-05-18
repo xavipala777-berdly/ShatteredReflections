@@ -84,7 +84,7 @@ namespace SR_MXM {
 
             LoadGameData();
             Debug.Log("GAMEMANAGER CREAT");
-           // Debug.Log(saveFilePath);
+            Debug.Log(saveFilePath);
 
             _globalShardPool = new Pool(shardPrefab, 50, expandable: true, shardPool);
             pause.action.performed += Pause;
@@ -283,9 +283,8 @@ namespace SR_MXM {
         {
             Screen.fullScreen = !Screen.fullScreen;
         }
-        
 
-       
+
     }
 }
 
