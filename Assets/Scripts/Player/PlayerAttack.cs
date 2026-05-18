@@ -34,7 +34,7 @@ namespace SR_MXM
 
         private Coroutine _manaRecoveryCoroutine;
 
-        [SerializeField] private List<Element_SO> _unlockedElements;
+        [SerializeField] public List<Element_SO> _unlockedElements { get; private set;}
 
         private PlayerMovement pjMove;
 

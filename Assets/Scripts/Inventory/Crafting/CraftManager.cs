@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
+
     public class CraftManager : MonoBehaviour
     {
        

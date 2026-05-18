@@ -9,6 +9,10 @@ namespace SR_MXM
 {
     public class Chest : MonoBehaviour, IAttackable, ICulleable
     {
+        public static List<int> openedIds = new();
+        public static int lastId = 0;
+        public int id;
+
         [SerializeField] private Sprite openedSprite;
         [SerializeField] private Sprite closedSprite;
         private bool opened = false;
@@ -49,7 +53,15 @@ namespace SR_MXM
         {
             OpenChest();
         }
-
+        public void CheckOpened()
+        {
+            id = lastId++;
+            if (openedIds.Contains(id))
+            {
+                opened = true;
+                spriteRenderer.sprite = openedSprite;
+            }
+        }
         private void OpenChest()
         {
             if (opened) return;

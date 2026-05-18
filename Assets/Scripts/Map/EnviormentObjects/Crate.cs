@@ -8,6 +8,11 @@ namespace SR_MXM
 {
     public class Crate : MonoBehaviour, IAttackable, ICulleable
     {
+        public static List<int> destroyedIds = new();
+        public static int lastId = 0;
+        public int id;
+
+
         private Rigidbody2D rb;
         private SpriteRenderer spriteRenderer;
 
@@ -62,7 +67,14 @@ namespace SR_MXM
                 Die();
             }
         }
-
+        public void CheckDestroyed()
+        {
+            id = lastId++;
+            if (destroyedIds.Contains(id))
+            {
+                Destroy(gameObject);
+            }
+        }
         public void Die()
         {
             if (containingItem != null)

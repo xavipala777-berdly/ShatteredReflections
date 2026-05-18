@@ -1,10 +1,15 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SR_MXM
 {
     public class Candle : MonoBehaviour, IAttackable, ICulleable
     {
+        public static List<int> destroyedIds = new();
+        public static int lastId = 0;
+        public int id;
+
         private Rigidbody2D rb;
         private SpriteRenderer sr;
 
@@ -62,6 +67,14 @@ namespace SR_MXM
             rb.bodyType = RigidbodyType2D.Dynamic;
             rb.AddForce(Vector2.down * velocityDamageMultiplier, ForceMode2D.Impulse);
             ignoringCoroutine = StartCoroutine(IgnoreProyectileCoroutine());
+        }
+        public void CheckDestroyed()
+        {
+            id = lastId++;
+            if (destroyedIds.Contains(id))
+            {
+                Destroy(gameObject);
+            }
         }
         private IEnumerator RandomFall()
         {
