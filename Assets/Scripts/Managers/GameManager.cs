@@ -111,8 +111,7 @@ namespace SR_MXM {
                 Debug.LogError("NO S'HA POGUT GUARDAT NO HI HA GAMEDATA.");
                 return;
             }
-
-          
+            gameData.UpdateSavedGame();          
             string json = JsonUtility.ToJson(gameData, true);
 
           
@@ -131,15 +130,10 @@ namespace SR_MXM {
 
             if (File.Exists(saveFilePath))
             {
-             
-                string json = File.ReadAllText(saveFilePath);
 
-               
+                string json = File.ReadAllText(saveFilePath);
                 JsonUtility.FromJsonOverwrite(json, gameData);
 
-                
-                updateShards?.Invoke(ShardsCount);
-                Debug.Log("SHARDS CARREGADES (JSON): " + ShardsCount);
             }
             else
             {
