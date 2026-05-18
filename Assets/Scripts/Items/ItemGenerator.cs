@@ -14,7 +14,7 @@ namespace SR_MXM
 
         [SerializeField] private GameObject _prefabItem;
 
-        [SerializeField] private List<ItemData> _avaiableItems;
+        [SerializeField] public List<ItemData> _avaiableItems { get; private set; }
 
         private void Awake()
         {

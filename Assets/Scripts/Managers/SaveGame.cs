@@ -15,7 +15,7 @@ namespace SR_MXM
         
         public bool UpdateSavedGame()
         {
-            if (PlayerMegaSingleton.Instance == null) return false;
+            if (PlayerMegaSingleton.Instance == null || InventoryController.Instance == null) return false;
 
 
             shardsCount = GameManager._instance.ShardsCount;
@@ -28,11 +28,23 @@ namespace SR_MXM
             }
 
             run = new RunSave();
+            run.seedSaved = MapController.Instance.seed;
             run.KilledEnemiesIds.AddRange(EnemyController.killedIds);
             run.DestroyedCratesIds.AddRange(Crate.destroyedIds);
             run.DestroyedCandleIds.AddRange(Candle.destroyedIds);
             run.OpenedChestsIds.AddRange(Chest.openedIds);
 
+            foreach (Slot slot in InventoryController.Instance.slots)
+            {
+                run.inventory.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(slot.itemData), amount = slot.amount});
+            }
+
+            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotHat.itemData), amount = 1 });
+            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotChest.itemData), amount = 1 });
+            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotLegs.itemData), amount = 1 });
+            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotBoots.itemData), amount = 1 });
+            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotGloves.itemData), amount = 1 });
+            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotHotConsumable.itemData), amount = InventoryController.Instance._slotHotConsumable.amount });
 
             return true;
         }

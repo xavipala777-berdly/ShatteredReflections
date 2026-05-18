@@ -13,7 +13,7 @@ namespace SR_MXM
 
         public static InventoryController Instance;
 
-        public Dictionary<string, int> invItems = new Dictionary<string, int>();
+        //public Dictionary<string, int> invItems = new Dictionary<string, int>();
 
         public List<ItemData> inventory = new List<ItemData>();
 
@@ -34,12 +34,12 @@ namespace SR_MXM
         public Slot[] slots;
 
 
-        [SerializeField] private Slot _slotHat;
-        [SerializeField] private Slot _slotChest;
-        [SerializeField] private Slot _slotLegs;
-        [SerializeField] private Slot _slotBoots;
-        [SerializeField] private Slot _slotGloves;
-        [SerializeField] private Slot _slotHotConsumable;
+        [SerializeField] public Slot _slotHat;
+        [SerializeField] public Slot _slotChest;
+        [SerializeField] public Slot _slotLegs;
+        [SerializeField] public Slot _slotBoots;
+        [SerializeField] public Slot _slotGloves;
+        [SerializeField] public Slot _slotHotConsumable;
 
         [SerializeField] private GameObject pj;
 

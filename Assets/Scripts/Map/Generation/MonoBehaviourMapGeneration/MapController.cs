@@ -17,7 +17,7 @@ namespace SR_MXM
         [SerializeField] private bool isVerbose;
         [SerializeField] private bool generateInStart = false;
 
-        [SerializeField] private int seed = 0;
+        [SerializeField] public int seed { get; private set; }
 
         private MapGenerator mapGenerator;
         [SerializeField] public SO_MapInfo mapInfo;
@@ -344,6 +344,7 @@ namespace SR_MXM
         }
         public void GenMap()
         {
+            PrepareGeneration();
             mapGenerator.Seed = seed;
             mapGenerator.GenerateMap();
             InstantiateMap();

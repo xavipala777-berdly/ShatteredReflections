@@ -27,6 +27,7 @@ namespace SR_MXM {
         [Header("Save Data")]
         [SerializeField]
         private SaveGame gameData;
+        private string gamePath;
 
         public Transform shardPool;
 
@@ -83,8 +84,6 @@ namespace SR_MXM {
             saveFilePath = Path.Combine(Application.persistentDataPath, "savegame.json");
 
             LoadGameData();
-            Debug.Log("GAMEMANAGER CREAT");
-            Debug.Log(saveFilePath);
 
             _globalShardPool = new Pool(shardPrefab, 50, expandable: true, shardPool);
             pause.action.performed += Pause;
@@ -126,7 +125,7 @@ namespace SR_MXM {
         {
             if (gameData == null)
             {
-                Debug.LogError("NO SAVE FILE FOUNDD.");
+                Debug.LogError("NO SAVE FILE FOUND.");
                 return;
             }
 
@@ -148,20 +147,6 @@ namespace SR_MXM {
                 ShardsCount = 0;
                 Debug.Log("CREANT ARXIU GUARDAT.");
             }
-        }
-
-        public void ResetScore()
-        {
-            ShardsCount = 0;
-
-            
-            if (File.Exists(saveFilePath))
-            {
-                File.Delete(saveFilePath);
-            }
-
-            updateShards?.Invoke(ShardsCount);
-            Debug.Log("SHARD RESET (JSON DELETED)");
         }
 
         public bool SpendShards(int amount)
