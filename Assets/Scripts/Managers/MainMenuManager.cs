@@ -20,6 +20,7 @@ namespace SR_MXM
         [SerializeField] private Slider MusicSlider;
 
         [SerializeField] private VisualEffect vfxBackGround;
+        [SerializeField] private int degres;
 
         [SerializeField] private Gradient mainGradient;
         [SerializeField] private Gradient optionsGradient;
@@ -35,7 +36,7 @@ namespace SR_MXM
         {
             if (gameObject.scene.name == scene)
             {
-                Tween.Rotation(vfxBackGround.transform, endValue: new Vector3(0,0,90), duration: 0.49f);
+                Tween.Rotation(vfxBackGround.transform, endValue: new Vector3(0,0, degres), duration: 0.49f);
             }
         }
 
@@ -69,6 +70,13 @@ namespace SR_MXM
         {
             Application.Quit();
         }
+
+        //Kirkaso
+        #region
+        /*
+         * WE ARE CHARLIE KIRCK WE CARRY THE BLAME
+         */
+        #endregion
 
         public void PlayGame()
         {
