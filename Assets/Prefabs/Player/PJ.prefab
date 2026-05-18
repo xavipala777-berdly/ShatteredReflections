@@ -66,7 +66,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -0.036328137}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -76,7 +76,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.4, y: 0.8726562}
   m_EdgeRadius: 0
 --- !u!1 &3114036659521769576
 GameObject:
@@ -5084,6 +5084,18 @@ MonoBehaviour:
   coyoteTime: 0.13
   knockbackTime: 0.5
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _walkSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 1
+    playOnAwake: 0
+    frequentSound: 1
+  _jumpSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
 --- !u!50 &8986760595545223747
 Rigidbody2D:
   serializedVersion: 5
@@ -5145,7 +5157,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.013214111, y: -0.06037903}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -5155,7 +5167,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.55, y: 0.8}
   m_EdgeRadius: 0
 --- !u!114 &6952585938678876981
 MonoBehaviour:
@@ -5184,6 +5196,72 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
   - {fileID: 11400000, guid: b666e75a3dd41b94398534568f23773b, type: 2}
   - {fileID: 11400000, guid: a4f49658764123e428cf12b7168abda1, type: 2}
+  _fireChangeSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _waterChangeSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _thunderChangeSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _stormChangeSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _projectionChangeSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _fireShootSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _waterShootSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _thunderShootSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _stormShootSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _projectionShootSound:
+    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _changeShapeSound:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
   poolSpellsLocation: {fileID: 0}
 --- !u!114 &4846579858387622829
 MonoBehaviour:
@@ -5217,7 +5295,7 @@ MonoBehaviour:
   pickupRange: 0.5
   pickUp: {fileID: 7589876120857346416, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   initialShapeData: {fileID: 11400000, guid: b2defb93b654b2c41b87bc4af26c19db, type: 2}
-  spawnShapeData: {fileID: 11400000, guid: 95e5c6632e5aee24db795e03f1ce577a, type: 2}
+  spawnShapeData: {fileID: 11400000, guid: b294d61b97c5fa840b9a63da8e85fc80, type: 2}
 --- !u!114 &5850038395658373008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5233,6 +5311,36 @@ MonoBehaviour:
   consume: {fileID: -6287125528825848727, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   openCloseInventory: {fileID: -8744362388933251968, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   openCloseCrafting: {fileID: 6424351064002102796, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _openInvSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _closeInvSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _openCraftSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
+  _closeCraftSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _consumeItemSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 1
 --- !u!95 &6743777924014109580
 Animator:
   serializedVersion: 7

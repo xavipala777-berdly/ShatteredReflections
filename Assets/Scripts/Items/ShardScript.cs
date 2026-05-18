@@ -11,12 +11,16 @@ namespace SR_MXM
         [Header("Referencias")]
         [SerializeField] private ShardPoolController _parentPoolController;
 
+        [Header("Sound")]
+        [SerializeField] SoundData _elementalFragsSFX;
+
         private void OnTriggerEnter2D(Collider2D collision)
         {
         
             if (collision.GetComponentInParent<PlayerMovement>() != null)
             {
-      
+                SoundManager.instance.CreateSound().WithSoundData(_elementalFragsSFX).WithRandomPitch().Play();
+
                 GameManager._instance.AddShards(value);
 
        

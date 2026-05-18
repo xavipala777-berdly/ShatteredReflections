@@ -11,6 +11,13 @@ namespace SR_MXM
         [SerializeField] private InputActionReference openCloseInventory;
         [SerializeField] private InputActionReference openCloseCrafting;
         private PlayerStats playerStats;
+
+        [Header("Sound")]
+        [SerializeField] private SoundData _openInvSFX;
+        [SerializeField] private SoundData _closeInvSFX;
+        [SerializeField] private SoundData _openCraftSFX;
+        [SerializeField] private SoundData _closeCraftSFX;
+        [SerializeField] private SoundData _consumeItemSFX;
         void Awake()
         {
             playerStats = GetComponent<PlayerStats>();
@@ -25,11 +32,13 @@ namespace SR_MXM
             {
                 if (InventoryController.Instance.panelCraft.activeSelf)
                 {
+                    SoundManager.instance.CreateSound().WithSoundData(_closeCraftSFX).Play();
                     InventoryController.Instance.panelCraft.SetActive(false);
                     Time.timeScale = 1f;//Reanudamos tiempo
                 }
                 else
                 {
+                    SoundManager.instance.CreateSound().WithSoundData(_openCraftSFX).Play();
                     InventoryController.Instance.panelInventory.SetActive(false);
                     InventoryController.Instance.panelCraft.SetActive(true);
                     Time.timeScale = 0f;//Paramos tiempo
@@ -43,11 +52,13 @@ namespace SR_MXM
             {
                 if (InventoryController.Instance.panelInventory.activeSelf)
                 {
+                    SoundManager.instance.CreateSound().WithSoundData(_closeInvSFX).Play();
                     InventoryController.Instance.panelInventory.SetActive(false);
                     Time.timeScale = 1f;//Reanudamos tiempo
                 }
                 else
                 {
+                    SoundManager.instance.CreateSound().WithSoundData(_openInvSFX).Play();
                     InventoryController.Instance.panelCraft.SetActive(false);
                     InventoryController.Instance.panelInventory.SetActive(true);
                     Time.timeScale = 0f;//Paramos tiempo
@@ -60,6 +71,8 @@ namespace SR_MXM
             List<float> statsProvided = InventoryController.Instance.HotbarItem();
             if (statsProvided.Count > 0)
             {
+                SoundManager.instance.CreateSound().WithSoundData(_consumeItemSFX).WithRandomPitch().Play();
+
                 playerStats.RecoverHealth((int)statsProvided[0]);
                 playerStats.RecoverMana((int)statsProvided[1]);
             }

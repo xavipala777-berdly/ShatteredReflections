@@ -1,4 +1,4 @@
-Ôªøusing UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace SR_MXM
@@ -53,7 +53,9 @@ namespace SR_MXM
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
 
-        [SerializeField] private
+        [Header("Sound")]
+        [SerializeField] private SoundData _walkSFX;
+        [SerializeField] private SoundData _jumpSFX;
 
         void Awake()
         {
@@ -71,15 +73,15 @@ namespace SR_MXM
 
         private void Jump(InputAction.CallbackContext context)
         {
-            //Sin esto el coyote time tambien se aplicaria a el salto normal (se podria hacer doble jump o m√°s)
+            //Sin esto el coyote time tambien se aplicaria a el salto normal (se podria hacer doble jump o m·s)
             //Comprovar si raycast toca ground
             _justJumped = true;
-
             if (IsGrounded())
             {
                 _alreadyJumped = true;
                 _spdY = _jumpPower;
                 GenerateMovementParticle();
+                SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_jumpSFX).Play();
             }
             else
             {
@@ -88,6 +90,8 @@ namespace SR_MXM
                     _alreadyJumped = true;
                     _spdY = _jumpPower;
                     GenerateMovementParticle();
+                    SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_jumpSFX).Play();
+
                 }
                 else
                 {
@@ -124,6 +128,11 @@ namespace SR_MXM
             if (!ableMovement)
             {
                 float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
+                if (inputX < 0 || inputX > 0)
+                {
+                    SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_walkSFX).WithRandomPitch().Play();
+
+                }
 
                 if (inputX < 0 && _lookingRight)
                 {
@@ -161,7 +170,7 @@ namespace SR_MXM
                     currentGravity *= 1.0f;
                 }
 
-                
+
             }
             else
             {
@@ -235,7 +244,7 @@ namespace SR_MXM
         private void AnimatorChanger(float x, float y)
         {
             if (_animator == null) return;
-            if(x > 0.1f || x < -0.1f)
+            if (x > 0.1f || x < -0.1f)
             {
 
                 _animator.SetBool("Run", true);
@@ -266,13 +275,13 @@ namespace SR_MXM
 
         private Vector2 CollisionCorrection(Vector2 nextPos)
         {
-            //Calculamos cu√°nto nos queremos mover
+            //Calculamos cu·nto nos queremos mover
             Vector2 desiredMovement = nextPos - _rb.position;
             Vector2 currentPos = _rb.position;
 
             float skin = 0.045f;
 
-            //Tama√±o del sprite/collider (aprox)
+            //TamaÒo del sprite/collider (aprox)
             Vector2 playerSize = new Vector2(0.4f, 0.88f);
 
             //para paredes
@@ -330,6 +339,7 @@ namespace SR_MXM
             {
                 _alreadyJumped = true;
                 _justJumped = true;
+                SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_jumpSFX).Play();
 
                 if (cancelBeforeJump)
                 {
@@ -366,7 +376,7 @@ namespace SR_MXM
             transform.position = dest;
         }
 
-        //Raycast para saber si el player se chocar√° con alguna esquina o no
+        //Raycast para saber si el player se chocar· con alguna esquina o no
         private RaycastHit2D RayCastCornerCorrector()
         {
 
@@ -410,7 +420,7 @@ namespace SR_MXM
         }
 
 
-        //Raycast para saber si el player estar√° en el suelo o no
+        //Raycast para saber si el player estar· en el suelo o no
         void RayCastCoyote()
         {
             //Raycast hacia abajo para Coyote time
