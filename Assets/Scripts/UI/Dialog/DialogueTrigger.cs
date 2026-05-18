@@ -1,4 +1,5 @@
 using SR_MXM;
+using System;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,6 +15,8 @@ namespace SR_MXM
         [SerializeField] InputActionReference interact;
 
         [SerializeField] GameObject indicator;
+
+        public static event Action<bool> OnEnter;
 
         private bool inside = false;
 
@@ -62,6 +65,7 @@ namespace SR_MXM
             if (collision.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
                 indicator.SetActive(true);
+                OnEnter?.Invoke(true);
                 inside = true;  
             }
             
@@ -70,6 +74,7 @@ namespace SR_MXM
         private void OnTriggerExit2D(Collider2D collision)
         {
             indicator.SetActive(false);
+            OnEnter?.Invoke(false);
             inside = false;
 
 
