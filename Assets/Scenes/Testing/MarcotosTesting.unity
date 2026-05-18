@@ -7845,6 +7845,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _jumpSFX.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _walkSFX.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _groundLayer.m_Bits
       value: 262272
       objectReference: {fileID: 0}
