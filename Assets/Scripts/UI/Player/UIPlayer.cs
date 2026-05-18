@@ -33,6 +33,7 @@ namespace SR_MXM
             PlayerAttack.OnPreviousShape += ChangeShape;
 
             Item.OnEnterItem += InsideItem;
+            DialogueTrigger.OnEnter += InsideNpc;
             if (GameManager._instance != null)
             {
                 GameManager._instance.updateShards += ChangeVisualElementalFragments;
@@ -53,6 +54,8 @@ namespace SR_MXM
             PlayerAttack.OnPreviousShape -= ChangeShape;
 
             GameManager._instance.updateShards -= ChangeVisualElementalFragments;
+
+            DialogueTrigger.OnEnter -= InsideNpc;
         }
 
         void Start()
@@ -128,6 +131,17 @@ namespace SR_MXM
             }
         }
 
+        public void InsideNpc(bool inside)
+        {
+            if (inside)
+            {
+                _textItem.text = "Prem C per a parlar";
 
+            }
+            else
+            {
+                _textItem.text = "";
+            }
+        }
     }
 }
