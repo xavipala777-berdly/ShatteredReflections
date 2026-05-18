@@ -34,7 +34,7 @@ namespace SR_MXM
 
         private Coroutine _manaRecoveryCoroutine;
 
-        [SerializeField] public List<Element_SO> _unlockedElements { get; private set;}
+        [SerializeField] public List<Element_SO> _unlockedElements;
 
         private PlayerMovement pjMove;
 
@@ -44,6 +44,21 @@ namespace SR_MXM
         //Info de inputs
         private bool firstWasPressed = false;
         private bool secondWasPressed = false;
+
+        [Header("Sounds Change Elements")]
+        [SerializeField] private SoundData _fireChangeSound;
+        [SerializeField] private SoundData _waterChangeSound;
+        [SerializeField] private SoundData _thunderChangeSound;
+        [SerializeField] private SoundData _stormChangeSound;
+        [SerializeField] private SoundData _projectionChangeSound;
+        [Header("Sounds Shoot Elements")]
+        [SerializeField] private SoundData _fireShootSound;
+        [SerializeField] private SoundData _waterShootSound;
+        [SerializeField] private SoundData _thunderShootSound;
+        [SerializeField] private SoundData _stormShootSound;
+        [SerializeField] private SoundData _projectionShootSound;
+        [Header("Other Sounds")]
+        [SerializeField] private SoundData _changeShapeSound;
 
 
         private void Awake()
@@ -88,6 +103,7 @@ namespace SR_MXM
         public void ChangeShape(TypeSpell newSpell)
         {
             OnPreviousShape?.Invoke(newSpell);
+            SoundManager.instance.CreateSound().WithSoundData(_changeShapeSound).WithRandomPitch().Play();
             spellShapeSO = newSpell;
             _poolSpells = GetPool(spellShapeSO.Prefab);
             _waitForCooldown = spellShapeSO.Cooldown;
@@ -97,12 +113,60 @@ namespace SR_MXM
         {
             _element1Index = (_element1Index + 1) % _unlockedElements.Count;
             OnElChanged?.Invoke(_unlockedElements[_element1Index].sprite, 0);
+            ChangeElementSound(_unlockedElements[_element1Index].elements);
+
             Debug.Log("element primary canviata a: " + _unlockedElements[_element1Index].name);
         }
+        private void ChangeElementSound(EElement elem)
+        {
+            switch (elem)
+            {
+                case EElement.Fire:
+                    SoundManager.instance.CreateSound().WithSoundData(_fireChangeSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Water:
+                    SoundManager.instance.CreateSound().WithSoundData(_waterChangeSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Thunder:
+                    SoundManager.instance.CreateSound().WithSoundData(_thunderChangeSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Storm:
+                    SoundManager.instance.CreateSound().WithSoundData(_stormChangeSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Projection:
+                    SoundManager.instance.CreateSound().WithSoundData(_projectionChangeSound).WithRandomPitch().Play();
+                    break;
+            }
+        }
+
+        private void ShootElementSound(EElement elem)
+        {
+            switch (elem)
+            {
+                case EElement.Fire:
+                    SoundManager.instance.CreateSound().WithSoundData(_fireShootSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Water:
+                    SoundManager.instance.CreateSound().WithSoundData(_waterShootSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Thunder:
+                    SoundManager.instance.CreateSound().WithSoundData(_thunderShootSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Storm:
+                    SoundManager.instance.CreateSound().WithSoundData(_stormShootSound).WithRandomPitch().Play();
+                    break;
+                case EElement.Projection:
+                    SoundManager.instance.CreateSound().WithSoundData(_projectionShootSound).WithRandomPitch().Play();
+                    break;
+            }
+        }
+
         private void ChangeSecondaryElement(InputAction.CallbackContext context)
         {
             _element2Index = (_element2Index + 1) % _unlockedElements.Count;
             OnElChanged?.Invoke(_unlockedElements[_element2Index].sprite, 1);
+            ChangeElementSound(_unlockedElements[_element2Index].elements);
+
             Debug.Log("element secondary canviata a: " + _unlockedElements[_element2Index].name);
         }
 
@@ -161,6 +225,7 @@ namespace SR_MXM
             int shootResult = 0;
             if (_playerStats._mana >= estimatedCost)
             {
+                ShootElementSound(elementToUse.elements);
                 Spell s = _poolSpells.Get().GetComponent<Spell>();
                 s.Init(spellShapeSO, _playerStats);
                 s.AssignElements(elementToUse);

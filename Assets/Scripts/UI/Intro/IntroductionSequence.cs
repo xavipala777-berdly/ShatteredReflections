@@ -52,6 +52,10 @@ namespace SR_MXM
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
         }
 
+        private void OnDestroy()
+        {
+            _skip.action.started -= Acelerar;
+        }
 
     }
 }
