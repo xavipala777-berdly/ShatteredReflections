@@ -17,7 +17,7 @@ namespace SR_MXM
         private RaycastHit2D _rayTopOuterRight;
         private RaycastHit2D _rayTopInnerLeft;
         private RaycastHit2D _rayTopInnerRight;
-        private RaycastHit2D hit;
+        private Vector2 hit;
         private float _airTime;
         private bool _alreadyJumped = false;
         private bool _justJumped = false;
@@ -49,6 +49,8 @@ namespace SR_MXM
         private bool ableMovement;
 
         private Animator _animator;
+        [SerializeField] private float _timeBetweenSteps = 0.35f;
+        private float _stepTimer;
 
         [Header("Inputs")]
         [SerializeField] InputActionReference jump;
@@ -128,10 +130,17 @@ namespace SR_MXM
             if (!ableMovement)
             {
                 float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
+                if (_stepTimer > 0)
+                {
+                    _stepTimer -= Time.fixedDeltaTime;
+                }
                 if (inputX < 0 || inputX > 0)
                 {
-                    SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_walkSFX).WithRandomPitch().Play();
-
+                    if (IsGrounded() && _stepTimer <= 0)
+                    {
+                        SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_walkSFX).WithRandomPitch().Play();
+                        _stepTimer = _timeBetweenSteps;
+                    }
                 }
 
                 if (inputX < 0 && _lookingRight)
@@ -186,21 +195,7 @@ namespace SR_MXM
             Vector2 move = new Vector2(_spdX, _spdY); //movimiento a aplicar 
             Vector2 nextPos = _rb.position + move * Time.fixedDeltaTime;//Esta es la siguiente posicion en la que estara el player
 
-            if (hit)
-            {
-                //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
-                if (_spdY > 0 && _rayTopOuterRight && !_rayTopInnerRight && !_rayTopInnerLeft && !_rayTopOuterLeft)
-                {
-                    Debug.Log("Corregimos esquina hacia la izquierda");
-                    nextPos.x -= correctionAmount;
-                }
-                else if (_spdY > 0 && _rayTopOuterLeft && !_rayTopInnerLeft && !_rayTopOuterRight && !_rayTopInnerRight)
-                {
-                    Debug.Log("Corregimos esquina hacia la derecha");
-                    nextPos.x += correctionAmount;
-                }
-
-            }
+            
 
 
 
@@ -231,6 +226,16 @@ namespace SR_MXM
             }
             nextPos = CollisionCorrection(nextPos);
 
+            Debug.Log(_spdY + " " +hit);
+            if (_spdY < 0 && hit != Vector2.zero)
+            {
+                //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
+                float worldDirectionX = transform.right.x * hit.x;
+
+                _rb.position = new Vector2(_rb.position.x + (worldDirectionX * correctionAmount), _rb.position.y);
+                nextPos.x = _rb.position.x;
+
+            }
             _rb.MovePosition(nextPos);//ejecutar el movimiento que hemos establecido
             if (jumpBuffer)
             {
@@ -377,46 +382,46 @@ namespace SR_MXM
         }
 
         //Raycast para saber si el player se chocará con alguna esquina o no
-        private RaycastHit2D RayCastCornerCorrector()
+        private Vector2 RayCastCornerCorrector()
         {
 
             Vector2 pos = transform.position;
 
             float topY = 0.40f;
-            float outerX = 0.22f;
+            float outerX = 0.24f;
             float innerX = 0.08f;
+            float rayLength = 0.25f;
 
-            _rayTopOuterLeft = Physics2D.Raycast(pos + new Vector2(-outerX, topY), Vector2.up, 0.10f, _groundLayer);
-            _rayTopInnerLeft = Physics2D.Raycast(pos + new Vector2(-innerX, topY), Vector2.up, 0.10f, _groundLayer);
-            _rayTopInnerRight = Physics2D.Raycast(pos + new Vector2(innerX, topY), Vector2.up, 0.10f, _groundLayer);
-            _rayTopOuterRight = Physics2D.Raycast(pos + new Vector2(outerX, topY), Vector2.up, 0.10f, _groundLayer);
+            //Lo del .right està para que el Flip() no moleste
+            Vector2 leftOuterOrigin = pos + ((Vector2)transform.right * -outerX) + ((Vector2)transform.up * topY);
+            Vector2 leftInnerOrigin = pos + ((Vector2)transform.right * -innerX) + ((Vector2)transform.up * topY);
+            Vector2 rightInnerOrigin = pos + ((Vector2)transform.right * innerX) + ((Vector2)transform.up * topY);
+            Vector2 rightOuterOrigin = pos + ((Vector2)transform.right * outerX) + ((Vector2)transform.up * topY);
 
-            //Testeos Raycast
-            Vector2 leftOuterOrigin = pos + new Vector2(-outerX, topY);
-            Vector2 leftInnerOrigin = pos + new Vector2(-innerX, topY);
-            Vector2 rightInnerOrigin = pos + new Vector2(innerX, topY);
-            Vector2 rightOuterOrigin = pos + new Vector2(outerX, topY);
-            Vector2 rayDir = Vector2.up * 0.10f;
+            Vector2 rayDir = transform.up * rayLength;
 
+            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayer);
+            _rayTopInnerLeft = Physics2D.Raycast(leftInnerOrigin, transform.up, rayLength, _groundLayer);
+            _rayTopInnerRight = Physics2D.Raycast(rightInnerOrigin, transform.up, rayLength, _groundLayer);
+            _rayTopOuterRight = Physics2D.Raycast(rightOuterOrigin, transform.up, rayLength, _groundLayer);
+
+            //Testing Raycast
             Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);
-
-            Debug.DrawLine(rightInnerOrigin, rightInnerOrigin + rayDir, _rayTopInnerRight ? Color.green : Color.red);
-
             Debug.DrawLine(leftInnerOrigin, leftInnerOrigin + rayDir, _rayTopInnerLeft ? Color.green : Color.red);
-
+            Debug.DrawLine(rightInnerOrigin, rightInnerOrigin + rayDir, _rayTopInnerRight ? Color.green : Color.red);
             Debug.DrawLine(rightOuterOrigin, rightOuterOrigin + rayDir, _rayTopOuterRight ? Color.green : Color.red);
-            //Testeos Raycast
 
             if (_rayTopOuterLeft.collider != null && _rayTopInnerLeft.collider == null)
             {
-                return _rayTopOuterLeft;
+                return Vector2.right;
             }
 
             if (_rayTopOuterRight.collider != null && _rayTopInnerRight.collider == null)
             {
-                return _rayTopOuterRight;
+                return Vector2.left;
             }
-            return new RaycastHit2D();
+
+            return Vector2.zero;
         }
 
 

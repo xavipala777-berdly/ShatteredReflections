@@ -9,7 +9,7 @@ namespace SR_MXM
         public static SpellElements Instance;//signleton
 
         public Element_SO[] elements = new Element_SO[2];
-        [SerializeField] public List<Element_SO> availableElements { get; private set; }//ElementsBase
+        [SerializeField] public List<Element_SO> availableElements;//ElementsBase
         [SerializeField] private List<Element_SO> availableCombinations;//Combinacions
         private Dictionary<EElement, Element_SO> _elementDict;
 
