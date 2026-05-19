@@ -43,5 +43,9 @@ public class EndingSequence : MonoBehaviour
     }
 
 
+    private void OnDestroy()
+    {
+        _skip.action.started -= Acelerar;
+    }
 
 }

@@ -60,10 +60,11 @@ namespace SR_MXM
             //GameManager._instance.onPreUnloadScene += StopSequence;
             
             await Awaitable.NextFrameAsync();
-            sequence = Sequence.Create();
             for (int i = 0; i < _letters.Count; i++)
             {
                 RectTransform rect = _letters[i].rect;
+                if (rect == null) continue;
+
                 int putaLamda = i;
                 Tween.UIAnchoredPositionY(
                         target: rect,
@@ -74,7 +75,7 @@ namespace SR_MXM
                         startDelay: letterDelay * i,
                         useUnscaledTime: true
                     )
-                    .OnComplete(() => StartWaveLoop(putaLamda));
+                    .OnComplete(() => StartWaveLoop(putaLamda), warnIfTargetDestroyed: false);
             }
         }
 
