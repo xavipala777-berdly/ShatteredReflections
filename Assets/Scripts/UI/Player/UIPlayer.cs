@@ -1,7 +1,9 @@
+using PrimeTween;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using Sequence = PrimeTween.Sequence;
 
 namespace SR_MXM
 {
@@ -19,6 +21,8 @@ namespace SR_MXM
         [SerializeField] private RectMask2D _hpMask;
         [SerializeField] private RectMask2D _mpMask;
         [SerializeField] private TextMeshProUGUI _textItem;
+        [SerializeField] private Image _trailHP;
+        [SerializeField] private Image _trailMP;
 
         GameManager _gameManager;
 
@@ -38,7 +42,7 @@ namespace SR_MXM
             {
                 GameManager._instance.updateShards += ChangeVisualElementalFragments;
             }
-            
+            _trailHP.fillAmount = 1f;
         }
 
 
@@ -94,6 +98,17 @@ namespace SR_MXM
             padding.z = newMask;
             _mpMask.padding = padding;
             _textMP.text = mana + " / " + maxMana;
+
+            float ratio = (float)mana / maxMana;
+
+            if (ratio > _trailMP.fillAmount)
+            {
+                _trailMP.fillAmount = ratio;
+            }
+            else
+            {
+                Tween.UIFillAmount(_trailMP, ratio, 0.3f, Ease.InOutSine);
+            }
         }
 
         public void ChangeVisualHealth(int hp, int maxHealth)
@@ -104,6 +119,18 @@ namespace SR_MXM
             padding.z = newMask;
             _hpMask.padding = padding;
             _textHP.text = hp + " / " + maxHealth;
+
+            float ratio = (float)hp / maxHealth;
+
+            if(ratio > _trailHP.fillAmount)
+            {
+                _trailHP.fillAmount = ratio;
+            }
+            else
+            {
+                Tween.UIFillAmount(_trailHP, ratio, 0.3f, Ease.InOutSine);
+            }
+
         }
         public void ChangeElementSprite(Sprite el, int elIndex)
         {
