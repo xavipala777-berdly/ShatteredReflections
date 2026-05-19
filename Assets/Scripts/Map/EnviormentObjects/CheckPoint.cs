@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,12 +6,16 @@ namespace SR_MXM
 {
     public class CheckPoint : MonoBehaviour, ICulleable
     {
+        public static int lastId = 0;
+        public int id;
+
         [SerializeField] private InputActionReference pickupInput;
         private bool culled;
         public void Use(InputAction.CallbackContext context)
         {
+            Debug.Log("PaltidaGualdada");
             PlayerMegaSingleton.Instance.PlayerStats.RecoverMaxHealth();
-            GameManager._instance.SaveGameData();
+            GameManager._instance.SaveGameData(this);
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {

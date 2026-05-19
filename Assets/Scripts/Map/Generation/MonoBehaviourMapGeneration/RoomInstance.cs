@@ -235,22 +235,33 @@ namespace SR_MXM
             {
                 //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
                 GameObject e = Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
-                gameObjectsInRoom.Add(e);
-
+                var pinpan = e.GetComponent<EnemyController>();
+                pinpan.id = EnemyController.lastId++;
+                if (EnemyController.killedIds.Contains(pinpan.id))
+                {
+                    Destroy(pinpan);
+                }
+                else
+                {
+                    gameObjectsInRoom.Add(e);
+                }
             }
             foreach (Pinpan crate in crates)
             {
                 if (CratesSpawnpoints[crate.index].gameObject.activeSelf)
                 {
                     GameObject e = Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
-                    gameObjectsInRoom.Add(e);
                     if (MapGenerator.SeededRandomInt(0,100) < 10)
                     {
-                        print("Pinpan");
                         Crate[] cStructure = e.GetComponentsInChildren<Crate>();
                         Crate cToLoot = cStructure[MapGenerator.SeededRandomIndex(cStructure)];
                         ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
                         cToLoot.addLoot(itemData);
+                        foreach (Crate c in cStructure)
+                        {
+                            bool destroyed = c.CheckDestroyed();
+                            if (!destroyed) gameObjectsInRoom.Add(e);
+                        }
                     }
                 }
             }
@@ -259,12 +270,17 @@ namespace SR_MXM
                 if (CandlesSpawnpoints[candle.index].gameObject.activeSelf)
                 {
                     GameObject e = Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
-                    gameObjectsInRoom.Add(e);
+                    var c = e.GetComponent<Candle>();
+                    bool destroyed = c.CheckDestroyed();
+                    if (!destroyed) gameObjectsInRoom.Add(e);
                 }
             }
             if (Checkpoint != null && checkPointSpawnpoint != null)
             {
                 GameObject e = Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
+                var c = e.GetComponent<CheckPoint>();
+                c.id = CheckPoint.lastId++;
+                if (c.id == GameManager._instance.gameData.run.checkpointId) GameManager._instance.LastCheckpointChecked = c;
                 gameObjectsInRoom.Add(e);
             }
             if (Chest != null && chestSpawnpoint != null)
@@ -278,6 +294,7 @@ namespace SR_MXM
                     ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
                     chest.addLoot(itemData);
                 }
+                chest.CheckOpened();
             }
         }
         

@@ -26,12 +26,12 @@ namespace SR_MXM {
 
         [Header("Save Data")]
         [SerializeField]
-        private SaveGame gameData;
-        private string gamePath;
-
+        public SaveGame gameData;
+        public bool playingFromSave { get; private set;}
         public Transform shardPool;
 
         private string saveFilePath;
+        public CheckPoint LastCheckpointChecked;
 
         public event Action<int> updateShards;
         public event Action<string> onPreUnloadScene;
@@ -46,27 +46,7 @@ namespace SR_MXM {
 
         private bool isInGame = false;
 
-        public int ShardsCount
-        {
-            get
-            {
-                if (gameData != null)
-                {
-                    return gameData.shardsCount;
-                }
-                else
-                {
-                    return 0;
-                }
-            }
-            set
-            {
-                if (gameData != null)
-                {
-                    gameData.shardsCount = value;
-                }
-            }
-        }
+        public int ShardsCount { get; private set; }
 
         private void Awake()
         {
@@ -82,8 +62,6 @@ namespace SR_MXM {
 
            
             saveFilePath = Path.Combine(Application.persistentDataPath, "savegame.json");
-
-            LoadGameData();
 
             _globalShardPool = new Pool(shardPrefab, 50, expandable: true, shardPool);
             pause.action.performed += Pause;
@@ -104,8 +82,9 @@ namespace SR_MXM {
             return _globalShardPool.Get();
         }
 
-        public void SaveGameData()
+        public void SaveGameData(CheckPoint c)
         {
+            LastCheckpointChecked = c;
             if (gameData == null)
             {
                 Debug.LogError("NO S'HA POGUT GUARDAT NO HI HA GAMEDATA.");
@@ -119,7 +98,11 @@ namespace SR_MXM {
 
             Debug.Log("SHARDS GUARDADES (JSON): " + ShardsCount);
         }
-
+        public void setPlayingFromSave(bool state)
+        {
+            playingFromSave = state;
+            if (state) LoadGameData();
+        }
         public void LoadGameData()
         {
             if (gameData == null)
@@ -133,7 +116,7 @@ namespace SR_MXM {
 
                 string json = File.ReadAllText(saveFilePath);
                 JsonUtility.FromJsonOverwrite(json, gameData);
-
+                ShardsCount = gameData.shardsCount;
             }
             else
             {
@@ -151,7 +134,7 @@ namespace SR_MXM {
                 Debug.Log("Shards actuals: " + ShardsCount);
 
                 updateShards?.Invoke(ShardsCount);
-                SaveGameData();
+                //SaveGameData();
 
                 return true;
             }

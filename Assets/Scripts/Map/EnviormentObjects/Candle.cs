@@ -68,13 +68,15 @@ namespace SR_MXM
             rb.AddForce(Vector2.down * velocityDamageMultiplier, ForceMode2D.Impulse);
             ignoringCoroutine = StartCoroutine(IgnoreProyectileCoroutine());
         }
-        public void CheckDestroyed()
+        public bool CheckDestroyed()
         {
             id = lastId++;
             if (destroyedIds.Contains(id))
             {
                 Destroy(gameObject);
+                return true;
             }
+            return false;
         }
         private IEnumerator RandomFall()
         {
@@ -90,6 +92,7 @@ namespace SR_MXM
         }
         public void Die()
         {
+            destroyedIds.Add(id);
             gameObject.SetActive(false);
         }
 

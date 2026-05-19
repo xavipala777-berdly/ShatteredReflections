@@ -62,12 +62,34 @@ namespace SR_MXM
         private void GenerateFromSave(SaveGame saveGame)
         {
             seed = saveGame.run.seedSaved;
+            PrepareSeededGeneration(saveGame);
             PrepareGeneration();
         }
         private void GenerateNewRandomSeed()
         {
             seed = (int)DateTime.Now.Ticks;
             PrepareGeneration();
+        }
+        private void PrepareSeededGeneration(SaveGame save)
+        {
+            CheckPoint.lastId = 0;
+
+            EnemyController.lastId = 0;
+            EnemyController.killedIds.Clear();
+            EnemyController.killedIds.AddRange(save.run.KilledEnemiesIds);
+
+            Candle.lastId = 0;
+            Candle.destroyedIds.Clear();
+            Candle.destroyedIds.AddRange(save.run.DestroyedCandleIds);
+
+            Crate.lastId = 0;
+            Crate.destroyedIds.Clear();
+            Crate.destroyedIds.AddRange(save.run.DestroyedCratesIds);
+
+            Chest.lastId = 0;
+            Chest.openedIds.Clear();
+            Chest.openedIds.AddRange(save.run.OpenedChestsIds);
+
         }
         private void PrepareGeneration()
         {
@@ -288,7 +310,6 @@ namespace SR_MXM
                     roomInstance.SetRoomSize(roomNode.RoomInfo.grid.width, roomNode.RoomInfo.grid.height);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
                     roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
-                    
                 }
             }
         }

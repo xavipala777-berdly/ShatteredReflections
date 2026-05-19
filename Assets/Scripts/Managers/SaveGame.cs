@@ -28,6 +28,7 @@ namespace SR_MXM
 
             run = new RunSave();
             run.seedSaved = MapController.Instance.seed;
+            run.checkpointId = GameManager._instance.LastCheckpointChecked.id;
             
             run.KilledEnemiesIds = new();
             run.DestroyedCratesIds = new();
@@ -59,11 +60,12 @@ namespace SR_MXM
     public struct RunSave
     {
         public int seedSaved;
+        public int checkpointId;
 
         public List<int> KilledEnemiesIds;
         public List<int> DestroyedCratesIds;
         public List<int> DestroyedCandleIds;
-        public List<int> OpenedChestsIds;
+        public List<int> OpenedChestsIds;   
 
         public List<ItemSave> equiped;
         public List<ItemSave> inventory;

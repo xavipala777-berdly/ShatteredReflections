@@ -67,16 +67,19 @@ namespace SR_MXM
                 Die();
             }
         }
-        public void CheckDestroyed()
+        public bool CheckDestroyed()
         {
             id = lastId++;
             if (destroyedIds.Contains(id))
             {
                 Destroy(gameObject);
+                return true;
             }
+            return false;
         }
         public void Die()
         {
+            destroyedIds.Add(id);
             if (containingItem != null)
             {
                 ItemGenerator.Instance.SpawnItem(containingItem, transform.position);

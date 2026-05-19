@@ -53,19 +53,22 @@ namespace SR_MXM
         {
             OpenChest();
         }
-        public void CheckOpened()
+        public bool CheckOpened()
         {
             id = lastId++;
             if (openedIds.Contains(id))
             {
                 opened = true;
                 spriteRenderer.sprite = openedSprite;
+                return true;
             }
+            return false;
         }
         private void OpenChest()
         {
             if (opened) return;
             opened = true;
+            openedIds.Add(id);
             spriteRenderer.sprite = openedSprite;
             foreach (ItemData item in itemsData)
             {
