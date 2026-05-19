@@ -168,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a3489f2a8f44246bfdbc6917dbce00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  id: 0
   enemy_attributes: {fileID: 11400000, guid: 8254f423e5f12ea4a88e369ae667d904, type: 2}
   _attackHitbox: {fileID: 0}
   wallCheckSize: {x: 0.2, y: 1.24}
@@ -193,6 +194,36 @@ MonoBehaviour:
   giantLaserPrefab: {fileID: 797979413836646377, guid: 60e0b11db7e62be4bb79c7c04f3d0513, type: 3}
   dTrigger: {fileID: 0}
   phase1SpawnPoint: {fileID: 0}
+  _chargeGiantBeamSFX:
+    clip: {fileID: 8300000, guid: aba02de8b85b9bc4dbc5b30d9df24f79, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _giantBeamSFX:
+    clip: {fileID: 8300000, guid: 9cbaa99d5cf3dc54585464be835aab06, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _smallBeamSFX:
+    clip: {fileID: 8300000, guid: 1f156305af6a1be42bb98fd7e5539407, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _mirrorSFX:
+    clip: {fileID: 8300000, guid: 4154d8ce6edc33f4ca590468d84e83f3, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _tpSFX:
+    clip: {fileID: 8300000, guid: 95ae535b522a52f4db0dd3b52ec5b850, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
   debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 1266641422400300770}

@@ -18,6 +18,9 @@ namespace SR_MXM
         [Header("Shop Data")]
         [SerializeField] private List<ItemData> _allPossibleItems;
 
+        [Header("Sound")]
+        [SerializeField] private SoundData _openSFX;
+
         private List<ShopSlotUI> _activeSlots = new List<ShopSlotUI>();
 
         private bool alreadyRolled = false;
@@ -33,6 +36,7 @@ namespace SR_MXM
             if (_shopPanel == null) return;
 
             _shopPanel.SetActive(true);
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_openSFX).WithRandomPitch().Play();
             LoadShopItems();
         }
 
@@ -65,7 +69,7 @@ namespace SR_MXM
             {
                 if (availableItems.Count == 0) break;
 
-            //cambiar random por already rolled
+            
                 GameObject newSlotObj = Instantiate(_slotPrefab, _slotsParent);
                 ShopSlotUI slotScript = newSlotObj.GetComponent<ShopSlotUI>();
 

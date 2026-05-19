@@ -339,6 +339,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
   - {fileID: 11400000, guid: 5770f5c3034ddc740aa67994b01e703d, type: 2}
   - {fileID: 11400000, guid: be72e4f80c4907b4786f5bcb02d205bf, type: 2}
+  _openSFX:
+    clip: {fileID: 8300000, guid: f0546d710558f2148b3d8411cdd561cd, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
 --- !u!1 &1527850699534756457
 GameObject:
   m_ObjectHideFlags: 0
