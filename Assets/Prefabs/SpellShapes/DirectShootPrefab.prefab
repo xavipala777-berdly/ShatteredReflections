@@ -105,9 +105,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f032a71aa9760343866fdf1a2230d77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _vfxElementPrefab:
+  - {fileID: 0}
+  - {fileID: 1649791913710642617, guid: db4769dc0628b9f4a8a7b77bdf71d095, type: 3}
+  - {fileID: 3102140526835643977, guid: 43e1fa1fdd3edc04ca3284f34e9cb41f, type: 3}
+  - {fileID: 6298598558061207802, guid: 94be9bf6434dd1e4f9f8979356dc23e3, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
+  _vfxElement:
+  - {fileID: 8877830100008727407, guid: 43e1fa1fdd3edc04ca3284f34e9cb41f, type: 3}
+  - {fileID: 7127738718264500488, guid: db4769dc0628b9f4a8a7b77bdf71d095, type: 3}
+  - {fileID: 4629297709199577366, guid: 94be9bf6434dd1e4f9f8979356dc23e3, type: 3}
   _layerMap:
     serializedVersion: 2
     m_Bits: 262272
+  _poolPosition: {fileID: 0}
 --- !u!50 &-7570596477518513731
 Rigidbody2D:
   serializedVersion: 5

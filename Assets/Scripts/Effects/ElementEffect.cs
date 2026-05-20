@@ -11,6 +11,6 @@ namespace SR_MXM
         public float Delay = 0f;
 
         //Uso Task porque principalmente al tratar de hacerlo con herencia de este estilo, unity no me permite usar corrutinas, por eso decido hacerlo de esta otra manera
-        public abstract Task Apply(IAttackable target);
+        public abstract Task Apply(Element_SO el, IAttackable target);
     }
 }

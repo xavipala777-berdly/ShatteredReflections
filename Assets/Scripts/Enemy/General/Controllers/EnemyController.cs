@@ -1096,11 +1096,6 @@ namespace SR_MXM
             }
         }
 
-        public void ApplyEffect(ElementEffect effect)
-        {
-            effect.Apply(this);
-        }
-
         private void checkIsDead()
         {
             if (health <= 0)

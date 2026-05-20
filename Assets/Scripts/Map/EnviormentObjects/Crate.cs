@@ -87,11 +87,6 @@ namespace SR_MXM
             gameObject.SetActive(false);
         }
 
-        public void ApplyEffect(ElementEffect effect)
-        {
-            effect.Apply(this);
-        }
-
         public void setCulled(bool culled)
         {
             isCulled = culled;

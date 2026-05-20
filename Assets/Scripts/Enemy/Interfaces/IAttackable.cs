@@ -7,8 +7,6 @@ namespace SR_MXM
     {
         public void TakeDMG(int dmg);
         public void Die();
-        public void ApplyEffect(ElementEffect effect);
-
     }
 
 

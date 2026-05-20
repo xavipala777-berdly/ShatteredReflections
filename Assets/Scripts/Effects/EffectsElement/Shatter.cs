@@ -11,7 +11,7 @@ namespace SR_MXM
         [Header("Temps en el que el seguent hit fa el doble de dmg")]
         [SerializeField] private float dmgDoubledDuration = 0.7f;
 
-        public override async Task Apply(IAttackable target)
+        public override async Task Apply(Element_SO _, IAttackable target)
         {
             if (target is not MonoBehaviour b) return;
 

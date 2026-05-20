@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MatrixMapSizeX: 50
   MatrixMapSizeY: 50
-  Rooms: 0
+  Rooms: 10
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
   PossibleNormalRooms:
   - {fileID: 11400000, guid: 0f59d338c74312b4da65659b1a3e6f2d, type: 2}
