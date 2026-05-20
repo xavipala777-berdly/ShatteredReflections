@@ -39,7 +39,7 @@ namespace SR_MXM
             
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_enterMenuSFX).WithRandomPitch().Play();
             sb = SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic);
-            SoundManager
+          
             sb.Play();
 
         }
@@ -87,7 +87,7 @@ namespace SR_MXM
 
         public void PlayGame()
         {
-           sb.
+          
             
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
 
