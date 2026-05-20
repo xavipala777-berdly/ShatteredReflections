@@ -12,8 +12,9 @@ namespace SR_MXM
         private EnemyController _enemy;
         private Rigidbody2D _rb;
 
-        private bool _isFinished;
 
+        private bool _isFinished;
+        private Coroutine _attackCoroutine;
         public BossSlamAttackState(EnemyController enemy)
         {
             _enemy = enemy;
@@ -27,7 +28,7 @@ namespace SR_MXM
             _enemy.ConsumeAbility();
             _enemy.SetPerformingAttack(true);
 
-            _enemy.StartCoroutine(SlamSequence());
+            _attackCoroutine = _enemy.StartCoroutine(SlamSequence());
         }
 
         private IEnumerator SlamSequence()
@@ -91,13 +92,13 @@ namespace SR_MXM
             float returnY = _enemy.transform.position.y + 2f;
             Vector2 recoveryPos = new Vector2(_enemy.transform.position.x, returnY);
 
-            while (Vector2.Distance(_enemy.transform.position, recoveryPos) > 0.1f)
+            while (Vector2.Distance(_rb.position, targetTop) > 0.2f)
             {
-                _rb.position = Vector2.MoveTowards(_rb.position, recoveryPos, 4f * Time.deltaTime);
-                yield return null;
+                _rb.position = Vector2.MoveTowards(_rb.position, targetTop, 8f * Time.fixedDeltaTime);
+                yield return new WaitForFixedUpdate();
             }
 
-    
+
             _rb.linearVelocity = Vector2.zero;
             _enemy.ResetHabilityTimer();
             _enemy.SetPerformingAttack(false);
@@ -117,6 +118,12 @@ namespace SR_MXM
             _enemy.SetPerformingAttack(false);
           
             _enemy.ResetHabilityTimer();
+
+            if (_attackCoroutine != null)
+            {
+                _enemy.StopCoroutine(_attackCoroutine);
+                _attackCoroutine = null;
+            }
         }
     }
 }
