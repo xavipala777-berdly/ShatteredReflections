@@ -102,11 +102,18 @@ namespace SR_MXM
         [SerializeField] private Transform phase1SpawnPoint;
 
         [Header("Sound")]
+        [SerializeField] private SoundData _hurtSFX;
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _chargeGiantBeamSFX;
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _giantBeamSFX;
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _smallBeamSFX;
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _mirrorSFX;
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _tpSFX;
+        
         [SerializeField] private SoundData _secondPhaseSFX;
 
 
@@ -309,9 +316,10 @@ namespace SR_MXM
 
         private void StartPhase1()
         {
-            Debug.Log("Iniciando fase 1 del Boss.");
+            Debug.Log("Iniciando Boss.");
             this.transform.position = phase1SpawnPoint.position;
             bossAreaCenter = phase1SpawnPoint.position;
+            bossAreaSize = _currentPhaseSO.areaSize;
 
             _bossStarted = true;
         }
@@ -614,7 +622,7 @@ namespace SR_MXM
         public void TPBossToPhase2()
         {
             bossAreaCenter = spawnPoint2ndPhase;
-            transform.position = spawnPoint2ndPhase;
+            transform.position = new Vector2(spawnPoint2ndPhase.x, spawnPoint2ndPhase.y + 5);
         }
         public void TPPlayerToPhase2()
         {
@@ -656,12 +664,6 @@ namespace SR_MXM
         }
 
 
-        private bool IsPhase2Active()
-        {
-            return _phase2Activated;
-        }
-
-       
         private bool IsPhase1Active()
         {
             return _bossStarted && !_hasReachedHalfHealth;

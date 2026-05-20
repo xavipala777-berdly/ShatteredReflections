@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fase1
   m_EditorClassIdentifier: 
   nombreFase: Fase1Enter
-  areaSize: {x: 23.6, y: 15.4}
+  areaSize: {x: 35, y: 15}
   esFase2: 0
   ataquesDisponibles: 0000000001000000
   cooldownMin: 3

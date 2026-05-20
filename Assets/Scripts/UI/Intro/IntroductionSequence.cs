@@ -14,6 +14,9 @@ namespace SR_MXM
         [SerializeField] private GameObject _breakdown;
         [SerializeField] private InputActionReference _skip;
         private Sequence _seq;
+
+        [Header("Sound")]
+        [SerializeField] private SoundData _glassSFX;
         private void Awake()
         {
             _skip.action.started += Acelerar;
@@ -33,6 +36,7 @@ namespace SR_MXM
             if (_breakdown != null)
             {
                 _breakdown.SetActive(true);
+                SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_glassSFX).WithRandomPitch().Play();
             }
             await Awaitable.WaitForSecondsAsync(1f);
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
@@ -47,7 +51,9 @@ namespace SR_MXM
             if (_breakdown != null)
             {
                 _breakdown.SetActive(true);
+
             }
+
             await Awaitable.WaitForSecondsAsync(1f);
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
         }

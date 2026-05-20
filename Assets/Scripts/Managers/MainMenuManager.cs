@@ -25,11 +25,20 @@ namespace SR_MXM
         [SerializeField] private Gradient mainGradient;
         [SerializeField] private Gradient optionsGradient;
 
+        [Header("Sound")]
+        [SerializeField] private SoundData _enterMenuSFX;
+        [SerializeField] private SoundData _menuMusic;
+        [SerializeField] private SoundData _startGameSFX;
+        private SoundBuilder sb;
+
         private void Start()
         {
-            GameManager._instance.setSFXVol(0.001f);
-            GameManager._instance.setMusicVol(0.001f);
+           // GameManager._instance.setSFXVol(0.001f);
+           // GameManager._instance.setMusicVol(0.001f);
             GameManager._instance.onPreUnloadScene += RotateVfx;
+            sb = SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic);
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_enterMenuSFX).WithRandomPitch().Play();
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic).Play();
         }
 
         private void RotateVfx(string scene)
@@ -71,17 +80,15 @@ namespace SR_MXM
             Application.Quit();
         }
 
-        //Kirkaso
-        #region
-        /*
-         * WE ARE CHARLIE KIRCK WE CARRY THE BLAME
-         */
-        #endregion
+       
 
         public void PlayGame()
         {
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
+
             GameManager._instance.setInGame(true);
             GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
+            
         }
 
         public void Resume()

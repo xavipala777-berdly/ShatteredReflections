@@ -131,7 +131,7 @@ namespace SR_MXM
 
             GameObject p1 = Object.Instantiate(_portalPrefab, pos1, Quaternion.identity);
             GameObject p2 = Object.Instantiate(_portalPrefab, pos2, Quaternion.identity);
-
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(mirrorSFX).WithRandomPitch().Play();
             Vector2 dir = (pos2 - pos1).normalized;
             p1.transform.right = dir;
             p2.transform.right = -dir;
@@ -157,10 +157,10 @@ namespace SR_MXM
             yield return new WaitForSeconds(1.15f);
             
             Tween.ShakeLocalPosition(laser.transform, strength: new Vector3(0, 0.1f), duration: 2.5f, frequency: 30);
-           
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(smallBeamSFX).WithRandomPitch().Play();
             yield return new WaitForSeconds(1f); 
             Tween.ScaleY(laser.transform, 0, 1f);
-     
+            
             yield return new WaitForSeconds(1f);
             Tween.ScaleY(p1.transform, 0.01f, 0.6f);
             Tween.ScaleY(p2.transform, 0.01f, 0.6f);

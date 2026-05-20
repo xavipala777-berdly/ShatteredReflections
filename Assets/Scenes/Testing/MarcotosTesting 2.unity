@@ -390,7 +390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8914652933771921654, guid: 1e32305addf72c0449ee0fc13fa3cf34, type: 3}
       propertyPath: Priority.m_Value
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8914652933771921654, guid: 1e32305addf72c0449ee0fc13fa3cf34, type: 3}
       propertyPath: Target.TrackingTarget
@@ -7391,11 +7391,11 @@ PrefabInstance:
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _jumpSFX.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 45d629cf48110ca4d83aec1b719d9bd3, type: 3}
+      objectReference: {fileID: 8300000, guid: fbb0b2e4c5dbbaa469607bad53cd61d4, type: 3}
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _walkSFX.clip
       value: 
-      objectReference: {fileID: 8300000, guid: d84629ecb9f1556419533eef51aab895, type: 3}
+      objectReference: {fileID: 8300000, guid: 64cfd3afbc5726e4fbd5197d6e395069, type: 3}
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _walkSFX.loop
       value: 0
@@ -7475,35 +7475,35 @@ PrefabInstance:
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _fireShootSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _fireChangeSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _stormShootSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _waterShootSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _stormChangeSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _waterChangeSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _thunderShootSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _thunderChangeSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _fireShootSound.mixerGroup
       value: 
@@ -7511,7 +7511,7 @@ PrefabInstance:
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _projectionShootSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _fireChangeSound.mixerGroup
       value: 
@@ -7519,7 +7519,7 @@ PrefabInstance:
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _projectionChangeSound.clip
       value: 
-      objectReference: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+      objectReference: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _stormShootSound.mixerGroup
       value: 
