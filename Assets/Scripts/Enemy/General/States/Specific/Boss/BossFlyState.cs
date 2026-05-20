@@ -24,19 +24,21 @@ namespace SR_MXM
         private float laserTimer;
         private float laserCooldown = 3f;
 
-        private GameObject _portal1;
-        private GameObject _portal2;
-        private GameObject _laser;
-
         private GameObject _portalPrefab;
         private GameObject _laserPrefab;
 
-        public BossFlyState(EnemyController enemy, GameObject portalPrefab, GameObject laserPrefab)
+        private SoundData mirrorSFX;
+        private SoundData smallBeamSFX;
+
+        public BossFlyState(EnemyController enemy, GameObject portalPrefab, GameObject laserPrefab, SoundData _mirrorSFX, SoundData _smallBeamSFX)
         {
             _enemy = enemy;
             _rb = enemy.GetComponent<Rigidbody2D>();
             _portalPrefab = portalPrefab;
             _laserPrefab = laserPrefab;
+            mirrorSFX = _mirrorSFX;
+            smallBeamSFX = _smallBeamSFX;
+            
         }
 
         public void OnEnter()

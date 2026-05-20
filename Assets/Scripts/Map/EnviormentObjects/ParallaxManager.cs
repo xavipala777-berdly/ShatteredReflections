@@ -5,12 +5,12 @@ namespace SR_MXM
 {
     public class ParallaxManager : MonoBehaviour
     {
-        [Header("Referencias de Capas")]
+        [Header("Layers")]
         [SerializeField] private Renderer[] layerRenderers;
         [SerializeField] private float[] speeds;
         [SerializeField] private ParallaxFaseData[] fases;
 
-        [Header("Efecto de Transición")]
+        [Header("Flashbang")]
         [SerializeField] private SpriteRenderer frontFlash;
         [SerializeField] private float flashDuration = 0.25f; 
 
@@ -20,8 +20,17 @@ namespace SR_MXM
 
         [SerializeField] private MissatgeGlobal _eventChangeBackground;
 
-        private void OnEnable() => _eventChangeBackground.OnEvent += SiguienteFase;
-        private void OnDisable() => _eventChangeBackground.OnEvent -= SiguienteFase;
+        [Header("Audio")]
+        [SerializeField] private SoundData _changeBackgroundSFX;
+
+        private void OnEnable()
+        {
+            _eventChangeBackground.OnEvent += SiguienteFase;
+        }
+        private void OnDisable()
+        {
+            _eventChangeBackground.OnEvent -= SiguienteFase;
+        } 
 
         void Start()
         {

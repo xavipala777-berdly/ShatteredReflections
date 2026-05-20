@@ -5083,15 +5083,16 @@ MonoBehaviour:
   jumpCancelRate: 0.2
   coyoteTime: 0.13
   knockbackTime: 0.5
+  _timeBetweenSteps: 0.35
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _walkSFX:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 64cfd3afbc5726e4fbd5197d6e395069, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 1
     playOnAwake: 0
     frequentSound: 1
   _jumpSFX:
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: fbb0b2e4c5dbbaa469607bad53cd61d4, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
@@ -5221,7 +5222,7 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
   _projectionChangeSound:
-    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    clip: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
@@ -5251,7 +5252,7 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 1
   _projectionShootSound:
-    clip: {fileID: 8300000, guid: 22ed8d01852e8be4f8714836e50f689b, type: 3}
+    clip: {fileID: 8300000, guid: 57646de1d9b9d7a459f9194828049cbd, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0

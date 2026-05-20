@@ -2,6 +2,7 @@ using PrimeTween;
 using SR_MXM;
 using System.Collections;
 using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 
 namespace SR_MXM
 {
@@ -13,14 +14,16 @@ namespace SR_MXM
         private bool _isFinished;
         private float _timer;
         private SpriteRenderer _spriteRenderer;
+        private SoundData tpSFX;
 
         private bool _isLaserActive = false; 
 
-        public BossRotatingBeamState(EnemyController enemy, GameObject laserPrefab, SpriteRenderer sr)
+        public BossRotatingBeamState(EnemyController enemy, GameObject laserPrefab, SpriteRenderer sr, SoundData _tpSFX)
         {
             _enemy = enemy;
             _laserPrefab = laserPrefab;
             _spriteRenderer = sr;
+            tpSFX = _tpSFX;
         }
 
         public void OnEnter()
@@ -41,7 +44,7 @@ namespace SR_MXM
             
 
             yield return Tween.Scale(_enemy.transform, endValue: 0f, duration: 0.2f, ease: Ease.InBack).ToYieldInstruction();
-
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(tpSFX).WithRandomPitch().Play();
             _enemy.transform.position = _enemy.bossAreaCenter;
 
             Vector3 normalScale = new Vector3(_enemy.getFacing(), 1, 1);

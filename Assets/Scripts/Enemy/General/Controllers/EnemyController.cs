@@ -101,9 +101,19 @@ namespace SR_MXM
 
         [SerializeField] private Transform phase1SpawnPoint;
 
+        [Header("Sound")]
+        [SerializeField] private SoundData _chargeGiantBeamSFX;
+        [SerializeField] private SoundData _giantBeamSFX;
+        [SerializeField] private SoundData _smallBeamSFX;
+        [SerializeField] private SoundData _mirrorSFX;
+        [SerializeField] private SoundData _tpSFX;
+        [SerializeField] private SoundData _secondPhaseSFX;
+
 
         [Header("Debug Controls")]
         [SerializeField] private bool debugTriggerPhase2;
+
+    
 
 
         private bool doubleDmg = false;
@@ -175,7 +185,7 @@ namespace SR_MXM
 
         private BossPhase_SO _currentPhaseSO;
 
-        ///PREGUNTAR AL LUCAS OCULTAR COSAS INSPECTOR
+
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -400,10 +410,10 @@ namespace SR_MXM
 
            
                 BossIdleState idle = new BossIdleState(this, portalPrefab);
-                BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab);
+                BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab, _mirrorSFX, _smallBeamSFX);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
-                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer);
-                BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab);
+                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer, _tpSFX);
+                BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab, _giantBeamSFX, _chargeGiantBeamSFX, _tpSFX);
                 BossWaitState phase2Wait = new BossWaitState(2f);
                 BossChangeBackgroundState changeBg = new BossChangeBackgroundState(3f,_eventChangeBackground);
 

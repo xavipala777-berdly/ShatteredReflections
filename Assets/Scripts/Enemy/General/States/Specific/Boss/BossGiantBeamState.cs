@@ -13,12 +13,19 @@ namespace SR_MXM
         private bool _isFinished;
         private float _bossOutsideOffset = 4f;
         private SpriteRenderer _spriteRenderer;
+        private SoundData chargeGiantBeamSFX;
+        private SoundData tpSFX;
+        private SoundData giantBeamSFX;
 
-        public BossGiantBeamState(EnemyController enemy, GameObject laserPrefab)
+        public BossGiantBeamState(EnemyController enemy, GameObject laserPrefab, SoundData _giantBeamSFX, SoundData _chargeGiantBeamSFX, SoundData _tpSFX)
         {
             _enemy = enemy;
             _laserPrefab = laserPrefab;
             _spriteRenderer = _enemy.GetComponent<SpriteRenderer>();
+            giantBeamSFX = _giantBeamSFX;
+            tpSFX = _tpSFX;
+            chargeGiantBeamSFX = _chargeGiantBeamSFX ;
+           
         }
 
         public void OnEnter()
@@ -75,7 +82,7 @@ namespace SR_MXM
 
             yield return Tween.Scale(_enemy.transform, endValue: 0f, duration: 0.2f, ease: Ease.InBack).ToYieldInstruction();
 
-       
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(tpSFX).WithRandomPitch().Play();
             _enemy.transform.position = bossPos;
          
 
@@ -86,6 +93,7 @@ namespace SR_MXM
          
             Tween.Color(_spriteRenderer, Color.red, 1.5f);
             Tween.ShakeLocalPosition(_enemy.transform, strength: new Vector3(0.3f, 0.3f, 0), duration: 1.5f);
+            
             yield return new WaitForSeconds(1.5f);
 
 
@@ -94,10 +102,12 @@ namespace SR_MXM
             laser.transform.localScale = new Vector3(0.02f, 0.2f, 1f);
 
             Tween.ScaleX(laser.transform, endValue: targetScale.x, duration: 0.5f);
-
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(chargeGiantBeamSFX).WithRandomPitch().Play();
             yield return new WaitForSeconds(3f);
             Tween.ShakeLocalPosition(laser.transform, strength: new Vector3(0, 0.1f), duration: 2.5f, frequency: 30);
             Tween.ScaleY(laser.transform, endValue: targetScale.y, duration: 0.3f, ease: Ease.OutExpo);
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(giantBeamSFX).WithRandomPitch().Play();
+
 
             yield return new WaitForSeconds(3f);
 
