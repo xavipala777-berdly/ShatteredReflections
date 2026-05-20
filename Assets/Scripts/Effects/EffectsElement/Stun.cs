@@ -13,7 +13,7 @@ namespace SR_MXM
         [SerializeField] private float stunnedTime;
 
 
-        public override async Task Apply(IAttackable target)
+        public override async Task Apply(Element_SO element, IAttackable target)
         {
             if (target is not MonoBehaviour b) return;
 

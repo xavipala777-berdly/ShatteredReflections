@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,6 +28,14 @@ namespace SR_MXM
         private Collider2D _collider;
         private PlayerMovement _pjMove;
         private VisualEffect _vfxTrail;
+
+        /*
+        //private Dictionary<EElement, Pool> vfxPool = new();
+        [SerializeField] private List<GameObject> _vfxElementPrefab = new();
+        private Dictionary<GameObject, PooledVFX> _vfxComponent = new();
+        [SerializeField] private Transform _poolPosition;
+        */
+
         [SerializeField] private LayerMask _layerMap;
 
         void Awake()
@@ -37,6 +46,15 @@ namespace SR_MXM
             _initialSprite = _spriteRenderer.sprite;
             _collider = GetComponent<Collider2D>();
             _vfxTrail = GetComponent<VisualEffect>();
+            /*int cont = 0;
+            foreach(EElement el in Enum.GetValues(typeof(EElement)))
+            {
+                if (cont < _vfxElementPrefab.Count && _vfxElementPrefab[cont] != null)
+                {
+                    vfxPool.Add(el, new Pool(_vfxElementPrefab[cont], 10, true));//estaria bien meterle el padre
+                }
+                cont++;
+            }*/
         }
 
         public void Init(TypeSpell ts, PlayerStats ps)
@@ -168,15 +186,17 @@ namespace SR_MXM
                     if (collision.gameObject.TryGetComponent<IAttackable>(out IAttackable attackable))
                     {
                         attackable.TakeDMG((int)_dmg);
-                        for (int i = 0; i < _elements.Count; i++)
-                        {
-                            for (int j = 0; j < _elements[i].effect.Effects.Count; j++)
-                            {
-                                attackable.ApplyEffect(_elements[i].effect.Effects[j]);
-                            }
-                        }
+                        ApplyEffectsToTarget(attackable);
                     }
-                    _isReturned = true;
+                    else
+                    {
+                        ///TEMPORAL AS FUK
+                        VisualEffect v = VFXManager.Instance.GetVfx();
+                        v.visualEffectAsset = _elements[0].Vfx;
+                        v.transform.position = transform.position;
+                        v.Play();
+                    }
+                        _isReturned = true;
                     if (_autoReturnRoutine != null)
                     {
                         StopCoroutine(_autoReturnRoutine);
@@ -195,13 +215,7 @@ namespace SR_MXM
                         if (attackables[i].gameObject.TryGetComponent<IAttackable>(out IAttackable attack))
                         {
                             attack.TakeDMG((int)_dmg);
-                            for (int z = 0; z < _elements.Count; z++)
-                            {
-                                for (int j = 0; j < _elements[z].effect.Effects.Count; j++)
-                                {
-                                    attack.ApplyEffect(_elements[z].effect.Effects[j]);
-                                }
-                            }
+                            ApplyEffectsToTarget(attack);
                         }
                     }
                     StartCoroutine(WaitUntilAnimated());
@@ -333,7 +347,7 @@ namespace SR_MXM
             {
                 for (int j = 0; j < _elements[i].effect.Effects.Count; j++)
                 {
-                    _elements[i].effect.Effects[j].Apply(target);
+                    _elements[i].Juan(target);
                 }
             }
         }

@@ -19,3 +19,4 @@ MonoBehaviour:
   _elements: 4
   _effect: {fileID: 11400000, guid: 6c669e58aa20ff3418c17d0862e344f1, type: 2}
   _manaUsageMultiplier: 1.1
+  _vfx: {fileID: 8926484042661614526, guid: 5958f272166435f4192a3de7954c81bb, type: 3}

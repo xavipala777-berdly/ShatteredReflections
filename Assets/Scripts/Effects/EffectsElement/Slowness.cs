@@ -15,7 +15,7 @@ namespace SR_MXM
         [SerializeField] private float slowedTime;
 
 
-        public override async Task Apply(IAttackable target)
+        public override async Task Apply(Element_SO _, IAttackable target)
         {
             if (target is not MonoBehaviour b) return;
 

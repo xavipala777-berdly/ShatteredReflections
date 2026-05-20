@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace SR_MXM
 {
@@ -26,6 +27,14 @@ namespace SR_MXM
 
         [SerializeField] private float _manaUsageMultiplier;
         public float ManaUsageMultiplier => _manaUsageMultiplier;
+
+        [SerializeField] private VisualEffectAsset _vfx;
+        public VisualEffectAsset Vfx => _vfx;
+
+        public void Juan(IAttackable attackable)
+        {
+            effect.Effects.ForEach(k => k.Apply(this, attackable));
+        }
 
         //Con esto podemos cambiar el comportamniento de alguinos elementos algo mas complejos
         public virtual void OnSpellCast(Spell spell, PlayerStats ps, Vector3 targetPos)
