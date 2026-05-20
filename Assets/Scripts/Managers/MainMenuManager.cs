@@ -36,9 +36,12 @@ namespace SR_MXM
            // GameManager._instance.setSFXVol(0.001f);
            // GameManager._instance.setMusicVol(0.001f);
             GameManager._instance.onPreUnloadScene += RotateVfx;
-            sb = SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic);
+            
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_enterMenuSFX).WithRandomPitch().Play();
-            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic).Play();
+            sb = SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic);
+            SoundManager
+            sb.Play();
+
         }
 
         private void RotateVfx(string scene)
@@ -84,10 +87,14 @@ namespace SR_MXM
 
         public void PlayGame()
         {
+           sb.
+            
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
 
             GameManager._instance.setInGame(true);
             GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
+
+            
             
         }
 
