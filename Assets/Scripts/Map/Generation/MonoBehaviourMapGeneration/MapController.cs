@@ -24,7 +24,10 @@ namespace SR_MXM
         private DecorationPerlinNoise decorationPerlinNoise;
 
         private GameObject mapRoomsParent;
-        private GameObject mapEnviormentParent;
+        private GameObject mapExtraEnviormentParent;
+        private GameObject mapEnemiesParent;
+        private GameObject mapCratesParent;
+        private GameObject mapCandleParent;
 
         [SerializeField] private Tilemap noRoomTilemap;
         [SerializeField] private Tilemap inRoomDecorationTilemap;
@@ -34,9 +37,9 @@ namespace SR_MXM
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
-        [SerializeField] private Vector2 spawnPosition;
-        public Vector2 SpawnPosition => spawnPosition;
+        private int checkpointId = -1;
 
+        public Vector2 spawnPosition { get; private set; }
         private void Awake()
         {
             if (Instance == null)
@@ -59,40 +62,40 @@ namespace SR_MXM
                 GenMap();
             }
         }
-        private void GenerateFromSave(SaveGame saveGame)
+        public void GenerateFromSave(SaveGame saveGame)
         {
             seed = saveGame.run.seedSaved;
-            PrepareSeededGeneration(saveGame);
+            
             PrepareGeneration();
+            PrepareSavedGeneration(saveGame);
+            GenMap();
         }
-        private void GenerateNewRandomSeed()
+        public void GenerateNewRandomSeed()
         {
             seed = (int)DateTime.Now.Ticks;
             PrepareGeneration();
+            GenMap();
         }
-        private void PrepareSeededGeneration(SaveGame save)
-        {
-            CheckPoint.lastId = 0;
-
-            EnemyController.lastId = 0;
-            EnemyController.killedIds.Clear();
+        private void PrepareSavedGeneration(SaveGame save)
+        {            
+            
             EnemyController.killedIds.AddRange(save.run.KilledEnemiesIds);
-
-            Candle.lastId = 0;
-            Candle.destroyedIds.Clear();
             Candle.destroyedIds.AddRange(save.run.DestroyedCandleIds);
-
-            Crate.lastId = 0;
-            Crate.destroyedIds.Clear();
             Crate.destroyedIds.AddRange(save.run.DestroyedCratesIds);
-
-            Chest.lastId = 0;
-            Chest.openedIds.Clear();
             Chest.openedIds.AddRange(save.run.OpenedChestsIds);
 
         }
         private void PrepareGeneration()
         {
+            CheckPoint.nextId = 0;
+            EnemyController.nextId = 0;
+            EnemyController.killedIds.Clear();
+            Candle.nextId = 0;
+            Candle.destroyedIds.Clear();
+            Crate.nextId = 0;
+            Crate.destroyedIds.Clear();
+            Chest.nextId = 0;
+            Chest.openedIds.Clear();
             mapGenerator = new MapGenerator(mapInfo, seed);
             decorationPerlinNoise = new DecorationPerlinNoise(mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY);
             decorationPerlinNoise.GenerateNoise(seed / 100);
@@ -103,13 +106,22 @@ namespace SR_MXM
 
             // Destruir el mapa anterior si existe
             if (mapRoomsParent != null) Destroy(mapRoomsParent);
-            if (mapEnviormentParent != null) Destroy(mapEnviormentParent);
+            if (mapExtraEnviormentParent != null) Destroy(mapExtraEnviormentParent);
 
             mapRoomsParent = new GameObject("Map");
             mapRoomsParent.transform.SetParent(transform, false);
 
-            mapEnviormentParent = new GameObject("Environment");
-            mapEnviormentParent.transform.SetParent(transform, false);
+            mapExtraEnviormentParent = new GameObject("Environment");
+            mapExtraEnviormentParent.transform.SetParent(transform, false);
+
+            mapEnemiesParent = new GameObject("Enemies");
+            mapEnemiesParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+
+            mapCratesParent = new GameObject("Crates");
+            mapCratesParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            
+            mapCandleParent = new GameObject("Candles");
+            mapCandleParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
 
             InterpretateMap();
 
@@ -120,7 +132,13 @@ namespace SR_MXM
             await SetRinjin();
 
             transform.position = new Vector3(transform.position.x, transform.position.y+mapInfo.MatrixMapSizeY*10);
+            
+            if (checkpointId == -1)
+            {
+                spawnPosition = mapGenerator.startRoom.roomInstatiated.CheckPointSpawnpoint.transform.position;
+            }
 
+            RoomInstance.roomWithLateExit = null;
             RoomInstance.roomsWithPlayer.Clear();
             RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
             RoomInstance.CheckActiveRinjin();
@@ -309,7 +327,13 @@ namespace SR_MXM
                     roomNode.roomInstatiated = roomInstance;
                     roomInstance.SetRoomSize(roomNode.RoomInfo.grid.width, roomNode.RoomInfo.grid.height);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
-                    roomInstance.PlaceObjects(mapEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
+                    //roomInstance.PlaceObjects(mapExtraEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
+                    roomInstance.PlaceEnemies(mapEnemiesParent, roomNode.EnemiesInRoom);
+                    roomInstance.PlaceCrates(mapCratesParent, roomNode.CratesInRoom);
+                    roomInstance.PlaceCandles(mapCandleParent, roomNode.CandlesInRoom);
+                    roomInstance.PlaceCheckpoint(mapExtraEnviormentParent, roomNode.Checkpoint);
+                    roomInstance.PlaceChest(mapExtraEnviormentParent, roomNode.Chest);
+                    roomInstance.CleanSpawnPoints();
                 }
             }
         }
@@ -365,7 +389,7 @@ namespace SR_MXM
         }
         public void GenMap()
         {
-            PrepareGeneration();
+            //PrepareGeneration();
             mapGenerator.Seed = seed;
             mapGenerator.GenerateMap();
             InstantiateMap();

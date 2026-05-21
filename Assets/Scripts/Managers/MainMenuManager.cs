@@ -83,21 +83,24 @@ namespace SR_MXM
             Application.Quit();
         }
 
-       
 
-        public void PlayGame()
+        public void ContinuePlaying()
         {
-          
-            
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
 
             GameManager._instance.setInGame(true);
+            GameManager._instance.setPlayingFromSave(true);
             GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
 
-            
-            
         }
+        public void NewGame()
+        {
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
 
+            GameManager._instance.setInGame(true);
+            GameManager._instance.setPlayingFromSave(false);
+            GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
+        }
         public void Resume()
         {
             Time.timeScale = 1f;

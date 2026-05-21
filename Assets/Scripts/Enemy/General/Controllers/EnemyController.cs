@@ -14,7 +14,7 @@ namespace SR_MXM
     public class EnemyController : MonoBehaviour, IAttackable, ICulleable
     {
         public static List<int> killedIds = new ();
-        public static int lastId = 0;
+        public static int nextId = 0;
         public int id;
 
 

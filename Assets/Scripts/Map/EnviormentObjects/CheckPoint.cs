@@ -6,7 +6,7 @@ namespace SR_MXM
 {
     public class CheckPoint : MonoBehaviour, ICulleable
     {
-        public static int lastId = 0;
+        public static int nextId = 0;
         public int id;
 
         [SerializeField] private InputActionReference pickupInput;

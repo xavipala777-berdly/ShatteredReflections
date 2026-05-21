@@ -102,7 +102,21 @@ namespace SR_MXM {
         {
             playingFromSave = state;
             if (state) LoadGameData();
+            else ResetGameData();
         }
+
+        private void ResetGameData()
+        {
+            ShardsCount = 0;
+            updateShards?.Invoke(ShardsCount);
+            gameData.shardsCount = 0;
+            
+            gameData.run = new RunSave();
+            gameData.run.checkpointId = -1;
+            gameData.unlockedSpellsIndex = new();
+            gameData.unlockedSpellsIndex.AddRange(new int[] { 0, 1, 2 });
+        }
+
         public void LoadGameData()
         {
             if (gameData == null)

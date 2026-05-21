@@ -45,14 +45,18 @@ namespace SR_MXM
         { 
             //if (RoomWallsTilemap == null) Debug.LogError("RoomWallsTilemap is NULL");
             //if (RoomRuleTile == null) Debug.LogError("RoomRuleTile is NULL");
-            roomTrigger = GetComponentInChildren<RoomTrigger>();
+            
         }
         private void Start()
         {
+            roomTrigger = GetComponentInChildren<RoomTrigger>();
+            roomTrigger.setTriggerSize(roomSize.x, roomSize.y);
+            if (roomTrigger == null) Debug.LogError("RoomTrigger is NULL" + this.gameObject.name);
             roomTrigger.OnGameObjectEnter += AddObjectToRoom;
             roomTrigger.OnGameObjectExit += DeleteObjectToRoom;
             roomTrigger.OnPlayerEnter += OnPlayerEnterInRoom;
             roomTrigger.OnPlayerExit += OnPlayerExitTheRoom;
+            
         }
         //[ContextMenu("SetPlayerInRoom")]
         private void OnPlayerEnterInRoom()
@@ -111,10 +115,14 @@ namespace SR_MXM
         }
         private void LoadRoom(bool state)
         {
-            foreach (GameObject obj in gameObjectsInRoom)
+            List<int> indicesToRemove = new List<int>();
+            for (int i = 0; i < gameObjectsInRoom.Count; i++)
             {
+                GameObject obj = gameObjectsInRoom[i];
+
                 if (obj == null) {
                     if (verbose) Debug.Log("Ojo cuidao Load -> "+ this.name);
+                    indicesToRemove.Add(i);
                     continue;
                 }
                 if (!state && obj.TryGetComponent(out ICulleable c))
@@ -122,6 +130,10 @@ namespace SR_MXM
                     c.setCulled(true);
                 }
                 obj.SetActive(state);
+            }
+            for (int i = indicesToRemove.Count - 1; i >= 0; i--)
+            {
+                gameObjectsInRoom.RemoveAt(indicesToRemove[i]);
             }
             this.gameObject.SetActive(state);
         }
@@ -228,61 +240,8 @@ namespace SR_MXM
                 }
             }
         }
-        public void PlaceObjects(GameObject parent, List<Pinpan> enemies, List<Pinpan> crates, List<Pinpan> candles, GameObject Chest, GameObject Checkpoint)
+        public void PlaceChest(GameObject parent, GameObject Chest)
         {
-            roomTrigger.setTriggerSize(roomSize.x, roomSize.y);
-            foreach (Pinpan enemy in enemies)
-            {
-                //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
-                GameObject e = Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
-                var pinpan = e.GetComponent<EnemyController>();
-                pinpan.id = EnemyController.lastId++;
-                if (EnemyController.killedIds.Contains(pinpan.id))
-                {
-                    Destroy(pinpan);
-                }
-                else
-                {
-                    gameObjectsInRoom.Add(e);
-                }
-            }
-            foreach (Pinpan crate in crates)
-            {
-                if (CratesSpawnpoints[crate.index].gameObject.activeSelf)
-                {
-                    GameObject e = Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
-                    if (MapGenerator.SeededRandomInt(0,100) < 10)
-                    {
-                        Crate[] cStructure = e.GetComponentsInChildren<Crate>();
-                        Crate cToLoot = cStructure[MapGenerator.SeededRandomIndex(cStructure)];
-                        ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
-                        cToLoot.addLoot(itemData);
-                        foreach (Crate c in cStructure)
-                        {
-                            bool destroyed = c.CheckDestroyed();
-                            if (!destroyed) gameObjectsInRoom.Add(e);
-                        }
-                    }
-                }
-            }
-            foreach (Pinpan candle in candles)
-            {
-                if (CandlesSpawnpoints[candle.index].gameObject.activeSelf)
-                {
-                    GameObject e = Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
-                    var c = e.GetComponent<Candle>();
-                    bool destroyed = c.CheckDestroyed();
-                    if (!destroyed) gameObjectsInRoom.Add(e);
-                }
-            }
-            if (Checkpoint != null && checkPointSpawnpoint != null)
-            {
-                GameObject e = Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
-                var c = e.GetComponent<CheckPoint>();
-                c.id = CheckPoint.lastId++;
-                if (c.id == GameManager._instance.gameData.run.checkpointId) GameManager._instance.LastCheckpointChecked = c;
-                gameObjectsInRoom.Add(e);
-            }
             if (Chest != null && chestSpawnpoint != null)
             {
                 GameObject e = Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
@@ -297,7 +256,89 @@ namespace SR_MXM
                 chest.CheckOpened();
             }
         }
-        
+
+        public void PlaceCheckpoint(GameObject parent, GameObject Checkpoint)
+        {
+            if (Checkpoint != null && checkPointSpawnpoint != null)
+            {
+                GameObject e = Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
+                var c = e.GetComponent<CheckPoint>();
+                c.id = CheckPoint.nextId++;
+                if (c.id == GameManager._instance.gameData.run.checkpointId) GameManager._instance.LastCheckpointChecked = c;
+                gameObjectsInRoom.Add(e);
+            }
+        }
+
+        public void PlaceCandles(GameObject parent, List<Pinpan> candles)
+        {
+            foreach (Pinpan candle in candles)
+            {
+                if (CandlesSpawnpoints[candle.index].gameObject.activeSelf)
+                {
+                    GameObject e = Instantiate(candle.prefab, CandlesSpawnpoints[candle.index].position, Quaternion.identity, parent.transform);
+                    var c = e.GetComponent<Candle>();
+                    bool destroyed = c.CheckDestroyed();
+                    if (!destroyed) gameObjectsInRoom.Add(e);
+                }
+            }
+        }
+
+        public void PlaceCrates(GameObject parent, List<Pinpan> crateStrucutres)
+        {
+            foreach (Pinpan crate in crateStrucutres)
+            {
+                if (CratesSpawnpoints[crate.index].gameObject.activeSelf)
+                {
+                    GameObject e = Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
+                    Crate[] cratesInStructure = e.GetComponentsInChildren<Crate>();
+                    if (MapGenerator.SeededRandomInt(0, 100) < 10)
+                    {
+                        Crate cToLoot = cratesInStructure[MapGenerator.SeededRandomIndex(cratesInStructure)];
+                        ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
+                        cToLoot.addLoot(itemData);
+                    }
+                    foreach (Crate c in cratesInStructure)
+                    {
+                        bool destroyed = c.CheckDestroyed();
+                        if (!destroyed)
+                        {
+                            c.gameObject.transform.parent = parent.transform;
+                            gameObjectsInRoom.Add(e);
+                            c.gameObject.SetActive(false);
+                        }
+                    }
+                }
+            }
+        }
+
+        public void PlaceEnemies(GameObject parent, List<Pinpan> enemies)
+        {
+            foreach (Pinpan enemy in enemies)
+            {
+                //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
+                GameObject e = Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);
+                var pinpan = e.GetComponent<EnemyController>();
+                pinpan.id = EnemyController.nextId++;
+                if (EnemyController.killedIds.Contains(pinpan.id))
+                {
+                    Destroy(pinpan);
+                }
+                else
+                {
+                    gameObjectsInRoom.Add(e);
+                }
+            }
+        }
+
+        public void CleanSpawnPoints()
+        {
+            foreach (Transform t in EnemiesSpawnpoints) Destroy(t.gameObject);
+            foreach (Transform t in CratesSpawnpoints) Destroy(t.gameObject);
+            foreach (Transform t in CandlesSpawnpoints) Destroy(t.gameObject);
+            if (chestSpawnpoint != null) Destroy(chestSpawnpoint.gameObject);
+            if (checkPointSpawnpoint != null) Destroy(checkPointSpawnpoint.gameObject);
+        }
+
         [ContextMenu("Generate Room")]
         private void GenerateRoom()
         {

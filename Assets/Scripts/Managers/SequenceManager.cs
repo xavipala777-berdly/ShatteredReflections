@@ -21,9 +21,12 @@ namespace SR_MXM {
         }
         private IEnumerator GenerateMapSequence()
         {
-            MapController.Instance.GenMap();
+            if (GameManager._instance.playingFromSave) MapController.Instance.GenerateFromSave(GameManager._instance.gameData);
+            else MapController.Instance.GenerateNewRandomSeed();
+
             yield return new WaitForNextFrameUnit();
-            player.transform.position = GameManager._instance.LastCheckpointChecked.transform.position + Vector3.up;
+            Debug.Log(MapController.Instance.spawnPosition+" pinpanposition");
+            player.transform.position = MapController.Instance.spawnPosition;
             player.SetActive(true);
             yield return new WaitForEndOfFrameUnit();
         }
