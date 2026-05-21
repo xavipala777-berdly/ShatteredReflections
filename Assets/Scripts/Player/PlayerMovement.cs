@@ -39,6 +39,7 @@ namespace SR_MXM
         public float _speed = 4f;
         public float _jumpPower = 8f;
         [SerializeField] LayerMask _groundLayer;
+        [SerializeField] LayerMask _groundLayerWithoutObstacles;
         public float _gravity = 20f;//La real es 9.8
         public float _knockbackGravity = 5f;//La real es 9.8
         [SerializeField] float correctionAmount = 0.2f;
@@ -224,18 +225,17 @@ namespace SR_MXM
                 _spdX *= 0.9f;
                 UpdateKnockback();
             }
-            nextPos = CollisionCorrection(nextPos);
-
-            Debug.Log(_spdY + " " +hit);
-            if (_spdY < 0 && hit != Vector2.zero)
+            if (_spdY > 0 && hit != Vector2.zero)
             {
                 //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
                 float worldDirectionX = transform.right.x * hit.x;
 
                 _rb.position = new Vector2(_rb.position.x + (worldDirectionX * correctionAmount), _rb.position.y);
-                nextPos.x = _rb.position.x;
-
+                nextPos.x = _rb.position.x + (_spdX * Time.fixedDeltaTime);
             }
+            nextPos = CollisionCorrection(nextPos);
+
+            
             _rb.MovePosition(nextPos);//ejecutar el movimiento que hemos establecido
             if (jumpBuffer)
             {
@@ -287,7 +287,7 @@ namespace SR_MXM
             float skin = 0.045f;
 
             //Tamaño del sprite/collider (aprox)
-            Vector2 playerSize = new Vector2(0.3f, 0.87f);
+            Vector2 playerSize = new Vector2(0.3f, 0.88f);
 
             //para paredes
             if (desiredMovement.x != 0)
@@ -387,8 +387,8 @@ namespace SR_MXM
 
             Vector2 pos = transform.position;
 
-            float topY = 0.40f;
-            float outerX = 0.24f;
+            float topY = 0.44f;
+            float outerX = 0.19f;
             float innerX = 0.08f;
             float rayLength = 0.25f;
 
@@ -400,10 +400,10 @@ namespace SR_MXM
 
             Vector2 rayDir = transform.up * rayLength;
 
-            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayer);
-            _rayTopInnerLeft = Physics2D.Raycast(leftInnerOrigin, transform.up, rayLength, _groundLayer);
-            _rayTopInnerRight = Physics2D.Raycast(rightInnerOrigin, transform.up, rayLength, _groundLayer);
-            _rayTopOuterRight = Physics2D.Raycast(rightOuterOrigin, transform.up, rayLength, _groundLayer);
+            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
+            _rayTopInnerLeft = Physics2D.Raycast(leftInnerOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
+            _rayTopInnerRight = Physics2D.Raycast(rightInnerOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
+            _rayTopOuterRight = Physics2D.Raycast(rightOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
 
             //Testing Raycast
             Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);

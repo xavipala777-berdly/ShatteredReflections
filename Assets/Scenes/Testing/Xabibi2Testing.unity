@@ -8553,11 +8553,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: correctionAmount
-      value: 0.5
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _timeBetweenSteps
       value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _groundLayerWithoutObstacles.m_Bits
+      value: 128
       objectReference: {fileID: 0}
     - target: {fileID: 4377328436758035556, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Name
