@@ -590,6 +590,12 @@ MonoBehaviour:
   frontFlash: {fileID: 9066839667009865072}
   flashDuration: 0.25
   _eventChangeBackground: {fileID: 11400000, guid: 171524d406b26b04891feed46c9ac22d, type: 2}
+  _changeBackgroundSFX:
+    clip: {fileID: 8300000, guid: 9d8dfd074a84b8f49af5c1f934be418b, type: 3}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
 --- !u!1 &8856951803463803933
 GameObject:
   m_ObjectHideFlags: 0

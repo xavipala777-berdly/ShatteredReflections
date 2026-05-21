@@ -53,7 +53,7 @@ namespace SR_MXM
             {
                 soundManager.Counts[soundData] = 1;
             }*/
-            if (soundData.frequentSound)
+            if (soundData.frequentSound && !soundData.loop)
             {
                 soundManager.FrequentSoundEmitters.Enqueue(soundEmitter);
             }
