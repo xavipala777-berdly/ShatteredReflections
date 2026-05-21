@@ -37,7 +37,9 @@ namespace SR_MXM
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
-        private int checkpointId = -1;
+        public int checkPointToSpawnId;
+        public CheckPoint checkPointToSpawn;
+        public RoomInstance roomToSpawn;
 
         public Vector2 spawnPosition { get; private set; }
         private void Awake()
@@ -77,8 +79,8 @@ namespace SR_MXM
             GenMap();
         }
         private void PrepareSavedGeneration(SaveGame save)
-        {            
-            
+        {
+            checkPointToSpawnId = save.run.seedSaved;
             EnemyController.killedIds.AddRange(save.run.KilledEnemiesIds);
             Candle.destroyedIds.AddRange(save.run.DestroyedCandleIds);
             Crate.destroyedIds.AddRange(save.run.DestroyedCratesIds);
@@ -87,6 +89,7 @@ namespace SR_MXM
         }
         private void PrepareGeneration()
         {
+            checkPointToSpawn = null;
             CheckPoint.nextId = 0;
             EnemyController.nextId = 0;
             EnemyController.killedIds.Clear();
@@ -137,14 +140,19 @@ namespace SR_MXM
 
             transform.position = new Vector3(transform.position.x, transform.position.y+mapInfo.MatrixMapSizeY*10);
             
-            if (checkpointId == -1)
+            if (checkPointToSpawn == null)
             {
                 spawnPosition = mapGenerator.startRoom.roomInstatiated.CheckPointSpawnpoint.transform.position;
+                roomToSpawn = mapGenerator.startRoom.roomInstatiated;
+            }
+            else
+            {
+                spawnPosition = checkPointToSpawn.transform.position;
             }
 
             RoomInstance.roomWithLateExit = null;
             RoomInstance.roomsWithPlayer.Clear();
-            RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
+            RoomInstance.roomsWithPlayer.Add(roomToSpawn);
             RoomInstance.CheckActiveRinjin();
         }
 
