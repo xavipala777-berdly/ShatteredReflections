@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace SR_MXM
 {
@@ -20,12 +21,15 @@ namespace SR_MXM
             if(b.TryGetComponent<EnemyController>(out EnemyController e))
             {
                 e.ChangeSpeed(0);
-
-                e.ChangeColor(Color.yellow);
-
+                VisualEffect v = VFXManager.Instance.GetVfx();
+                v.visualEffectAsset = element.Vfx;
+                v.transform.SetParent(e.transform);
+                v.transform.localPosition = Vector3.zero;
+                v.Play();
                 await Awaitable.WaitForSecondsAsync(stunnedTime);
+                v.Stop();
 
-                e.ReturnColor();
+                VFXManager.Instance.ReturnVFX(v);
 
                 e.ReturnToNormalSpeed();
             }

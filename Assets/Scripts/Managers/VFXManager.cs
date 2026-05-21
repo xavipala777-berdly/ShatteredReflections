@@ -30,7 +30,11 @@ namespace SR_MXM
 
         public void ReturnVFX(VisualEffect v)
         {
-
+            if (v.TryGetComponent<PooledVFX>(out PooledVFX m))
+            {
+                Debug.Log("Entra");
+                vfxPool.Return(m);
+            }
         }
 
 

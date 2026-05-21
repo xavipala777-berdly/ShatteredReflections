@@ -31,7 +31,7 @@ namespace SR_MXM
         [SerializeField] private VisualEffectAsset _vfx;
         public VisualEffectAsset Vfx => _vfx;
 
-        public void Juan(IAttackable attackable)
+        public void ApplyEffects(IAttackable attackable)
         {
             effect.Effects.ForEach(k => k.Apply(this, attackable));
         }

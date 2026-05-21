@@ -191,10 +191,9 @@ namespace SR_MXM
                     else
                     {
                         ///TEMPORAL AS FUK
-                        VisualEffect v = VFXManager.Instance.GetVfx();
-                        v.visualEffectAsset = _elements[0].Vfx;
-                        v.transform.position = transform.position;
-                        v.Play();
+                        StopVFXAgainstWalls();
+
+
                     }
                         _isReturned = true;
                     if (_autoReturnRoutine != null)
@@ -223,6 +222,19 @@ namespace SR_MXM
             }
 
 
+        }
+        private async void StopVFXAgainstWalls()
+        {
+            VisualEffect v = VFXManager.Instance.GetVfx();
+            v.visualEffectAsset = _elements[0].Vfx;
+            v.transform.position = transform.position;
+
+            v.Play();
+
+            await Awaitable.WaitForSecondsAsync(1f);
+            v.Stop();
+
+            VFXManager.Instance.ReturnVFX(v);
         }
 
 
@@ -347,7 +359,7 @@ namespace SR_MXM
             {
                 for (int j = 0; j < _elements[i].effect.Effects.Count; j++)
                 {
-                    _elements[i].Juan(target);
+                    _elements[i].ApplyEffects(target);
                 }
             }
         }
