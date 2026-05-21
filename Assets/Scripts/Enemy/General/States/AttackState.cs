@@ -7,11 +7,14 @@ namespace SR_MXM
         private readonly EnemyController _enemy;
         private float _attackDuration;
         private float _timer;
+        private SoundData _cavebentAttackSFX;
 
-        public AttackState(EnemyController enemy, float duration, normalEnemy_SO enemy_attributes)
+        public AttackState(EnemyController enemy, float duration, normalEnemy_SO enemy_attributes, SoundData cavebentAttackSFX)
         {
             _enemy = enemy;
             _attackDuration = duration;
+            _cavebentAttackSFX = cavebentAttackSFX;
+
         }
 
         public void OnEnter()
@@ -22,6 +25,13 @@ namespace SR_MXM
 
 
             _enemy.SetAnimTrigger("attack");
+            if (_enemy.GetType() == EnemyType.CAVEBENT)
+            {
+                SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_cavebentAttackSFX).WithRandomPitch().Play();
+            }else if (_enemy.GetType() == EnemyType.DAVID)
+            {
+                //SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_cavebentAttackSFX).WithRandomPitch().Play();
+            }
             
         }
 

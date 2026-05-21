@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 
 namespace SR_MXM
 {
@@ -10,12 +11,14 @@ namespace SR_MXM
 
         private float _maxChargeTime = 4f; 
         private float _currentChargeTime;
+        private SoundData _hellhoundAttackSFX;
 
-        public ChargeState(EnemyController enemy, normalEnemy_SO attributes, float speedMultiplier)
+        public ChargeState(EnemyController enemy, normalEnemy_SO attributes, float speedMultiplier, SoundData hellhoundAttackSFX)
         {
             _enemy = enemy;
             _attributes = attributes;
             _chargeSpeedMultiplier = speedMultiplier;
+            _hellhoundAttackSFX = hellhoundAttackSFX;
         }
 
         public void OnEnter()
@@ -24,7 +27,7 @@ namespace SR_MXM
             {
                 _enemy.ChangeSpeed(_chargeSpeedMultiplier);
                 //aqui habria que añadir la multiplicacion de daño si se quiere poner
-
+                SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_hellhoundAttackSFX).WithRandomPitch().Play();
                 _enemy.SetAnimBool("IsWalking", true);
             }
          
