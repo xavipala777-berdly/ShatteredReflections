@@ -264,7 +264,12 @@ namespace SR_MXM
                 GameObject e = Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
                 var c = e.GetComponent<CheckPoint>();
                 c.id = CheckPoint.nextId++;
-                if (c.id == GameManager._instance.gameData.run.checkpointId) GameManager._instance.LastCheckpointChecked = c;
+                if (c.id == GameManager._instance.gameData.run.checkpointId)
+                {
+                    GameManager._instance.LastCheckpointChecked = c;
+                    MapController.Instance.checkPointToSpawn = c;
+                    MapController.Instance.roomToSpawn = this;
+                }
                 gameObjectsInRoom.Add(e);
             }
         }
