@@ -6055,7 +6055,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 593.25037, y: 443.99292}
-  m_SizeDelta: {x: 652.369, y: 39.7}
+  m_SizeDelta: {x: 672.777, y: 51.766}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2836423379996166451
 CanvasRenderer:
@@ -11283,8 +11283,8 @@ RectTransform:
   - {fileID: 8250229473532876220}
   - {fileID: 99478406754323816}
   - {fileID: 3224022237937983337}
-  - {fileID: 2211790721308915531}
   - {fileID: 9060310353028790771}
+  - {fileID: 2211790721308915531}
   - {fileID: 6380979538896636784}
   - {fileID: 7939649709389994373}
   - {fileID: 5172914848098627091}

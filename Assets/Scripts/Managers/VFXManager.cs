@@ -32,7 +32,6 @@ namespace SR_MXM
         {
             if (v.TryGetComponent<PooledVFX>(out PooledVFX m))
             {
-                Debug.Log("Entra");
                 vfxPool.Return(m);
             }
         }
