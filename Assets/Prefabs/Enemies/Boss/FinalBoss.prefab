@@ -230,6 +230,18 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+  _bossFase1Music:
+    clip: {fileID: 8300000, guid: 6893d9b5fc2dcd142ac605b921cdc74e, type: 3}
+    mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 1
+    playOnAwake: 0
+    frequentSound: 0
+  _bossFase2Music:
+    clip: {fileID: 8300000, guid: 66b67a3de803b0047b1999f1c04ccdaa, type: 3}
+    mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 1
+    playOnAwake: 0
+    frequentSound: 0
   _secondPhaseSFX:
     clip: {fileID: 8300000, guid: 943d6d7aff389174491f1eebeb75b3dd, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}

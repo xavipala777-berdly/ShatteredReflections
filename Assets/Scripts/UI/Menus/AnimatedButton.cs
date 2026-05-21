@@ -12,6 +12,7 @@ namespace SR_MXM
         [SerializeField] private float alpha = 0.8f;
         [SerializeField] private float scale = 1.5f;
         [SerializeField] private float duration = 0.2f;
+        [SerializeField] SoundData buttonPressSFX;
 
         private void Awake()
         {
@@ -21,6 +22,7 @@ namespace SR_MXM
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(buttonPressSFX).WithRandomPitch().Play();
             Tween.Scale(transform, startValue: Vector3.one, endValue: Vector3.one * scale, duration: duration, cycleMode: CycleMode.Yoyo, useUnscaledTime: true);
         }
 

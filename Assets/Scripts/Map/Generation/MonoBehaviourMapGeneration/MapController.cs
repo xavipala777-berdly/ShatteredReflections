@@ -37,7 +37,9 @@ namespace SR_MXM
         private List<RoomNode> roomsNodes;
         private List<RoomInstance> roomsInstances;
 
-        private int checkpointId = -1;
+        public int checkPointToSpawnId;
+        public CheckPoint checkPointToSpawn;
+        public RoomInstance roomToSpawn;
 
         public Vector2 spawnPosition { get; private set; }
         private void Awake()
@@ -77,8 +79,8 @@ namespace SR_MXM
             GenMap();
         }
         private void PrepareSavedGeneration(SaveGame save)
-        {            
-            
+        {
+            checkPointToSpawnId = save.run.seedSaved;
             EnemyController.killedIds.AddRange(save.run.KilledEnemiesIds);
             Candle.destroyedIds.AddRange(save.run.DestroyedCandleIds);
             Crate.destroyedIds.AddRange(save.run.DestroyedCratesIds);
@@ -87,6 +89,7 @@ namespace SR_MXM
         }
         private void PrepareGeneration()
         {
+            checkPointToSpawn = null;
             CheckPoint.nextId = 0;
             EnemyController.nextId = 0;
             EnemyController.killedIds.Clear();
@@ -107,21 +110,25 @@ namespace SR_MXM
             // Destruir el mapa anterior si existe
             if (mapRoomsParent != null) Destroy(mapRoomsParent);
             if (mapExtraEnviormentParent != null) Destroy(mapExtraEnviormentParent);
+            if (mapEnemiesParent != null) Destroy(mapEnemiesParent);
+            if (mapCratesParent != null) Destroy(mapCratesParent);
+            if (mapCandleParent != null) Destroy(mapCandleParent);
+
 
             mapRoomsParent = new GameObject("Map");
             mapRoomsParent.transform.SetParent(transform, false);
 
-            mapExtraEnviormentParent = new GameObject("Environment");
+            mapExtraEnviormentParent = new GameObject("Other");
             mapExtraEnviormentParent.transform.SetParent(transform, false);
 
             mapEnemiesParent = new GameObject("Enemies");
-            mapEnemiesParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            mapEnemiesParent.transform.SetParent(transform, false);
 
             mapCratesParent = new GameObject("Crates");
-            mapCratesParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            mapCratesParent.transform.SetParent(transform, false);
             
             mapCandleParent = new GameObject("Candles");
-            mapCandleParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            mapCandleParent.transform.SetParent(transform, false);
 
             InterpretateMap();
 
@@ -133,14 +140,19 @@ namespace SR_MXM
 
             transform.position = new Vector3(transform.position.x, transform.position.y+mapInfo.MatrixMapSizeY*10);
             
-            if (checkpointId == -1)
+            if (checkPointToSpawn == null)
             {
                 spawnPosition = mapGenerator.startRoom.roomInstatiated.CheckPointSpawnpoint.transform.position;
+                roomToSpawn = mapGenerator.startRoom.roomInstatiated;
+            }
+            else
+            {
+                spawnPosition = checkPointToSpawn.transform.position;
             }
 
             RoomInstance.roomWithLateExit = null;
             RoomInstance.roomsWithPlayer.Clear();
-            RoomInstance.roomsWithPlayer.Add(mapGenerator.startRoom.roomInstatiated);
+            RoomInstance.roomsWithPlayer.Add(roomToSpawn);
             RoomInstance.CheckActiveRinjin();
         }
 
@@ -333,7 +345,7 @@ namespace SR_MXM
                     roomInstance.PlaceCandles(mapCandleParent, roomNode.CandlesInRoom);
                     roomInstance.PlaceCheckpoint(mapExtraEnviormentParent, roomNode.Checkpoint);
                     roomInstance.PlaceChest(mapExtraEnviormentParent, roomNode.Chest);
-                    roomInstance.CleanSpawnPoints();
+                    roomInstance.ClearSpawnPoints();
                 }
             }
         }

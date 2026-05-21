@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -6,34 +5,40 @@ using Random = UnityEngine.Random;
 namespace SR_MXM
 {
     [RequireComponent(typeof(AudioSource))]
-    public class SoundEmitter : MonoBehaviour {
-        
+    public class SoundEmitter : MonoBehaviour
+    {
+
         AudioSource audioSource;
         Coroutine playingCoroutine;
         public SoundData Data { get; private set; }
+
         private void Awake()
         {
             audioSource = GetComponent<AudioSource>();
-            if( audioSource == null ) audioSource = gameObject.AddComponent<AudioSource>();
+            if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
         }
-
 
         public void Play()
         {
-            if( playingCoroutine != null)
+            if (playingCoroutine != null)
             {
                 StopCoroutine(playingCoroutine);
+                playingCoroutine = null;
             }
 
-
             audioSource.Play();
-            playingCoroutine = StartCoroutine(WaitForSoundToEnd());
+
+            
+            if (Data != null && !Data.loop)
+            {
+                playingCoroutine = StartCoroutine(WaitForSoundToEnd());
+            }
         }
 
         private IEnumerator WaitForSoundToEnd()
         {
             yield return new WaitWhile(() => audioSource.isPlaying);
-            SoundManager.instance.OnReturnedToPool(this);
+            SoundManager.instance.ReturnToPool(this);
         }
 
         public void Stop()
@@ -45,7 +50,7 @@ namespace SR_MXM
             }
 
             audioSource.Stop();
-            SoundManager.instance.OnReturnedToPool(this);
+            SoundManager.instance.ReturnToPool(this);
         }
 
         public void Initialize(SoundData data)
@@ -55,11 +60,13 @@ namespace SR_MXM
             audioSource.outputAudioMixerGroup = data.mixerGroup;
             audioSource.loop = data.loop;
             audioSource.playOnAwake = data.playOnAwake;
+
+            audioSource.pitch = 1f;
         }
 
         public void WithRandomPitch(float min = -0.05f, float max = 0.05f)
         {
-            audioSource.pitch += Random.Range(min, max);
+            audioSource.pitch = 1f + Random.Range(min, max);
         }
     }
 }

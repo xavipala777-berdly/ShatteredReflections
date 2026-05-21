@@ -62,7 +62,7 @@ namespace SR_MXM
         private void OnPlayerEnterInRoom()
         {
             if (verbose) print($"Entra en: {this.gameObject.name}");
-            roomsWithPlayer.Add(this);
+            if (!roomsWithPlayer.Contains(this)) roomsWithPlayer.Add(this);
             CheckActiveRinjin();
         }
 
@@ -264,7 +264,12 @@ namespace SR_MXM
                 GameObject e = Instantiate(Checkpoint, checkPointSpawnpoint.position, Quaternion.identity, parent.transform);
                 var c = e.GetComponent<CheckPoint>();
                 c.id = CheckPoint.nextId++;
-                if (c.id == GameManager._instance.gameData.run.checkpointId) GameManager._instance.LastCheckpointChecked = c;
+                if (c.id == GameManager._instance.gameData.run.checkpointId)
+                {
+                    GameManager._instance.LastCheckpointChecked = c;
+                    MapController.Instance.checkPointToSpawn = c;
+                    MapController.Instance.roomToSpawn = this;
+                }
                 gameObjectsInRoom.Add(e);
             }
         }
@@ -303,10 +308,15 @@ namespace SR_MXM
                         if (!destroyed)
                         {
                             c.gameObject.transform.parent = parent.transform;
-                            gameObjectsInRoom.Add(e);
                             c.gameObject.SetActive(false);
+                            gameObjectsInRoom.Add(c.gameObject);
+                        }
+                        else
+                        {
+                            Debug.Log("Crate removed from save");
                         }
                     }
+                    Destroy(e);
                 }
             }
         }
@@ -330,7 +340,7 @@ namespace SR_MXM
             }
         }
 
-        public void CleanSpawnPoints()
+        public void ClearSpawnPoints()
         {
             foreach (Transform t in EnemiesSpawnpoints) Destroy(t.gameObject);
             foreach (Transform t in CratesSpawnpoints) Destroy(t.gameObject);

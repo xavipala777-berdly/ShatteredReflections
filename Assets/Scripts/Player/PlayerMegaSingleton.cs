@@ -6,9 +6,9 @@ namespace SR_MXM
     {
         public static PlayerMegaSingleton Instance;
 
-        public PlayerMovement PlayerMovement;
-        public PlayerAttack PlayerAttack;
-        public PlayerStats PlayerStats;
+        public PlayerMovement playerMovement;
+        public PlayerAttack playerAttack;
+        public PlayerStats playerStats;
 
         private void Awake()
         {
@@ -18,6 +18,12 @@ namespace SR_MXM
                 return;
             }
             Instance = this;
+        }
+        private void Start()
+        {
+            playerMovement = this.GetComponent<PlayerMovement>();
+            playerAttack = this.GetComponent<PlayerAttack>();
+            playerStats = this.GetComponent<PlayerStats>();
         }
 
     }

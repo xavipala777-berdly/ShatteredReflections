@@ -33,10 +33,10 @@ namespace SR_MXM
 
         private void Start()
         {
-           // GameManager._instance.setSFXVol(0.001f);
-           // GameManager._instance.setMusicVol(0.001f);
+            // GameManager._instance.setSFXVol(0.001f);
+            // GameManager._instance.setMusicVol(0.001f);
             GameManager._instance.onPreUnloadScene += RotateVfx;
-            
+
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_enterMenuSFX).WithRandomPitch().Play();
             sb = SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic);
           
@@ -48,7 +48,7 @@ namespace SR_MXM
         {
             if (gameObject.scene.name == scene)
             {
-                Tween.Rotation(vfxBackGround.transform, endValue: new Vector3(0,0, degres), duration: 0.49f);
+                if (vfxBackGround != null) Tween.Rotation(vfxBackGround.transform, endValue: new Vector3(0,0, degres), duration: 0.49f);
             }
         }
 
@@ -56,12 +56,12 @@ namespace SR_MXM
         {
             mainMenu.blocksRaycasts = false;
             mainMenu.interactable = false;
-            Tween.Alpha(mainMenu, duration: 0.5f, startValue: 1, endValue: 0f);
-            Tween.Alpha(optionsMenu, startValue:0, endValue: 1f, duration: 0.5f);
+            Tween.Alpha(mainMenu, duration: 0.5f, startValue: 1, endValue: 0f, useUnscaledTime: true);
+            Tween.Alpha(optionsMenu, startValue:0, endValue: 1f, duration: 0.5f, useUnscaledTime: true);
             optionsMenu.blocksRaycasts = true;
             optionsMenu.interactable = true;
 
-            vfxBackGround.SetGradient("Color", optionsGradient);
+            if (vfxBackGround != null) vfxBackGround.SetGradient("Color", optionsGradient);
         }
 
         public void showMenu()
@@ -69,13 +69,13 @@ namespace SR_MXM
             optionsMenu.blocksRaycasts = false;
             optionsMenu.interactable = false;
 
-            Tween.Alpha(optionsMenu, duration: 0.5f, startValue: 1, endValue: 0f);
-            Tween.Alpha(mainMenu, startValue: 0, endValue: 1f, duration: 0.5f);
+            Tween.Alpha(optionsMenu, duration: 0.5f, startValue: 1, endValue: 0f, useUnscaledTime: true);
+            Tween.Alpha(mainMenu, startValue: 0, endValue: 1f, duration: 0.5f, useUnscaledTime: true);
 
             mainMenu.blocksRaycasts = true;
             mainMenu.interactable = true;
 
-            vfxBackGround.SetGradient("Color", mainGradient);
+            if (vfxBackGround != null) vfxBackGround.SetGradient("Color", mainGradient);
         }
 
         public void QuitGame()
@@ -83,11 +83,17 @@ namespace SR_MXM
             Application.Quit();
         }
 
+        async public void ReturnMenu()
+        {
+            GameManager._instance.LoadSceneWithLoadingScreen("Menu");
+            
+        }
+
 
         public void ContinuePlaying()
         {
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
-
+            SoundManager.instance.StopSound(_menuMusic);
             GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(true);
             GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
@@ -123,6 +129,11 @@ namespace SR_MXM
         public void ChangeMusicVolume()
         {
             GameManager._instance.setMusicVol(MusicSlider.value);
+        }
+
+        private void OnDestroy()
+        {
+            GameManager._instance.onPreUnloadScene -= RotateVfx;
         }
     }
 

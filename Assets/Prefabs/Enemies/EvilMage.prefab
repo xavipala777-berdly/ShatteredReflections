@@ -383,6 +383,12 @@ MonoBehaviour:
   hitboxHijo: {fileID: 4766972548528560147}
   enemyType: 2
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
+  _mageShootSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -404,7 +410,7 @@ MonoBehaviour:
   phase1SpawnPoint: {fileID: 0}
   _hurtSFX:
     clip: {fileID: 0}
-    mixerGroup: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
@@ -438,9 +444,21 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-  _secondPhaseSFX:
+  _bossFase1Music:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _bossFase2Music:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _secondPhaseSFX:
+    clip: {fileID: 8300000, guid: ddb704b8f05485f4183a7126bab9c5ba, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0

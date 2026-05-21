@@ -453,6 +453,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
+      propertyPath: defaultCapacity
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
+      propertyPath: maxSoundInstances
+      value: 50
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7545,6 +7553,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _fireChangeSound.frequentSound
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _stormShootSound.frequentSound
       value: 1
       objectReference: {fileID: 0}
@@ -7555,6 +7567,14 @@ PrefabInstance:
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _waterShootSound.frequentSound
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _stormChangeSound.frequentSound
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _waterChangeSound.frequentSound
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _projectionShootSound.mixerGroup
@@ -7568,6 +7588,10 @@ PrefabInstance:
       propertyPath: _projectionChangeSound.mixerGroup
       value: 
       objectReference: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _thunderChangeSound.frequentSound
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _projectionShootSound.frequentSound
       value: 1
