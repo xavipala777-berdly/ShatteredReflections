@@ -142,7 +142,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5864931387952181510
 Transform:
   m_ObjectHideFlags: 0
@@ -376,6 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76a3489f2a8f44246bfdbc6917dbce00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  id: 0
   enemy_attributes: {fileID: 11400000, guid: e619a88113966bc4cb2177fede636c78, type: 2}
   _attackHitbox: {fileID: 8718485421532113908}
   wallCheckSize: {x: 0.2, y: 1.72}
@@ -400,6 +401,49 @@ MonoBehaviour:
   rotationLaserPrefab: {fileID: 0}
   giantLaserPrefab: {fileID: 0}
   dTrigger: {fileID: 0}
+  phase1SpawnPoint: {fileID: 0}
+  _hurtSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _chargeGiantBeamSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _giantBeamSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _smallBeamSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _mirrorSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _tpSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+  _secondPhaseSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
   debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 1960968636824758733}

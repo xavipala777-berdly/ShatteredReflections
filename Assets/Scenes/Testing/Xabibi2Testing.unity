@@ -8613,11 +8613,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Size.x
-      value: 0.55
+      value: 0.53
       objectReference: {fileID: 0}
     - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Size.y
-      value: 0.8
+      value: 0.89
       objectReference: {fileID: 0}
     - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Offset.x
@@ -8625,7 +8625,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Offset.y
-      value: -0.06037903
+      value: -0.03
       objectReference: {fileID: 0}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: poolSpellsLocation
@@ -8781,11 +8781,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9143749840777640901, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Size.y
-      value: 0.8726562
+      value: 0.88
       objectReference: {fileID: 0}
     - target: {fileID: 9143749840777640901, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Offset.y
-      value: -0.036328137
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
