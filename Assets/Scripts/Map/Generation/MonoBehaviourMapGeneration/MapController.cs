@@ -107,21 +107,25 @@ namespace SR_MXM
             // Destruir el mapa anterior si existe
             if (mapRoomsParent != null) Destroy(mapRoomsParent);
             if (mapExtraEnviormentParent != null) Destroy(mapExtraEnviormentParent);
+            if (mapEnemiesParent != null) Destroy(mapEnemiesParent);
+            if (mapCratesParent != null) Destroy(mapCratesParent);
+            if (mapCandleParent != null) Destroy(mapCandleParent);
+
 
             mapRoomsParent = new GameObject("Map");
             mapRoomsParent.transform.SetParent(transform, false);
 
-            mapExtraEnviormentParent = new GameObject("Environment");
+            mapExtraEnviormentParent = new GameObject("Other");
             mapExtraEnviormentParent.transform.SetParent(transform, false);
 
             mapEnemiesParent = new GameObject("Enemies");
-            mapEnemiesParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            mapEnemiesParent.transform.SetParent(transform, false);
 
             mapCratesParent = new GameObject("Crates");
-            mapCratesParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            mapCratesParent.transform.SetParent(transform, false);
             
             mapCandleParent = new GameObject("Candles");
-            mapCandleParent.transform.SetParent(mapExtraEnviormentParent.transform, false);
+            mapCandleParent.transform.SetParent(transform, false);
 
             InterpretateMap();
 
@@ -333,7 +337,7 @@ namespace SR_MXM
                     roomInstance.PlaceCandles(mapCandleParent, roomNode.CandlesInRoom);
                     roomInstance.PlaceCheckpoint(mapExtraEnviormentParent, roomNode.Checkpoint);
                     roomInstance.PlaceChest(mapExtraEnviormentParent, roomNode.Chest);
-                    roomInstance.CleanSpawnPoints();
+                    roomInstance.ClearSpawnPoints();
                 }
             }
         }

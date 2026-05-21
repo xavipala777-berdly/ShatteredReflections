@@ -4961,6 +4961,7 @@ GameObject:
   - component: {fileID: 8192697509723697547}
   - component: {fileID: 5850038395658373008}
   - component: {fileID: 6743777924014109580}
+  - component: {fileID: 8717968741427016186}
   m_Layer: 6
   m_Name: PJ
   m_TagString: Untagged
@@ -5364,6 +5365,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8717968741427016186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4377328436758035556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a64bffb9b1f3e4f89f2aa713fe34f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerMovement: {fileID: 0}
+  PlayerAttack: {fileID: 0}
+  PlayerStats: {fileID: 0}
 --- !u!1 &4791166988582404136
 GameObject:
   m_ObjectHideFlags: 0

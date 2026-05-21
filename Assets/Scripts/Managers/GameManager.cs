@@ -90,13 +90,15 @@ namespace SR_MXM {
                 Debug.LogError("NO S'HA POGUT GUARDAT NO HI HA GAMEDATA.");
                 return;
             }
-            gameData.UpdateSavedGame();          
-            string json = JsonUtility.ToJson(gameData, true);
+            if (gameData.UpdateSavedGame())
+            {
+                Debug.Log("Save true");
+                string json = JsonUtility.ToJson(gameData, true);
+                File.WriteAllText(saveFilePath, json);
 
-          
-            File.WriteAllText(saveFilePath, json);
-
-            Debug.Log("SHARDS GUARDADES (JSON): " + ShardsCount);
+                Debug.Log("SHARDS GUARDADES (JSON): " + ShardsCount);
+            }          
+            
         }
         public void setPlayingFromSave(bool state)
         {

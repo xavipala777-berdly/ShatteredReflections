@@ -287,7 +287,7 @@ namespace SR_MXM
             float skin = 0.045f;
 
             //Tamaño del sprite/collider (aprox)
-            Vector2 playerSize = new Vector2(0.3f, 0.87f);
+            Vector2 playerSize = new Vector2(0.4f, 0.88f);
 
             //para paredes
             if (desiredMovement.x != 0)
@@ -434,16 +434,16 @@ namespace SR_MXM
             float bottomY = -0.47f;
             float sideX = 0.18f;
 
-            _rayGroundLeft = Physics2D.Raycast(pos + new Vector2(-sideX, bottomY), Vector2.down, 0.10f, _groundLayer);
-            _rayGroundMid = Physics2D.Raycast(pos + new Vector2(0f, bottomY), Vector2.down, 0.10f, _groundLayer);
-            _rayGroundRight = Physics2D.Raycast(pos + new Vector2(sideX, bottomY), Vector2.down, 0.10f, _groundLayer);
+            _rayGroundLeft = Physics2D.Raycast(pos + new Vector2(-sideX, bottomY), Vector2.down, 0.15f, _groundLayer);
+            _rayGroundMid = Physics2D.Raycast(pos + new Vector2(0f, bottomY), Vector2.down, 0.15f, _groundLayer);
+            _rayGroundRight = Physics2D.Raycast(pos + new Vector2(sideX, bottomY), Vector2.down, 0.15f, _groundLayer);
 
             //Testeos Raycast
             Vector2 leftOrigin = pos + new Vector2(-sideX, bottomY);
             Vector2 midOrigin = pos + new Vector2(0f, bottomY);
             Vector2 rightOrigin = pos + new Vector2(sideX, bottomY);
 
-            Vector2 rayDir = Vector2.down * 0.10f;
+            Vector2 rayDir = Vector2.down * 0.15f;
 
             Debug.DrawLine(leftOrigin, leftOrigin + rayDir, _rayGroundLeft ? Color.green : Color.red);
 

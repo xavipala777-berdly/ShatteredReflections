@@ -14,19 +14,21 @@ namespace SR_MXM
         public void Use(InputAction.CallbackContext context)
         {
             Debug.Log("PaltidaGualdada");
-            PlayerMegaSingleton.Instance.PlayerStats.RecoverMaxHealth();
+            //PlayerMegaSingleton.Instance.PlayerStats.RecoverMaxHealth();
             GameManager._instance.SaveGameData(this);
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            if (collision.transform.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
+            Debug.Log("Coito Vietnamita");
+            if (collision.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
+                Debug.Log("Player On Checkpoint Range");
                 pickupInput.action.started += Use;
             }
         }
         private void OnTriggerExit2D(Collider2D collision)
         {
-            if (collision.transform.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
+            if (collision.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
                 pickupInput.action.started -= Use;
             }
