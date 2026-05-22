@@ -1,3 +1,4 @@
+using PrimeTween;
 using UnityEngine;
 
 
@@ -27,6 +28,7 @@ namespace SR_MXM
 
         public void Update()
         {
+           
             _timer += Time.deltaTime;
 
             if (_timer >= _prepTime && !_hasJumped)

@@ -758,6 +758,7 @@ namespace SR_MXM
             rb.gravityScale = defaultGravity * 3f;
 
             rb.linearVelocity = new Vector2(forceX, forceY);
+           
         }
 
    
