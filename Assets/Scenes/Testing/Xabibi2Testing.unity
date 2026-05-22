@@ -8559,6 +8559,10 @@ PrefabInstance:
       propertyPath: poolSpellsLocation
       value: 
       objectReference: {fileID: 1903271416}
+    - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: _thunderChangeSound.clip
+      value: 
+      objectReference: {fileID: 8300000, guid: c6f248b9703f71947ac3138c551464df, type: 3}
     - target: {fileID: 7709871593981261712, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 247
