@@ -11,6 +11,10 @@ namespace SR_MXM
         private float _timer;
         private HauntPhase _currentPhase;
 
+        private SoundData _phantomDespawnSFX;
+        private SoundData _phantomAttackSFX;
+        private SoundData _phantomSpawnSFX;
+
       // lol mini especie de maquina de estados interna especifica para phantom (en realidad solo controla el flujo y orden xd)
         private enum HauntPhase
         {
@@ -20,10 +24,13 @@ namespace SR_MXM
             Waiting
         }
 
-        public HauntingState(EnemyController enemy, normalEnemy_SO enemy_attributes)
+        public HauntingState(EnemyController enemy, normalEnemy_SO enemy_attributes, SoundData phantomDespawnSFX, SoundData phantomSpawnSFX, SoundData phantomAttackSFX)
         {
             _enemy = enemy;
             _enemy_attributes = enemy_attributes;
+            _phantomAttackSFX = phantomAttackSFX;
+            _phantomDespawnSFX = phantomDespawnSFX;
+            _phantomSpawnSFX = phantomSpawnSFX;
         }
 
         public void OnEnter()
@@ -68,8 +75,8 @@ namespace SR_MXM
         {
             _currentPhase = HauntPhase.Vanishing;
             _enemy.SetAnimTrigger("Vanish");
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_phantomDespawnSFX).WithRandomPitch().Play();
 
-         
             _timer = 0.1f;
         }
 
@@ -94,8 +101,8 @@ namespace SR_MXM
             }
 
             _enemy.SetAnimTrigger("Appear");
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_phantomSpawnSFX).WithRandomPitch().Play();
 
-            
             _timer = 0.1f;
         }
 
@@ -103,8 +110,8 @@ namespace SR_MXM
         {
             _currentPhase = HauntPhase.Attacking;
             _enemy.SetAnimTrigger("Attack");
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_phantomAttackSFX).WithRandomPitch().Play();
 
-           
             _timer = 0.5f;
         }
 

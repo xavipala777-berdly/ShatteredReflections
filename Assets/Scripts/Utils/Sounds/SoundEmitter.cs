@@ -60,7 +60,7 @@ namespace SR_MXM
             audioSource.outputAudioMixerGroup = data.mixerGroup;
             audioSource.loop = data.loop;
             audioSource.playOnAwake = data.playOnAwake;
-
+            audioSource.volume = data.volume;
             audioSource.pitch = 1f;
         }
 

@@ -22,13 +22,16 @@ namespace SR_MXM
         private Transform _enemyPos;
         private Transform _playerPos;
 
-        public AttackShootState(EnemyController enemy, float interval, normalEnemy_SO enemy_attributes, Transform enemyPos, Transform playerPos, Pool projectilePool)
+        private SoundData shootSFX;
+
+        public AttackShootState(EnemyController enemy, float interval, normalEnemy_SO enemy_attributes, Transform enemyPos, Transform playerPos, Pool projectilePool, SoundData mageShootSFX)
         {
             _enemy = enemy;
             _shootInterval = interval;
             _enemyPos = enemyPos;
             _playerPos = playerPos;
             _poolEvil = projectilePool;
+            shootSFX = mageShootSFX;
         }
 
         public void OnEnter()
@@ -66,6 +69,7 @@ namespace SR_MXM
                 evilProjectile s = _poolEvil.Get().GetComponent<evilProjectile>();
                 s.Init();
                 s.Shoot(_enemyPos.position, _playerPos.position);
+                SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(shootSFX).WithRandomPitch().Play();
             }
           
 

@@ -12,5 +12,6 @@ namespace SR_MXM
         public bool loop;
         public bool playOnAwake;
         public bool frequentSound;
+        [Range(0f, 1f)] public float volume = 1f;
     }
 }

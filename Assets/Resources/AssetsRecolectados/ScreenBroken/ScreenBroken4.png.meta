@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 86a4c209641308948a59e383d35859a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3276915507277045950
+    second: ScreenBroken4_0
+  - first:
+      213: -7001161706415177841
+    second: ScreenBroken4_1
+  - first:
+      213: 1546215733378991518
+    second: ScreenBroken4_2
+  - first:
+      213: -8310360031540759729
+    second: ScreenBroken4_3
+  - first:
+      213: -8200983539750263921
+    second: ScreenBroken4_4
+  - first:
+      213: -2160044884729386003
+    second: ScreenBroken4_5
+  - first:
+      213: 1038150056255678110
+    second: ScreenBroken4_6
+  - first:
+      213: -3041589132144223494
+    second: ScreenBroken4_7
+  - first:
+      213: 3711172285004574676
+    second: ScreenBroken4_8
+  - first:
+      213: 835061852045119897
+    second: ScreenBroken4_9
+  - first:
+      213: 875486696181288903
+    second: ScreenBroken4_10
+  - first:
+      213: 5543900265876645437
+    second: ScreenBroken4_11
+  - first:
+      213: -5916193900701149998
+    second: ScreenBroken4_12
+  - first:
+      213: -7082735521999334932
+    second: ScreenBroken4_13
+  - first:
+      213: -5679552461368097654
+    second: ScreenBroken4_14
+  - first:
+      213: -7322700005063813602
+    second: ScreenBroken4_15
+  - first:
+      213: -7399826929814338933
+    second: ScreenBroken4_16
+  - first:
+      213: -2085834173217898010
+    second: ScreenBroken4_17
+  - first:
+      213: -4109803039824394536
+    second: ScreenBroken4_18
+  - first:
+      213: 7219895753731329302
+    second: ScreenBroken4_19
+  - first:
+      213: -3008258674303684434
+    second: ScreenBroken4_20
+  - first:
+      213: 7776654633505415211
+    second: ScreenBroken4_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ScreenBroken4_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 706
+        width: 433
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0a732ca41f97d20800000000000000
+      internalID: 3276915507277045950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_1
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 998
+        width: 84
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f3e029580e6de90800000000000000
+      internalID: -7001161706415177841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_2
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 876
+        width: 66
+        height: 204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95cc2e6403457510800000000000000
+      internalID: 1546215733378991518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_3
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 878
+        width: 220
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43b86cd49babac80800000000000000
+      internalID: -8310360031540759729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_4
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 898
+        width: 160
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f832c58dbe0403e80800000000000000
+      internalID: -8200983539750263921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_5
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 906
+        width: 82
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb2eca2f9af502e0800000000000000
+      internalID: -2160044884729386003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_6
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 1014
+        width: 30
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96ebaec9ff386e00800000000000000
+      internalID: 1038150056255678110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_7
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 872
+        width: 182
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afadad1acca1ac5d0800000000000000
+      internalID: -3041589132144223494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_8
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 816
+        width: 278
+        height: 262
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfe8f3d78bb08330800000000000000
+      internalID: 3711172285004574676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 442
+        width: 323
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99111a0845cb69b00800000000000000
+      internalID: 835061852045119897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_10
+      rect:
+        serializedVersion: 2
+        x: 1685
+        y: 618
+        width: 235
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cf477bf28a562c00800000000000000
+      internalID: 875486696181288903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_11
+      rect:
+        serializedVersion: 2
+        x: 1757
+        y: 488
+        width: 70
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3665c14be3efec40800000000000000
+      internalID: 5543900265876645437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_12
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 516
+        width: 149
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4106e1ef475eda0800000000000000
+      internalID: -5916193900701149998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_13
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 400
+        height: 396
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce15035919115bd90800000000000000
+      internalID: -7082735521999334932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_14
+      rect:
+        serializedVersion: 2
+        x: 1747
+        y: 378
+        width: 168
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8485f0c02d2e21b0800000000000000
+      internalID: -5679552461368097654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 541
+        height: 360
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e169b69842b806a90800000000000000
+      internalID: -7322700005063813602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_16
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 0
+        width: 435
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b820c010d988e4990800000000000000
+      internalID: -7399826929814338933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_17
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 0
+        width: 116
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e10af4eed0ad03e0800000000000000
+      internalID: -2085834173217898010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_18
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 2
+        width: 76
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d64272f8eb07f6c0800000000000000
+      internalID: -4109803039824394536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_19
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 96
+        width: 76
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61dc1847fe8323460800000000000000
+      internalID: 7219895753731329302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_20
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 0
+        width: 55
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea034a59ca48046d0800000000000000
+      internalID: -3008258674303684434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScreenBroken4_21
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 0
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b206cfacf2a3ceb60800000000000000
+      internalID: 7776654633505415211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ScreenBroken4_0: 3276915507277045950
+      ScreenBroken4_1: -7001161706415177841
+      ScreenBroken4_10: 875486696181288903
+      ScreenBroken4_11: 5543900265876645437
+      ScreenBroken4_12: -5916193900701149998
+      ScreenBroken4_13: -7082735521999334932
+      ScreenBroken4_14: -5679552461368097654
+      ScreenBroken4_15: -7322700005063813602
+      ScreenBroken4_16: -7399826929814338933
+      ScreenBroken4_17: -2085834173217898010
+      ScreenBroken4_18: -4109803039824394536
+      ScreenBroken4_19: 7219895753731329302
+      ScreenBroken4_2: 1546215733378991518
+      ScreenBroken4_20: -3008258674303684434
+      ScreenBroken4_21: 7776654633505415211
+      ScreenBroken4_3: -8310360031540759729
+      ScreenBroken4_4: -8200983539750263921
+      ScreenBroken4_5: -2160044884729386003
+      ScreenBroken4_6: 1038150056255678110
+      ScreenBroken4_7: -3041589132144223494
+      ScreenBroken4_8: 3711172285004574676
+      ScreenBroken4_9: 835061852045119897
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
