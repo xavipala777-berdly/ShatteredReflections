@@ -9,7 +9,7 @@ namespace SR_MXM
         SoundData soundData;
         Vector3 position = Vector3.zero;
         bool randomPitch;
-
+       
         public SoundBuilder (SoundManager soundManager)
         {
             this.soundManager = soundManager;

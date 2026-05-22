@@ -200,54 +200,63 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _chargeGiantBeamSFX:
     clip: {fileID: 8300000, guid: aba02de8b85b9bc4dbc5b30d9df24f79, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _giantBeamSFX:
     clip: {fileID: 8300000, guid: 9cbaa99d5cf3dc54585464be835aab06, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _smallBeamSFX:
     clip: {fileID: 8300000, guid: 1f156305af6a1be42bb98fd7e5539407, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _mirrorSFX:
     clip: {fileID: 8300000, guid: 4154d8ce6edc33f4ca590468d84e83f3, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _tpSFX:
     clip: {fileID: 8300000, guid: 95ae535b522a52f4db0dd3b52ec5b850, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _bossFase1Music:
     clip: {fileID: 8300000, guid: 6893d9b5fc2dcd142ac605b921cdc74e, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 1
     playOnAwake: 0
     frequentSound: 0
+    volume: 0.26
   _bossFase2Music:
     clip: {fileID: 8300000, guid: 66b67a3de803b0047b1999f1c04ccdaa, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 1
     playOnAwake: 0
     frequentSound: 0
+    volume: 0.26
   _secondPhaseSFX:
     clip: {fileID: 8300000, guid: 943d6d7aff389174491f1eebeb75b3dd, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 1266641422400300770}
