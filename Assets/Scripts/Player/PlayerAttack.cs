@@ -13,7 +13,7 @@ namespace SR_MXM
 
 
         [SerializeField] private GameObject hand;
-        [SerializeField] private TypeSpell spellShapeSO;
+        [SerializeField] public TypeSpell spellShapeSO;
 
         [SerializeField] private TypeSpell shape2;//TESTING
         private Pool _poolSpells;

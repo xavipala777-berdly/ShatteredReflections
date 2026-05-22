@@ -59,10 +59,10 @@ namespace SR_MXM {
 
             _instance = this;
             DontDestroyOnLoad(gameObject);
-
+            
            
             saveFilePath = Path.Combine(Application.persistentDataPath, "savegame.json");
-
+            playingFromSave = false;
             _globalShardPool = new Pool(shardPrefab, 50, expandable: true, shardPool);
             pause.action.performed += Pause;
         }
