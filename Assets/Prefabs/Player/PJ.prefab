@@ -5078,9 +5078,12 @@ MonoBehaviour:
   _groundLayer:
     serializedVersion: 2
     m_Bits: 262272
+  _groundLayerWithoutObstacles:
+    serializedVersion: 2
+    m_Bits: 128
   _gravity: 20
   _knockbackGravity: 5
-  correctionAmount: 0.5
+  correctionAmount: 0.2
   jumpCancelRate: 0.2
   coyoteTime: 0.13
   knockbackTime: 0.5
@@ -5377,9 +5380,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4a64bffb9b1f3e4f89f2aa713fe34f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerMovement: {fileID: 0}
-  PlayerAttack: {fileID: 0}
-  PlayerStats: {fileID: 0}
+  playerMovement: {fileID: 0}
+  playerAttack: {fileID: 0}
+  playerStats: {fileID: 0}
 --- !u!1 &4791166988582404136
 GameObject:
   m_ObjectHideFlags: 0

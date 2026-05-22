@@ -8548,36 +8548,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: _walkSFX.loop
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: correctionAmount
       value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: _timeBetweenSteps
-      value: 0.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: _groundLayerWithoutObstacles.m_Bits
-      value: 128
       objectReference: {fileID: 0}
     - target: {fileID: 4377328436758035556, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_Name
       value: PJ
-      objectReference: {fileID: 0}
-    - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: m_Size.x
-      value: 0.53
-      objectReference: {fileID: 0}
-    - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: m_Size.y
-      value: 0.89
-      objectReference: {fileID: 0}
-    - target: {fileID: 6522963276313488783, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.03
       objectReference: {fileID: 0}
     - target: {fileID: 6952585938678876981, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: poolSpellsLocation
@@ -8621,18 +8597,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7709871593981261712, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8138140028434462682, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9143749840777640901, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: m_Size.y
-      value: 0.88
-      objectReference: {fileID: 0}
-    - target: {fileID: 9143749840777640901, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
-      propertyPath: m_Offset.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
