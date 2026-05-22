@@ -893,11 +893,19 @@ MonoBehaviour:
   scale: 1.3
   duration: 0.15
   buttonPressSFX:
+    clip: {fileID: 8300000, guid: 7544828c578a28d438bff2fd5242a6b5, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &329147609
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,11 +1131,19 @@ MonoBehaviour:
   scale: 1.3
   duration: 0.15
   buttonPressSFX:
+    clip: {fileID: 8300000, guid: 7544828c578a28d438bff2fd5242a6b5, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &353815540
 GameObject:
   m_ObjectHideFlags: 0
@@ -1244,18 +1260,21 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _menuMusic:
     clip: {fileID: 8300000, guid: 1856956ab756d6d449cfb2a99a436174, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _startGameSFX:
     clip: {fileID: 8300000, guid: 54810d900bb03ac4c8abd260ee2f85f3, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &404581998
 GameObject:
   m_ObjectHideFlags: 0
@@ -2628,11 +2647,19 @@ MonoBehaviour:
   scale: 1.3
   duration: 0.15
   buttonPressSFX:
+    clip: {fileID: 8300000, guid: 7544828c578a28d438bff2fd5242a6b5, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &1183110415
 GameObject:
   m_ObjectHideFlags: 0
@@ -3142,6 +3169,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
 --- !u!1 &1390233887
 GameObject:
   m_ObjectHideFlags: 0
@@ -3438,11 +3473,19 @@ MonoBehaviour:
   scale: 1.3
   duration: 0.15
   buttonPressSFX:
+    clip: {fileID: 8300000, guid: 7544828c578a28d438bff2fd5242a6b5, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!114 &1604432882
 MonoBehaviour:
   m_ObjectHideFlags: 0

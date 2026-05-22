@@ -105,6 +105,7 @@ namespace SR_MXM
 
             GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(false);
+            SoundManager.instance.StopSound(_menuMusic);
             GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
         }
         public void Resume()
