@@ -40,6 +40,7 @@ namespace SR_MXM
         public int checkPointToSpawnId;
         public CheckPoint checkPointToSpawn;
         public RoomInstance roomToSpawn;
+        //public SaveGame saveGame;
 
         public Vector2 spawnPosition { get; private set; }
         private void Awake()
@@ -106,14 +107,12 @@ namespace SR_MXM
         }
         private async void InstantiateMap()
         {
-
             // Destruir el mapa anterior si existe
             if (mapRoomsParent != null) Destroy(mapRoomsParent);
             if (mapExtraEnviormentParent != null) Destroy(mapExtraEnviormentParent);
             if (mapEnemiesParent != null) Destroy(mapEnemiesParent);
             if (mapCratesParent != null) Destroy(mapCratesParent);
             if (mapCandleParent != null) Destroy(mapCandleParent);
-
 
             mapRoomsParent = new GameObject("Map");
             mapRoomsParent.transform.SetParent(transform, false);
@@ -172,6 +171,9 @@ namespace SR_MXM
             roomsNodes = new();
             roomsInstances = new();
             noRoomTilemap.ClearAllTiles();
+            inRoomDecorationTilemap.ClearAllTiles();
+            borderTilemap.ClearAllTiles();
+
             int bottomRoomIndex = GetBottomRoomIndex();
             
             Debug.Log("BtomIndex = " + bottomRoomIndex);

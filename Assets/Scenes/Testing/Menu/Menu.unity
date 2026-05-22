@@ -898,6 +898,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &329147609
 GameObject:
   m_ObjectHideFlags: 0
@@ -1128,6 +1129,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &353815540
 GameObject:
   m_ObjectHideFlags: 0
@@ -1244,18 +1246,21 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _menuMusic:
     clip: {fileID: 8300000, guid: 1856956ab756d6d449cfb2a99a436174, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _startGameSFX:
     clip: {fileID: 8300000, guid: 54810d900bb03ac4c8abd260ee2f85f3, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &404581998
 GameObject:
   m_ObjectHideFlags: 0
@@ -2633,6 +2638,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &1183110415
 GameObject:
   m_ObjectHideFlags: 0
@@ -3142,6 +3148,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!1 &1390233887
 GameObject:
   m_ObjectHideFlags: 0
@@ -3443,6 +3450,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!114 &1604432882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3807,7 +3815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 847128eed4611104d9da45891690d00b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  title: 'pfdviuveropivuj '
+  title: Shaterred Reflections
   letterPrefab: {fileID: 1242681942548203375, guid: 02289737c96f3dc4f911e9a7aeaac066, type: 3}
   amplitude: 7.5
   duration: 0.5

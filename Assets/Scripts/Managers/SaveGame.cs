@@ -12,7 +12,28 @@ namespace SR_MXM
         public int shardsCount = 0;
         public List<int> unlockedSpellsIndex;
         public RunSave run;
-        
+
+        public void ResetSavedGame()
+        {
+            Debug.Log("Resetting SaveGame Scriptable Object...");
+
+            // 1. Reseteamos los datos globales del jugador
+            shardsCount = 0;
+
+            // 2. Reiniciamos la lista de hechizos (o null si lo prefieres, pero 'new' evita petes luego)
+            unlockedSpellsIndex = new List<int>();
+
+            // 3. Al ser un struct, lo reiniciamos a su estado por defecto (valores a 0 y listas vacías/null)
+            run = new RunSave();
+            run.checkpointId = -1;
+            // Opcional: Si quieres asegurarte de que las listas internas del struct existan pero vacías
+            run.KilledEnemiesIds = new List<int>();
+            run.DestroyedCratesIds = new List<int>();
+            run.DestroyedCandleIds = new List<int>();
+            run.OpenedChestsIds = new List<int>();
+            run.equiped = new List<ItemSave>();
+            run.inventory = new List<ItemSave>();
+        }
         public bool UpdateSavedGame()
         {
 
@@ -58,12 +79,12 @@ namespace SR_MXM
             }
 
             run.equiped = new();
-            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotHat.itemData), amount = 1 });
-            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotChest.itemData), amount = 1 });
-            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotLegs.itemData), amount = 1 });
-            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotBoots.itemData), amount = 1 });
-            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotGloves.itemData), amount = 1 });
-            run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotHotConsumable.itemData), amount = InventoryController.Instance._slotHotConsumable.amount });
+            if (InventoryController.Instance._slotHat.itemData  != null ) run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotHat.itemData), amount = 1 });
+            if (InventoryController.Instance._slotChest.itemData != null ) run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotChest.itemData), amount = 1 });
+            if (InventoryController.Instance._slotLegs.itemData != null ) run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotLegs.itemData), amount = 1 });
+            if (InventoryController.Instance._slotBoots.itemData != null ) run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotBoots.itemData), amount = 1 });
+            if (InventoryController.Instance._slotGloves.itemData != null ) run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotGloves.itemData), amount = 1 });
+            if (InventoryController.Instance._slotHotConsumable.itemData != null ) run.equiped.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(InventoryController.Instance._slotHotConsumable.itemData), amount = InventoryController.Instance._slotHotConsumable.amount });
 
             return true;
         }
@@ -73,6 +94,7 @@ namespace SR_MXM
     {
         public int seedSaved;
         public int checkpointId;
+        public int spellShapeIndex;
 
         public List<int> KilledEnemiesIds;
         public List<int> DestroyedCratesIds;
