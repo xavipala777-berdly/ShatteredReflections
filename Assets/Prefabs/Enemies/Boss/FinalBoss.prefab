@@ -264,6 +264,13 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
     volume: 1
+  _rotatingBeamSFX:
+    clip: {fileID: 8300000, guid: 9cbaa99d5cf3dc54585464be835aab06, type: 3}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
   _smallBeamSFX:
     clip: {fileID: 8300000, guid: 1f156305af6a1be42bb98fd7e5539407, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}

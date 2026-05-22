@@ -5,7 +5,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using Unity.VisualScripting;
-using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
@@ -129,6 +128,8 @@ namespace SR_MXM
         [SerializeField] private SoundData _chargeGiantBeamSFX;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _giantBeamSFX;
+        [ShowIf("isBoss")]
+        [SerializeField] private SoundData _rotatingBeamSFX;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _smallBeamSFX;
         [ShowIf("isBoss")]
@@ -452,7 +453,7 @@ namespace SR_MXM
                 BossIdleState idle = new BossIdleState(this, portalPrefab);
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab, _mirrorSFX, _smallBeamSFX);
                 BossSlamAttackState slam = new BossSlamAttackState(this);
-                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer, _tpSFX);
+                BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer, _tpSFX, _rotatingBeamSFX);
                 BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab, _giantBeamSFX, _chargeGiantBeamSFX, _tpSFX);
                 BossWaitState phase2Wait = new BossWaitState(2f);
                 BossChangeBackgroundState changeBg = new BossChangeBackgroundState(3f,_eventChangeBackground);

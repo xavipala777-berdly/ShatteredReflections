@@ -15,15 +15,16 @@ namespace SR_MXM
         private float _timer;
         private SpriteRenderer _spriteRenderer;
         private SoundData tpSFX;
-
+        private SoundData _rotatingBeamSFX;
         private bool _isLaserActive = false; 
 
-        public BossRotatingBeamState(EnemyController enemy, GameObject laserPrefab, SpriteRenderer sr, SoundData _tpSFX)
+        public BossRotatingBeamState(EnemyController enemy, GameObject laserPrefab, SpriteRenderer sr, SoundData _tpSFX, SoundData rotatingBeamSFX)
         {
             _enemy = enemy;
             _laserPrefab = laserPrefab;
             _spriteRenderer = sr;
             tpSFX = _tpSFX;
+            _rotatingBeamSFX = rotatingBeamSFX;
         }
 
         public void OnEnter()
