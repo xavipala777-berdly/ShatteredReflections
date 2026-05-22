@@ -14,6 +14,8 @@ namespace SR_MXM
         private ItemData currentShapeData;
         [SerializeField] private ItemData initialShapeData;
         [SerializeField] private ItemData spawnShapeData;//////////////////////TEST
+        [Header("Sounds")]
+        [SerializeField] private SoundData pickUpSFX;
         private void Awake()
         {
             pickUp.action.started += PickUp;
@@ -53,7 +55,11 @@ namespace SR_MXM
                         
                         return;
                     }
-                    itemFirst.Picked();
+                    else
+                    {
+                        SoundManager.instance.CreateSound().WithSoundData(pickUpSFX).WithRandomPitch().WithPosition(transform.position).Play();
+                    }
+                        itemFirst.Picked();
 
                     InventoryController.Instance.AddItem(itemFirst.data, null);
                 }

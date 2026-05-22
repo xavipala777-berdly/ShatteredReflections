@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1751129888374262127}
   - component: {fileID: 6608900069063041061}
   - component: {fileID: 2209984786897192639}
+  - component: {fileID: 605582343797375205}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -149,3 +150,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b294d61b97c5fa840b9a63da8e85fc80, type: 2}
   - {fileID: 11400000, guid: 0e5e03be6c2fc5b47861fe38d5c5dc26, type: 2}
   - {fileID: 11400000, guid: 193824913556a604fafea84da10c764f, type: 2}
+--- !u!114 &605582343797375205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119032589000206767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47400086e907aed439c5ec6910cce90f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vfxPrefab: {fileID: 1649791913710642617, guid: db4769dc0628b9f4a8a7b77bdf71d095, type: 3}
+  vfxStorage: {fileID: 0}

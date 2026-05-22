@@ -16,7 +16,7 @@ namespace SR_MXM
         [SerializeField] bool collectionCheck = true;
         [SerializeField] int defaultCapacity = 15;
         [SerializeField] int maxPoolSize = 100;
-        [SerializeField] int maxSoundInstances = 45; // Subido ligeramente para dar aire a ráfagas de disparos
+        [SerializeField] int maxSoundInstances = 45;
 
         private void Awake()
         {
@@ -45,18 +45,15 @@ namespace SR_MXM
         {
             if (!data.frequentSound) return true;
 
-            // SOLUCIÓN DEFINITIVA 2: Gestión e higienización de la cola de descarte
             while (FrequentSoundEmitters.Count >= maxSoundInstances)
             {
                 if (FrequentSoundEmitters.TryDequeue(out var emitter))
                 {
-                    // Si el emisor ya está apagado o es nulo, avanzamos al siguiente sin romper nada
                     if (emitter == null || !emitter.gameObject.activeSelf)
                     {
                         continue;
                     }
 
-                    // ESCUDO TOTAL: Si es música o un loop, jamás lo apagamos para dar espacio a un sonido corto
                     if (emitter.Data != null && emitter.Data.loop)
                     {
                         continue;
@@ -65,11 +62,11 @@ namespace SR_MXM
                     try
                     {
                         emitter.Stop();
-                        break; // Logramos liberar un espacio real, salimos del bucle de limpieza
+                        break; 
                     }
                     catch
                     {
-                        Debug.LogWarning("Fallo controlado al liberar un SoundEmitter");
+                        Debug.LogWarning("Fallo al liberar un SoundEmitter");
                     }
                 }
                 else
@@ -78,7 +75,7 @@ namespace SR_MXM
                 }
             }
 
-            return true; // Permitimos que el disparo o sonido nuevo ocurra siempre
+            return true;
         }
 
         public SoundEmitter Get()
