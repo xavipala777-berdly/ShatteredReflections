@@ -101,14 +101,8 @@ namespace SR_MXM
 
             float ratio = (float)mana / maxMana;
 
-            if (ratio > _trailMP.fillAmount)
-            {
-                _trailMP.fillAmount = ratio;
-            }
-            else
-            {
-                Tween.UIFillAmount(_trailMP, ratio, 0.3f, Ease.InOutSine);
-            }
+            Tween.UIFillAmount(_trailMP, ratio, 0.3f, Ease.InOutSine);
+            
         }
 
         public void ChangeVisualHealth(int hp, int maxHealth)

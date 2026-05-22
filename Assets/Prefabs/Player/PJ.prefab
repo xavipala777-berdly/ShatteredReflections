@@ -66,7 +66,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.036328137}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -76,7 +76,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.4, y: 0.8726562}
+  m_Size: {x: 0.4, y: 0.88}
   m_EdgeRadius: 0
 --- !u!1 &3114036659521769576
 GameObject:
@@ -4961,6 +4961,7 @@ GameObject:
   - component: {fileID: 8192697509723697547}
   - component: {fileID: 5850038395658373008}
   - component: {fileID: 6743777924014109580}
+  - component: {fileID: 8717968741427016186}
   m_Layer: 6
   m_Name: PJ
   m_TagString: Untagged
@@ -5030,7 +5031,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: a406311082494d6478d8564ab9156ec6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -5077,18 +5078,21 @@ MonoBehaviour:
   _groundLayer:
     serializedVersion: 2
     m_Bits: 262272
+  _groundLayerWithoutObstacles:
+    serializedVersion: 2
+    m_Bits: 128
   _gravity: 20
   _knockbackGravity: 5
   correctionAmount: 0.2
   jumpCancelRate: 0.2
   coyoteTime: 0.13
   knockbackTime: 0.5
-  _timeBetweenSteps: 0.35
+  _timeBetweenSteps: 0.25
   jump: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _walkSFX:
     clip: {fileID: 8300000, guid: 64cfd3afbc5726e4fbd5197d6e395069, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
-    loop: 1
+    loop: 0
     playOnAwake: 0
     frequentSound: 1
   _jumpSFX:
@@ -5158,7 +5162,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.013214111, y: -0.06037903}
+  m_Offset: {x: 0.013214111, y: -0.03}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -5168,7 +5172,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.55, y: 0.8}
+  m_Size: {x: 0.53, y: 0.89}
   m_EdgeRadius: 0
 --- !u!114 &6952585938678876981
 MonoBehaviour:
@@ -5364,6 +5368,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8717968741427016186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4377328436758035556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a64bffb9b1f3e4f89f2aa713fe34f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerMovement: {fileID: 0}
+  playerAttack: {fileID: 0}
+  playerStats: {fileID: 0}
 --- !u!1 &4791166988582404136
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,12 +15,13 @@ namespace SR_MXM
         
         public bool UpdateSavedGame()
         {
-            if (PlayerMegaSingleton.Instance == null || InventoryController.Instance == null) return false;
 
+            if (PlayerMegaSingleton.Instance == null || InventoryController.Instance == null) return false;
+            Debug.Log("Updating SaveGame Scriptable Object...");
             shardsCount = GameManager._instance.ShardsCount;
             unlockedSpellsIndex= new List<int>();
             
-            foreach (Element_SO element in PlayerMegaSingleton.Instance.PlayerAttack._unlockedElements)
+            foreach (Element_SO element in PlayerMegaSingleton.Instance.playerAttack._unlockedElements)
             {
                 int elementIndex = SpellElements.Instance.availableElements.IndexOf(element);
                 unlockedSpellsIndex.Add(elementIndex);
@@ -40,9 +41,20 @@ namespace SR_MXM
             run.OpenedChestsIds.AddRange(Chest.openedIds);
 
             run.inventory = new();
+            Debug.Assert(run.inventory != null, "Inventory is null");
             foreach (Slot slot in InventoryController.Instance.slots)
             {
-                run.inventory.Add(new ItemSave { index = ItemGenerator.Instance._avaiableItems.IndexOf(slot.itemData), amount = slot.amount});
+                if (slot.itemData != null)
+                {
+                    int index = ItemGenerator.Instance._avaiableItems.IndexOf(slot.itemData);
+                    int amount = slot.amount;
+                    ItemSave itemSave = new ItemSave
+                    {
+                        index = index,
+                        amount = amount
+                    };
+                    run.inventory.Add(itemSave);
+                }
             }
 
             run.equiped = new();

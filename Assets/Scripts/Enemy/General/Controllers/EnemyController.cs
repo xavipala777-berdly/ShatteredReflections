@@ -7,6 +7,7 @@ using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = UnityEngine.Random;
 
 namespace SR_MXM
@@ -51,7 +52,18 @@ namespace SR_MXM
         [ShowIf("enemyType", EnemyType.EVILMAGE)]
         [SerializeField]
         private GameObject evilProjectilePrefab;
-      
+        [SerializeField] private SoundData _mageShootSFX;
+
+        [ShowIf("enemyType", EnemyType.CAVEBENT)]
+        [SerializeField] private SoundData _cavebentAttackSFX;
+
+        [ShowIf("enemyType", EnemyType.HELLHOUND)]
+        [SerializeField] private SoundData _hellhoundAttackSFX;
+
+        [ShowIf("enemyType", EnemyType.PHANTOM)]
+        [SerializeField] private SoundData _phantomSpawnSFX;
+        [SerializeField] private SoundData _phantomDespawnSFX;
+        [SerializeField] private SoundData _phantomAttackSFX;
 
         private SpriteRenderer spriteRenderer;
 
@@ -104,6 +116,10 @@ namespace SR_MXM
         [Header("Sound")]
         [SerializeField] private SoundData _hurtSFX;
         [ShowIf("isBoss")]
+
+
+      
+
         [SerializeField] private SoundData _chargeGiantBeamSFX;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _giantBeamSFX;
@@ -240,6 +256,11 @@ namespace SR_MXM
             return currentAttack;
         }
 
+        public EnemyType GetType()
+        {
+            return enemyType;
+        }
+
         public bool getCanUseAbilityCached()
         {
             return canUseAbilityCached;
@@ -353,7 +374,7 @@ namespace SR_MXM
 
                 if (enemyType != EnemyType.EVILMAGE && enemyType != EnemyType.HELLHOUND)
                 {
-                    AttackState attack = new AttackState(this, 1f, enemy_attributes);
+                    AttackState attack = new AttackState(this, 1f, enemy_attributes, _cavebentAttackSFX);
                     _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
                     _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
                 }
@@ -391,7 +412,7 @@ namespace SR_MXM
                 if (enemyType == EnemyType.HELLHOUND)
                 {
                     WarningState warning = new WarningState(this, 1f);
-                    ChargeState charge = new ChargeState(this, enemy_attributes, 3f);
+                    ChargeState charge = new ChargeState(this, enemy_attributes, 3f, _hellhoundAttackSFX);
 
                     
                     _fsm.AddTransitionWithCondition(patrol, warning, CanSeePlayer);
@@ -1067,6 +1088,8 @@ namespace SR_MXM
             }
             killedIds.Add(this.id);
             Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
+
+            if (enemyType == EnemyType.BOSS) SceneManager.LoadScene("XabibiEnd");//En este caso como es el unico boss se queda asi, pero en el videojogo rial deberiamos ir a otro mundo
         }
 
 
@@ -1131,10 +1154,7 @@ namespace SR_MXM
                 return true;
             }
         }
-        private bool isBoss()
-        {
-            return !isNotBoss();
-        }
+        
     }
     public enum EnemyType
         {

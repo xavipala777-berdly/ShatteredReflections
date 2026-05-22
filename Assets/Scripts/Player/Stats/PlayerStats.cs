@@ -144,7 +144,7 @@ namespace SR_MXM
             OnPLayerDead?.Invoke();
             _animator.SetBool("Die", true);
             
-            //this.gameObject.SetActive(false);
+            this.gameObject.SetActive(false);
             GameManager._instance.LoadAdditiveScene("GameOver");
         }
 

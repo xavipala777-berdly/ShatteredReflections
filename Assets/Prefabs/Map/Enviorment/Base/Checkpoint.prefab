@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3420417752464286410}
   - component: {fileID: -6658618414347267762}
   - component: {fileID: 2990410294513885611}
-  m_Layer: 17
+  m_Layer: 15
   m_Name: Checkpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -77,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -200
+  m_SortingOrder: 1
   m_Sprite: {fileID: 626454710, guid: f4b1c6d5ae8974d42b7b90aabcc70e51, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -101,7 +101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a140ec9d60576c54bbf3c0f452ffbb7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pickupInput: {fileID: 0}
+  id: 0
+  pickupInput: {fileID: 7589876120857346416, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!61 &2990410294513885611
 BoxCollider2D:
   m_ObjectHideFlags: 0
