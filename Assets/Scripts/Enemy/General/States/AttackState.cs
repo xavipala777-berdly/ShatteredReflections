@@ -8,12 +8,14 @@ namespace SR_MXM
         private float _attackDuration;
         private float _timer;
         private SoundData _cavebentAttackSFX;
+        private SoundData _davidAttackSFX;
 
-        public AttackState(EnemyController enemy, float duration, normalEnemy_SO enemy_attributes, SoundData cavebentAttackSFX)
+        public AttackState(EnemyController enemy, float duration, normalEnemy_SO enemy_attributes, SoundData cavebentAttackSFX, SoundData davidAttackSFX)
         {
             _enemy = enemy;
             _attackDuration = duration;
             _cavebentAttackSFX = cavebentAttackSFX;
+            _davidAttackSFX = davidAttackSFX;
 
         }
 
@@ -30,7 +32,7 @@ namespace SR_MXM
                 SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_cavebentAttackSFX).WithRandomPitch().Play();
             }else if (_enemy.GetType() == EnemyType.DAVID)
             {
-                //SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_cavebentAttackSFX).WithRandomPitch().Play();
+               SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_davidAttackSFX).WithRandomPitch().Play();
             }
             
         }

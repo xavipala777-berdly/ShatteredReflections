@@ -174,7 +174,56 @@ MonoBehaviour:
   wallCheckSize: {x: 0.2, y: 1.24}
   hitboxHijo: {fileID: 0}
   enemyType: 5
+  _davidAttackSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
+  _mageShootSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _cavebentAttackSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _hellhoundAttackSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _phantomSpawnSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _phantomDespawnSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _phantomAttackSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -195,12 +244,12 @@ MonoBehaviour:
   dTrigger: {fileID: 0}
   phase1SpawnPoint: {fileID: 0}
   _hurtSFX:
-    clip: {fileID: 0}
-    mixerGroup: {fileID: 0}
+    clip: {fileID: 8300000, guid: 9c53f953a649d8a4a9ac63c5d957a8e1, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.604
   _chargeGiantBeamSFX:
     clip: {fileID: 8300000, guid: aba02de8b85b9bc4dbc5b30d9df24f79, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}

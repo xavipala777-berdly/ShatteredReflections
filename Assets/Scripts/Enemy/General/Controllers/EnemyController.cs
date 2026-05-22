@@ -49,9 +49,15 @@ namespace SR_MXM
         [SerializeField]
         private EnemyType enemyType;
 
+
+        [ShowIf("enemyType", EnemyType.DAVID)]
+        [SerializeField] private SoundData _davidAttackSFX;
+
+
+
         [ShowIf("enemyType", EnemyType.EVILMAGE)]
-        [SerializeField]
-        private GameObject evilProjectilePrefab;
+        [SerializeField] private GameObject evilProjectilePrefab;
+        [ShowIf("enemyType", EnemyType.EVILMAGE)]
         [SerializeField] private SoundData _mageShootSFX;
 
         [ShowIf("enemyType", EnemyType.CAVEBENT)]
@@ -62,7 +68,9 @@ namespace SR_MXM
 
         [ShowIf("enemyType", EnemyType.PHANTOM)]
         [SerializeField] private SoundData _phantomSpawnSFX;
+        [ShowIf("enemyType", EnemyType.PHANTOM)]
         [SerializeField] private SoundData _phantomDespawnSFX;
+        [ShowIf("enemyType", EnemyType.PHANTOM)]
         [SerializeField] private SoundData _phantomAttackSFX;
 
         private SpriteRenderer spriteRenderer;
@@ -115,11 +123,9 @@ namespace SR_MXM
 
         [Header("Sound")]
         [SerializeField] private SoundData _hurtSFX;
-        [ShowIf("isBoss")]
 
 
-      
-
+    
         [SerializeField] private SoundData _chargeGiantBeamSFX;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _giantBeamSFX;
@@ -133,7 +139,7 @@ namespace SR_MXM
         [SerializeField] private SoundData _bossFase1Music;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _bossFase2Music;
-
+         [ShowIf("isBoss")]
         [SerializeField] private SoundData _secondPhaseSFX;
 
 
@@ -374,7 +380,7 @@ namespace SR_MXM
 
                 if (enemyType != EnemyType.EVILMAGE && enemyType != EnemyType.HELLHOUND)
                 {
-                    AttackState attack = new AttackState(this, 1f, enemy_attributes, _cavebentAttackSFX);
+                    AttackState attack = new AttackState(this, 1f, enemy_attributes, _cavebentAttackSFX, _davidAttackSFX);
                     _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
                     _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
                 }
@@ -389,7 +395,7 @@ namespace SR_MXM
 
                 if (enemyType == EnemyType.EVILMAGE )
                 {
-                    AttackShootState attackShoot = new AttackShootState(this, 1f, enemy_attributes, this.transform, player, _projectilePool);
+                    AttackShootState attackShoot = new AttackShootState(this, 1f, enemy_attributes, this.transform, player, _projectilePool, _mageShootSFX);
 
         
                     _fsm.AddTransitionWithCondition(chase, attackShoot, IsInAttackRange);
@@ -429,7 +435,7 @@ namespace SR_MXM
             else if (enemyType == EnemyType.PHANTOM) 
             {
                 IdleState idle = new IdleState(this);
-                HauntingState haunt = new HauntingState(this, enemy_attributes);
+                HauntingState haunt = new HauntingState(this, enemy_attributes, _phantomDespawnSFX, _phantomSpawnSFX, _phantomAttackSFX);
 
                 
                 _fsm.AddTransitionWithCondition(idle, haunt, CanSeePlayer);
@@ -1143,6 +1149,7 @@ namespace SR_MXM
             return isCulled;
         }
 
+        //no tocar, son para el Naughty Attributes
         private bool isNotBoss()
         {
             if (EnemyType.BOSS == enemyType)
@@ -1154,7 +1161,19 @@ namespace SR_MXM
                 return true;
             }
         }
-        
+
+        private bool isBoss()
+        {
+            if (EnemyType.BOSS != enemyType)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
     }
     public enum EnemyType
         {
