@@ -44,6 +44,7 @@ namespace SR_MXM
         //Info de inputs
         private bool firstWasPressed = false;
         private bool secondWasPressed = false;
+        public static bool lockedShoots = false;
 
         [Header("Sounds Change Elements")]
         [SerializeField] private SoundData _fireChangeSound;
@@ -173,12 +174,14 @@ namespace SR_MXM
 
         private void AddFirst(InputAction.CallbackContext context)
         {
+            if (lockedShoots) return;
             firstWasPressed = true;
             SpellElements.Instance.AddFirstElement(_unlockedElements[_element1Index]);
         }
 
         private void AddSecond(InputAction.CallbackContext context)
         {
+            if (lockedShoots) return;
             secondWasPressed = true;
             SpellElements.Instance.AddSecondElement(_unlockedElements[_element2Index]);
         }
@@ -186,7 +189,7 @@ namespace SR_MXM
         private void ReleaseFirst(InputAction.CallbackContext context)
         {
             //Si soltamos el 1 y el 2 sigue pulsado, es fusión si no, es normal
-
+            if (lockedShoots) return;
             string result = "primary";
             if (secondWasPressed)
             {
@@ -199,6 +202,7 @@ namespace SR_MXM
 
         private void ReleaseSecond(InputAction.CallbackContext context)
         {
+            if (lockedShoots) return;
             string result = "secondary";
             if (firstWasPressed)
             {
@@ -208,6 +212,11 @@ namespace SR_MXM
             secondWasPressed = false;
         }
 
+
+        public static void LockShoot(bool locked)
+        {
+            lockedShoots = locked;
+        }
         private void ExecuteAttack(string type)
         {
             if (_shootCooldown) return;

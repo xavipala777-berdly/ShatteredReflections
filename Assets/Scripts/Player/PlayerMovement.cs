@@ -47,7 +47,7 @@ namespace SR_MXM
         [SerializeField] private float coyoteTime = 0.13f;
         [SerializeField] private float knockbackTime = 0.5f;
 
-        private bool ableMovement;
+        private bool disableMovement;
 
         private Animator _animator;
         [SerializeField] private float _timeBetweenSteps = 0.35f;
@@ -128,7 +128,7 @@ namespace SR_MXM
             hit = RayCastCornerCorrector();
 
 
-            if (!ableMovement)
+            if (!disableMovement)
             {
                 float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
                 if (_stepTimer > 0)
@@ -165,7 +165,7 @@ namespace SR_MXM
 
             float currentGravity = _gravity;
 
-            if (!ableMovement)
+            if (!disableMovement)
             {
                 if (_activeKnockback)
                 {
@@ -472,7 +472,7 @@ namespace SR_MXM
 
         public void ToggleMovement(bool toggle)
         {
-            ableMovement = toggle;
+            disableMovement = toggle;
             _spdY = 0;
         }
 

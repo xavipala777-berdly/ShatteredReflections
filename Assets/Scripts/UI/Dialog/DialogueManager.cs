@@ -110,6 +110,7 @@ namespace SR_MXM
 
         public void BeginDialogue(Dialogue dialogue, bool isChoice = false)
         {
+            PlayerAttack.LockShoot(true);
             currentDialogue = dialogue;
             currentTextLine = 0;
 
@@ -185,7 +186,8 @@ namespace SR_MXM
         {
             if (this == null) return;
 
-      
+            PlayerAttack.LockShoot(false);
+
             if (typingCoroutine != null)
             {
                 StopCoroutine(typingCoroutine);

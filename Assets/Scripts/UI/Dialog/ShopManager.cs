@@ -34,7 +34,7 @@ namespace SR_MXM
         public void OpenShop()
         {
             if (_shopPanel == null) return;
-
+            //PlayerAttack.LockShoot(true);
             _shopPanel.SetActive(true);
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_openSFX).WithRandomPitch().Play();
             LoadShopItems();
@@ -42,6 +42,7 @@ namespace SR_MXM
 
         public void CloseShop()
         {
+            //PlayerAttack.LockShoot(false);
             _shopPanel.SetActive(false);
         }
 

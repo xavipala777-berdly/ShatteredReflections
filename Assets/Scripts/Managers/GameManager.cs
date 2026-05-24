@@ -244,14 +244,25 @@ namespace SR_MXM {
             {
                 if (!isPaused)
                 {
+                    MainMenuManager.pauseOpen = true;
                     SceneManager.LoadScene("PauseAndOptions", LoadSceneMode.Additive);
                     Time.timeScale = 0f;
                     isPaused = true;
+                    PlayerAttack.LockShoot(true);
                 }
                 else
                 {
+                    if (!MainMenuManager.inventoryOpen && !MainMenuManager.craftingOpen)
+                    {
+                        Time.timeScale = 1f;
+                        PlayerAttack.LockShoot(false);
+                    }
+                    else
+                    {
+                        Time.timeScale = 0f;
+                    }
+                    MainMenuManager.pauseOpen = false;
                     SceneManager.UnloadSceneAsync("PauseAndOptions");
-                    Time.timeScale = 1f;
                     isPaused = false;
                 }
             }
