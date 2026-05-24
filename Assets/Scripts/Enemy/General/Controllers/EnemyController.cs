@@ -1097,7 +1097,12 @@ namespace SR_MXM
             killedIds.Add(this.id);
             Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
 
-            if (enemyType == EnemyType.BOSS) SceneManager.LoadScene("XabibiEnd");//En este caso como es el unico boss se queda asi, pero en el videojogo rial deberiamos ir a otro mundo
+            if (enemyType == EnemyType.BOSS)
+            {
+                SoundManager.instance.StopSound(_bossFase2Music);
+                SceneManager.LoadScene("XabibiEnd");
+                
+            }//En este caso como es el unico boss se queda asi, pero en el videojogo rial deberiamos ir a otro mundo
         }
 
 
