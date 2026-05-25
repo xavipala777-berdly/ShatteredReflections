@@ -56,8 +56,7 @@ namespace SR_MXM
 
         [ShowIf("enemyType", EnemyType.EVILMAGE)]
         [SerializeField] private GameObject evilProjectilePrefab;
-        [ShowIf("enemyType", EnemyType.EVILMAGE)]
-        [SerializeField] private SoundData _mageShootSFX;
+      
 
         [ShowIf("enemyType", EnemyType.CAVEBENT)]
         [SerializeField] private SoundData _cavebentAttackSFX;
@@ -117,14 +116,18 @@ namespace SR_MXM
 
         [ShowIf("isBoss")]
         [SerializeField] private DoorTrigger dTrigger;
-
+        [ShowIf("isBoss")]
         [SerializeField] private Transform phase1SpawnPoint;
 
         [Header("Sound")]
         [SerializeField] private SoundData _hurtSFX;
 
+        [ShowIf("enemyType", EnemyType.EVILMAGE)]
+        [SerializeField] private SoundData _mageShootSFX;
 
-    
+        [ShowIf("isBoss")]
+        [SerializeField] private SoundData _stompSFX;
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _chargeGiantBeamSFX;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _giantBeamSFX;
@@ -140,11 +143,12 @@ namespace SR_MXM
         [SerializeField] private SoundData _bossFase1Music;
         [ShowIf("isBoss")]
         [SerializeField] private SoundData _bossFase2Music;
-         [ShowIf("isBoss")]
+        [ShowIf("isBoss")]
         [SerializeField] private SoundData _secondPhaseSFX;
 
 
         [Header("Debug Controls")]
+        [ShowIf("isBoss")]
         [SerializeField] private bool debugTriggerPhase2;
 
     
@@ -198,15 +202,19 @@ namespace SR_MXM
      
 
         [Header("Background Event Settings")]
+        [ShowIf("isBoss")]
         [SerializeField] private float backgroundChangeInterval = 20f; 
         private float _bgChangeTimer;
-        private bool _isChangingBackground = false;
+        
 
         private Tween _hitColorTween;
         private Tween _hitScaleTween;
 
+        [ShowIf("isBoss")]
         [SerializeField] private MissatgeGlobal _eventFase2;
+        [ShowIf("isBoss")]
         [SerializeField] private MissatgeGlobal _eventChangeBackground;
+        [ShowIf("isBoss")]
         [SerializeField] private Vector2 spawnPoint2ndPhase;
 
         [Header("Boss Phase Data")]
@@ -215,7 +223,7 @@ namespace SR_MXM
         [ShowIf("isBoss")]
         [SerializeField] private BossPhase_SO phase2Data;
 
-
+        [SerializeField] private MissatgeGlobal _eventEndBoss;
 
         private BossPhase_SO _currentPhaseSO;
 
@@ -452,7 +460,7 @@ namespace SR_MXM
            
                 BossIdleState idle = new BossIdleState(this, portalPrefab);
                 BossFlyState fly = new BossFlyState(this, portalPrefab, laserPrefab, _mirrorSFX, _smallBeamSFX);
-                BossSlamAttackState slam = new BossSlamAttackState(this);
+                BossSlamAttackState slam = new BossSlamAttackState(this, _stompSFX);
                 BossRotatingBeamState rotateBeam = new BossRotatingBeamState(this, rotationLaserPrefab, spriteRenderer, _tpSFX, _rotatingBeamSFX);
                 BossGiantBeamState giantBeam = new BossGiantBeamState(this, giantLaserPrefab, _giantBeamSFX, _chargeGiantBeamSFX, _tpSFX);
                 BossWaitState phase2Wait = new BossWaitState(2f);
@@ -563,22 +571,17 @@ namespace SR_MXM
 
         public bool CanUseHability()
         {
-           
             if (habilityCooldownTimer > 0f) return false;
-
             if (player == null) return false;
 
-        
             float probability = enemy_attributes.attackProb;
-
             if (enemyType != EnemyType.BOSS && !isGrounded) return false;
 
             float roll = Random.Range(0, 100);
 
             if (roll < probability)
             {
-            
-                ResetHabilityTimer();
+                
                 return true;
             }
 
@@ -586,7 +589,7 @@ namespace SR_MXM
         }
 
 
-     
+
 
         public void ConsumeAbility()
         {
@@ -733,12 +736,10 @@ namespace SR_MXM
 
         public void ResetHabilityTimer()
         {
-            if (habilityCooldownTimer <= 0)
-            {
-                float min = _currentPhaseSO != null ? _currentPhaseSO.cooldownMin : 2f;
-                float max = _currentPhaseSO != null ? _currentPhaseSO.cooldownMax : 4f;
-                habilityCooldownTimer = Random.Range(min, max);
-            }
+            
+            float min = _currentPhaseSO != null ? _currentPhaseSO.cooldownMin : 2f;
+            float max = _currentPhaseSO != null ? _currentPhaseSO.cooldownMax : 4f;
+            habilityCooldownTimer = Random.Range(min, max);
         }
 
 
@@ -1042,7 +1043,7 @@ namespace SR_MXM
             }
 
             this.health -= dmg;
-
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_hurtSFX).Play();
             if (enemyType == EnemyType.BOSS)
             {
                 updateBossHp?.Invoke(this.health, enemy_attributes.health);
@@ -1095,13 +1096,19 @@ namespace SR_MXM
                 hitboxHijo.SetActive(false);
             }
             killedIds.Add(this.id);
-            Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
-
-            if (enemyType == EnemyType.BOSS)
+            if (enemyType != EnemyType.BOSS)
             {
+                Destroy(this.gameObject, enemy_attributes.deathAnimDelay);
+            }
+            else 
+            {
+                _eventEndBoss?.Raise();
                 SoundManager.instance.StopSound(_bossFase2Music);
-                SceneManager.LoadScene("XabibiEnd");
+
                 
+                Tween.StopAll();
+
+                SceneManager.LoadScene("XabibiEnd");
             }//En este caso como es el unico boss se queda asi, pero en el videojogo rial deberiamos ir a otro mundo
         }
 

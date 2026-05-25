@@ -122,7 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0438b0a95442c66488259b513246b9f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackDMG: 10
+  attackDMG: 25
   knockback: 4
 --- !u!1 &6490972956498481577
 GameObject:
@@ -243,7 +243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0438b0a95442c66488259b513246b9f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackDMG: 5
+  attackDMG: 8
   knockback: 3
 --- !u!1 &7593778166622206843
 GameObject:
@@ -390,13 +390,6 @@ MonoBehaviour:
     frequentSound: 0
     volume: 1
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
-  _mageShootSFX:
-    clip: {fileID: 0}
-    mixerGroup: {fileID: 0}
-    loop: 0
-    playOnAwake: 0
-    frequentSound: 0
-    volume: 1
   _cavebentAttackSFX:
     clip: {fileID: 8300000, guid: 77fe46795fcfab54dbfebb13829df587, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -457,7 +450,21 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.556
+    volume: 0.026
+  _mageShootSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _stompSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
   _chargeGiantBeamSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -466,6 +473,13 @@ MonoBehaviour:
     frequentSound: 0
     volume: 1
   _giantBeamSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _rotatingBeamSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
     loop: 0
@@ -524,6 +538,7 @@ MonoBehaviour:
   spawnPoint2ndPhase: {x: 0, y: 0}
   phase1Data: {fileID: 0}
   phase2Data: {fileID: 0}
+  _eventEndBoss: {fileID: 0}
 --- !u!50 &5112709390799588907
 Rigidbody2D:
   serializedVersion: 5
@@ -664,7 +679,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.21580243, y: -0.6580219}
+  m_Offset: {x: -0.14605498, y: -0.9108564}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -674,7 +689,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.8368444, y: 2.1616306}
+  m_Size: {x: 1.6973495, y: 1.6559616}
   m_EdgeRadius: 0
 --- !u!114 &9186251651339980919
 MonoBehaviour:

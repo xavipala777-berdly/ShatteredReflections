@@ -60,7 +60,7 @@ namespace SR_MXM
                     }
                     if (emitter.Data != null && emitter.Data.clip != null)
                     {
-                        Debug.LogWarning($"🛑 SoundManager cortó '{emitter.Data.clip.name}' porque se superó el límite de maxSoundInstances ({maxSoundInstances})");
+                        Debug.LogWarning("INTERROMPUT" + emitter.Data.clip.name + " per max " + maxSoundInstances);
                     }
 
                     try

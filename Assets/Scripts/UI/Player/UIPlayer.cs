@@ -24,6 +24,16 @@ namespace SR_MXM
         [SerializeField] private Image _trailHP;
         [SerializeField] private Image _trailMP;
 
+        [SerializeField] private Image _crackImage;
+        [SerializeField] private Sprite[] _crackSprites; 
+        [SerializeField] private float _crackFadeDuration = 0.3f;
+
+        [SerializeField] private SoundData _crackSoundSFX;
+
+        private int _currentCrackIndex = -1;
+        private Tween _crackFadeTween;
+        private Tween _crackPunchTween;
+
         GameManager _gameManager;
 
         private void OnEnable()
@@ -69,6 +79,21 @@ namespace SR_MXM
             GameManager._instance.updateShards += ChangeVisualElementalFragments;
             ChangeVisualElementalFragments(_gameManager.getShards());
 
+            if (_crackImage != null)
+            {
+                Color c = _crackImage.color;
+                c.a = 0f;
+                _crackImage.color = c;
+                _crackImage.sprite = null;
+            }
+
+        }
+
+        private void OnDestroy()
+        {
+            
+            _crackFadeTween.Stop();
+            _crackPunchTween.Stop();
         }
 
         public void ChangeShape(TypeSpell ts)
@@ -124,7 +149,50 @@ namespace SR_MXM
             {
                 Tween.UIFillAmount(_trailHP, ratio, 0.3f, Ease.InOutSine);
             }
+            UpdateScreenCracks(ratio);
 
+        }
+        private void UpdateScreenCracks(float healthPerc)
+        {
+            if (_crackImage == null || _crackSprites == null || _crackSprites.Length == 0) return;
+           
+            
+            int targetIndex = -1;
+
+            if (healthPerc <= 0.5f) targetIndex = 3; 
+            else if (healthPerc <= 0.13f) targetIndex = 2; 
+            else if (healthPerc <= 0.35f) targetIndex = 1; 
+            else if (healthPerc <= 0.75f) targetIndex = 0; 
+            else targetIndex = -1; 
+
+            if (targetIndex != _currentCrackIndex)
+            {
+                _currentCrackIndex = targetIndex;
+                ApplyCrackTransition();
+            }
+        }
+        private void ApplyCrackTransition()
+        {
+            _crackFadeTween.Stop();
+
+            if (_currentCrackIndex == -1)
+            {
+               
+                _crackFadeTween = Tween.Alpha(_crackImage, endValue: 0f, duration: _crackFadeDuration).OnComplete(() => _crackImage.sprite = null);
+            }
+            else
+            {
+                if (SoundManager.instance != null)
+                {
+                    SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_crackSoundSFX).Play();
+                }
+                _crackImage.sprite = _crackSprites[_currentCrackIndex];
+                _crackFadeTween = Tween.Alpha(_crackImage, endValue: 1f, duration: _crackFadeDuration);
+
+          
+                _crackPunchTween.Stop();
+                _crackPunchTween = Tween.PunchScale(_crackImage.transform, strength: new Vector3(0.04f, 0.04f, 0f), duration: 0.15f);
+            }
         }
         public void ChangeElementSprite(Sprite el, int elIndex)
         {

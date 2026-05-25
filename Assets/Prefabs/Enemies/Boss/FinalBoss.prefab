@@ -182,13 +182,6 @@ MonoBehaviour:
     frequentSound: 0
     volume: 1
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
-  _mageShootSFX:
-    clip: {fileID: 0}
-    mixerGroup: {fileID: 0}
-    loop: 0
-    playOnAwake: 0
-    frequentSound: 0
-    volume: 1
   _cavebentAttackSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -249,7 +242,21 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.604
+    volume: 0.026
+  _mageShootSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _stompSFX:
+    clip: {fileID: 8300000, guid: 77fe46795fcfab54dbfebb13829df587, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 0.345
   _chargeGiantBeamSFX:
     clip: {fileID: 8300000, guid: aba02de8b85b9bc4dbc5b30d9df24f79, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -266,7 +273,7 @@ MonoBehaviour:
     volume: 1
   _rotatingBeamSFX:
     clip: {fileID: 8300000, guid: 9cbaa99d5cf3dc54585464be835aab06, type: 3}
-    mixerGroup: {fileID: 0}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
@@ -277,14 +284,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.885
   _mirrorSFX:
     clip: {fileID: 8300000, guid: 4154d8ce6edc33f4ca590468d84e83f3, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.793
   _tpSFX:
     clip: {fileID: 8300000, guid: 95ae535b522a52f4db0dd3b52ec5b850, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -312,7 +319,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.793
   debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 1266641422400300770}
@@ -323,6 +330,7 @@ MonoBehaviour:
   spawnPoint2ndPhase: {x: 1, y: 4.23}
   phase1Data: {fileID: 11400000, guid: 7b0c328bfde68534bb222d4bc5a2e6b5, type: 2}
   phase2Data: {fileID: 11400000, guid: 137980a814568bc4ebb8e93eca86fd05, type: 2}
+  _eventEndBoss: {fileID: 0}
 --- !u!95 &8040642380019935054
 Animator:
   serializedVersion: 7

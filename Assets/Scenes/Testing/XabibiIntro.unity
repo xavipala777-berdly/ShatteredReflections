@@ -5377,6 +5377,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
+      propertyPath: defaultCapacity
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
+      propertyPath: maxSoundInstances
+      value: 90
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14308,6 +14316,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
 --- !u!43 &1955965377
 Mesh:
   m_ObjectHideFlags: 0
