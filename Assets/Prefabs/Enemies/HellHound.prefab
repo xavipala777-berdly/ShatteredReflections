@@ -358,7 +358,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.026
   _phantomSpawnSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -405,7 +405,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.026
+    volume: 0.059
   _mageShootSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}

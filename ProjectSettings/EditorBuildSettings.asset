@@ -6,16 +6,16 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Testing/XabibiIntro.unity
+    path: Assets/Scenes/BuildScenes/Intro.unity
     guid: 60706c231b919fb499e201d6f8c18be8
   - enabled: 1
-    path: Assets/Scenes/Testing/Menu/Menu.unity
+    path: Assets/Scenes/BuildScenes/Menu/Menu.unity
     guid: e2de615ca2c595341a2bbcc3d74f89fb
   - enabled: 1
-    path: Assets/Scenes/Testing/Menu/PauseAndOptions.unity
+    path: Assets/Scenes/BuildScenes/Menu/PauseAndOptions.unity
     guid: ee564efd05520ae44a715479f1dd523c
   - enabled: 1
-    path: Assets/Scenes/Testing/Menu/GameOver.unity
+    path: Assets/Scenes/BuildScenes/Menu/GameOver.unity
     guid: 067c98885585bd54ca4725c0e98bb13e
   - enabled: 1
     path: Assets/Scenes/Testing/testingtmp.unity

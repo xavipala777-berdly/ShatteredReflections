@@ -161,21 +161,21 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.262
+    volume: 0.026
   _phantomDespawnSFX:
     clip: {fileID: 8300000, guid: 65d314cffe32b8a4aa3c6ae810b7705d, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.193
+    volume: 0.026
   _phantomAttackSFX:
     clip: {fileID: 8300000, guid: 13062eb99b3fd0544a559406dcbc87f6, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.219
+    volume: 0.026
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -201,7 +201,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.026
+    volume: 0.059
   _mageShootSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}

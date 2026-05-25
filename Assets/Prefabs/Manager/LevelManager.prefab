@@ -88,6 +88,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
+  InGameMusic:
+    clip: {fileID: 8300000, guid: 1fe14058b00613d42835497338d202fd, type: 3}
+    mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 1
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 0.07
 --- !u!114 &1751129888374262127
 MonoBehaviour:
   m_ObjectHideFlags: 0

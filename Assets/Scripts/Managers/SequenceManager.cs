@@ -7,6 +7,8 @@ namespace SR_MXM {
     {
         public static SequenceManager Instance;
         [SerializeField] private GameObject player;
+        [SerializeField] private SoundData InGameMusic;
+        private bool isMusicPlaying;
         void Awake()
         {
             if (Instance == null)
@@ -26,6 +28,12 @@ namespace SR_MXM {
 
             yield return new WaitForNextFrameUnit();
             Debug.Log(MapController.Instance.spawnPosition+" pinpanposition");
+            if (!isMusicPlaying)
+            {
+                SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(InGameMusic).Play();
+                isMusicPlaying = true;
+            }
+            
             player.transform.position = MapController.Instance.spawnPosition;
             player.SetActive(true);
             yield return new WaitForEndOfFrameUnit();

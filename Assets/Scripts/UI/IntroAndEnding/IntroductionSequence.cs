@@ -17,6 +17,7 @@ namespace SR_MXM
 
         [Header("Sound")]
         [SerializeField] private SoundData _glassSFX;
+        [SerializeField] private SoundData _backgroundMusic;
         private void Awake()
         {
             _skip.action.started += Acelerar;
@@ -24,11 +25,12 @@ namespace SR_MXM
             _rectTransform = gameObject.GetComponent<RectTransform>();
             _textContent = gameObject.GetComponent<TextMeshProUGUI>();
         }
+        
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         async void Start()
         {
-
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_backgroundMusic).Play();
             _seq = Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 60f));
             await _seq;
             //await Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 60f));

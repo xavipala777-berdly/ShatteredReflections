@@ -5406,7 +5406,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!82 &1041698096
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5420,7 +5420,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: c5f8f1c0735a14743a3798b00da24518, type: 3}
   m_Resource: {fileID: 8300000, guid: c5f8f1c0735a14743a3798b00da24518, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.717
+  m_Volume: 0.6
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -14313,6 +14313,13 @@ MonoBehaviour:
   _glassSFX:
     clip: {fileID: 8300000, guid: 60f0398d9ba6cd7489ac9d9b62c4a7b7, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _backgroundMusic:
+    clip: {fileID: 8300000, guid: c5f8f1c0735a14743a3798b00da24518, type: 3}
+    mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0

@@ -482,7 +482,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.026
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
   _cavebentAttackSFX:
     clip: {fileID: 0}
@@ -544,7 +544,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.026
+    volume: 0.059
   _mageShootSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
