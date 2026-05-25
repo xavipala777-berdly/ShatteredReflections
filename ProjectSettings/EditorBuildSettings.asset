@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/BuildScenes/Menu/Menu.unity
     guid: e2de615ca2c595341a2bbcc3d74f89fb
   - enabled: 1
+    path: Assets/Scenes/BuildScenes/InGame.unity
+    guid: ebb02d0882e61644d83371267385190f
+  - enabled: 1
     path: Assets/Scenes/BuildScenes/Menu/PauseAndOptions.unity
     guid: ee564efd05520ae44a715479f1dd523c
   - enabled: 1
