@@ -6,7 +6,6 @@ namespace SR_MXM
     public class PlayerMovement : MonoBehaviour
     {
 
-        //TODO NECESITO ADAPTAR LOS RAYCAST A LA NUEVA SIZE DEL PLAYER
         public ParticleSystem movementParticles;
 
         private Rigidbody2D _rb;
@@ -73,7 +72,7 @@ namespace SR_MXM
             movementParticles.Play();
         }
 
-
+        //Funcion de salto
         private void Jump(InputAction.CallbackContext context)
         {
             //Sin esto el coyote time tambien se aplicaria a el salto normal (se podria hacer doble jump o más)
@@ -107,6 +106,7 @@ namespace SR_MXM
 
         }
 
+        //Si sueltas el boton de salto antes de llegar a la maxima altura, se acorta el salto
         private void JumpStop(InputAction.CallbackContext context)
         {
             if (_spdY > 0)
@@ -133,7 +133,7 @@ namespace SR_MXM
                 float inputX = Input.GetAxisRaw("Horizontal");//Movimiento horizontal
                 if (_stepTimer > 0)
                 {
-                    _stepTimer -= Time.fixedDeltaTime;
+                    _stepTimer -= Time.fixedDeltaTime;//Timear el sonido de los pasos
                 }
                 if (inputX < 0 || inputX > 0)
                 {
@@ -146,7 +146,7 @@ namespace SR_MXM
 
                 if (inputX < 0 && _lookingRight)
                 {
-                    Flip();
+                    Flip();//Girar personaje dependiendo de donde mira
                 }
                 else if (inputX > 0 && !_lookingRight)
                 {
@@ -155,11 +155,11 @@ namespace SR_MXM
 
                 if (!_activeKnockback)
                 {
-                    _spdX = inputX * _speed;
+                    _spdX = inputX * _speed;//movimiento horizontal
                 }
                 else
                 {
-                    inputX = 0;
+                    inputX = 0;//Si no se debe de poder mover, 0
                 }
             }
 
@@ -171,9 +171,9 @@ namespace SR_MXM
                 {
                     currentGravity = _knockbackGravity;
                 }
-                if (_spdY < 8)
+                if (_spdY < 8)//para cuando empieze a bajar aprox
                 {
-                    currentGravity *= 2.5f;
+                    currentGravity *= 2.5f;//alteramos la gravedad para que no se note floaty
                 }
                 else
                 {
@@ -189,7 +189,7 @@ namespace SR_MXM
 
             if (_spdY <= -50)
             {
-                _spdY = -50;
+                _spdY = -50;//capamos la velocidad maxima en Y
             }
             //aplicamos la gravedad calculada
             _spdY -= currentGravity * Time.fixedDeltaTime;
@@ -222,7 +222,7 @@ namespace SR_MXM
 
             if (_activeKnockback)
             {
-                _spdX *= 0.9f;
+                _spdX *= 0.9f;//Reducimos la velocidad en x poco a poco
                 UpdateKnockback();
             }
             if (_spdY > 0 && hit != Vector2.zero)
@@ -230,7 +230,7 @@ namespace SR_MXM
                 //Dependiendo de por donde choquemos nos corregimos hacia un lado u el otro
                 float worldDirectionX = transform.right.x * hit.x;
 
-                _rb.position = new Vector2(_rb.position.x + (worldDirectionX * correctionAmount), _rb.position.y);
+                _rb.position = new Vector2(_rb.position.x + (worldDirectionX * correctionAmount), _rb.position.y);//Movemos hasta donde toque, usando la worldDirection para que de esta forma no importe si el PJ esta flippeado o no
                 nextPos.x = _rb.position.x + (_spdX * Time.fixedDeltaTime);
             }
             nextPos = CollisionCorrection(nextPos);
@@ -239,7 +239,7 @@ namespace SR_MXM
             _rb.MovePosition(nextPos);//ejecutar el movimiento que hemos establecido
             if (jumpBuffer)
             {
-                jumpBuff();
+                jumpBuff();//Comprovamos si hay un salto buffereado
             }
 
 
@@ -262,8 +262,10 @@ namespace SR_MXM
             _animator.SetFloat("SpeedY", y);
         }
 
+        //Knockback
         private void UpdateKnockback()
         {
+            //Lo movemos en diagonal, en el caso de que podamos
             if (_timePassedOnKnockback < knockbackTime && _knockbackPower != 0)
             {
                 _timePassedOnKnockback += Time.fixedDeltaTime;
@@ -278,13 +280,14 @@ namespace SR_MXM
             }
         }
 
+        //Colisiones Player
         private Vector2 CollisionCorrection(Vector2 nextPos)
         {
             //Calculamos cuánto nos queremos mover
             Vector2 desiredMovement = nextPos - _rb.position;
             Vector2 currentPos = _rb.position;
 
-            float skin = 0.045f;
+            float skin = 0.045f;//Una pequeña separacion para que no sea exacto
 
             //Tamaño del sprite/collider (aprox)
             Vector2 playerSize = new Vector2(0.3f, 0.88f);
@@ -295,7 +298,7 @@ namespace SR_MXM
                 float dirX = Mathf.Sign(desiredMovement.x);//Esto nos devolvera 1 si es  de >= 0 o -1 si es < 0
                 float distX = Mathf.Abs(desiredMovement.x) + skin;
 
-                RaycastHit2D hitX = Physics2D.BoxCast(currentPos, playerSize, 0f, new Vector2(dirX, 0), distX, _groundLayer);
+                RaycastHit2D hitX = Physics2D.BoxCast(currentPos, playerSize, 0f, new Vector2(dirX, 0), distX, _groundLayer);//Miramos si chocamos
 
                 if (hitX)
                 {
@@ -320,7 +323,7 @@ namespace SR_MXM
                 {
                     if (dirY > 0)
                     {
-                        nextPos.y = currentPos.y + (hitY.distance - skin) * dirY;
+                        nextPos.y = currentPos.y + (hitY.distance - skin) * dirY;//movemos un poco la posicion para asegurarnos de no meternos en paredes
                         _spdY = 0;
                     }
                     else if (dirY < 0)
@@ -362,13 +365,7 @@ namespace SR_MXM
             }
         }
 
-        //Quitar la accion guardada en el inputbuffer
-        void removeAction()
-        {
-            jumpBuffer = false;
-        }
-
-
+        //Inicializar el knockback
         public void KnockBack(Vector2 trans, float knockback)
         {
             _activeKnockback = true;
@@ -376,6 +373,7 @@ namespace SR_MXM
             _knockbackDirection = trans;
         }
 
+        //Hacer TP al PJ
         public void TPPlayer(Vector2 dest)
         {
             transform.position = dest;
@@ -400,28 +398,28 @@ namespace SR_MXM
 
             Vector2 rayDir = transform.up * rayLength;
 
-            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
+            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);//4 raycast para comprovar si hay que corregir o no
             _rayTopInnerLeft = Physics2D.Raycast(leftInnerOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
             _rayTopInnerRight = Physics2D.Raycast(rightInnerOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
             _rayTopOuterRight = Physics2D.Raycast(rightOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
 
             //Testing Raycast
-            Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);
+            Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);//Un pequeño debug para ver si toca el raycast o no
             Debug.DrawLine(leftInnerOrigin, leftInnerOrigin + rayDir, _rayTopInnerLeft ? Color.green : Color.red);
             Debug.DrawLine(rightInnerOrigin, rightInnerOrigin + rayDir, _rayTopInnerRight ? Color.green : Color.red);
             Debug.DrawLine(rightOuterOrigin, rightOuterOrigin + rayDir, _rayTopOuterRight ? Color.green : Color.red);
 
             if (_rayTopOuterLeft.collider != null && _rayTopInnerLeft.collider == null)
             {
-                return Vector2.right;
+                return Vector2.right;//Si toca el izquierdo exterior y no el izquierdo interior, corregimos hacia la derecha 
             }
 
             if (_rayTopOuterRight.collider != null && _rayTopInnerRight.collider == null)
             {
-                return Vector2.left;
+                return Vector2.left;//Si toca el derecho exterior y no el derecho interior, corregimos hacia la izquierda
             }
 
-            return Vector2.zero;
+            return Vector2.zero;//Si no, nada
         }
 
 
@@ -460,6 +458,7 @@ namespace SR_MXM
             return _rayGroundLeft || _rayGroundMid || _rayGroundRight;
         }
 
+        //Darle la vuelta al pj
         private void Flip()
         {
             _lookingRight = !_lookingRight;
@@ -470,6 +469,7 @@ namespace SR_MXM
             }
         }
 
+        //Deshabilitar movimiento del PJ
         public void ToggleMovement(bool toggle)
         {
             disableMovement = toggle;
