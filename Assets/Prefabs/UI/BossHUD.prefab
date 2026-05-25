@@ -496,6 +496,7 @@ MonoBehaviour:
   _bossHpBar: {fileID: 8449466879384513363}
   _textHP: {fileID: 1579139542115701952}
   _eventArribarBoss: {fileID: 11400000, guid: f1e7c31a76b5a76438fb13606617763e, type: 2}
+  HUD: {fileID: 8225106803950374400}
 --- !u!1 &8225106803950374400
 GameObject:
   m_ObjectHideFlags: 0

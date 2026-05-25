@@ -16,7 +16,11 @@ namespace SR_MXM
             _eventArribarBoss.OnEvent += UIBossShow;
             EnemyController.updateBossHp += ChangeVisualHealth;
         }
-
+        private void OnDisable()
+        {
+            _eventArribarBoss.OnEvent -= UIBossShow;
+            EnemyController.updateBossHp -= ChangeVisualHealth;
+        }
         public void UIBossShow()
         {
             HUD.gameObject.SetActive(true);

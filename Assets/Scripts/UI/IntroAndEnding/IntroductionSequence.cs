@@ -40,6 +40,7 @@ namespace SR_MXM
                 _breakdown.SetActive(true);
                 SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_glassSFX).WithRandomPitch().Play();
             }
+            SoundManager.instance.StopSound(_backgroundMusic);
             await Awaitable.WaitForSecondsAsync(1f);
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
 

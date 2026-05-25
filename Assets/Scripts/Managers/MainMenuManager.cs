@@ -101,7 +101,7 @@ namespace SR_MXM
             SoundManager.instance.StopSound(_menuMusic);
             GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(true);
-            GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
+            GameManager._instance.LoadSceneWithLoadingScreen("InGame");
 
         }
         public void NewGame()
@@ -111,7 +111,7 @@ namespace SR_MXM
             GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(false);
             SoundManager.instance.StopSound(_menuMusic);
-            GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
+            GameManager._instance.LoadSceneWithLoadingScreen("InGame");
         }
         public void Resume()
         {
