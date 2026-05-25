@@ -17,9 +17,10 @@ namespace SR_MXM
             _spriteRenderer.sprite = _sprite;
         }
 
+        //Sigue al raton
         private void FixedUpdate()
         {
-            newPos = Camera.main.ScreenToWorldPoint(UnityEngine.InputSystem.Mouse.current.position.value);
+            newPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.value);
             newPos.z = 10f;
             transform.position = newPos;
         }

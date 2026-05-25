@@ -298,7 +298,8 @@ namespace SR_MXM
                 float dirX = Mathf.Sign(desiredMovement.x);//Esto nos devolvera 1 si es  de >= 0 o -1 si es < 0
                 float distX = Mathf.Abs(desiredMovement.x) + skin;
 
-                RaycastHit2D hitX = Physics2D.BoxCast(currentPos, playerSize, 0f, new Vector2(dirX, 0), distX, _groundLayer);//Miramos si chocamos
+                //Miramos si chocamos
+                RaycastHit2D hitX = Physics2D.BoxCast(currentPos, playerSize, 0f, new Vector2(dirX, 0), distX, _groundLayer);
 
                 if (hitX)
                 {
@@ -323,7 +324,8 @@ namespace SR_MXM
                 {
                     if (dirY > 0)
                     {
-                        nextPos.y = currentPos.y + (hitY.distance - skin) * dirY;//movemos un poco la posicion para asegurarnos de no meternos en paredes
+                        //movemos un poco la posicion para asegurarnos de no meternos en paredes
+                        nextPos.y = currentPos.y + (hitY.distance - skin) * dirY;
                         _spdY = 0;
                     }
                     else if (dirY < 0)
@@ -337,7 +339,7 @@ namespace SR_MXM
 
             return nextPos;
         }
-
+            
         //Ejecutar el salto guardado en caso de que se pueda
         void jumpBuff()
         {
@@ -398,25 +400,28 @@ namespace SR_MXM
 
             Vector2 rayDir = transform.up * rayLength;
 
-            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);//4 raycast para comprovar si hay que corregir o no
+            //4 raycast para comprovar si hay que corregir o no
+            _rayTopOuterLeft = Physics2D.Raycast(leftOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
             _rayTopInnerLeft = Physics2D.Raycast(leftInnerOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
             _rayTopInnerRight = Physics2D.Raycast(rightInnerOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
             _rayTopOuterRight = Physics2D.Raycast(rightOuterOrigin, transform.up, rayLength, _groundLayerWithoutObstacles);
 
-            //Testing Raycast
-            Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);//Un pequeño debug para ver si toca el raycast o no
+            //Testing Raycast Un pequeño debug para ver si toca el raycast o no
+            Debug.DrawLine(leftOuterOrigin, leftOuterOrigin + rayDir, _rayTopOuterLeft ? Color.green : Color.red);
             Debug.DrawLine(leftInnerOrigin, leftInnerOrigin + rayDir, _rayTopInnerLeft ? Color.green : Color.red);
             Debug.DrawLine(rightInnerOrigin, rightInnerOrigin + rayDir, _rayTopInnerRight ? Color.green : Color.red);
             Debug.DrawLine(rightOuterOrigin, rightOuterOrigin + rayDir, _rayTopOuterRight ? Color.green : Color.red);
 
             if (_rayTopOuterLeft.collider != null && _rayTopInnerLeft.collider == null)
             {
-                return Vector2.right;//Si toca el izquierdo exterior y no el izquierdo interior, corregimos hacia la derecha 
+                //Si toca el izquierdo exterior y no el izquierdo interior, corregimos hacia la derecha 
+                return Vector2.right;
             }
 
             if (_rayTopOuterRight.collider != null && _rayTopInnerRight.collider == null)
             {
-                return Vector2.left;//Si toca el derecho exterior y no el derecho interior, corregimos hacia la izquierda
+                //Si toca el derecho exterior y no el derecho interior, corregimos hacia la izquierda
+                return Vector2.left;
             }
 
             return Vector2.zero;//Si no, nada

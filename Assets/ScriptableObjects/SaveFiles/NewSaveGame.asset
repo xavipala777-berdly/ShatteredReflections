@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7d60d67a27d66c49bf304f313a9930f, type: 3}
   m_Name: NewSaveGame
   m_EditorClassIdentifier: 
-  shardsCount: 12
-  unlockedSpellsIndex: 00000000010000000200000003000000
+  shardsCount: 0
+  unlockedSpellsIndex: 000000000100000002000000
   run:
-    seedSaved: -2058819680
-    checkpointId: 3
-    KilledEnemiesIds: 300000003e0000002d000000
+    seedSaved: 0
+    checkpointId: -1
+    spellShapeIndex: 0
+    KilledEnemiesIds: 
     DestroyedCratesIds: 
     DestroyedCandleIds: 
     OpenedChestsIds: 

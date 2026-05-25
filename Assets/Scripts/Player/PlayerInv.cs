@@ -26,10 +26,13 @@ namespace SR_MXM
             openCloseCrafting.action.started += OpenCloseCrafting;
         }
 
+
+        //Obrir i/o tancar panell de crafting
         private void OpenCloseCrafting(InputAction.CallbackContext context)
         {
             if (InventoryController.Instance != null)
             {
+                //Si el panell de crafteig ja estaba obert i el menu de pausa no està obert, desactivem el panell de crafteig
                 if (InventoryController.Instance.panelCraft.activeSelf)
                 {
 
@@ -45,6 +48,7 @@ namespace SR_MXM
                 }
                 else
                 {
+                    //Si el panell no estaba activat, desactivem el inventari i activem el panell de crafteig
                     if (!MainMenuManager.pauseOpen)
                     {
                         SoundManager.instance.CreateSound().WithSoundData(_openCraftSFX).Play();
@@ -59,10 +63,13 @@ namespace SR_MXM
             }
         }
 
+        //Obrir i/o tancar panell de inventari
         private void OpenCloseInventory(InputAction.CallbackContext context)
         {
             if (InventoryController.Instance != null)
             {
+                //Si el panell de inventory ja estaba obert i el menu de pausa no està obert, desactivem el panell de inventory
+
                 if (InventoryController.Instance.panelInventory.activeSelf)
                 {
                     if (!MainMenuManager.pauseOpen)
@@ -76,6 +83,7 @@ namespace SR_MXM
                 }
                 else
                 {
+                    //Si el panell no estaba activat, desactivem el crafteig i activem el panell de inventari
                     if (!MainMenuManager.pauseOpen)
                     {
                         SoundManager.instance.CreateSound().WithSoundData(_openInvSFX).Play();
@@ -90,6 +98,7 @@ namespace SR_MXM
             }
         }
 
+        //Consumir item equipat
         private void Consume(InputAction.CallbackContext context)
         {
             if (!MainMenuManager.pauseOpen)

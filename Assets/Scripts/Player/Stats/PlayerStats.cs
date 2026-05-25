@@ -52,6 +52,7 @@ namespace SR_MXM
             OnManaChanged?.Invoke(_mana, stats.MaxMp);
         }
 
+        //Cambiar la vida maxima
         private void ChangeMaxHp(int newMax)
         {
             if (_hp > newMax)
@@ -60,6 +61,8 @@ namespace SR_MXM
             }
             OnHealthChanged?.Invoke(_hp, newMax);
         }
+
+        //Cambiar el mana maximo
         private void ChangeMaxMp(float newMax)
         {
             if(_mana > newMax)
@@ -69,11 +72,13 @@ namespace SR_MXM
             OnManaChanged?.Invoke(_mana, newMax);
         }
 
+        //Canviar velocitat
         public void ChangeSpeed(float amount)
         {
             playerMovement._speed += amount; 
         }
         
+        //Recibir daño
         public void RecieveDMG(int dmg , float knockback, Transform menace)
         {
             if (isInvulnerable) return;
@@ -84,8 +89,7 @@ namespace SR_MXM
             OnHealthChanged?.Invoke(_hp, stats.MaxHP);
 
             Vector2 knockbackDirection = Vector2.one;
-            if (menace.position.x > transform.position.x)
-                knockbackDirection.x *= -1;
+            if (menace.position.x > transform.position.x) knockbackDirection.x *= -1;//Definimos si va a ir hacia la izquierda o derecha
             playerMovement.KnockBack(knockbackDirection, knockback);
             if ( _hp <= 0)
             {
@@ -96,6 +100,8 @@ namespace SR_MXM
             StartCoroutine(IFrameCoroutine());
         }
 
+
+        //Iframes
         private IEnumerator IFrameCoroutine()
         {
             isInvulnerable = true;
@@ -107,6 +113,7 @@ namespace SR_MXM
             spriteRenderer.color = new Color(1, 1, 1, 1f);
         }
 
+        //Reducir el mana
         public void ReduceMana(int reduction)
         {
             _mana -= reduction;
@@ -117,6 +124,7 @@ namespace SR_MXM
             OnManaChanged(_mana, stats.MaxMp);
         }
 
+        //Recuperar mana
         public void RecoverMana(int recovery)
         {
             _mana += recovery;
@@ -127,6 +135,7 @@ namespace SR_MXM
             OnManaChanged(_mana, stats.MaxMp);
         }
 
+        //Recuperar vida
         public void RecoverHealth(int recovery)
         {
             _hp += recovery;
@@ -137,10 +146,9 @@ namespace SR_MXM
             OnHealthChanged(_hp, stats.MaxHP);
         }
 
+        //Morir
         private void Die()
         {
-
-            //Aqui podria haber alguna animacion o algo?
             OnPLayerDead?.Invoke();
             _animator.SetBool("Die", true);
             

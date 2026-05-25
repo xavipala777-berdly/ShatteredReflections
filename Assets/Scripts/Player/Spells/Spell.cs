@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,13 +28,6 @@ namespace SR_MXM
         private PlayerMovement _pjMove;
         private VisualEffect _vfxTrail;
 
-        /*
-        //private Dictionary<EElement, Pool> vfxPool = new();
-        [SerializeField] private List<GameObject> _vfxElementPrefab = new();
-        private Dictionary<GameObject, PooledVFX> _vfxComponent = new();
-        [SerializeField] private Transform _poolPosition;
-        */
-
         [SerializeField] private LayerMask _layerMap;
 
         void Awake()
@@ -46,15 +38,6 @@ namespace SR_MXM
             _initialSprite = _spriteRenderer.sprite;
             _collider = GetComponent<Collider2D>();
             _vfxTrail = GetComponent<VisualEffect>();
-            /*int cont = 0;
-            foreach(EElement el in Enum.GetValues(typeof(EElement)))
-            {
-                if (cont < _vfxElementPrefab.Count && _vfxElementPrefab[cont] != null)
-                {
-                    vfxPool.Add(el, new Pool(_vfxElementPrefab[cont], 10, true));//estaria bien meterle el padre
-                }
-                cont++;
-            }*/
         }
 
         public void Init(TypeSpell ts, PlayerStats ps)
@@ -153,6 +136,7 @@ namespace SR_MXM
             return (int)Mathf.Abs(_manaCost * _elements[0].ManaUsageMultiplier);
         }
 
+        //Asignamos elementos al proyectil
         public void AssignElements(Element_SO element)
         {
             if (_elements == null) return;
@@ -186,19 +170,16 @@ namespace SR_MXM
                     if (collision.gameObject.TryGetComponent<IAttackable>(out IAttackable attackable))
                     {
                         attackable.TakeDMG((int)_dmg);
-                        ApplyEffectsToTarget(attackable);
+                        ApplyEffectsToTarget(attackable);//Aplicamos efectos
                     }
                     else
                     {
-                        ///TEMPORAL AS FUK
                         StopVFXAgainstWalls();
-
-
                     }
-                        _isReturned = true;
+                    _isReturned = true;
                     if (_autoReturnRoutine != null)
                     {
-                        StopCoroutine(_autoReturnRoutine);
+                        StopCoroutine(_autoReturnRoutine);//Para que el hechizo se auto devuelva si pasa mucho tiempo spawneado
                         _autoReturnRoutine = null;
                     }
                     _pool.Return(this);
@@ -207,11 +188,11 @@ namespace SR_MXM
                 case SpellShape.Heavy:
                     _animator.SetTrigger("Explosion");
 
-                    Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 1.5f);//El rango molaria añadirlo al SO
+                    Collider2D[] attackables = Physics2D.OverlapCircleAll(transform.position, 1.5f);
 
                     for (int i = 0; i < attackables.Length; i++)
                     {
-                        if (attackables[i].gameObject.TryGetComponent<IAttackable>(out IAttackable attack))
+                        if (attackables[i].gameObject.TryGetComponent<IAttackable>(out IAttackable attack))//miramos a cuantos enemigos les damos
                         {
                             attack.TakeDMG((int)_dmg);
                             ApplyEffectsToTarget(attack);
@@ -223,6 +204,8 @@ namespace SR_MXM
 
 
         }
+
+        //Los VFX que se spawnean al chocar contra una pared
         private async void StopVFXAgainstWalls()
         {
             VisualEffect v = VFXManager.Instance.GetVfx();
@@ -243,6 +226,7 @@ namespace SR_MXM
             _pool = pool;
         }
 
+        
         public IEnumerator WaitUntilAnimated()
         {
             _body.bodyType = RigidbodyType2D.Kinematic;//lo frenamos
@@ -297,11 +281,10 @@ namespace SR_MXM
 
             Vector3 strt = _pjMove.transform.position;
             Vector3 dir = (targpos - strt).normalized;
-            //float a = Mathf.Clamp(targpos, 0, 3f);
-            //float totalDist = Vector3.Distance(strt, targpos);
+
             float totalDist = Mathf.Clamp(Vector3.Distance(strt, targpos), 0, 6f);
             Vector2 playerSize = new Vector2(0.9f, 0.9f);
-            RaycastHit2D hit = Physics2D.BoxCast(strt, playerSize, 0f, dir, totalDist, _layerMap);
+            RaycastHit2D hit = Physics2D.BoxCast(strt, playerSize, 0f, dir, totalDist, _layerMap);//BoxCast para saber si atravesamos algo
             Vector3 finalDestination = strt + (dir * totalDist);
             if (hit.collider != null)
             {
@@ -335,7 +318,7 @@ namespace SR_MXM
 
             foreach (Collider2D enemy in hitEnemies)
             {
-                if (enemy.TryGetComponent<IAttackable>(out IAttackable target))
+                if (enemy.TryGetComponent<IAttackable>(out IAttackable target))//Comprovamos con quien chocamos
                 {
                     //Solo aplicamos 1 vez por enemigo
                     if (!_alreadyAtacked.Contains(target))
@@ -352,7 +335,7 @@ namespace SR_MXM
         }
 
 
-        //Usamos esta funcion especialmente para este tipo de elemento
+        //Usamos esta funcion para aplicar los effectos
         private void ApplyEffectsToTarget(IAttackable target)
         {
             for (int i = 0; i < _elements.Count; i++)

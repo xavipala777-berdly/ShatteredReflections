@@ -117,7 +117,6 @@ namespace SR_MXM
                     if(_slotHotConsumable.itemData == item)
                     {
                         _slotHotConsumable.AddAmount(amount);
-                        inventory.Add(item);
                         return;
                     }
                     foreach (Slot sloti in slots)
@@ -126,7 +125,6 @@ namespace SR_MXM
                         {
                             sloti.AddAmount(amount);
                             Debug.Log("Stacked: " + sloti.amount);
-                            inventory.Add(item);
                             return;
                         }
                     }
@@ -160,17 +158,29 @@ namespace SR_MXM
 
             if (slot == null)
             {
-
+                int remainingAmount = amount;
                 foreach (Slot sloti in slots)
                 {
                     if (sloti.isUsed && sloti.itemData == item)
                     {
-                        bool deleted = sloti.RemoveAmount(amount);
-                        if (deleted)
+                        //si este slot tiene mas de lo que queremos quitar
+                        if (sloti.amount > remainingAmount)
                         {
-                            inventory.Remove(item);
+                            sloti.RemoveAmount(remainingAmount);
+                            return;
                         }
-                        return;
+                        else
+                        {
+                            remainingAmount -= sloti.amount;
+                            sloti.RemoveAmount(sloti.amount);//vaciamos este slot
+                            inventory.Remove(item);
+
+                            sloti.itemData = null;
+                            sloti.isUsed = false;
+                            sloti.icon.sprite = null;
+
+                            if (remainingAmount <= 0) return;
+                        }
                     }
 
                 }
@@ -264,9 +274,9 @@ namespace SR_MXM
                     
                 }
 
-
+                int amnt = slot.amount;
                 //quitamos el ítem del inventario
-                RemoveItem(item, false, targ);
+                RemoveItem(item, false, slot, amnt);
                 List<StatModifier> modifiers = new List<StatModifier>();
                 // Creamos un modificador, pongo -1 porque asi es infinito
                 if (item.ATK > 0)
@@ -304,7 +314,7 @@ namespace SR_MXM
                 slot.itemData = null;
                 slot.icon.sprite = null;
                 slot.isUsed = false;
-                targ.SetAmount(slot.amount);
+                targ.SetAmount(amnt);
                 slot.SetAmount(0);
                 targ.icon.sprite = item.Icon;
                 targ.itemData = item;
@@ -365,7 +375,7 @@ namespace SR_MXM
                 if (targ.isUsed)
                 {
                     PlayerStats ps = pj.GetComponent<PlayerStats>();
-                    AddItem(targ.itemData, targ);
+                    AddItem(targ.itemData, targ, targ.amount);
                     Debug.Log("Desnudarsus");
                     //cambiamos el objeto visual anterior (de la armor(
                     targ.SetAmount(0);
