@@ -151,6 +151,7 @@ namespace SR_MXM
 
             RoomInstance.roomWithLateExit = null;
             RoomInstance.roomsWithPlayer.Clear();
+            RoomInstance.currentLoaded.Clear();
             RoomInstance.roomsWithPlayer.Add(roomToSpawn);
             RoomInstance.CheckActiveRinjin();
         }

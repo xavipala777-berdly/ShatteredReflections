@@ -639,6 +639,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7395959002143012695, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
   m_PrefabInstance: {fileID: 1061324684}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1061324686 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6608900069063041061, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
+  m_PrefabInstance: {fileID: 1061324684}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62c37b67666079c4c80e6e8e46f580fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1086988087
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1692,6 +1703,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6548212445570263907, guid: c049e270e7e7d624d91fc29a30866068, type: 3}
+      propertyPath: craftManager
+      value: 
+      objectReference: {fileID: 1061324686}
     - target: {fileID: 6567582775861336563, guid: c049e270e7e7d624d91fc29a30866068, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

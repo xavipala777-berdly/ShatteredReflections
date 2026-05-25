@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -135,7 +136,7 @@ namespace SR_MXM
             {
                 gameObjectsInRoom.RemoveAt(indicesToRemove[i]);
             }
-            this.gameObject.SetActive(state);
+            if (!this.gameObject.IsDestroyed()) this.gameObject.SetActive(state);
         }
         private void AddObjectToRoom(MonoBehaviour obj)
         {
@@ -247,8 +248,8 @@ namespace SR_MXM
                 GameObject e = Instantiate(Chest, chestSpawnpoint.position, Quaternion.identity, parent.transform);
                 gameObjectsInRoom.Add(e);
                 Chest chest = e.GetComponentInChildren<Chest>();
-                int n = MapGenerator.SeededRandomInt(1, 4);
-                for (int i = 0; i < n; i++)
+                int numItems = MapGenerator.SeededRandomInt(MapController.Instance.mapInfo.minItemsChest, MapController.Instance.mapInfo.maxItemsChest+1);
+                for (int i = 0; i < numItems; i++)
                 {
                     ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
                     chest.addLoot(itemData);
@@ -296,14 +297,15 @@ namespace SR_MXM
                 {
                     GameObject e = Instantiate(crate.prefab, CratesSpawnpoints[crate.index].position, Quaternion.identity, parent.transform);
                     Crate[] cratesInStructure = e.GetComponentsInChildren<Crate>();
-                    if (MapGenerator.SeededRandomInt(0, 100) < 10)
-                    {
-                        Crate cToLoot = cratesInStructure[MapGenerator.SeededRandomIndex(cratesInStructure)];
-                        ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
-                        cToLoot.addLoot(itemData);
-                    }
                     foreach (Crate c in cratesInStructure)
                     {
+                        if (MapGenerator.SeededRandomInt(0, 100) < MapController.Instance.mapInfo.itemInCratesSpawnRate)
+                        {
+                            Crate cToLoot = cratesInStructure[MapGenerator.SeededRandomIndex(cratesInStructure)];
+                            ItemData itemData = MapController.Instance.mapInfo.PossibleItems[MapGenerator.SeededRandomIndex(MapController.Instance.mapInfo.PossibleItems)];
+                            cToLoot.addLoot(itemData);
+                        }
+
                         bool destroyed = c.CheckDestroyed();
                         if (!destroyed)
                         {
@@ -331,6 +333,7 @@ namespace SR_MXM
                 pinpan.id = EnemyController.nextId++;
                 if (EnemyController.killedIds.Contains(pinpan.id))
                 {
+                    Debug.Log("Destroyed enemiy for saved game with Id "+pinpan.id);
                     Destroy(pinpan);
                 }
                 else

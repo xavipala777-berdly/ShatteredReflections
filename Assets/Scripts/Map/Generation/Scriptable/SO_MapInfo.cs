@@ -44,7 +44,11 @@ namespace SR_MXM
         
         public int minEnemiesPerRoom;
 
-        public int maxChest;
+        public int maxItemsChest;
+        public int minItemsChest;
+
+        public int itemInCratesSpawnRate;
+        public int midBranchChestSpawnRate;
 
     }
 }

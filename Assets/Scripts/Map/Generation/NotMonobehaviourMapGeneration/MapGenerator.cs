@@ -20,7 +20,7 @@ namespace SR_MXM
         // Numero de salas actualmente colocadas en el mapa, necesario para saber cuando colocar la sala de fin y para limitar el numero de salas colocadas al numero deseado
         public int CurrentRooms { get; private set; }
         public int CurrentDirectRooms { get; private set; }
-        public int CurrentPlacedChests { get; private set; }
+        //public int CurrentPlacedChests { get; private set; }
         public RoomNode startRoom { get; private set; }
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
         private static System.Random rng;
@@ -47,7 +47,7 @@ namespace SR_MXM
             difficultyPerlinNoise.GenerateNoise(Seed);
             MapMatrix = new RoomNode[mapInfo.MatrixMapSizeX, mapInfo.MatrixMapSizeY];
             CurrentRooms = 0;
-            CurrentPlacedChests = 0;
+            //CurrentPlacedChests = 0;
 
             startRoom = PlaceStartRoom();
 
@@ -311,9 +311,6 @@ namespace SR_MXM
         private void PopulateSpawnsForRoom(RoomNode newRoomNode)
         {
             RoomInstance roomInstance = newRoomNode.RoomInfo.roomPrefab.GetComponent<RoomInstance>();
-
-            if (!newRoomNode.hasCheckpoint)
-            {
                 int quantityOfEnemies = SeededRandomIndex(roomInstance.EnemiesSpawnpoints);
                 quantityOfEnemies += rng.Next(0, 2);
                 if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
@@ -329,7 +326,7 @@ namespace SR_MXM
                         newRoomNode.EnemiesInRoom.Add(enemySpawn);
                     }
                 }
-            }
+            
             int quantityOfCrates = SeededRandomIndex(roomInstance.CratesSpawnpoints);
             quantityOfCrates += rng.Next(0, 2);
             //if (roomInstance.CratesSpawnpoints.Count == 1) quantityOfCrates += rng.Next(0, 2);
@@ -365,10 +362,10 @@ namespace SR_MXM
             {
                 newRoomNode.Checkpoint = mapInfo.PossibleCheckpointPrefabs[SeededRandomIndex(mapInfo.PossibleCheckpointPrefabs)];
             }
-            if (newRoomNode.isLastInBranch && CurrentPlacedChests < mapInfo.maxChest)
+            if (newRoomNode.isLastInBranch || SeededRandomInt(0, 100) < MapController.Instance.mapInfo.midBranchChestSpawnRate)
             {
                 newRoomNode.Chest = mapInfo.PossibleChestPrefabs[SeededRandomIndex(mapInfo.PossibleChestPrefabs)];
-                CurrentPlacedChests++;
+                //CurrentPlacedChests++;
             }
         }
 
