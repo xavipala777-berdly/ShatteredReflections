@@ -15,10 +15,13 @@ namespace SR_MXM
 
         private bool _isFinished;
         private Coroutine _attackCoroutine;
-        public BossSlamAttackState(EnemyController enemy)
+
+        private SoundData _stompSFX;
+        public BossSlamAttackState(EnemyController enemy, SoundData stompSFX)
         {
             _enemy = enemy;
             _rb = enemy.GetComponent<Rigidbody2D>();
+            _stompSFX = stompSFX;
         }
 
         public void OnEnter()
@@ -76,7 +79,7 @@ namespace SR_MXM
                 yield return null;
             }
 
-       
+            SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_stompSFX).WithRandomPitch().Play();
             _rb.linearVelocity = Vector2.zero;
             _rb.position = new Vector2(_rb.position.x, bottomY);
 

@@ -30,11 +30,15 @@ namespace SR_MXM
         [SerializeField] private SoundData _menuMusic;
         [SerializeField] private SoundData _startGameSFX;
         private SoundBuilder sb;
+        public static bool inventoryOpen = false;
+        public static bool craftingOpen = false;
+        public static bool pauseOpen = false;
 
         private void Start()
         {
             // GameManager._instance.setSFXVol(0.001f);
             // GameManager._instance.setMusicVol(0.001f);
+
             GameManager._instance.onPreUnloadScene += RotateVfx;
 
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_enterMenuSFX).WithRandomPitch().Play();
@@ -54,6 +58,7 @@ namespace SR_MXM
 
         public void showOptions()
         {
+            pauseOpen = true;
             mainMenu.blocksRaycasts = false;
             mainMenu.interactable = false;
             Tween.Alpha(mainMenu, duration: 0.5f, startValue: 1, endValue: 0f, useUnscaledTime: true);
@@ -86,7 +91,7 @@ namespace SR_MXM
         async public void ReturnMenu()
         {
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
-            
+
         }
 
 
@@ -105,11 +110,19 @@ namespace SR_MXM
 
             GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(false);
+            SoundManager.instance.StopSound(_menuMusic);
             GameManager._instance.LoadSceneWithLoadingScreen("testingtmp");
         }
         public void Resume()
         {
-            Time.timeScale = 1f;
+            if (!inventoryOpen && !craftingOpen) {
+                Time.timeScale = 1f;
+
+                PlayerAttack.LockShoot(false);
+            } else { 
+                Time.timeScale = 0f; }
+            pauseOpen = false;
+
             SceneManager.UnloadSceneAsync("PauseAndOptions");
             GameManager._instance.setIsPaused(false);
 

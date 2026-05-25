@@ -32,16 +32,29 @@ namespace SR_MXM
             {
                 if (InventoryController.Instance.panelCraft.activeSelf)
                 {
-                    SoundManager.instance.CreateSound().WithSoundData(_closeCraftSFX).Play();
-                    InventoryController.Instance.panelCraft.SetActive(false);
-                    Time.timeScale = 1f;//Reanudamos tiempo
+
+                    if (!MainMenuManager.pauseOpen)
+                    {
+                        SoundManager.instance.CreateSound().WithSoundData(_closeCraftSFX).Play();
+                        InventoryController.Instance.panelCraft.SetActive(false);
+                        MainMenuManager.craftingOpen = false;
+                        PlayerAttack.LockShoot(false);
+                        Time.timeScale = 1f;
+                    }
+                    //Reanudamos tiempo
                 }
                 else
                 {
-                    SoundManager.instance.CreateSound().WithSoundData(_openCraftSFX).Play();
-                    InventoryController.Instance.panelInventory.SetActive(false);
-                    InventoryController.Instance.panelCraft.SetActive(true);
-                    Time.timeScale = 0f;//Paramos tiempo
+                    if (!MainMenuManager.pauseOpen)
+                    {
+                        SoundManager.instance.CreateSound().WithSoundData(_openCraftSFX).Play();
+                        InventoryController.Instance.panelInventory.SetActive(false);
+                        InventoryController.Instance.panelCraft.SetActive(true);
+                        MainMenuManager.craftingOpen = true;
+                        MainMenuManager.inventoryOpen = false;
+                        PlayerAttack.LockShoot(true);
+                        Time.timeScale = 0f;//Paramos tiempo
+                    }
                 }
             }
         }
@@ -52,29 +65,43 @@ namespace SR_MXM
             {
                 if (InventoryController.Instance.panelInventory.activeSelf)
                 {
-                    SoundManager.instance.CreateSound().WithSoundData(_closeInvSFX).Play();
-                    InventoryController.Instance.panelInventory.SetActive(false);
-                    Time.timeScale = 1f;//Reanudamos tiempo
+                    if (!MainMenuManager.pauseOpen)
+                    {
+                        SoundManager.instance.CreateSound().WithSoundData(_closeInvSFX).Play();
+                        InventoryController.Instance.panelInventory.SetActive(false);
+                        MainMenuManager.inventoryOpen = false;
+                        PlayerAttack.LockShoot(false);
+                        Time.timeScale = 1f;//Reanudamos tiempo
+                    }
                 }
                 else
                 {
-                    SoundManager.instance.CreateSound().WithSoundData(_openInvSFX).Play();
-                    InventoryController.Instance.panelCraft.SetActive(false);
-                    InventoryController.Instance.panelInventory.SetActive(true);
-                    Time.timeScale = 0f;//Paramos tiempo
+                    if (!MainMenuManager.pauseOpen)
+                    {
+                        SoundManager.instance.CreateSound().WithSoundData(_openInvSFX).Play();
+                        InventoryController.Instance.panelCraft.SetActive(false);
+                        InventoryController.Instance.panelInventory.SetActive(true);
+                        PlayerAttack.LockShoot(true);
+                        MainMenuManager.inventoryOpen = true;
+                        MainMenuManager.craftingOpen= false;
+                        Time.timeScale = 0f;//Paramos tiempo
+                    }
                 }
             }
         }
 
         private void Consume(InputAction.CallbackContext context)
         {
-            List<float> statsProvided = InventoryController.Instance.HotbarItem();
-            if (statsProvided.Count > 0)
+            if (!MainMenuManager.pauseOpen)
             {
-                SoundManager.instance.CreateSound().WithSoundData(_consumeItemSFX).WithRandomPitch().Play();
+                List<float> statsProvided = InventoryController.Instance.HotbarItem();
+                if (statsProvided.Count > 0)
+                {
+                    SoundManager.instance.CreateSound().WithSoundData(_consumeItemSFX).WithRandomPitch().Play();
 
-                playerStats.RecoverHealth((int)statsProvided[0]);
-                playerStats.RecoverMana((int)statsProvided[1]);
+                    playerStats.RecoverHealth((int)statsProvided[0]);
+                    playerStats.RecoverMana((int)statsProvided[1]);
+                }
             }
 
         }

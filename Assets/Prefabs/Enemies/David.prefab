@@ -484,13 +484,6 @@ MonoBehaviour:
     frequentSound: 0
     volume: 1
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
-  _mageShootSFX:
-    clip: {fileID: 0}
-    mixerGroup: {fileID: 0}
-    loop: 0
-    playOnAwake: 0
-    frequentSound: 0
-    volume: 1
   _cavebentAttackSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -551,6 +544,20 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 0.026
+  _mageShootSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _stompSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
     volume: 1
   _chargeGiantBeamSFX:
     clip: {fileID: 0}
@@ -560,6 +567,13 @@ MonoBehaviour:
     frequentSound: 0
     volume: 1
   _giantBeamSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
+  _rotatingBeamSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
     loop: 0
@@ -618,6 +632,7 @@ MonoBehaviour:
   spawnPoint2ndPhase: {x: 0, y: 0}
   phase1Data: {fileID: 0}
   phase2Data: {fileID: 0}
+  _eventEndBoss: {fileID: 0}
 --- !u!50 &6200960768498984877
 Rigidbody2D:
   serializedVersion: 5

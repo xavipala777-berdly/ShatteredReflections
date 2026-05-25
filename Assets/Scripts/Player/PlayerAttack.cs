@@ -15,7 +15,6 @@ namespace SR_MXM
         [SerializeField] private GameObject hand;
         [SerializeField] public TypeSpell spellShapeSO;
 
-        [SerializeField] private TypeSpell shape2;//TESTING
         private Pool _poolSpells;
         private PlayerStats _playerStats;
 
@@ -40,10 +39,12 @@ namespace SR_MXM
 
         private int _element1Index;
         private int _element2Index;
+        public Transform poolSpellsLocation;
 
         //Info de inputs
         private bool firstWasPressed = false;
         private bool secondWasPressed = false;
+        public static bool lockedShoots = false;
 
         [Header("Sounds Change Elements")]
         [SerializeField] private SoundData _fireChangeSound;
@@ -73,7 +74,6 @@ namespace SR_MXM
             PlayerPickup.OnPickShape += ChangeShape;
         }
 
-        public Transform poolSpellsLocation;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -93,6 +93,7 @@ namespace SR_MXM
 
         }
 
+        //Para tener diferentes pools para cada tipo de disparo
         private Pool GetPool(GameObject prefab)
         {
             if (!_poolsCache.ContainsKey(prefab))
@@ -100,6 +101,7 @@ namespace SR_MXM
             return _poolsCache[prefab];
         }
 
+        //Cambiar el tipo de disparo
         public void ChangeShape(TypeSpell newSpell)
         {
             OnPreviousShape?.Invoke(newSpell);
@@ -109,14 +111,16 @@ namespace SR_MXM
             _waitForCooldown = spellShapeSO.Cooldown;
         }
 
+
+        //Cambiar el elemento 1
         private void ChangePrimaryElement(InputAction.CallbackContext context)
         {
             _element1Index = (_element1Index + 1) % _unlockedElements.Count;
             OnElChanged?.Invoke(_unlockedElements[_element1Index].sprite, 0);
             ChangeElementSound(_unlockedElements[_element1Index].elements);
-
-            Debug.Log("element primary canviata a: " + _unlockedElements[_element1Index].name);
         }
+
+        //Pequeño switch para ejecutar los sonidos de cuando cambias de elemento
         private void ChangeElementSound(EElement elem)
         {
             switch (elem)
@@ -139,6 +143,7 @@ namespace SR_MXM
             }
         }
 
+        //Pequeño switch para ejecutar los sonidos de cuando disparar un elemento
         private void ShootElementSound(EElement elem)
         {
             switch (elem)
@@ -161,32 +166,37 @@ namespace SR_MXM
             }
         }
 
+        //Cambiar el elemento 2
+
         private void ChangeSecondaryElement(InputAction.CallbackContext context)
         {
             _element2Index = (_element2Index + 1) % _unlockedElements.Count;
             OnElChanged?.Invoke(_unlockedElements[_element2Index].sprite, 1);
             ChangeElementSound(_unlockedElements[_element2Index].elements);
 
-            Debug.Log("element secondary canviata a: " + _unlockedElements[_element2Index].name);
+            //Debug.Log("element secondary canviata a: " + _unlockedElements[_element2Index].name);
         }
 
-
+        //Mientras mantienes pulsados los clics(rmb o lmb), los elementos se quedan añadidos
         private void AddFirst(InputAction.CallbackContext context)
         {
+            if (lockedShoots) return;
             firstWasPressed = true;
             SpellElements.Instance.AddFirstElement(_unlockedElements[_element1Index]);
         }
 
         private void AddSecond(InputAction.CallbackContext context)
         {
+            if (lockedShoots) return;
             secondWasPressed = true;
             SpellElements.Instance.AddSecondElement(_unlockedElements[_element2Index]);
         }
 
+        //En cuanto sueltas alguno de los clics, se dispara el resultado de los elementos añadidos
         private void ReleaseFirst(InputAction.CallbackContext context)
         {
             //Si soltamos el 1 y el 2 sigue pulsado, es fusión si no, es normal
-
+            if (lockedShoots) return;
             string result = "primary";
             if (secondWasPressed)
             {
@@ -199,6 +209,7 @@ namespace SR_MXM
 
         private void ReleaseSecond(InputAction.CallbackContext context)
         {
+            if (lockedShoots) return;
             string result = "secondary";
             if (firstWasPressed)
             {
@@ -208,6 +219,13 @@ namespace SR_MXM
             secondWasPressed = false;
         }
 
+        //Bloquear que se pueda disparar o no
+        public static void LockShoot(bool locked)
+        {
+            lockedShoots = locked;
+        }
+
+        //Dar la orden de disparar con el elemento recibido
         private void ExecuteAttack(string type)
         {
             if (_shootCooldown) return;
@@ -222,11 +240,11 @@ namespace SR_MXM
 
             //coste de mana
             float estimatedCost = spellShapeSO.ManaUsage * elementToUse.ManaUsageMultiplier;
-            int shootResult = 0;
+            int shootResult = 0;//ShootResult determinara si se ha podido disparar o no
             if (_playerStats._mana >= estimatedCost)
             {
                 ShootElementSound(elementToUse.elements);
-                Spell s = _poolSpells.Get().GetComponent<Spell>();
+                Spell s = _poolSpells.Get().GetComponent<Spell>();//Iniciamos el hechizo, con sus elementos, disparamos y quitamos mana al player
                 s.Init(spellShapeSO, _playerStats);
                 s.AssignElements(elementToUse);
                 shootResult = s.Shoot(transform.position, hand.transform.position, _playerStats._mana, pjMove);
@@ -237,6 +255,7 @@ namespace SR_MXM
             }
 
             ClearSpellElements();
+            //Si has podido disparar, reiniciamos la corrutina de recarga de mana, si no pues si comienza a recargar
             if (shootResult != 0)
             {
                 if (_manaRecoveryCoroutine != null) StopCoroutine(_manaRecoveryCoroutine);
@@ -250,13 +269,14 @@ namespace SR_MXM
         }
 
 
-
+        //Cooldown entre disparos
         public IEnumerator CooldownShoot()
         {
             yield return new WaitForSeconds(_waitForCooldown);
             _shootCooldown = false;
         }
 
+        //Recuperacion pasiva de mana
         public IEnumerator ManaRecovery()
         {
             

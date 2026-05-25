@@ -76,8 +76,9 @@ namespace SR_MXM
                 .ChainCallback(() => {
                     currentFaseIndex = (currentFaseIndex + 1) % fases.Length;
                     CambiarFase(currentFaseIndex);
+                    SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_changeBackgroundSFX).WithRandomPitch().Play();
+
                 })
-            
                 .Chain(Tween.Alpha(frontFlash, startValue: 1, endValue: 0, duration: flashDuration));
         }
 

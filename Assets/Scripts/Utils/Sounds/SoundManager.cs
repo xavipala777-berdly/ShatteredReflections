@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -57,6 +57,10 @@ namespace SR_MXM
                     if (emitter.Data != null && emitter.Data.loop)
                     {
                         continue;
+                    }
+                    if (emitter.Data != null && emitter.Data.clip != null)
+                    {
+                        Debug.LogWarning("INTERROMPUT" + emitter.Data.clip.name + " per max " + maxSoundInstances);
                     }
 
                     try

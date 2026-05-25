@@ -179,13 +179,22 @@ namespace SR_MXM
         private Vector2 GetRandomPointOnRectEdge(float minX, float maxX, float minY, float maxY)
         {
             int edge = Random.Range(0, 4);
-            return edge switch
+
+            switch (edge)
             {
-                0 => new Vector2(minX, Random.Range(minY, maxY)),
-                1 => new Vector2(maxX, Random.Range(minY, maxY)),
-                2 => new Vector2(Random.Range(minX, maxX), maxY),
-                _ => new Vector2(Random.Range(minX, maxX), minY),
-            };
+                case 0: // IZQUIERDA
+                    return new Vector2(minX, Random.Range(minY, maxY));
+
+                case 1: // DERECHA
+                    return new Vector2(maxX, Random.Range(minY, maxY));
+
+                case 2: // ARRIBA
+                    return new Vector2(Random.Range(minX, maxX), maxY);
+
+                case 3: // ABAJO
+                default:
+                    return new Vector2(Random.Range(minX, maxX), minY);
+            }
         }
 
         private void SetNewRandomTarget()

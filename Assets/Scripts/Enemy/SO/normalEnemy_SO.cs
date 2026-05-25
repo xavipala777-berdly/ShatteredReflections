@@ -18,9 +18,6 @@ namespace SR_MXM
         [SerializeField] private int _health;
         public int health => _health;
 
-        [SerializeField] private int _damage;
-        public int damage => _damage;
-
         [SerializeField] private float _visionRange;
         public float visionRange => _visionRange;
 
