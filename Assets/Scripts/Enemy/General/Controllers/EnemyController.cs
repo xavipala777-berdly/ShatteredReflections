@@ -365,22 +365,12 @@ namespace SR_MXM
             _bossStarted = true;
         }
 
-        private void SetupFSM()
+        private void SetupFSM() //Creació de Maquina d'estats per a cada enemic
         {
             _fsm = new FiniteStateMachine();
 
-            /*
-             * if (bossStatesSO != null) {SetBossStates(); return;}
-             * 
-             * void SetBossStates(){
-             *      if (bossStatesSO.chase){
-             *       _fsm.add
-             * 
-             * }
-             */
 
-
-            if (enemyType != EnemyType.PHANTOM && enemyType != EnemyType.BOSS)
+            if (enemyType != EnemyType.PHANTOM && enemyType != EnemyType.BOSS) //segons el tipus d'enemic, compten amb uns estats o altres
             {
 
                 PatrolState patrol = new PatrolState(this, enemy_attributes);
@@ -390,7 +380,7 @@ namespace SR_MXM
                 if (enemyType != EnemyType.EVILMAGE && enemyType != EnemyType.HELLHOUND)
                 {
                     AttackState attack = new AttackState(this, 1f, enemy_attributes, _cavebentAttackSFX, _davidAttackSFX);
-                    _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished);
+                    _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished); //per fer el flux entre estats, s'especifica de quin estat a quin estat va, i la condicio per fer el canvi
                     _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
                 }
 
@@ -398,7 +388,7 @@ namespace SR_MXM
                 if (enemyType != EnemyType.HELLHOUND)
                 {
                     _fsm.AddTransitionWithCondition(patrol, chase, CanSeePlayer);
-                    // _fsm.AddTransitionWithCondition(chase, patrol, CannotSeePlayer);
+                   
                 }
 
 

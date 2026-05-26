@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace SR_MXM
 {
+    //Cada dialeg amb un NPC és un SO
     public enum DialogueAction
     {
         None,          
@@ -17,48 +18,19 @@ namespace SR_MXM
     public class Dialogue : ScriptableObject
     {
 
-        [SerializeField] List<Dialogue> choices = new List<Dialogue>();
+        [SerializeField] List<Dialogue> choices = new List<Dialogue>(); //lista d'eleccions (si en té) per accedir al seguent dialeg
+        [SerializeField] Sprite npcPortrait; //sprite per mostrar quí parla
+        [SerializeField] string optionName; //nom de l'opció (en cas que s'accedeixi amb una eleccio
+        [SerializeField] List<string> dialogueText; //dialeg
+        [SerializeField] DialogueAction actionOnEnter = DialogueAction.None; //enum amb l'accio que executarà el DialogueManager
 
-        [SerializeField] Sprite npcPortrait;
-
-        [SerializeField] string optionName;
-        [SerializeField] List<string> dialogueText;
-
-        [SerializeField] DialogueAction actionOnEnter = DialogueAction.None;
-
-        public string OptionName
-        {
-            get
-            {
-                return optionName;
-            }
-        }
-
-        public List<Dialogue> Choices
-        {
-            get
-            {
-                return choices;
-            }
-        }
-
-        public List<string> DialogueText
-        {
-            get
-            {
-                return dialogueText;
-            }
-        }
-
-        public DialogueAction ActionOnEnter
-        {
-            get { return actionOnEnter; }
-        }
-
-        public Sprite NPCPortrait
-        {
-            get { return npcPortrait; }
-        }
+    
+        //Getters
+        public string OptionName => optionName;
+        public List<Dialogue> Choices => choices;
+        public List<string> DialogueText => dialogueText;
+        public DialogueAction ActionOnEnter => actionOnEnter;
+        public Sprite NPCPortrait => npcPortrait;
     }
 
 }

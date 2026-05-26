@@ -65,7 +65,7 @@ namespace SR_MXM
 
         private void HandleDialogueInteraction()
         {
-            Debug.Log("Fuersa peru");
+ 
             if (isTyping)
             {
                 CompleteTextInstantly();
@@ -93,11 +93,11 @@ namespace SR_MXM
 
             if (!textExists)
             {
-                if (currentDialogue.Choices.Count > 0)
+                if (currentDialogue.Choices.Count > 0) //si hi han eleccions mostra les opcions
                 {
                     ShowChoices(currentDialogue);
                 }
-                else
+                else //si no (no hi ha mes dialegs seguents) tanca el dialeg
                 {
                     CloseDialogue();
                 }
@@ -153,7 +153,7 @@ namespace SR_MXM
             }
         }
 
-        private void ExecuteDialogueAction(DialogueAction action)
+        private void ExecuteDialogueAction(DialogueAction action) //funcions que poden tenir el dialegs segons el seu Enum
         {
             switch (action)
             {

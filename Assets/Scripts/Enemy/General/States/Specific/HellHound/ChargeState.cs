@@ -26,7 +26,6 @@ namespace SR_MXM
             if (!_enemy.hasDied())
             {
                 _enemy.ChangeSpeed(_chargeSpeedMultiplier);
-                //aqui habria que añadir la multiplicacion de daño si se quiere poner
                 SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_hellhoundAttackSFX).WithRandomPitch().Play();
                 _enemy.SetAnimBool("IsWalking", true);
             }
