@@ -14,13 +14,13 @@ namespace SR_MXM
         public bool hasCheckpoint = false;
         public bool isLastInBranch = false;
         public List<DoorInfo> ConectedDoors = new();
-        public List<Pinpan> EnemiesInRoom = new();
-        public List<Pinpan> CratesInRoom = new();
-        public List<Pinpan> CandlesInRoom = new();
+        public List<GameObjectSpawnIndex> EnemiesInRoom = new();
+        public List<GameObjectSpawnIndex> CratesInRoom = new();
+        public List<GameObjectSpawnIndex> CandlesInRoom = new();
         public GameObject Checkpoint;
         public GameObject Chest;
     }
-    public struct Pinpan
+    public struct GameObjectSpawnIndex
     {
         public int index;
         public GameObject prefab;

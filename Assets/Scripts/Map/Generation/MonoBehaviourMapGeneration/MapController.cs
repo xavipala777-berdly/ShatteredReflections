@@ -342,7 +342,6 @@ namespace SR_MXM
                     roomNode.roomInstatiated = roomInstance;
                     roomInstance.SetRoomSize(roomNode.RoomInfo.grid.width, roomNode.RoomInfo.grid.height);
                     roomInstance.MakeDoors(roomNode.ConectedDoors);
-                    //roomInstance.PlaceObjects(mapExtraEnviormentParent, roomNode.EnemiesInRoom, roomNode.CratesInRoom, roomNode.CandlesInRoom, roomNode.Chest, roomNode.Checkpoint);
                     roomInstance.PlaceEnemies(mapEnemiesParent, roomNode.EnemiesInRoom);
                     roomInstance.PlaceCrates(mapCratesParent, roomNode.CratesInRoom);
                     roomInstance.PlaceCandles(mapCandleParent, roomNode.CandlesInRoom);

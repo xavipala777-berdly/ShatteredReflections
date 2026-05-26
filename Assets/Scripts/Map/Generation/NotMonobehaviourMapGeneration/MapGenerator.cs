@@ -271,7 +271,8 @@ namespace SR_MXM
                 }
             }
             // ====================================================================
-            // Llama a la funcion recursiva para intentar colocar una sala conectada a cada una de las puertas de la sala que acabo de colocar, hasta conseguir colocar una sala o agotar todas las puertas
+            // Llama a la funcion recursiva para intentar colocar una sala conectada a cada una de las puertas de la sala
+            // que acabo de colocar, hasta conseguir colocar una sala o agotar todas las puertas
             bool placed = false;
             while (toContinueDoors.Count > 0 && !placed)
             {
@@ -316,7 +317,7 @@ namespace SR_MXM
                 if (quantityOfEnemies == 0) quantityOfEnemies = mapInfo.minEnemiesPerRoom;
                 for (int i = 0; i < quantityOfEnemies; i++)
                 {
-                    Pinpan enemySpawn = new Pinpan()
+                    GameObjectSpawnIndex enemySpawn = new GameObjectSpawnIndex()
                     {
                         index = SeededRandomIndex(roomInstance.EnemiesSpawnpoints),
                         prefab = mapInfo.PossibleEnemiesPrefabs[SeededRandomIndex(mapInfo.PossibleEnemiesPrefabs)].gameObject
@@ -332,7 +333,7 @@ namespace SR_MXM
             //if (roomInstance.CratesSpawnpoints.Count == 1) quantityOfCrates += rng.Next(0, 2);
             for (int i = 0; i < quantityOfCrates; i++)
             {
-                Pinpan crateSpawn = new Pinpan()
+                GameObjectSpawnIndex crateSpawn = new GameObjectSpawnIndex()
                 {
                     index = SeededRandomIndex(roomInstance.CratesSpawnpoints),
                     prefab = mapInfo.PossibleCratesStructurePrefabs[SeededRandomIndex(mapInfo.PossibleCratesStructurePrefabs)].gameObject
@@ -348,7 +349,7 @@ namespace SR_MXM
             //if (roomInstance.CandlesSpawnpoints.Count == 1) quantityOfCandles += rng.Next(0, 2);
             for (int i = 0; i < quantityOfCandles; i++)
             {
-                Pinpan candleSpawn = new Pinpan()
+                GameObjectSpawnIndex candleSpawn = new GameObjectSpawnIndex()
                 {
                     index = SeededRandomIndex(roomInstance.CandlesSpawnpoints),
                     prefab = mapInfo.PossibleCandlesPrefabs[SeededRandomIndex(mapInfo.PossibleCandlesPrefabs)].gameObject

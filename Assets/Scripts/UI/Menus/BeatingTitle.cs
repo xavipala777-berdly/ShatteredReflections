@@ -21,11 +21,4 @@ namespace SR_MXM
             Tween.Scale(transform, startValue: 1f, endValue: amplitude, duration: duration, easing, cycles: -1, cycleMode: CycleMode.Yoyo, useUnscaledTime: true);
         }
     }
-
-    //Kirkaso
-    #region
-    /*
-     * WE ARE CHARLIE KIRCK WE CARRY THE BLAME
-     */
-    #endregion
 }

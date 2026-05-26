@@ -390,7 +390,8 @@ namespace SR_MXM
                 if (enemyType != EnemyType.EVILMAGE && enemyType != EnemyType.HELLHOUND)
                 {
                     AttackState attack = new AttackState(this, 1f, enemy_attributes, _cavebentAttackSFX, _davidAttackSFX);
-                    _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished); //per fer el flux entre estats, s'especifica de quin estat a quin estat va, i la condicio per fer el canvi
+                    _fsm.AddTransitionWithCondition(attack, chase, attack.IsFinished); 
+                    //per fer el flux entre estats, s'especifica de quin estat a quin estat va, i la condicio per fer el canvi
                     _fsm.AddTransitionWithCondition(chase, attack, IsInAttackRange);
                 }
 

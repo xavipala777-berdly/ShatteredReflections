@@ -275,9 +275,9 @@ namespace SR_MXM
             }
         }
 
-        public void PlaceCandles(GameObject parent, List<Pinpan> candles)
+        public void PlaceCandles(GameObject parent, List<GameObjectSpawnIndex> candles)
         {
-            foreach (Pinpan candle in candles)
+            foreach (GameObjectSpawnIndex candle in candles)
             {
                 if (CandlesSpawnpoints[candle.index].gameObject.activeSelf)
                 {
@@ -289,9 +289,9 @@ namespace SR_MXM
             }
         }
 
-        public void PlaceCrates(GameObject parent, List<Pinpan> crateStrucutres)
+        public void PlaceCrates(GameObject parent, List<GameObjectSpawnIndex> crateStrucutres)
         {
-            foreach (Pinpan crate in crateStrucutres)
+            foreach (GameObjectSpawnIndex crate in crateStrucutres)
             {
                 if (CratesSpawnpoints[crate.index].gameObject.activeSelf)
                 {
@@ -323,9 +323,9 @@ namespace SR_MXM
             }
         }
 
-        public void PlaceEnemies(GameObject parent, List<Pinpan> enemies)
+        public void PlaceEnemies(GameObject parent, List<GameObjectSpawnIndex> enemies)
         {
-            foreach (Pinpan enemy in enemies)
+            foreach (GameObjectSpawnIndex enemy in enemies)
             {
                 //if (EnemiesSpawnpoints[enemy.index].gameObject.activeSelf)
                 GameObject e = Instantiate(enemy.prefab, EnemiesSpawnpoints[enemy.index].position, Quaternion.identity, parent.transform);

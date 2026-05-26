@@ -19,7 +19,6 @@ namespace SR_MXM
         }
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            Debug.Log("Coito Vietnamita");
             if (collision.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
                 Debug.Log("Player On Checkpoint Range");
