@@ -4,6 +4,7 @@ using UnityEngine.Pool;
 
 namespace SR_MXM
 {
+    [DefaultExecutionOrder(-1)]
     public class SoundManager : MonoBehaviour
     {
         public static SoundManager instance;
@@ -24,6 +25,7 @@ namespace SR_MXM
             {
                 instance = this;
                 DontDestroyOnLoad(gameObject);
+                InitializePool();
             }
             else
             {
@@ -32,11 +34,6 @@ namespace SR_MXM
                     Destroy(gameObject);
                 }
             }
-        }
-
-        private void Start()
-        {
-            InitializePool();
         }
 
         public SoundBuilder CreateSound() => new SoundBuilder(this);
@@ -66,7 +63,7 @@ namespace SR_MXM
                     try
                     {
                         emitter.Stop();
-                        break; 
+                        break;
                     }
                     catch
                     {
@@ -105,7 +102,6 @@ namespace SR_MXM
 
         void OnTakeFromPool(SoundEmitter soundEmitter)
         {
-            soundEmitter.gameObject.SetActive(true);
             activeSoundEmitters.Add(soundEmitter);
         }
 

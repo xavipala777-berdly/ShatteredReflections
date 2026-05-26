@@ -36,23 +36,22 @@ namespace SR_MXM
             if (!soundManager.CanPlaySound(soundData)) return;
 
             SoundEmitter soundEmitter = soundManager.Get();
-            soundEmitter.Initialize(soundData);
+
+  
             soundEmitter.transform.position = position;
             soundEmitter.transform.parent = SoundManager.instance.transform;
+
+            
+            soundEmitter.gameObject.SetActive(true);
+
+          
+            soundEmitter.Initialize(soundData);
 
             if (randomPitch)
             {
                 soundEmitter.WithRandomPitch();
             }
 
-            /*if(soundManager.Counts.TryGetValue(soundData, out var count))
-            {
-                soundManager.Counts[soundData] = count+1;
-            }
-            else
-            {
-                soundManager.Counts[soundData] = 1;
-            }*/
             if (soundData.frequentSound && !soundData.loop)
             {
                 soundManager.FrequentSoundEmitters.Enqueue(soundEmitter);

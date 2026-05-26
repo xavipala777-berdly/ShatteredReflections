@@ -250,6 +250,16 @@ namespace SR_MXM
             SetupFSM();
         }
 
+        private void OnEnable()
+        {
+            PlayerStats.OnPLayerDead += DetenerMusicaPorMuerte;
+            
+        }
+
+        private void OnDisable()
+        {
+            PlayerStats.OnPLayerDead -= DetenerMusicaPorMuerte;
+        }
 
         public int getFacing()
         {
@@ -1142,7 +1152,11 @@ namespace SR_MXM
                 Die();
             }
         }
-
+        private void DetenerMusicaPorMuerte()
+        {
+            SoundManager.instance.StopSound(_bossFase1Music);
+            SoundManager.instance.StopSound(_bossFase2Music);
+        }
         public void setCulled(bool culled)
         {
             isCulled = culled;

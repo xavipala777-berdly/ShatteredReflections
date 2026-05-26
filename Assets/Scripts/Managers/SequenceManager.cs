@@ -8,6 +8,7 @@ namespace SR_MXM {
         public static SequenceManager Instance;
         [SerializeField] private GameObject player;
         [SerializeField] private SoundData InGameMusic;
+        [SerializeField] private MissatgeGlobal _eventArribarBoss;
         private bool isMusicPlaying;
         void Awake()
         {
@@ -16,6 +17,27 @@ namespace SR_MXM {
                 Instance = this;
             }
             else Destroy(this);
+        }
+
+        private void OnEnable()
+        {
+            PlayerStats.OnPLayerDead += DetenerMusicaPorMuerte;
+            _eventArribarBoss.OnEvent += DetenerMusicaPorMuerte;
+        }
+
+        private void OnDisable()
+        {
+            PlayerStats.OnPLayerDead -= DetenerMusicaPorMuerte;
+            _eventArribarBoss.OnEvent -= DetenerMusicaPorMuerte;
+        }
+
+
+
+        private void DetenerMusicaPorMuerte()
+        {
+         
+            SoundManager.instance.StopSound(InGameMusic);
+            isMusicPlaying = false;
         }
         public void StartSequence()
         {
@@ -33,7 +55,7 @@ namespace SR_MXM {
                 SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(InGameMusic).Play();
                 isMusicPlaying = true;
             }
-            
+
             player.transform.position = MapController.Instance.spawnPosition;
             player.SetActive(true);
             yield return new WaitForEndOfFrameUnit();

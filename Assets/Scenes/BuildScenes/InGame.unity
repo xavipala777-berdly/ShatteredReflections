@@ -426,7 +426,7 @@ PrefabInstance:
       objectReference: {fileID: 1773408946}
     - target: {fileID: 4941289926090685177, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: InGameMusic.volume
-      value: 0.267
+      value: 0.476
       objectReference: {fileID: 0}
     - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: pj

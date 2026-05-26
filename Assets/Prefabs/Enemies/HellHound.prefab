@@ -405,7 +405,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.059
+    volume: 0.112
   _mageShootSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}

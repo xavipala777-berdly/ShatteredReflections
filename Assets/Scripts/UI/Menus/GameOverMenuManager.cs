@@ -5,7 +5,7 @@ public class GameOverMenuManager : MonoBehaviour
 {
     public void RestartGame()
     {
-        GameManager._instance.LoadScene("testingtmp");
+        GameManager._instance.LoadScene("InGame");
     }
     public void MainMenu()
     {

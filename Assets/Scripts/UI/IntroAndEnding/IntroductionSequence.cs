@@ -1,9 +1,7 @@
 using PrimeTween;
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace SR_MXM
 {
@@ -25,7 +23,6 @@ namespace SR_MXM
             _rectTransform = gameObject.GetComponent<RectTransform>();
             _textContent = gameObject.GetComponent<TextMeshProUGUI>();
         }
-        
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         async void Start()
@@ -43,10 +40,7 @@ namespace SR_MXM
             SoundManager.instance.StopSound(_backgroundMusic);
             await Awaitable.WaitForSecondsAsync(1f);
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
-
         }
-
-
 
         async private void Acelerar(InputAction.CallbackContext context)
         {

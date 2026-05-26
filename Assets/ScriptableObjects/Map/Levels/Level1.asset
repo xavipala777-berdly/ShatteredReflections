@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MatrixMapSizeX: 50
   MatrixMapSizeY: 50
-  Rooms: 2
+  Rooms: 10
   StartRoom: {fileID: 11400000, guid: 4acd0d9ca55b9594f8aaa14b205b66cc, type: 2}
   PossibleNormalRooms:
   - {fileID: 11400000, guid: 0f59d338c74312b4da65659b1a3e6f2d, type: 2}
@@ -30,8 +30,8 @@ MonoBehaviour:
   - {fileID: 6990269677298303629, guid: 1f22efc710d72c04e822dcbf17fd2f43, type: 3}
   - {fileID: 7593778166622206843, guid: e8ef23ae81df15440b620b8b52b014f0, type: 3}
   - {fileID: 7068700363723283801, guid: cb3600b8b7a9c054c8cf603f7bc8f31f, type: 3}
-  - {fileID: 2105286754837900174, guid: b9686d42f1ff2f1449386840f092f53b, type: 3}
   - {fileID: 7564632370580750206, guid: e7b00c1cc296ffe42a1f7d343ac334cd, type: 3}
+  - {fileID: 2105286754837900174, guid: b9686d42f1ff2f1449386840f092f53b, type: 3}
   PossibleCratesStructurePrefabs:
   - {fileID: 39696134077344573, guid: 44c3961d96c715f4aa20bd7f949197f0, type: 3}
   - {fileID: 8046084826688136066, guid: b15fcb112850fa143b55155aa6695028, type: 3}

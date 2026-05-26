@@ -5190,7 +5190,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hand: {fileID: 3114036659521769576}
   spellShapeSO: {fileID: 11400000, guid: e85d14fdc3e4ad04d8dc00845a73bfdc, type: 2}
-  shape2: {fileID: 11400000, guid: 0acec7c0928d6684ba7a41daa645eafc, type: 2}
   _shootPrimary: {fileID: 1120369429361536294, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _shootSecondary: {fileID: -6685448826993396740, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   _changePrimaryElement: {fileID: -3373935606169709393, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
@@ -5203,6 +5202,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eed8cc656bded1d439a1d63e1e4f0d3b, type: 2}
   - {fileID: 11400000, guid: b666e75a3dd41b94398534568f23773b, type: 2}
   - {fileID: 11400000, guid: a4f49658764123e428cf12b7168abda1, type: 2}
+  poolSpellsLocation: {fileID: 0}
   _fireChangeSound:
     clip: {fileID: 8300000, guid: eb2912246facf5d4097497c2c31fcf51, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -5223,7 +5223,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.5
+    volume: 0.262
   _stormChangeSound:
     clip: {fileID: 8300000, guid: 5141c8083ba7f194087690c08fb8b420, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -5258,7 +5258,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 1
-    volume: 0.5
+    volume: 1
   _stormShootSound:
     clip: {fileID: 8300000, guid: 5141c8083ba7f194087690c08fb8b420, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -5280,7 +5280,6 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
     volume: 0.5
-  poolSpellsLocation: {fileID: 0}
 --- !u!114 &4846579858387622829
 MonoBehaviour:
   m_ObjectHideFlags: 0

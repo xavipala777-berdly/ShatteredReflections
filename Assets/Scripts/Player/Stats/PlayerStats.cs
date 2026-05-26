@@ -98,7 +98,7 @@ namespace SR_MXM
             }
             _animator.SetTrigger("Hurt");
             StartCoroutine(IFrameCoroutine());
-        }
+        }////SONIDO DAÑO
 
 
         //Iframes

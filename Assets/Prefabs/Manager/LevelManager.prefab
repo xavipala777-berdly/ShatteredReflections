@@ -94,7 +94,8 @@ MonoBehaviour:
     loop: 1
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.07
+    volume: 0.236
+  _eventArribarBoss: {fileID: 11400000, guid: f1e7c31a76b5a76438fb13606617763e, type: 2}
 --- !u!114 &1751129888374262127
 MonoBehaviour:
   m_ObjectHideFlags: 0
