@@ -550,11 +550,11 @@ MonoBehaviour:
   m_MinValue: 0.001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.001
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 353815542}
         m_TargetAssemblyTypeName: SR_MXM.MainMenuManager, Assembly-CSharp
         m_MethodName: ChangeMusicVolume
         m_Mode: 1
@@ -822,18 +822,22 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _menuMusic:
     clip: {fileID: 8300000, guid: b2cb1d96856c3a04d97256b40b28153b, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
   _startGameSFX:
     clip: {fileID: 8300000, guid: b2cb1d96856c3a04d97256b40b28153b, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
+  _returnMenu: {fileID: 11400000, guid: 1ebc194b6ba0c834baa6efdf592ed7fe, type: 2}
 --- !u!1 &374758232
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,6 +899,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
 --- !u!114 &374758235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2261,11 +2273,11 @@ MonoBehaviour:
   m_MinValue: 0.001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.001
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 353815542}
         m_TargetAssemblyTypeName: SR_MXM.MainMenuManager, Assembly-CSharp
         m_MethodName: ChangeSFXVolume
         m_Mode: 1
@@ -2650,6 +2662,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
 --- !u!114 &1335898763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3068,6 +3088,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
 --- !u!114 &1731863427
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3324,6 +3352,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
+    volume: 1
+  buttonHoverSFX:
+    clip: {fileID: 0}
+    mixerGroup: {fileID: 0}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 1
 --- !u!114 &1969081780
 MonoBehaviour:
   m_ObjectHideFlags: 0

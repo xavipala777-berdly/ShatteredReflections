@@ -34,16 +34,20 @@ namespace SR_MXM
         public static bool craftingOpen = false;
         public static bool pauseOpen = false;
 
+        [SerializeField] private MissatgeGlobal _returnMenu;
+
         private void Start()
         {
-            // GameManager._instance.setSFXVol(0.001f);
-            // GameManager._instance.setMusicVol(0.001f);
+       
+            
 
             GameManager._instance.onPreUnloadScene += RotateVfx;
 
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_enterMenuSFX).WithRandomPitch().Play();
             sb = SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_menuMusic);
-          
+      
+            
+
             sb.Play();
 
         }
@@ -65,7 +69,8 @@ namespace SR_MXM
             Tween.Alpha(optionsMenu, startValue:0, endValue: 1f, duration: 0.5f, useUnscaledTime: true);
             optionsMenu.blocksRaycasts = true;
             optionsMenu.interactable = true;
-
+            SFXSlider.value = GameManager._instance.getSFXVol();
+            MusicSlider.value = GameManager._instance.getMusicVol();
             if (vfxBackGround != null) vfxBackGround.SetGradient("Color", optionsGradient);
         }
 
@@ -88,9 +93,17 @@ namespace SR_MXM
             Application.Quit();
         }
 
-        async public void ReturnMenu()
+        public void ReturnMenu()
         {
+            PlayerAttack.LockShoot(false);
+            Time.timeScale = 1f;
+            _returnMenu?.Raise();
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
+
+            
+
+            SceneManager.UnloadSceneAsync("PauseAndOptions");
+            GameManager._instance.setIsPaused(false);
 
         }
 

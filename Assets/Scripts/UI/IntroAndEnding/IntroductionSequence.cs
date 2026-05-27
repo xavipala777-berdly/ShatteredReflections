@@ -28,7 +28,7 @@ namespace SR_MXM
         async void Start()
         {
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_backgroundMusic).Play();
-            _seq = Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 60f));
+            _seq = Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 90f));
             await _seq;
             //await Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y + 3000f, duration: 60f));
 

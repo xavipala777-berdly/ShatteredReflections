@@ -16,5 +16,5 @@ MonoBehaviour:
   npcPortrait: {fileID: 21300000, guid: 253e67beeb5ad2843834c5b1b1d9fdaa, type: 3}
   optionName: Si vull
   dialogueText:
-  - Perfecte, ens veiem a juny igualment.
+  - "Gr\xE0cies, agafa el que vulguis."
   actionOnEnter: 2

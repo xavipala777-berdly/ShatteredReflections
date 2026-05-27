@@ -9,6 +9,7 @@ namespace SR_MXM {
         [SerializeField] private GameObject player;
         [SerializeField] private SoundData InGameMusic;
         [SerializeField] private MissatgeGlobal _eventArribarBoss;
+        [SerializeField] private MissatgeGlobal _returnMenu;
         private bool isMusicPlaying;
         void Awake()
         {
@@ -21,22 +22,25 @@ namespace SR_MXM {
 
         private void OnEnable()
         {
-            PlayerStats.OnPLayerDead += DetenerMusicaPorMuerte;
-            _eventArribarBoss.OnEvent += DetenerMusicaPorMuerte;
+            PlayerStats.OnPLayerDead += DetenerMusica;
+            _eventArribarBoss.OnEvent += DetenerMusica;
+            _returnMenu.OnEvent += DetenerMusica;
         }
 
         private void OnDisable()
         {
-            PlayerStats.OnPLayerDead -= DetenerMusicaPorMuerte;
-            _eventArribarBoss.OnEvent -= DetenerMusicaPorMuerte;
+            PlayerStats.OnPLayerDead -= DetenerMusica;
+            _eventArribarBoss.OnEvent -= DetenerMusica;
+            _returnMenu.OnEvent -= DetenerMusica;
         }
 
 
 
-        private void DetenerMusicaPorMuerte()
+        private void DetenerMusica()
         {
          
             SoundManager.instance.StopSound(InGameMusic);
+            Debug.Log("MUSICA PARADA");
             isMusicPlaying = false;
         }
         public void StartSequence()

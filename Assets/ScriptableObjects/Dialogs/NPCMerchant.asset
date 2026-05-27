@@ -19,5 +19,6 @@ MonoBehaviour:
   optionName: 
   dialogueText:
   - Bon dia, soc un legendari professor de Frontend.
-  - Vols obrir la tenda?
+  - "Vaig ser condemnat aqu\xED despr\xE9s de ser descobert per tr\xE0fic de clinex."
+  - "Vols obrir la tenda? (prometo que no ser\xE0n clinex)"
   actionOnEnter: 0

@@ -1862,8 +1862,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Fa molt de temps, dues castes regnaven sobre el m\xF3n:\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4751,7 +4751,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -1011}
+  m_AnchoredPosition: {x: 0, y: -920.5786}
   m_SizeDelta: {x: 1304.23, y: 163.914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &979307095
@@ -4782,8 +4782,8 @@ MonoBehaviour:
 
     ...'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5220,7 +5220,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -259.77747}
+  m_AnchoredPosition: {x: 0, y: -104}
   m_SizeDelta: {x: 1304.23, y: 163.914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1018554009
@@ -5243,13 +5243,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Els Mags de Llinatge, temorosos del talent de les classes baixes,
-
-    van
-    forjar una preso feta de vidre i oblit:'
+  m_text: "Els Mags de Llinatge, temorosos del talent de les classes baixes,\nvan
+    forjar una pres\xF3 feta de vidre i oblit:"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5424,7 +5422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -19.284058}
+  m_AnchoredPosition: {x: 0, y: 355}
   m_SizeDelta: {x: 1304.23, y: 163.914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1095490363
@@ -5451,8 +5449,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6068,7 +6066,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -730.42126}
+  m_AnchoredPosition: {x: 0, y: -640}
   m_SizeDelta: {x: 1304.23, y: 163.914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1154199981
@@ -6093,8 +6091,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Tot aquell considerat \"impur\" o rebel era llan\xE7at al reflex."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7445,8 +7443,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ELS NOBLES i ELS HUMILS.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7571,9 +7569,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5253554219243051488, guid: 87c26b00421df8442a69834d27e21187, type: 3}
+      propertyPath: SFXvol
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5253554219243051488, guid: 87c26b00421df8442a69834d27e21187, type: 3}
       propertyPath: aMixer
       value: 
       objectReference: {fileID: 24100000, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    - target: {fileID: 5253554219243051488, guid: 87c26b00421df8442a69834d27e21187, type: 3}
+      propertyPath: Musicvol
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7625237764591846866, guid: 87c26b00421df8442a69834d27e21187, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -12411,7 +12417,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: 0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: -73, y: 159, z: -4}
-  m_LocalScale: {x: 16.03194, y: 16.03194, z: 33.68461}
+  m_LocalScale: {x: 16.03194, y: 16.03194, z: 73.26066}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -15250,7 +15256,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -482.1698}
+  m_AnchoredPosition: {x: 0, y: -326.39227}
   m_SizeDelta: {x: 1304.23, y: 163.914}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2072025336
@@ -15273,10 +15279,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LA DIMENSIO DE MIRALLS.
+  m_text: "LA DIMENSI\xD3 DE MIRALLS."
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
-  m_sharedMaterial: {fileID: 1260715531048141648, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
+  m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

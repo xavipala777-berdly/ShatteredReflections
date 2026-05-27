@@ -19,8 +19,8 @@ namespace SR_MXM {
 
         [SerializeField] private AudioMixer aMixer;
 
-        [SerializeField] private float SFXvol;
-        [SerializeField] private float Musicvol;
+        [SerializeField] private float SFXvol = 1f;
+        [SerializeField] private float Musicvol = 1f;
         [SerializeField] CanvasGroup loadingCanvas;
         private bool loading = false;
 
@@ -65,6 +65,17 @@ namespace SR_MXM {
             playingFromSave = false;
             _globalShardPool = new Pool(shardPrefab, 50, expandable: true, shardPool);
             pause.action.performed += Pause;
+            float volInici;
+            if (aMixer.GetFloat("SFXVolume", out volInici))
+            {
+                aMixer.SetFloat("SFXVolume", Mathf.Log10(volInici) * 20);
+            }
+            if (aMixer.GetFloat("MusicVolume", out volInici))
+            {
+                aMixer.SetFloat("MusicVolume", Mathf.Log10(volInici) * 20);
+            }
+
+
         }
 
         public void AddShards(int amount)
@@ -166,6 +177,8 @@ namespace SR_MXM {
             return ShardsCount;
         }
 
+       
+
         public void setInGame(bool playing)
         {
             isInGame = playing;
@@ -181,11 +194,21 @@ namespace SR_MXM {
             isPaused = paused;
         }
 
+        public float getSFXVol()
+        {
+            return SFXvol;
+        }
         public void setSFXVol(float vol)
         {
             SFXvol = vol;
             aMixer.SetFloat("SFXVolume", Mathf.Log10(SFXvol) * 20);
         }
+
+        public float getMusicVol()
+        {
+            return Musicvol;
+        }
+
         public void setMusicVol(float vol)
         {
             Musicvol = vol;
