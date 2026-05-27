@@ -7,6 +7,7 @@ using Random = UnityEngine.Random;
 
 namespace SR_MXM
 {
+    [DefaultExecutionOrder(-1)]
     public class PlayerStats : MonoBehaviour
     {
 

@@ -57,8 +57,14 @@ namespace SR_MXM
         }
         private void Start()
         {
-            OnATKChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.Attack);
-            OnDEFChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.Defense);
+            Debug.Log(PlayerMegaSingleton.Instance);
+            Debug.Log(PlayerMegaSingleton.Instance.playerStats.stats); 
+            Debug.Log(PlayerMegaSingleton.Instance.playerStats.stats.Attack);
+            Debug.Log(PlayerMegaSingleton.Instance.playerStats.stats.Defense);
+            Debug.Log(PlayerMegaSingleton.Instance.playerStats.stats.MaxHP);
+            Debug.Log(PlayerMegaSingleton.Instance.playerStats.stats.MaxMp);
+            //OnATKChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.Attack);
+            //OnDEFChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.Defense);
             OnMaxHpChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.MaxHP);
             OnMaxMpChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.MaxMp);
         }
