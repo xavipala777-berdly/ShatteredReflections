@@ -15,7 +15,7 @@ namespace SR_MXM
         public static event Action OnPLayerDead;
 
         [Header("Base Settings")]
-        [SerializeField] private BaseStats _baseStats;
+        [SerializeField] public BaseStats _baseStats;
 
         public Stats stats;
         private StatsMediator _mediator;

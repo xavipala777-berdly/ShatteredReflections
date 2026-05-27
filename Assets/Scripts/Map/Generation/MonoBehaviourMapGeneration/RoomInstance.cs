@@ -338,6 +338,8 @@ namespace SR_MXM
                 }
                 else
                 {
+                    e.gameObject.transform.parent = parent.transform;
+                    e.gameObject.SetActive(false);
                     gameObjectsInRoom.Add(e);
                 }
             }

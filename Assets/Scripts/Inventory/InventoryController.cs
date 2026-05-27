@@ -8,6 +8,8 @@ namespace SR_MXM
     {
 
         public static event Action<int> OnMaxHpChanged;
+        public static event Action<int> OnATKChanged;
+        public static event Action<int> OnDEFChanged;
         public static event Action<float> OnMaxMpChanged;
 
 
@@ -53,7 +55,13 @@ namespace SR_MXM
             //DontDestroyOnLoad(gameObject);//Aun que no haria falta al 100% ya que a penas hay cambios de escena
             Instance = this;
         }
-
+        private void Start()
+        {
+            OnATKChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.Attack);
+            OnDEFChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.Defense);
+            OnMaxHpChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.MaxHP);
+            OnMaxMpChanged?.Invoke(PlayerMegaSingleton.Instance.playerStats.stats.MaxMp);
+        }
         private void UpdateUI(ItemData data)
         {
             //primer slot que no este usado
@@ -83,10 +91,10 @@ namespace SR_MXM
             return total;
         }
 
-        public void UseForCrafting(ItemData itemData, int amount)
+        /*public void UseForCrafting(ItemData itemData, int amount)
         {
 
-        }
+        }*/
 
         public bool InventoryFull()
         {
@@ -284,12 +292,14 @@ namespace SR_MXM
                     StatModifier mod = new BasicStatModifier(StatType.Attack, actualValue => actualValue + (int)item.ATK);
                     playerStats.stats.Mediator.AddModifier(mod);
                     modifiers.Add(mod);
+                    OnATKChanged?.Invoke(playerStats.stats.Attack);
                 }
                 if (item.DEF > 0)
                 {
                     StatModifier mod = new BasicStatModifier(StatType.Defense, actualValue => actualValue + (int)item.DEF);
                     playerStats.stats.Mediator.AddModifier(mod);
                     modifiers.Add(mod);
+                    OnDEFChanged?.Invoke(playerStats.stats.Defense);
                 }
                 if (item.ExtraMaxHP > 0)
                 {
@@ -376,7 +386,6 @@ namespace SR_MXM
                 {
                     PlayerStats ps = pj.GetComponent<PlayerStats>();
                     AddItem(targ.itemData, targ, targ.amount);
-                    Debug.Log("Desnudarsus");
                     //cambiamos el objeto visual anterior (de la armor(
                     targ.SetAmount(0);
                     targ.icon.sprite = null;
@@ -391,6 +400,8 @@ namespace SR_MXM
                         }
                         modsList.Remove(type);
                     }
+                    OnATKChanged?.Invoke(ps.stats.Attack);
+                    OnDEFChanged?.Invoke(ps.stats.Defense);
                     OnMaxHpChanged?.Invoke(ps.stats.MaxHP);
                     OnMaxMpChanged?.Invoke(ps.stats.MaxMp);
 

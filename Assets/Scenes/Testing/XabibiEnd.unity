@@ -15869,7 +15869,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "DiSSENY VISUAL I CREACI\xD3 D'SPRITES PROPIS:\nXavier Conesa\nMario L\xF3pez\n(Gracias
+  m_text: "DiSSENY VISUAL I CREACI\xD3 D'SPRITES PROPIS:\nXavier Conesa\nMario L\xF3pez\nPixabay\n(Gracias
     Houda por la ayuda)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
