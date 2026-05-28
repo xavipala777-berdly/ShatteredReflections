@@ -91,10 +91,10 @@ namespace SR_MXM
         [ShowIf("isBoss")]
         [SerializeField] private GameObject giantLaserPrefab;
 
-        [ShowIf("isBoss")]
-        [SerializeField] private DoorTrigger dTrigger;
-        [ShowIf("isBoss")]
-        [SerializeField] private Transform phase1SpawnPoint;
+        
+        private DoorTrigger dTrigger;
+        
+        private Transform phase1SpawnPoint;
 
         [Header("Sound")]
         [SerializeField] private SoundData _hurtSFX;
@@ -403,7 +403,7 @@ namespace SR_MXM
 
                 if (enemyType == EnemyType.CAVEBENT)
                 {
-                    HabilityAttackState hability = new HabilityAttackState(this);
+                    AbilityAttackState hability = new AbilityAttackState(this);
 
 
                     _fsm.AddTransitionWithCondition(chase, hability, CanUseHability);
@@ -440,7 +440,7 @@ namespace SR_MXM
 
                 _fsm.SetState(idle);
             }
-            else
+            else //si es el boss
             {
 
 
@@ -518,7 +518,7 @@ namespace SR_MXM
             }
             _fsm.Update();
 
-
+            
             if (habilityCooldownTimer > 0)
             {
                 habilityCooldownTimer -= Time.deltaTime;
@@ -749,6 +749,8 @@ namespace SR_MXM
             rb.gravityScale = defaultGravity * 3f;
 
             rb.linearVelocity = new Vector2(forceX, forceY);
+
+            FacePlayer();
 
         }
 
@@ -1093,7 +1095,7 @@ namespace SR_MXM
             }
             else
             {
-                _eventEndBoss?.Raise();
+               // _eventEndBoss?.Raise();
                 SoundManager.instance.StopSound(_bossFase2Music);
 
 

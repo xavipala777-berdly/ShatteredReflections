@@ -56,6 +56,7 @@ namespace SR_MXM
             if (inside)
             {
                 this.Interact();
+                
             }
 
         }
@@ -96,6 +97,9 @@ namespace SR_MXM
             {
                 return;
             }
+            indicator.SetActive(false);
+            OnEnter?.Invoke(false);
+            inside = false;
 
             DialogueManager._instance.BeginDialogue(dialogue);
         }

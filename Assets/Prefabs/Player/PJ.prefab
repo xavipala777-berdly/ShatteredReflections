@@ -5060,6 +5060,13 @@ MonoBehaviour:
   _mana: 0
   _iframeDuration: 1
   shakeCam: {fileID: 4846579858387622829}
+  hitAudio:
+    clip: {fileID: 8300000, guid: 2bac915cd7708d943b49e97d2c185acb, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 0.385
 --- !u!114 &3104243731590355045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5103,6 +5110,7 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 1
     volume: 1
+  cheatTPtoBoss: {fileID: 0}
 --- !u!50 &8986760595545223747
 Rigidbody2D:
   serializedVersion: 5

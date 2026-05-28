@@ -21,7 +21,7 @@ namespace SR_MXM
         public void OnEnter() //comprotament quan entra a l'estat
         {
             _enemy.SetAnimBool("IsWalking", true);
-          
+            _enemy.FacePlayer();
         }
 
         public void FixedUpdate() //comportament durant l'estat (update i fixedupdate)

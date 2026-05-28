@@ -476,14 +476,40 @@ MonoBehaviour:
   wallCheckSize: {x: 0.2, y: 1.24}
   hitboxHijo: {fileID: 3339611675355213046}
   enemyType: 0
+  evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 262272
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  groundCheck: {fileID: 554615163387943702}
+  wallCheck: {fileID: 8817783014109162136}
+  bossAreaCenter: {x: 0, y: 0}
+  bossAreaSize: {x: 20, y: 10}
+  portalPrefab: {fileID: 0}
+  laserPrefab: {fileID: 0}
+  rotationLaserPrefab: {fileID: 0}
+  giantLaserPrefab: {fileID: 0}
+  dTrigger: {fileID: 0}
+  phase1SpawnPoint: {fileID: 0}
+  _hurtSFX:
+    clip: {fileID: 8300000, guid: 9c53f953a649d8a4a9ac63c5d957a8e1, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 0.112
   _davidAttackSFX:
     clip: {fileID: 8300000, guid: f21d0ab51815a6240b63df6ad55afcfe, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.026
-  evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
+    volume: 0.681
   _cavebentAttackSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -519,32 +545,6 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
     volume: 1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 262272
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  groundCheck: {fileID: 554615163387943702}
-  wallCheck: {fileID: 8817783014109162136}
-  bossAreaCenter: {x: 0, y: 0}
-  bossAreaSize: {x: 20, y: 10}
-  portalPrefab: {fileID: 0}
-  laserPrefab: {fileID: 0}
-  rotationLaserPrefab: {fileID: 0}
-  giantLaserPrefab: {fileID: 0}
-  dTrigger: {fileID: 0}
-  phase1SpawnPoint: {fileID: 0}
-  _hurtSFX:
-    clip: {fileID: 8300000, guid: 9c53f953a649d8a4a9ac63c5d957a8e1, type: 3}
-    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
-    loop: 0
-    playOnAwake: 0
-    frequentSound: 0
-    volume: 0.112
   _mageShootSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}

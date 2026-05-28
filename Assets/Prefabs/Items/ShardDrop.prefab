@@ -103,6 +103,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   value: 1
   _parentPoolController: {fileID: 5114359901229443666}
+  _elementalFragsSFX:
+    clip: {fileID: 8300000, guid: 1a8182bd9ef4caa428cef0abd28c5a85, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 0.407
 --- !u!61 &602309613224093330
 BoxCollider2D:
   m_ObjectHideFlags: 0

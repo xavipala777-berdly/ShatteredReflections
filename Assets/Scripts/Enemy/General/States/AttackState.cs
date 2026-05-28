@@ -71,8 +71,8 @@ namespace SR_MXM
 
         public void OnExit()
         {
-           
-            
+
+            _enemy.FacePlayer();
         }
 
         public bool IsFinished()

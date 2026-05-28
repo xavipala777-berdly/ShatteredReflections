@@ -4,14 +4,14 @@ using UnityEngine;
 
 namespace SR_MXM
 {
-    public class HabilityAttackState : IState
+    public class AbilityAttackState : IState
     {
         private readonly EnemyController _enemy;
         private float _timer;
         private bool _hasJumped;
         private float _prepTime = 2f;
         private Sequence _chargeSequence;
-        public HabilityAttackState(EnemyController enemy)
+        public AbilityAttackState(EnemyController enemy)
         {
             _enemy = enemy;
         }
@@ -74,6 +74,7 @@ namespace SR_MXM
 
             _enemy.ResetGravity();
             _enemy.ResetHabilityTimer();
+            _enemy.FacePlayer();
         }
 
         public bool IsFinished()
