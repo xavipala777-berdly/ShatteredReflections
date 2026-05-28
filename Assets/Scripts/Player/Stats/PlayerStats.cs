@@ -34,6 +34,7 @@ namespace SR_MXM
         private Animator _animator;
 
         [SerializeField] private Shake shakeCam;
+        [SerializeField] private SoundData hitAudio;
 
         private void Awake()
         {
@@ -84,6 +85,7 @@ namespace SR_MXM
         {
             if (isInvulnerable) return;
             shakeCam.ScreenShake(Random.insideUnitSphere.normalized);
+            SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(hitAudio).WithRandomPitch().Play();
             float reduction = stats.Defense / (stats.Defense + 15f);//esta formula hace que se asegure de que nunca tengas 100% de defensa (puedes tener 100 de defensa pero no te cubre todo el daño basicamente)
             int finalDmg = Mathf.RoundToInt(dmg * (1 - reduction));//el -1 para tenerlo en 0. y que sea int nomas
             _hp -= Mathf.Max(1, finalDmg);//Asi siempre hacen daño igual

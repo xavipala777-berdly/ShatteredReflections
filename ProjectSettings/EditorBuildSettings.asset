@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/BuildScenes/Menu/GameOver.unity
     guid: 067c98885585bd54ca4725c0e98bb13e
   - enabled: 1
-    path: Assets/Scenes/Testing/XabibiEnd.unity
+    path: Assets/Scenes/BuildScenes/Ending.unity
     guid: f224359cf5f3b154fa9aacd85d1b1b96
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

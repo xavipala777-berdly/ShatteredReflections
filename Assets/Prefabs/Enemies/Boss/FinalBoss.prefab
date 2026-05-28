@@ -174,6 +174,33 @@ MonoBehaviour:
   wallCheckSize: {x: 0.2, y: 1.24}
   hitboxHijo: {fileID: 0}
   enemyType: 5
+  evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 262272
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 72
+  groundCheck: {fileID: 0}
+  wallCheck: {fileID: 0}
+  bossAreaCenter: {x: 246, y: 255.11}
+  bossAreaSize: {x: 23.6, y: 15.4}
+  portalPrefab: {fileID: 8121369783858723559, guid: 3b19b538f5192a1488d6218e76fefd3d, type: 3}
+  laserPrefab: {fileID: 797979413836646377, guid: cf399b980fad152488fb91af0b1d3b7c, type: 3}
+  rotationLaserPrefab: {fileID: 797979413836646377, guid: 6660ed2acb98b88448c570f32c543320, type: 3}
+  giantLaserPrefab: {fileID: 797979413836646377, guid: 60e0b11db7e62be4bb79c7c04f3d0513, type: 3}
+  dTrigger: {fileID: 0}
+  phase1SpawnPoint: {fileID: 0}
+  _hurtSFX:
+    clip: {fileID: 8300000, guid: 9c53f953a649d8a4a9ac63c5d957a8e1, type: 3}
+    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
+    loop: 0
+    playOnAwake: 0
+    frequentSound: 0
+    volume: 0.026
   _davidAttackSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -181,7 +208,6 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
     volume: 1
-  evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
   _cavebentAttackSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -217,32 +243,6 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
     volume: 1
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 262272
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 72
-  groundCheck: {fileID: 0}
-  wallCheck: {fileID: 0}
-  bossAreaCenter: {x: 246, y: 255.11}
-  bossAreaSize: {x: 23.6, y: 15.4}
-  portalPrefab: {fileID: 8121369783858723559, guid: 3b19b538f5192a1488d6218e76fefd3d, type: 3}
-  laserPrefab: {fileID: 797979413836646377, guid: cf399b980fad152488fb91af0b1d3b7c, type: 3}
-  rotationLaserPrefab: {fileID: 797979413836646377, guid: 6660ed2acb98b88448c570f32c543320, type: 3}
-  giantLaserPrefab: {fileID: 797979413836646377, guid: 60e0b11db7e62be4bb79c7c04f3d0513, type: 3}
-  dTrigger: {fileID: 0}
-  phase1SpawnPoint: {fileID: 0}
-  _hurtSFX:
-    clip: {fileID: 8300000, guid: 9c53f953a649d8a4a9ac63c5d957a8e1, type: 3}
-    mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
-    loop: 0
-    playOnAwake: 0
-    frequentSound: 0
-    volume: 0.026
   _mageShootSFX:
     clip: {fileID: 0}
     mixerGroup: {fileID: 0}
@@ -256,7 +256,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.345
+    volume: 0.279
   _chargeGiantBeamSFX:
     clip: {fileID: 8300000, guid: aba02de8b85b9bc4dbc5b30d9df24f79, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
@@ -305,21 +305,21 @@ MonoBehaviour:
     loop: 1
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.26
+    volume: 0.337
   _bossFase2Music:
     clip: {fileID: 8300000, guid: 66b67a3de803b0047b1999f1c04ccdaa, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 1
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.26
+    volume: 0.337
   _secondPhaseSFX:
     clip: {fileID: 8300000, guid: 943d6d7aff389174491f1eebeb75b3dd, type: 3}
     mixerGroup: {fileID: -6333416283829500011, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 0.793
+    volume: 0.815
   debugTriggerPhase2: 0
   PoolShards: {fileID: 0}
   _particlesShattered: {fileID: 1266641422400300770}

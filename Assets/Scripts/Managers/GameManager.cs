@@ -44,6 +44,8 @@ namespace SR_MXM {
 
         private bool isPaused = false;
 
+
+
         private bool isInGame = false;
 
         public int ShardsCount { get; private set; }
