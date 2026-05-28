@@ -59,12 +59,22 @@ namespace SR_MXM
         [SerializeField] private SoundData _walkSFX;
         [SerializeField] private SoundData _jumpSFX;
 
+        /////////CHEATS
+        [SerializeField] private InputActionReference cheatTPtoBoss;
+        private void CheatTPtoBoss(InputAction.CallbackContext context)
+        {
+            MapController.Instance.CheetosTpPlayerEnd();
+        }
+        /////////CHEATS
+
+
         void Awake()
         {
             _animator = gameObject.GetComponent<Animator>();
             _rb = gameObject.GetComponent<Rigidbody2D>();
             jump.action.started += Jump;
             jump.action.canceled += JumpStop;
+            cheatTPtoBoss.action.started += CheatTPtoBoss;
         }
 
         void GenerateMovementParticle()

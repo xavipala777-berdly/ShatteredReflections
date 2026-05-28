@@ -16,12 +16,27 @@ namespace SR_MXM
         [SerializeField] private ItemData spawnShapeData;//////////////////////TEST (spawnear un item que a elegir desde el inspector de unity)
         [Header("Sounds")]
         [SerializeField] private SoundData pickUpSFX;
+
+        /////////////CHEATS
+
+        [SerializeField] private InputActionReference cheatInventory;
+        private void CheatInventory(InputAction.CallbackContext context)
+        {
+            Debug.Log("input");
+            InventoryController.Instance.CheatOP();
+            GameManager._instance.YummersShards();
+        }
+        /////////////CHEATS
+
         private void Awake()
         {
             pickUp.action.started += PickUp;
+            cheatInventory.action.started += CheatInventory;
             currentShapeData = initialShapeData;
 
         }
+
+        
 
         void Update()
         {

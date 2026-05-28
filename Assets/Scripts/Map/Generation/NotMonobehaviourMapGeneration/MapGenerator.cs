@@ -22,6 +22,7 @@ namespace SR_MXM
         public int CurrentDirectRooms { get; private set; }
         //public int CurrentPlacedChests { get; private set; }
         public RoomNode startRoom { get; private set; }
+        public RoomNode bossRoom { get; private set; }
         // Random necesario para la generación aleatoria del mapa, se inicializa con la semilla dada para que la generación sea reproducible
         private static System.Random rng;
 
@@ -249,6 +250,7 @@ namespace SR_MXM
             // Si la sala que se ha colocado es la sala de fin se retorna true para indicar que se ha acabado la generación del mapa
             if (placingEndRoom)
             {
+                bossRoom = newRoomNode;
                 //recursionDepth--;
                 return true;
             }

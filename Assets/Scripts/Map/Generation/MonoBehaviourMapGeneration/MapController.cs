@@ -19,7 +19,7 @@ namespace SR_MXM
 
         [SerializeField] public int seed { get; private set; }
 
-        private MapGenerator mapGenerator;
+        public MapGenerator mapGenerator;
         [SerializeField] public SO_MapInfo mapInfo;
         private DecorationPerlinNoise decorationPerlinNoise;
 
@@ -156,6 +156,11 @@ namespace SR_MXM
             RoomInstance.CheckActiveRinjin();
         }
 
+        public void CheetosTpPlayerEnd()
+        {
+            RoomInstance.roomsWithPlayer.Add(mapGenerator.bossRoom.roomInstatiated);
+            PlayerMegaSingleton.Instance.transform.position = mapGenerator.bossRoom.roomInstatiated.transform.position - new Vector3(1 , 17, 0);
+        }
         private void UnloadRooms()
         {
             foreach (RoomInstance rooms in roomsInstances)
@@ -330,8 +335,8 @@ namespace SR_MXM
                 {
                     //Instaciamos el prefab de la sala
                     GameObject roomGO = Instantiate(
-                        roomNode.RoomInfo.roomPrefab, //TODO haz prefab RoomInstance
-                        new Vector3(roomNode.GridPos.x * tilesPerUnit, roomNode.GridPos.y * -tilesPerUnit, 0),
+                        roomNode.RoomInfo.roomPrefab, 
+                        new Vector3(roomNode.GridPos.x * tilesPerUnit, roomNode.GridPos.y * -tilesPerUnit, 0)+transform.position,
                         Quaternion.identity,
                         mapRoomsParent.transform
                     );

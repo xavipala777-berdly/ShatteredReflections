@@ -125,9 +125,10 @@ namespace SR_MXM
             _textMP.text = mana + " / " + maxMana;
 
             float ratio = (float)mana / maxMana;
-
-            Tween.UIFillAmount(_trailMP, ratio, 0.3f, Ease.InOutSine);
-            
+            if (ratio != _trailHP.fillAmount)
+            {
+                Tween.UIFillAmount(_trailMP, ratio, 0.3f, Ease.InOutSine);
+            }
         }
 
         public void ChangeVisualHealth(int hp, int maxHealth)
@@ -141,14 +142,11 @@ namespace SR_MXM
 
             float ratio = (float)hp / maxHealth;
 
-            if(ratio > _trailHP.fillAmount)
-            {
-                _trailHP.fillAmount = ratio;
-            }
-            else
+            if(ratio != _trailHP.fillAmount)
             {
                 Tween.UIFillAmount(_trailHP, ratio, 0.3f, Ease.InOutSine);
             }
+
             UpdateScreenCracks(ratio);
 
         }

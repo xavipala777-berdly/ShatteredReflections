@@ -75,6 +75,10 @@ MonoBehaviour:
   _slotGloves: {fileID: 0}
   _slotHotConsumable: {fileID: 0}
   pj: {fileID: 0}
+  op: {fileID: 11400000, guid: 95e5c6632e5aee24db795e03f1ce577a, type: 2}
+  minihealthPotis: {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
+  minimanaPotis: {fileID: 11400000, guid: 6a6f8ca410a39a646b962fd8fe260eac, type: 2}
+  bananas: {fileID: 11400000, guid: 1f453d63428ac6b43822cb1162ba6805, type: 2}
 --- !u!114 &4941289926090685177
 MonoBehaviour:
   m_ObjectHideFlags: 0

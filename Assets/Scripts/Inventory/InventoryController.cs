@@ -45,6 +45,23 @@ namespace SR_MXM
 
         [SerializeField] private GameObject pj;
 
+
+
+        /////////CHEATS
+
+        [SerializeField] private ItemData op;
+        [SerializeField] private ItemData minihealthPotis;
+        [SerializeField] private ItemData minimanaPotis;
+        [SerializeField] private ItemData bananas;
+        public void CheatOP()
+        {
+            Debug.Log("CHEAAAT");
+            AddItem(op, null);
+            AddItem(minimanaPotis, null, 10);
+            AddItem(minihealthPotis, null, 10);
+            AddItem(bananas, null, 10);
+        }
+        /////////CHEATS
         void Awake()
         {
             if (Instance != null && Instance != this)
@@ -55,6 +72,8 @@ namespace SR_MXM
             //DontDestroyOnLoad(gameObject);//Aun que no haria falta al 100% ya que a penas hay cambios de escena
             Instance = this;
         }
+
+
         private void Start()
         {
             Debug.Log(PlayerMegaSingleton.Instance);
@@ -118,11 +137,7 @@ namespace SR_MXM
 
         public void AddItem(ItemData item, Slot slot, int amount = 1)
         {
-            if (InventoryFull())
-            {
-                Debug.Log("inventari full");
-                return;
-            }
+
 
             if (slot == null)
             {
@@ -147,6 +162,11 @@ namespace SR_MXM
             }
             else
             {
+                if (InventoryFull())
+                {
+                    Debug.Log("inventari full");
+                    return;
+                }
                 foreach (Slot sloti in slots)
                 {
                     if (!sloti.isUsed)

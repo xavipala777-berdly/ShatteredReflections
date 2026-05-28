@@ -50,6 +50,14 @@ namespace SR_MXM {
 
         public int ShardsCount { get; private set; }
 
+
+        /////////CHEATS
+        public void YummersShards()
+        {
+            AddShards(6767);
+        }
+        /////////CHEATS
+
         private void Awake()
         {
             if (_instance != null && _instance != this)

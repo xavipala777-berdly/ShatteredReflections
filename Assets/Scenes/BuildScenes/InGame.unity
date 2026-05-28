@@ -208,7 +208,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6861571742469151343, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6861571742469151343, guid: ae9feb94c185d914bbcb5cd8424c1748, type: 3}
       propertyPath: m_LocalPosition.y
@@ -429,9 +429,17 @@ PrefabInstance:
       value: 0.476
       objectReference: {fileID: 0}
     - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
+      propertyPath: op
+      value: 
+      objectReference: {fileID: 11400000, guid: 95e5c6632e5aee24db795e03f1ce577a, type: 2}
+    - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: pj
       value: 
       objectReference: {fileID: 1773408946}
+    - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
+      propertyPath: bananas
+      value: 
+      objectReference: {fileID: 11400000, guid: 1f453d63428ac6b43822cb1162ba6805, type: 2}
     - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: _slotHat
       value: 
@@ -457,9 +465,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1675766184}
     - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
+      propertyPath: minimanaPotis
+      value: 
+      objectReference: {fileID: 11400000, guid: 6a6f8ca410a39a646b962fd8fe260eac, type: 2}
+    - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: panelInventory
       value: 
       objectReference: {fileID: 1675766221}
+    - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
+      propertyPath: minihealthPotis
+      value: 
+      objectReference: {fileID: 11400000, guid: 37852acf79ff2884c8179f232243e005, type: 2}
     - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: slots.Array.size
       value: 32
@@ -2495,6 +2511,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
+      propertyPath: cheatTPtoBoss
+      value: 
+      objectReference: {fileID: -1183447826725341681, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
     - target: {fileID: 3104243731590355045, guid: 6c9017d92ab44584ca990407f485c40e, type: 3}
       propertyPath: _groundLayer.m_Bits
       value: 262272

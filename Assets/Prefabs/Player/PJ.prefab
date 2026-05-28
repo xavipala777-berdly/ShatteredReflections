@@ -5320,6 +5320,7 @@ MonoBehaviour:
     playOnAwake: 0
     frequentSound: 0
     volume: 1
+  cheatInventory: {fileID: 4166027210527017359, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!114 &5850038395658373008
 MonoBehaviour:
   m_ObjectHideFlags: 0
