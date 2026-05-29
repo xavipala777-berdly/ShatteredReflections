@@ -149,6 +149,12 @@ namespace SR_MXM
             OnHealthChanged(_hp, stats.MaxHP);
         }
 
+        public void ManaHealthChangeManual(int hp, float mana)
+        {
+            OnManaChanged(_mana, stats.MaxMp);
+            OnHealthChanged(_hp, stats.MaxHP);
+        }
+
         //Morir
         private void Die()
         {

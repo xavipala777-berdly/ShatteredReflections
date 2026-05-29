@@ -11,7 +11,7 @@ namespace SR_MXM
         [SerializeField] private float pickupRange;
         [SerializeField] private InputActionReference pickUp;
         public static Action<TypeSpell> OnPickShape;
-        private ItemData currentShapeData;
+        public ItemData currentShapeData;
         [SerializeField] private ItemData initialShapeData;
         [SerializeField] private ItemData spawnShapeData;//////////////////////TEST (spawnear un item que a elegir desde el inspector de unity)
         [Header("Sounds")]
@@ -87,6 +87,12 @@ namespace SR_MXM
             }
 
 
+        }
+
+        public void LoadShapeFromSave(ItemData itemdata)
+        {
+            currentShapeData = itemdata;
+            OnPickShape?.Invoke(itemdata.Shape);
         }
 
         private void OnDrawGizmos()

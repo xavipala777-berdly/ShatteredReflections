@@ -289,21 +289,18 @@ namespace SR_MXM
             // ====================================================================
             // El bool que retorna la función recursiva es el que indica si se ha acabado la generación del mapa
             // Si una sala retorna true significa que la recursividad se acabará porque ya esta todo colocado
-            if (placed)
-            {
-                CurrentDirectRooms++;
-                if (CurrentDirectRooms > mapInfo.roomsBetweenCheckpoints)
-                {
-                    newRoomNode.hasCheckpoint = true;
-                    CurrentDirectRooms = 0;
-                }
-            }
-            else
+            if (!placed)
             {
                 if (roomNum == CurrentRooms)
                 {
                     newRoomNode.isLastInBranch = true;
                 }
+            }
+            CurrentDirectRooms++;
+            if (CurrentDirectRooms > mapInfo.roomsBetweenCheckpoints)
+            {
+                newRoomNode.hasCheckpoint = true;
+                CurrentDirectRooms = 0;
             }
             //Script del prefab de la sala que se va a colocar para acceder a los puntos de spawn de enemigos, cofres, etc y colocar dichos objetos en la sala
             PopulateSpawnsForRoom(newRoomNode);

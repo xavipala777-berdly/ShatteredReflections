@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using NUnit.Framework.Interfaces;
 using System.Collections;
 using Unity.VisualScripting;
@@ -49,12 +50,16 @@ namespace SR_MXM {
             StartCoroutine(GenerateMapSequence());
             GameManager._instance.setInGame(true);
             GameManager._instance.setIsPaused(false);
-            RefillInventory();
+            
         }
 
         private void RefillInventory()
         {
             ItemData itemData = null;
+            Debug.Log(GameManager._instance == null);
+            Debug.Log(GameManager._instance.gameData == null);
+            Debug.Log(GameManager._instance.gameData.run.equiped == null);
+            if (GameManager._instance.gameData.run.equiped == null) GameManager._instance.gameData.run.equiped = new();
             foreach (ItemSave item in GameManager._instance.gameData.run.equiped)
             {
 
@@ -83,6 +88,7 @@ namespace SR_MXM {
                 }
 
             }
+            if (GameManager._instance.gameData.run.inventory == null) GameManager._instance.gameData.run.inventory = new();
             foreach (ItemSave item in GameManager._instance.gameData.run.inventory)
             {
                 itemData = ItemGenerator.Instance._avaiableItems[item.index];
@@ -100,16 +106,33 @@ namespace SR_MXM {
                 }
 
             }
-
+            int indexShape = GameManager._instance.gameData.run.spellShapeIndex;
+            ItemData shapeItemData = ItemGenerator.Instance._avaiableItems[indexShape];
+            Debug.Log(shapeItemData);
+            Debug.Log(PlayerMegaSingleton.Instance);
+            Debug.Log(PlayerMegaSingleton.Instance.playerPickup);
+            PlayerMegaSingleton.Instance.playerPickup.LoadShapeFromSave(shapeItemData);
         }
 
         private IEnumerator GenerateMapSequence()
         {
-            if (GameManager._instance.playingFromSave) MapController.Instance.GenerateFromSave(GameManager._instance.gameData);
-            else MapController.Instance.GenerateNewRandomSeed();
-
+            if (GameManager._instance.playingFromSave)
+            {
+                MapController.Instance.GenerateFromSave(GameManager._instance.gameData);
+            }
+            else
+            {
+                MapController.Instance.GenerateNewRandomSeed();
+            }
             yield return new WaitForNextFrameUnit();
             Debug.Log(MapController.Instance.spawnPosition+" pinpanposition");
+            if (GameManager._instance.playingFromSave)
+            {
+                RefillInventory();
+                PlayerMegaSingleton.Instance.playerStats._hp = GameManager._instance.gameData.run.hp;
+                PlayerMegaSingleton.Instance.playerStats._mana = GameManager._instance.gameData.run.mana;
+                PlayerMegaSingleton.Instance.playerStats.ManaHealthChangeManual(GameManager._instance.gameData.run.hp, GameManager._instance.gameData.run.mana);
+            }
             if (!isMusicPlaying)
             {
                 SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(InGameMusic).Play();
@@ -117,6 +140,7 @@ namespace SR_MXM {
             }
 
             player.transform.position = MapController.Instance.spawnPosition;
+            
             player.SetActive(true);
             yield return new WaitForEndOfFrameUnit();
         }

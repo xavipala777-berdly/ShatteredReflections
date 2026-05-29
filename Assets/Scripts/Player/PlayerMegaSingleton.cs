@@ -9,6 +9,7 @@ namespace SR_MXM
         public PlayerMovement playerMovement;
         public PlayerAttack playerAttack;
         public PlayerStats playerStats;
+        public PlayerPickup playerPickup;
 
         private void Awake()
         {
@@ -24,6 +25,7 @@ namespace SR_MXM
             playerMovement = this.GetComponent<PlayerMovement>();
             playerAttack = this.GetComponent<PlayerAttack>();
             playerStats = this.GetComponent<PlayerStats>();
+            playerPickup = this.GetComponent<PlayerPickup>();
         }
 
     }

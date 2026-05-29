@@ -45,7 +45,8 @@ namespace SR_MXM
             run = new RunSave();
             run.seedSaved = MapController.Instance.seed;
             run.checkpointId = GameManager._instance.LastCheckpointChecked.id;
-            
+            run.spellShapeIndex = ItemGenerator.Instance._avaiableItems.IndexOf(PlayerMegaSingleton.Instance.playerPickup.currentShapeData);
+
             run.KilledEnemiesIds = new();
             run.DestroyedCratesIds = new();
             run.DestroyedCandleIds = new();
@@ -54,6 +55,9 @@ namespace SR_MXM
             run.DestroyedCratesIds.AddRange(Crate.destroyedIds);
             run.DestroyedCandleIds.AddRange(Candle.destroyedIds);
             run.OpenedChestsIds.AddRange(Chest.openedIds);
+
+            run.hp = PlayerMegaSingleton.Instance.playerStats._hp;
+            run.mana = PlayerMegaSingleton.Instance.playerStats._mana;
 
             run.inventory = new();
             Debug.Assert(run.inventory != null, "Inventory is null");
@@ -97,6 +101,10 @@ namespace SR_MXM
 
         public List<ItemSave> equiped;
         public List<ItemSave> inventory;
+
+        public int hp;
+        public float mana;
+
     }
     public struct ItemSave
     {
