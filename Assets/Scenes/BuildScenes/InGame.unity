@@ -445,6 +445,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1675766188}
     - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
+      propertyPath: slotsImg
+      value: 
+      objectReference: {fileID: -915313304, guid: 5c27a1d73be0f374e975a73f0355c007, type: 3}
+    - target: {fileID: 6640428369992397367, guid: 57a2d1a7bb0fdde43a99b9a3154fa685, type: 3}
       propertyPath: _slotLegs
       value: 
       objectReference: {fileID: 1675766186}

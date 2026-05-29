@@ -45,7 +45,7 @@ namespace SR_MXM
 
         [SerializeField] private GameObject pj;
 
-
+        [SerializeField] private Sprite slotsImg;
 
         /////////CHEATS
 
@@ -198,7 +198,7 @@ namespace SR_MXM
 
                             sloti.itemData = null;
                             sloti.isUsed = false;
-                            sloti.icon.sprite = null;
+                            sloti.icon.sprite = slotsImg;
 
                             if (remainingAmount <= 0) return;
                         }
@@ -221,7 +221,7 @@ namespace SR_MXM
                     slot.SetAmount(1);//le pongo 1 para que cuando entre un item siempre tenga minimo 1
                     slot.itemData = null;
                     slot.isUsed = false;
-                    slot.icon.sprite = null;
+                    slot.icon.sprite = slotsImg;
                 }
             }
         }
@@ -335,7 +335,7 @@ namespace SR_MXM
 
 
                 slot.itemData = null;
-                slot.icon.sprite = null;
+                slot.icon.sprite = slotsImg;
                 slot.isUsed = false;
                 targ.SetAmount(amnt);
                 slot.SetAmount(0);
@@ -401,7 +401,7 @@ namespace SR_MXM
                     AddItem(targ.itemData, targ, targ.amount);
                     //cambiamos el objeto visual anterior (de la armor(
                     targ.SetAmount(0);
-                    targ.icon.sprite = null;
+                    targ.icon.sprite = slotsImg;
                     targ.isUsed = false;
                     targ.itemData = null;
 

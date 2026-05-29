@@ -96,6 +96,7 @@ namespace SR_MXM
         public void ReturnMenu()
         {
             PlayerAttack.LockShoot(false);
+            pauseOpen = false;
             Time.timeScale = 1f;
             _returnMenu?.Raise();
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");

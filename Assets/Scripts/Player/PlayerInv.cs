@@ -115,6 +115,11 @@ namespace SR_MXM
 
         }
 
-
+        private void OnDestroy()
+        {
+            consume.action.started -= Consume;
+            openCloseInventory.action.started -= OpenCloseInventory;
+            openCloseCrafting.action.started -= OpenCloseCrafting;
+        }
     }
 }

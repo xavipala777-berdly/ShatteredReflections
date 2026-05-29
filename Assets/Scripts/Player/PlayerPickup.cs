@@ -97,6 +97,7 @@ namespace SR_MXM
         private void OnDisable()
         {
             pickUp.action.started -= PickUp;
+            cheatInventory.action.started -= CheatInventory;
         }
     }
 }

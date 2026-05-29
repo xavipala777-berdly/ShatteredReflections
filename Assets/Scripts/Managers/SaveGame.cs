@@ -17,16 +17,10 @@ namespace SR_MXM
         {
             Debug.Log("Resetting SaveGame Scriptable Object...");
 
-            // 1. Reseteamos los datos globales del jugador
-            shardsCount = 0;
 
-            // 2. Reiniciamos la lista de hechizos (o null si lo prefieres, pero 'new' evita petes luego)
-            unlockedSpellsIndex = new List<int>();
-
-            // 3. Al ser un struct, lo reiniciamos a su estado por defecto (valores a 0 y listas vacías/null)
             run = new RunSave();
             run.checkpointId = -1;
-            // Opcional: Si quieres asegurarte de que las listas internas del struct existan pero vacías
+
             run.KilledEnemiesIds = new List<int>();
             run.DestroyedCratesIds = new List<int>();
             run.DestroyedCandleIds = new List<int>();
