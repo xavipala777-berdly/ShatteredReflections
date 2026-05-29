@@ -19,8 +19,18 @@ namespace SR_MXM
             InventoryController.OnMaxHpChanged += ChangeMaxHPTxt;
             InventoryController.OnMaxMpChanged += ChangeMaxMPTxt;
         }
-        
 
+        private void Start()
+        {
+            if (PlayerMegaSingleton.Instance != null && PlayerMegaSingleton.Instance.playerStats != null)
+            {
+                Stats stats = PlayerMegaSingleton.Instance.playerStats.stats;
+                ChangeATKTxt(stats.Attack);
+                ChangeDEFTxt(stats.Defense);
+                ChangeMaxHPTxt(stats.MaxHP);
+                ChangeMaxMPTxt(stats.MaxMp);
+            }
+        }
         private void ChangeMaxHPTxt(int n)
         {
             _txtMAXHP.text = "MAXHP: "+ n.ToString();
@@ -37,6 +47,14 @@ namespace SR_MXM
         {
             _txtDEF.text = "DEF: " + n.ToString();
 
+        }
+
+        private void OnDestroy()
+        {
+            InventoryController.OnATKChanged -= ChangeATKTxt;
+            InventoryController.OnDEFChanged -= ChangeDEFTxt;
+            InventoryController.OnMaxHpChanged -= ChangeMaxHPTxt;
+            InventoryController.OnMaxMpChanged -= ChangeMaxMPTxt;
         }
     }
 }

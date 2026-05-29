@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58185b2e58251f34db69b79d73586165, type: 3}
+  m_Name: StormShock
+  m_EditorClassIdentifier: 
+  Effects:
+  - rid: 3251235658307469389
+  - rid: 3251235658307469390
+  Cooldown: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 3251235658307469389
+      type: {class: Stun, ns: SR_MXM, asm: Assembly-CSharp}
+      data:
+        Delay: 1
+        stunnedTime: 2
+    - rid: 3251235658307469390
+      type: {class: NearbyJumping, ns: SR_MXM, asm: Assembly-CSharp}
+      data:
+        Delay: 0
+        stunnedTime: 1
+        rangeRadious: 5

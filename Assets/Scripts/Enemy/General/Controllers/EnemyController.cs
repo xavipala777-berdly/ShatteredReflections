@@ -217,6 +217,8 @@ namespace SR_MXM
         private float _nextFlipTime;
         [SerializeField] private float flipCooldown = 0.25f;
 
+        public bool IsChainActive = false;
+
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -1169,6 +1171,30 @@ namespace SR_MXM
         public bool getCulled()
         {
             return isCulled;
+        }
+
+        //Encontrar al un enemigo que estè más cerca
+        public EnemyController GetClosestNeighbor(float radius)
+        {
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, radius);
+            EnemyController closeEn = null;
+            float closeDis = Mathf.Infinity;
+
+            foreach (Collider2D col in colliders)
+            {
+                if (col.TryGetComponent<EnemyController>(out EnemyController neighbor) && neighbor != this)
+                {
+                    if (neighbor.hasDied()) continue;
+                    float dis = Vector2.Distance(transform.position, neighbor.transform.position);//quizas esto sea un poco carete...
+                    if (dis < closeDis)
+                    {
+                        closeDis = dis;
+                        closeEn = neighbor;
+                    }
+                }
+            }
+            closeEn.TakeDMG(3);//Siempre 3
+            return closeEn;
         }
 
         //no tocar, son para el Naughty Attributes

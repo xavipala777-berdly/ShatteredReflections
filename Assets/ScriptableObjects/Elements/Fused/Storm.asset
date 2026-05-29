@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Storm
   m_EditorClassIdentifier: 
   _sprite: {fileID: -1787359474, guid: 38c748cb1648fd747a62af6653faff31, type: 3}
-  _extraDMG: 0
+  _extraDMG: 1
   _extraCooldown: 5
   _color: {r: 0.24528301, g: 0.24528301, b: 0.24528301, a: 1}
   _elements: 5
-  _effect: {fileID: 11400000, guid: 50502797e50cfcd4aad9ff01ed452885, type: 2}
-  _manaUsageMultiplier: 1.3
-  _vfx: {fileID: 8926484042661614526, guid: f3137dbf5464a5b4cb02468127081fa4, type: 3}
+  _effect: {fileID: 11400000, guid: 2bee9e9aaf988454c94218a7cfde8c62, type: 2}
+  _manaUsageMultiplier: 1.8
+  _vfx: {fileID: 8926484042661614526, guid: 82662619bf1bc7c479da3c903f861f08, type: 3}

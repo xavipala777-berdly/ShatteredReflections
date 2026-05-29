@@ -268,6 +268,9 @@ namespace SR_MXM
 
         //Aqui entramos a los elementos más especificos por asi decirlo
 
+
+
+
         private List<IAttackable> _alreadyAtacked = new List<IAttackable>();
 
         public void StartProjectionDash(Vector3 targpos)
