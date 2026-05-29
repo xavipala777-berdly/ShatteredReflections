@@ -10,7 +10,7 @@ namespace SR_MXM
         private bool _hasJumped;
         private float _prepTime = 2f;
         private Sequence _chargeSequence;
-
+        private float _maxDuration = 2.0f;
         public AbilityAttackState(EnemyController enemy)
         {
             _enemy = enemy;
@@ -89,7 +89,7 @@ namespace SR_MXM
 
         public bool IsFinished()
         {
-            return _hasJumped && (_timer > _prepTime + 0.2f) && _enemy.getGrounded();
+            return (_hasJumped && (_timer > _prepTime + 0.2f) && _enemy.getGrounded()) || _timer >= _maxDuration;
         }
     }
 }

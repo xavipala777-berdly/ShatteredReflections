@@ -47,6 +47,8 @@ namespace SR_MXM {
         public void StartSequence()
         {
             StartCoroutine(GenerateMapSequence());
+            GameManager._instance.setInGame(true);
+            GameManager._instance.setIsPaused(false);
             RefillInventory();
         }
 

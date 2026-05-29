@@ -57,7 +57,7 @@ namespace SR_MXM
                     }
                     if (emitter.Data != null && emitter.Data.clip != null)
                     {
-                        Debug.LogWarning("INTERROMPUT" + emitter.Data.clip.name + " per max " + maxSoundInstances);
+                        //Debug.Log("INTERROMPUT" + emitter.Data.clip.name + " per max " + maxSoundInstances);
                     }
 
                     try
@@ -67,7 +67,7 @@ namespace SR_MXM
                     }
                     catch
                     {
-                        Debug.LogWarning("Fallo al liberar un SoundEmitter");
+                        Debug.Log("Fallo al liberar un SoundEmitter");
                     }
                 }
                 else

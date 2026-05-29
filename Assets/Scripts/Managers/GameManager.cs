@@ -295,8 +295,12 @@ namespace SR_MXM {
                         Time.timeScale = 0f;
                     }
                     MainMenuManager.pauseOpen = false;
-                    SceneManager.UnloadSceneAsync("PauseAndOptions");
                     isPaused = false;
+                    isInGame = false;
+                    this.setInGame(true);
+                    this.setIsPaused(false);
+                    SceneManager.UnloadSceneAsync("PauseAndOptions");
+                    
                 }
             }
         }

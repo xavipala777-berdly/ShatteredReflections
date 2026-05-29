@@ -385,7 +385,7 @@ MonoBehaviour:
   evilProjectilePrefab: {fileID: 7425167174950334388, guid: ebb1858b9b4097d4eb59ea1d14c09d8d, type: 3}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 262272
   wallLayer:
     serializedVersion: 2
     m_Bits: 262272
@@ -539,6 +539,8 @@ MonoBehaviour:
   phase1Data: {fileID: 0}
   phase2Data: {fileID: 0}
   _eventEndBoss: {fileID: 0}
+  flipCooldown: 0.25
+  IsChainActive: 0
 --- !u!50 &5112709390799588907
 Rigidbody2D:
   serializedVersion: 5

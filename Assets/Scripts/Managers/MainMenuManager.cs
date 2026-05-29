@@ -99,12 +99,15 @@ namespace SR_MXM
             pauseOpen = false;
             Time.timeScale = 1f;
             _returnMenu?.Raise();
+
+
+            GameManager._instance.setIsPaused(false);
+            GameManager._instance.setInGame(false);
             GameManager._instance.LoadSceneWithLoadingScreen("Menu");
 
-            
 
             SceneManager.UnloadSceneAsync("PauseAndOptions");
-            GameManager._instance.setIsPaused(false);
+            
 
         }
 
@@ -113,7 +116,7 @@ namespace SR_MXM
         {
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
             SoundManager.instance.StopSound(_menuMusic);
-            GameManager._instance.setInGame(true);
+           // GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(true);
             GameManager._instance.LoadSceneWithLoadingScreen("InGame");
 
@@ -122,7 +125,7 @@ namespace SR_MXM
         {
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
 
-            GameManager._instance.setInGame(true);
+          //  GameManager._instance.setInGame(true);
             GameManager._instance.setPlayingFromSave(false);
             SoundManager.instance.StopSound(_menuMusic);
             GameManager._instance.LoadSceneWithLoadingScreen("InGame");
@@ -136,9 +139,10 @@ namespace SR_MXM
             } else { 
                 Time.timeScale = 0f; }
             pauseOpen = false;
-
-            SceneManager.UnloadSceneAsync("PauseAndOptions");
             GameManager._instance.setIsPaused(false);
+            GameManager._instance.setInGame(true);
+            SceneManager.UnloadSceneAsync("PauseAndOptions");
+            Debug.Log("SETISPAUSED A:" + GameManager._instance.getIsPaused());
 
 
         }

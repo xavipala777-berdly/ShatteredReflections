@@ -42,16 +42,21 @@ namespace SR_MXM
 
         private void OnTriggerExit2D(Collider2D collision)
         {
+            if (collision == null) return;
+
             if (collision.transform.gameObject.layer == LayerMask.NameToLayer("PlayerPushbox"))
             {
                 OnPlayerExit?.Invoke();
                 return;
             }
             GameObject go = collision.gameObject;
-            if (collision.TryGetComponent(out EnemyPushbox ep))
-            {
-                go = ep.parent.gameObject;
-            }
+            
+                if (collision.TryGetComponent(out EnemyPushbox ep))
+                {
+                    go = ep.parent.gameObject;
+                }
+            
+          
             if (go != null)
             {
                 //if (go.GetComponent<MonoBehaviour>() == null) Debug.Log("Ojo Cuidao Trigger"+go.name);

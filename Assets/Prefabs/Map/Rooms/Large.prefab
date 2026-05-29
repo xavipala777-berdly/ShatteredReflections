@@ -1492,7 +1492,7 @@ Tilemap:
       serializedVersion: 2
       m_TileIndex: 2
       m_TileSpriteIndex: 10
-      m_TileMatrixIndex: 2
+      m_TileMatrixIndex: 4
       m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
@@ -2185,6 +2185,42 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 7.65e-43
+  - m_RefCount: 0
+    m_Data:
+      e00: -1.1260403e-17
+      e01: -4.644089e-35
+      e02: 0
+      e03: -1.12610516e-17
+      e10: 2.56e-43
+      e11: 9.42e-43
+      e12: 0
+      e13: 2.56e-43
+      e20: -4.576583e-35
+      e21: 0
+      e22: 0
+      e23: 0.0000000031151899
+      e30: 9.42e-43
+      e31: 0
+      e32: 0
+      e33: 9.43e-43
+  - m_RefCount: 0
+    m_Data:
+      e00: -63110.438
+      e01: -5268920
+      e02: 0
+      e03: -63113.5
+      e10: 2.96e-43
+      e11: 7.13e-43
+      e12: 0
+      e13: 2.96e-43
+      e20: -4509440
+      e21: 0
+      e22: 0
+      e23: 0
+      e30: 7.13e-43
+      e31: 0
+      e32: 0
+      e33: 0
   - m_RefCount: 1
     m_Data:
       e00: -1
@@ -2203,42 +2239,6 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
-  - m_RefCount: 0
-    m_Data:
-      e00: -63110.438
-      e01: -5268920
-      e02: 0
-      e03: -63113.5
-      e10: 2.96e-43
-      e11: 7.13e-43
-      e12: 0
-      e13: 2.96e-43
-      e20: -4509440
-      e21: 0
-      e22: 0
-      e23: 0
-      e30: 7.13e-43
-      e31: 0
-      e32: 0
-      e33: 0
-  - m_RefCount: 0
-    m_Data:
-      e00: -63110.438
-      e01: -5268920
-      e02: 0
-      e03: -63113.5
-      e10: 2.96e-43
-      e11: 7.13e-43
-      e12: 0
-      e13: 2.96e-43
-      e20: -4509440
-      e21: 0
-      e22: 0
-      e23: 0
-      e30: 7.13e-43
-      e31: 0
-      e32: 0
-      e33: 0
   - m_RefCount: 29
     m_Data:
       e00: 1

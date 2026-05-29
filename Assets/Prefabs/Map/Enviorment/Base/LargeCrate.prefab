@@ -175,10 +175,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9f4d0bcfa4ab0d40a6f00b999663334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  id: 0
   breakingSprites:
   - {fileID: -1198768805, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   - {fileID: -491125000, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   - {fileID: -1285396523, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
   - {fileID: 524352214, guid: d8ad8900f7d47e34682ca98805921eed, type: 3}
-  maxHealth: 45
+  maxHealth: 25
   velocityDamageMultiplier: 3

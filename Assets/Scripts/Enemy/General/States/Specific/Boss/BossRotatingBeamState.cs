@@ -51,21 +51,21 @@ namespace SR_MXM
 
             Vector3 normalScale = new Vector3(_enemy.getFacing(), 1, 1);
             yield return Tween.Scale(_enemy.transform, endValue: normalScale, duration: 0.2f, ease: Ease.OutBack).ToYieldInstruction();
-
+            _enemy.transform.position = _enemy.bossAreaCenter;
             Tween.Color(_spriteRenderer, Color.magenta, 1f);
             Tween.ShakeLocalPosition(_enemy.transform, strength: new Vector3(0.1f, 0.1f, 0), duration: 1f);
             yield return new WaitForSeconds(1f);
-
+            _enemy.transform.position = _enemy.bossAreaCenter;
             Tween.Color(_spriteRenderer, Color.magenta, 1f);
             Tween.ShakeLocalPosition(_enemy.transform, strength: new Vector3(0.1f, 0.1f, 0), duration: 1f);
             yield return new WaitForSeconds(1f);
-
+            _enemy.transform.position = _enemy.bossAreaCenter;
             _instance = Object.Instantiate(_laserPrefab, _enemy.transform.position, Quaternion.identity);
             SoundManager.instance.CreateSound().WithPosition(_enemy.transform.position).WithSoundData(_rotatingBeamSFX).WithRandomPitch().Play();
 
             float finalLength = Vector2.Distance(_enemy.bossAreaCenter, new Vector2(_enemy.GetMaxX(), _enemy.GetMaxY()));
             _instance.transform.localScale = new Vector3(0f, 1.5f, 1f);
-
+            _enemy.transform.position = _enemy.bossAreaCenter;
             Tween.ScaleX(_instance.transform, endValue: finalLength, duration: 0.5f, ease: Ease.OutExpo);
             _isLaserActive = true;
         }
