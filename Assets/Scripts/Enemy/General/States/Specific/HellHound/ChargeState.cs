@@ -55,7 +55,7 @@ namespace SR_MXM
         public bool HasHitObstacle()
         {
          
-            if (_enemy.IsObstacleAhead() || !_enemy.IsGroundAhead() || _currentChargeTime >= _maxChargeTime)
+            if (_enemy.IsObstacleAhead() || _currentChargeTime >= _maxChargeTime)
             {
                 return true; 
             }

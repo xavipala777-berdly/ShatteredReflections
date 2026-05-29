@@ -1,7 +1,6 @@
 using PrimeTween;
 using UnityEngine;
 
-
 namespace SR_MXM
 {
     public class AbilityAttackState : IState
@@ -11,6 +10,7 @@ namespace SR_MXM
         private bool _hasJumped;
         private float _prepTime = 2f;
         private Sequence _chargeSequence;
+
         public AbilityAttackState(EnemyController enemy)
         {
             _enemy = enemy;
@@ -25,38 +25,47 @@ namespace SR_MXM
             _enemy.SetAnimBool("IsWalking", false);
             _enemy.FacePlayer();
 
+       
             float currentFacingSign = Mathf.Sign(_enemy.transform.localScale.x);
             Vector3 baseScale = new Vector3(currentFacingSign, 1f, 1f);
 
-        
+       
             _chargeSequence = Sequence.Create()
-                
                 .Group(Tween.Scale(_enemy.transform,
                     startValue: baseScale,
                     endValue: new Vector3(baseScale.x * 1.2f, 0.7f, 1f),
                     duration: _prepTime,
-                    ease: Ease.InQuad))
-       
-                .Chain(Tween.Scale(_enemy.transform,
-                    endValue: new Vector3(baseScale.x * 0.8f, 1.3f, 1f),
-                    duration: 0.15f,
-                    ease: Ease.OutQuad))
-           
-                .Chain(Tween.Scale(_enemy.transform,
-                    endValue: baseScale,
-                    duration: 0.2f,
-                    ease: Ease.InOutQuad));
+                    ease: Ease.InQuad));
         }
 
         public void Update()
         {
-           
             _timer += Time.deltaTime;
 
             if (_timer >= _prepTime && !_hasJumped)
             {
+               
+                if (_chargeSequence.isAlive) _chargeSequence.Stop();
+
+            
                 _enemy.JumpTowardsPlayer();
                 _hasJumped = true;
+
+          
+                float jumpFacingSign = Mathf.Sign(_enemy.transform.localScale.x); //el sign te da si es negativo o positivo peak
+                Vector3 jumpBaseScale = new Vector3(jumpFacingSign, 1f, 1f);
+
+              
+                _chargeSequence = Sequence.Create()
+                    .Group(Tween.Scale(_enemy.transform,
+                        startValue: _enemy.transform.localScale, 
+                        endValue: new Vector3(jumpBaseScale.x * 0.8f, 1.3f, 1f),
+                        duration: 0.15f,
+                        ease: Ease.OutQuad))
+                    .Chain(Tween.Scale(_enemy.transform,
+                        endValue: jumpBaseScale,
+                        duration: 0.2f,
+                        ease: Ease.InOutQuad));
             }
         }
 
@@ -69,6 +78,7 @@ namespace SR_MXM
                 _chargeSequence.Stop();
             }
 
+     
             float currentFacingSign = Mathf.Sign(_enemy.transform.localScale.x);
             _enemy.transform.localScale = new Vector3(currentFacingSign, 1f, 1f);
 

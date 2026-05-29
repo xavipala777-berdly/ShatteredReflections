@@ -91,9 +91,9 @@ namespace SR_MXM
         [ShowIf("isBoss")]
         [SerializeField] private GameObject giantLaserPrefab;
 
-        
+        [SerializeField]
         private DoorTrigger dTrigger;
-        
+        [SerializeField]
         private Transform phase1SpawnPoint;
 
         [Header("Sound")]
@@ -214,6 +214,8 @@ namespace SR_MXM
 
         private BossPhase_SO _currentPhaseSO;
 
+        private float _nextFlipTime;
+        [SerializeField] private float flipCooldown = 0.25f;
 
         private void Awake()
         {
@@ -337,6 +339,11 @@ namespace SR_MXM
 
         private void Start()
         {
+            if (enemyType == EnemyType.BOSS)
+            {
+                Debug.Log($"[DEBUG] Start del Boss ejecutado. ¿Soy Boss?: {enemyType == EnemyType.BOSS}, ¿Tengo trigger?: {dTrigger != null}");
+
+            }
             initialColor = spriteRenderer.color;
             health = enemy_attributes.health;
             defaultGravity = rb.gravityScale;
@@ -462,8 +469,7 @@ namespace SR_MXM
 
                 _fsm.AddAnyTransition(idle, (Func<bool>)ShouldEnterHalfHealthPhase);
 
-                _fsm.AddAnyTransition(phase2Wait, (Func<bool>)(() =>
-                    _phase2Activated && !_phase2IntroDone && !(_fsm.CurrentState is BossWaitState)));
+                _fsm.AddAnyTransition(phase2Wait, (Func<bool>)(() => _phase2Activated && !_phase2IntroDone && !(_fsm.CurrentState is BossWaitState)));
 
                 _fsm.AddTransitionWithCondition(phase2Wait, fly, () =>
                 {
@@ -609,7 +615,7 @@ namespace SR_MXM
             BossAttackType selectedAttack;
             int safetyBreak = 0;
 
-            do
+            do //para no repetir ataques y vuelva a hacer el Random
             {
                 int index = Random.Range(0, listaAtaques.Count);
                 selectedAttack = listaAtaques[index];
@@ -971,6 +977,11 @@ namespace SR_MXM
 
         public void Flip()
         {
+            
+            if (Time.time < _nextFlipTime) return;
+
+            _nextFlipTime = Time.time + flipCooldown;
+
             facingDirection = facingDirection * -1;
             transform.localScale = new Vector3(-transform.localScale.x, transform.localScale.y, transform.localScale.z);
         }

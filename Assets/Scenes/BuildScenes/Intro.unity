@@ -1860,7 +1860,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Fa molt de temps, dues castes regnaven sobre el m\xF3n:\n"
+  m_text: "Fa molt de temps, dues castes regnaven sobre el m\xF3n.\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
