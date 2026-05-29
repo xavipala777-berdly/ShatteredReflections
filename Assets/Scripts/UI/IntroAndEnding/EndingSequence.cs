@@ -28,7 +28,7 @@ namespace SR_MXM
         async void Start()
         {
 
-            _seq = Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y - 3000f, duration: 60f));
+            _seq = Sequence.Create(Tween.UIAnchoredPositionY(_rectTransform, startValue: _rectTransform.anchoredPosition.y, endValue: _rectTransform.anchoredPosition.y - 6000f, duration: 60f));
             await _seq;
 
             if (_breakdown != null)

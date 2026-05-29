@@ -192,6 +192,14 @@ namespace SR_MXM {
         public void setInGame(bool playing)
         {
             isInGame = playing;
+            if (playing)
+            {
+                Cursor.visible = false;
+            }
+            else
+            {
+                Cursor.visible = true;
+            }
         }
 
         public bool getIsPaused()
@@ -282,6 +290,7 @@ namespace SR_MXM {
                     Time.timeScale = 0f;
                     isPaused = true;
                     PlayerAttack.LockShoot(true);
+                    Cursor.visible = true;
                 }
                 else
                 {
@@ -289,14 +298,17 @@ namespace SR_MXM {
                     {
                         Time.timeScale = 1f;
                         PlayerAttack.LockShoot(false);
+                        Cursor.visible = true;
                     }
                     else
                     {
                         Time.timeScale = 0f;
+                        Cursor.visible = false;
                     }
                     MainMenuManager.pauseOpen = false;
                     isPaused = false;
                     isInGame = false;
+                    Cursor.visible = false;
                     this.setInGame(true);
                     this.setIsPaused(false);
                     SceneManager.UnloadSceneAsync("PauseAndOptions");

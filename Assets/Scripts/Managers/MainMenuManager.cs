@@ -116,7 +116,7 @@ namespace SR_MXM
         {
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
             SoundManager.instance.StopSound(_menuMusic);
-           // GameManager._instance.setInGame(true);
+        
             GameManager._instance.setPlayingFromSave(true);
             GameManager._instance.LoadSceneWithLoadingScreen("InGame");
 
@@ -125,7 +125,7 @@ namespace SR_MXM
         {
             SoundManager.instance.CreateSound().WithPosition(transform.position).WithSoundData(_startGameSFX).WithRandomPitch().Play();
 
-          //  GameManager._instance.setInGame(true);
+         
             GameManager._instance.setPlayingFromSave(false);
             SoundManager.instance.StopSound(_menuMusic);
             GameManager._instance.LoadSceneWithLoadingScreen("InGame");
@@ -136,13 +136,15 @@ namespace SR_MXM
                 Time.timeScale = 1f;
 
                 PlayerAttack.LockShoot(false);
+                Cursor.visible = true;
             } else { 
                 Time.timeScale = 0f; }
             pauseOpen = false;
             GameManager._instance.setIsPaused(false);
             GameManager._instance.setInGame(true);
+            Cursor.visible = false;
             SceneManager.UnloadSceneAsync("PauseAndOptions");
-            Debug.Log("SETISPAUSED A:" + GameManager._instance.getIsPaused());
+            
 
 
         }
@@ -152,7 +154,7 @@ namespace SR_MXM
             GameManager._instance.ToggleFullscreen();
         }
 
-        public void ChangeSFXVolume() //PREGUNTAR HACER CON EVENTOS PQ EL MENUMANAGER YA NO ES SINGLETONE
+        public void ChangeSFXVolume() 
         {
             GameManager._instance.setSFXVol(SFXSlider.value);
             

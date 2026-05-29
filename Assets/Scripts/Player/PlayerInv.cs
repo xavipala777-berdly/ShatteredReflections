@@ -42,6 +42,7 @@ namespace SR_MXM
                         InventoryController.Instance.panelCraft.SetActive(false);
                         MainMenuManager.craftingOpen = false;
                         PlayerAttack.LockShoot(false);
+                        Cursor.visible = false;
                         Time.timeScale = 1f;
                     }
                     //Reanudamos tiempo
@@ -57,6 +58,7 @@ namespace SR_MXM
                         MainMenuManager.craftingOpen = true;
                         MainMenuManager.inventoryOpen = false;
                         PlayerAttack.LockShoot(true);
+                        Cursor.visible = true;
                         Time.timeScale = 0f;//Paramos tiempo
                     }
                 }
@@ -78,6 +80,7 @@ namespace SR_MXM
                         InventoryController.Instance.panelInventory.SetActive(false);
                         MainMenuManager.inventoryOpen = false;
                         PlayerAttack.LockShoot(false);
+                        Cursor.visible = false;
                         Time.timeScale = 1f;//Reanudamos tiempo
                     }
                 }
@@ -92,6 +95,7 @@ namespace SR_MXM
                         PlayerAttack.LockShoot(true);
                         MainMenuManager.inventoryOpen = true;
                         MainMenuManager.craftingOpen= false;
+                        Cursor.visible = true;
                         Time.timeScale = 0f;//Paramos tiempo
                     }
                 }
