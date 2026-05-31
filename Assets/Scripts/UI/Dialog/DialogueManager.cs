@@ -111,6 +111,7 @@ namespace SR_MXM
         public void BeginDialogue(Dialogue dialogue, bool isChoice = false)
         {
             PlayerAttack.LockShoot(true);
+            Cursor.visible = true;
             currentDialogue = dialogue;
             currentTextLine = 0;
 

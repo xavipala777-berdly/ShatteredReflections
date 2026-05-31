@@ -10,7 +10,7 @@ namespace SR_MXM
         [SerializeField] private GameObject _shopPanel;
         [SerializeField] private Button _closeButton;
 
-        [Header("Dynamic Slots")]
+        [Header("Slots")]
         [SerializeField] private GameObject _slotPrefab; 
         [SerializeField] private Transform _slotsParent; 
         [SerializeField] private int _numberOfSlots = 3; 
@@ -44,6 +44,7 @@ namespace SR_MXM
         {
             //PlayerAttack.LockShoot(false);
             _shopPanel.SetActive(false);
+            Cursor.visible = false;
         }
 
         private void LoadShopItems()
@@ -58,7 +59,7 @@ namespace SR_MXM
         
             if (_slotPrefab == null || _slotsParent == null || _allPossibleItems.Count == 0)
             {
-                Debug.LogError("Faltan referencias en el ShopManager (Prefab, Parent o Items)");
+                Debug.LogError("Faltan referencias en el ShopManager");
                 return;
             }
 

@@ -5376,12 +5376,16 @@ PrefabInstance:
       value: SoundManager
       objectReference: {fileID: 0}
     - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
+      propertyPath: maxPoolSize
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
       propertyPath: defaultCapacity
-      value: 30
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 6597305110037978225, guid: 0011d9e71635e9d4fa71ec2da9bdd4bb, type: 3}
       propertyPath: maxSoundInstances
-      value: 90
+      value: 110
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
