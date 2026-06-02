@@ -2002,7 +2002,19 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 'SPECIAL THANKS:
+
+    Dwayne Jhonson
+
+    Houda Oulad
+
+    M.Comellas
+
+    Freddy
+    Fazbear
+
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
@@ -5831,7 +5843,7 @@ AudioSource:
   m_audioClip: {fileID: 8300000, guid: c5f8f1c0735a14743a3798b00da24518, type: 3}
   m_Resource: {fileID: 8300000, guid: c5f8f1c0735a14743a3798b00da24518, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.717
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -14872,7 +14884,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.3
 --- !u!114 &1920806839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16008,8 +16020,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "DiSSENY VISUAL I CREACI\xD3 D'SPRITES PROPIS:\nXavier Conesa\nMario L\xF3pez\nPixabay\n(Gracias
-    Houda por la ayuda)"
+  m_text: "DiSSENY VISUAL I CREACI\xD3 D'SPRITES PROPIS:\nXavier Conesa\nMario L\xF3pez\nPixabay\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 155c313e12c1ac746830b48fa755815a, type: 2}
   m_sharedMaterial: {fileID: 3840271903611507664, guid: 155c313e12c1ac746830b48fa755815a, type: 2}

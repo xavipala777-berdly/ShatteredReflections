@@ -14166,14 +14166,14 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.3
   _backgroundMusic:
     clip: {fileID: 8300000, guid: c5f8f1c0735a14743a3798b00da24518, type: 3}
     mixerGroup: {fileID: 1396380921288465743, guid: 5179b39ea8f1f1c4ea2157956a789d6e, type: 2}
     loop: 0
     playOnAwake: 0
     frequentSound: 0
-    volume: 1
+    volume: 0.3
 --- !u!43 &1955965377
 Mesh:
   m_ObjectHideFlags: 0
